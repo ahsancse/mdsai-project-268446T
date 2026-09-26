@@ -1,0 +1,102 @@
+# Toys & Games research dataset (Amazon Reviews'23)
+
+Data-preparation pipeline for the capstone project **"Evidence-Grounded Generative Recommendation for
+Children's E-commerce Using Large-Scale Public Data"**. It turns the 16.3M-review Toys_and_Games
+category of Amazon Reviews'23 (McAuley Lab) into a ~610K-review, 31.9K-product research dataset
+without ever storing the 7.3 GB review dump on disk.
+
+## What you get (`data/processed/`)
+
+| File | Rows | Purpose in the project |
+|---|---|---|
+| `products.parquet` | 31,913 | Retrieval corpus (BM25 / embeddings): `doc_text` = title + features + description; structured fields for preference matching: `subcategory`, `brand`, `price`, `age_min_years`, `age_max_years`, `number_of_pieces`, `batteries_required`, `material`, `average_rating`, `rating_number` |
+| `reviews.parquet` | 609,590 | Evidence for grounded explanations (15-20 most-helpful reviews per product, 30-5000 chars, 2015-2023) plus user interactions |
+| `interactions.parquet` | 609,590 | Recommender-style view: `user_id`, `parent_asin`, `rating`, `timestamp`, `split` |
+| `samples/*.csv` | 1,000 each | Open in Excel/Numbers to eyeball the data |
+| `stats.json` | - | Every stage count of the filtering funnel + summary statistics |
+
+`reports/data_card.md` is the human-readable data card (funnel, distributions, limitations, figures).
+
+Key numbers: 260,023 users; 67,992 users with >= 3 interactions form the **leave-last-out evaluation
+cohort** (`in_history_eval = true`; their last interaction is `split = test`, second-last `valid`).
+Verified-purchase rate 79%. 73% of products have a price; 100% have a manufacturer recommended age
+(by construction). Ratings are 67% five-star, as in the source.
+
+## Link to Lamaa World
+The project's business context is the student's own Sri Lankan kids' toy store, Lamaa World (https://lamaaworld.lk). The children's-scope rule (recommended age <= 12) mirrors the store's customer base, and step 06 maps every research product to one of the store's categories: 13,320 of 31,913 products (42%) fall in categories the store sells today.
+
+## Why this subset (design decisions)
+
+1. **Start from the official 5-core benchmark subset**, not the raw dump. The McAuley Lab publishes
+   `benchmark/5core/rating_only/Toys_and_Games.csv` (3.86M interactions, every user and item has >= 5).
+   This is the standard, citable filtering used in the recommender literature. It contains no text, so
+   review text is streamed from the raw file and only 5-core rows are kept (3.9M -> 424 MB on disk).
+2. **Children's scope.** The project is about children's e-commerce, so a product must have a
+   manufacturer recommended minimum age of <= 12 years (parsed from the `details` field). This removes
+   adult/teen games, collectibles and unlabeled items and guarantees an age band for every product,
+   which the preference-extraction step needs.
+3. **Product quality.** Title + description/features present, `main_category = Toys & Games`
+   (drops items mis-filed under Home/Fashion), >= 10 Amazon ratings.
+4. **Review quality.** 30-5000 characters, year >= 2015, one review per (user, item) (latest).
+5. **Evidence depth over raw volume.** Products need >= 15 qualifying reviews; the 20 most helpful
+   (then most recent) are kept. This gives uniform evidence per product and keeps the whole
+   qualifying children's catalogue (31.9K products) instead of randomly dropping products.
+6. **No k-core filtering after selection.** An earlier attempt (random product sample + k-core)
+   collapsed 498K reviews to 151K because sampling products destroys user histories. Instead, users
+   with >= 3 interactions are *labelled* for leave-last-out evaluation and nothing is dropped.
+
+The 500K target from the proposal became 610K because keeping the full qualifying catalogue was
+judged more valuable than an exact count; lower `max_reviews_per_product` in `config.yaml` to shrink it.
+All thresholds live in `config.yaml`; the funnel in `stats.json` / the data card cites each one.
+
+## Reproduce
+
+```bash
+./run_all.sh          # ~20 min on a MacBook: 1.2 GB downloaded + 7.3 GB streamed
+```
+
+or step by step (Python 3.11 venv in `.venv`, `pip install -r requirements.txt`):
+
+| Step | Script | Input -> output | Time |
+|---|---|---|---|
+| 01 | `scripts/01_download.py` | 5-core CSV (224 MB) + metadata Parquet shards (970 MB) -> `data/raw/` | 3-5 min |
+| 02 | `scripts/02_build_products.py` | metadata -> `data/interim/products_5core.parquet` (162K items, parsed details) | 5 s |
+| 03 | `scripts/03_stream_reviews.py` | streams 7.3 GB JSONL from Hugging Face, keeps 5-core rows -> `data/interim/reviews_5core/*.parquet` | ~12 min at 10 MB/s, resumable |
+| 04 | `scripts/04_build_research_subset.py` | interim -> `data/processed/` | 5 s |
+| 05 | `scripts/05_eda_report.py` | processed -> `reports/data_card.md`, `reports/figures/*.png` | 10 s |
+| 06 | `scripts/06_map_lamaa_categories.py` | labels each product with a Lamaa World store category (lamaaworld.lk) -> `products_lamaa_map.csv`, `lamaa_category_counts.json` | 2 s |
+
+Random seed: 42 (`config.yaml`). Hardware used: MacBook Pro, Apple M5 Pro, 24 GB RAM, macOS 25.4;
+peak RSS of the stream step is < 2 GB. Checksums of raw inputs: `data/raw/CHECKSUMS.sha256`.
+
+Sources (McAuley Lab mirror on Hugging Face, `McAuley-Lab/Amazon-Reviews-2023`):
+`benchmark/5core/rating_only/Toys_and_Games.csv`, `raw_meta_Toys_and_Games/full-0000{0..4}-of-00005.parquet`,
+`raw/review_categories/Toys_and_Games.jsonl`. Official page: https://amazon-reviews-2023.github.io/
+
+## Citation
+
+Hou, Y., Li, J., He, Z., Yan, A., Chen, X., McAuley, J. (2024). *Bridging Language and Items for
+Retrieval and Recommendation.* arXiv:2403.03952.
+
+## Loading examples
+
+```python
+import pandas as pd
+products = pd.read_parquet("data/processed/products.parquet")
+reviews  = pd.read_parquet("data/processed/reviews.parquet")
+evidence = reviews[reviews.parent_asin == "B07D1LQW2M"].sort_values("helpful_vote", ascending=False)
+test     = reviews[reviews.split == "test"]            # one held-out item per eval-cohort user
+```
+
+```python
+import duckdb
+duckdb.sql("select subcategory, count(*) from 'data/processed/products.parquet' group by 1 order by 2 desc")
+```
+
+## Next steps for the project (not part of this repo yet)
+
+- Build the BM25 index over `products.doc_text` (baseline) and a sentence-embedding index (improved).
+- Construct the natural-language query evaluation set: e.g. derive queries from eval-cohort users'
+  review history / held-out item, plus hand-written parent queries with age, budget and interest.
+- Define the evidence-selection rule (top-k helpful reviews per candidate) and the hallucination check
+  (claims must be supported by `doc_text` or the selected reviews).
