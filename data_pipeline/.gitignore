@@ -1,0 +1,7 @@
+.venv/
+data/raw/
+data/interim/
+logs/
+__pycache__/
+.DS_Store
+*.state.json

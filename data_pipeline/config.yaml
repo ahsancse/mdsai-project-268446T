@@ -1,0 +1,36 @@
+# Data-preparation configuration - Amazon Reviews'23, Toys & Games
+# Every threshold used by the pipeline lives here so the report can cite it.
+dataset:
+  name: Amazon Reviews 2023 (McAuley Lab) - Toys_and_Games
+  homepage: https://amazon-reviews-2023.github.io/
+  citation: "Hou et al. 2024, Bridging Language and Items for Retrieval and Recommendation (arXiv:2403.03952)"
+  sources:
+    fivecore_csv: https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/benchmark/5core/rating_only/Toys_and_Games.csv
+    meta_parquet_glob: https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw_meta_Toys_and_Games/full-0000{0..4}-of-00005.parquet
+    reviews_jsonl_stream: https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/review_categories/Toys_and_Games.jsonl
+    reviews_jsonl_gz_mirror: https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Toys_and_Games.jsonl.gz
+
+seed: 42
+
+products:
+  require_title: true
+  require_description_or_features: true     # product must have some text to retrieve on
+  main_category_keep: ["Toys & Games"]      # drop items mis-filed under Home/Fashion/etc.
+  min_rating_number: 10                     # Amazon-side rating count on the product page
+  require_age_recommendation: true          # children's e-commerce scope: manufacturer age must be known ...
+  max_age_min_years: 12                     # ... and the product must be recommended for children (min age <= 12)
+
+reviews:
+  min_text_chars: 30                        # drop "Great!" style reviews (useless as evidence)
+  max_text_chars: 5000                      # trim extreme outliers for LLM context budgeting
+  min_year: 2015                            # recent era: relevant products and modern language
+  dedupe_user_item: latest                  # one review per (user, item)
+
+subset:
+  target_reviews: 650000                    # soft ceiling (~500-650K); with the rules below the output is ~610K
+  min_reviews_per_product: 15               # enough evidence per product for grounded explanations
+  max_reviews_per_product: 20               # uniform evidence depth; keep by helpful_vote then recency
+  # If the selection still exceeds target_reviews, a seeded stratified product sample is applied (not triggered by default).
+  history_split:
+    min_user_interactions: 3                # users with >=3 interactions get a leave-last-out split (test/valid/train);
+    split: leave_last_out                   # users with fewer stay in the dataset as train/evidence rows
