@@ -1,0 +1,141 @@
+{
+  "config": {
+    "dataset": {
+      "name": "Amazon Reviews 2023 (McAuley Lab) - Toys_and_Games",
+      "homepage": "https://amazon-reviews-2023.github.io/",
+      "citation": "Hou et al. 2024, Bridging Language and Items for Retrieval and Recommendation (arXiv:2403.03952)",
+      "sources": {
+        "fivecore_csv": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/benchmark/5core/rating_only/Toys_and_Games.csv",
+        "meta_parquet_glob": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw_meta_Toys_and_Games/full-0000{0..4}-of-00005.parquet",
+        "reviews_jsonl_stream": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/review_categories/Toys_and_Games.jsonl",
+        "reviews_jsonl_gz_mirror": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Toys_and_Games.jsonl.gz"
+      }
+    },
+    "seed": 42,
+    "products": {
+      "require_title": true,
+      "require_description_or_features": true,
+      "main_category_keep": [
+        "Toys & Games"
+      ],
+      "min_rating_number": 10,
+      "require_age_recommendation": true,
+      "max_age_min_years": 12
+    },
+    "reviews": {
+      "min_text_chars": 30,
+      "max_text_chars": 5000,
+      "min_year": 2015,
+      "dedupe_user_item": "latest"
+    },
+    "subset": {
+      "target_reviews": 650000,
+      "min_reviews_per_product": 15,
+      "max_reviews_per_product": 20,
+      "history_split": {
+        "min_user_interactions": 3,
+        "split": "leave_last_out"
+      }
+    }
+  },
+  "stages": [
+    {
+      "stage": "streamed reviews (user & item in 5-core)",
+      "rows": 3906002
+    },
+    {
+      "stage": "exact 5-core pairs, deduped",
+      "rows": 3861886,
+      "users": 432264,
+      "items": 162035
+    },
+    {
+      "stage": "review text 30-5000 chars & year>=2015",
+      "rows": 2829886
+    },
+    {
+      "stage": "products: title+text, Toys & Games, rating_number>=10",
+      "rows": 133912
+    },
+    {
+      "stage": "products: children's scope (min age known & <= 12y)",
+      "rows": 93384
+    },
+    {
+      "stage": "reviews on quality products",
+      "rows": 1824382
+    },
+    {
+      "stage": "products with >=15 reviews (cap 20)",
+      "rows": 31913,
+      "capped_reviews": 609590
+    },
+    {
+      "stage": "reviews after product selection + cap",
+      "rows": 609590
+    },
+    {
+      "stage": "users with >=3 interactions (leave-last-out eval)",
+      "rows": 67992,
+      "their_reviews": 348767,
+      "min_reviews_per_item": 15
+    }
+  ],
+  "final": {
+    "reviews": 609590,
+    "products": 31913,
+    "users": 260023,
+    "users_in_history_eval": 67992,
+    "reviews_of_history_users": 348767,
+    "split": {
+      "train": 473606,
+      "test": 67992,
+      "valid": 67992
+    },
+    "reviews_per_product": {
+      "count": 31913.0,
+      "mean": 19.1,
+      "std": 1.6,
+      "min": 15.0,
+      "25%": 19.0,
+      "50%": 20.0,
+      "75%": 20.0,
+      "max": 20.0
+    },
+    "reviews_per_user": {
+      "count": 260023.0,
+      "mean": 2.3,
+      "std": 3.7,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 3.0,
+      "max": 704.0
+    },
+    "text_chars": {
+      "count": 609590.0,
+      "mean": 285.0,
+      "std": 346.0,
+      "min": 30.0,
+      "25%": 85.0,
+      "50%": 175.0,
+      "75%": 350.0,
+      "max": 4999.0
+    },
+    "verified_purchase_rate": 0.7932,
+    "rating_distribution": {
+      "1.0": 38821,
+      "2.0": 25549,
+      "3.0": 48151,
+      "4.0": 85903,
+      "5.0": 411166
+    },
+    "products_with_price": 23447,
+    "products_with_age": 31913,
+    "date_range": [
+      "2015-01-01 00:00:00",
+      "2023-09-11 00:00:00"
+    ],
+    "seconds": 5.2
+  }
+}
