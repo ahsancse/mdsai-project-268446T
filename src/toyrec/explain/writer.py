@@ -55,6 +55,67 @@ _PRODUCT_AGE = re.compile(r"\s*(\d+(?:\.\d+)?)\s*(?:[-–]\s*(\d+(?:\.\d+)?)|\+)
 _AGE_TOL = 0.01         # years; f['age'] bounds are rounded (1 month -> "0.0833333")
 
 
+# Claims about the parent's constraints and safety must come from the evidence, never from the request (round 5b):
+# the base small models wrote "has no small parts", "no batteries needed", "safe for newborns" from the parent's wish.
+CONSTRAINT_CLAIMS = {
+    "small_parts": r"\b(?:no|without|free of|(?:doesn'?t|does not|do not|don'?t) (?:have|contain))\s+(?:any\s+)?(?:small|tiny|loose)\s+(?:parts?|pieces?)\b"
+                   r"|\bchoking\b|\bsafe (?:for|to) (?:newborns?|babies|infants|toddlers|chew|mouth)\b",
+    "batteries": r"\b(?:no|without|(?:doesn'?t|does not|do not|don'?t)\s+(?:need|require|use))\s+(?:any\s+)?batter(?:y|ies)\b"
+                 r"|\bbatter(?:y|ies)[- ](?:free|not (?:needed|required))\b",
+    "noise": r"\b(?:not|isn'?t|is not|never)\s+(?:too\s+|very\s+|overly\s+)?(?:noisy|loud)\b|\bquiet\b|\bsilent\b",
+    "screens": r"\bscreen[- ]free\b|\b(?:no|without)\s+(?:any\s+)?(?:screens?|screen time|apps?|tablets?)\b|\boff (?:the )?screens?\b",
+    "mess": r"\bmess[- ]free\b|\b(?:no|without|not)\s+(?:any\s+)?(?:mess|messy)\b",
+    "safety": r"\b(?:completely|totally|perfectly|very|100%)?\s*safe\b|\bnon[- ]toxic\b|\bbpa[- ]free\b",
+}
+_CONSTRAINT_RES = {k: re.compile(v, re.I) for k, v in CONSTRAINT_CLAIMS.items()}
+
+
+def constraint_problems(text: str, f: dict, qs: list[dict]) -> list[str]:
+    """A constraint/safety claim in the text must also appear in the evidence (facts + quotes)."""
+    ev = evidence_block(f, qs)
+    return [f"unsupported {k} claim" for k, rx in _CONSTRAINT_RES.items() if rx.search(text) and not rx.search(ev)]
+
+
+@cache
+def _nli(model_id: str):
+    import torch
+    from sentence_transformers import CrossEncoder
+    m = CrossEncoder(model_id, device="mps" if torch.backends.mps.is_available() else "cpu")
+    ent = next(i for i, lab in m.model.config.id2label.items() if lab.lower().startswith("entail"))
+    return m, ent
+
+
+def nli_sentences(text: str, f: dict, qs: list[dict]) -> list[tuple[str, float]]:
+    """(sentence, P(entailed by the evidence)) for each sentence; citation tags are removed from the hypothesis."""
+    cfg = load("explain")["claim_check"]["nli"]
+    model, ent = _nli(cfg["model"])
+    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x.strip()]
+    if not sents:
+        return []
+    premise = evidence_block(f, qs)
+    hyps = [re.sub(r"\s*\[R\d+(?:\s*,\s*R\d+)*\]", "", x) for x in sents]
+    probs = model.predict([(premise, h) for h in hyps], apply_softmax=True)
+    return [(x, float(p[ent])) for x, p in zip(sents, probs, strict=True)]
+
+
+def verify(text: str, f: dict, qs: list[dict], mode: str | None = None) -> tuple[str | None, list[str]]:
+    """Round-5b gates after the rule check. Returns (text to show or None for template, problems)."""
+    cc = load("explain")["claim_check"]
+    problems = constraint_problems(text, f, qs) if cc.get("constraint_claims") else []
+    if problems:
+        return None, problems
+    mode = mode or cc.get("nli", {}).get("mode", "off")
+    if mode == "off":
+        return text, []
+    thr = cc["nli"]["min_entail"]
+    scored = nli_sentences(text, f, qs)
+    weak = [x for x, p in scored if p < thr]
+    if mode == "reject":
+        return (None, [f"not entailed: {weak[0][:60]}"]) if weak else (text, [])
+    kept = [x for x, p in scored if p >= thr]                  # keep_entailed
+    return (" ".join(kept), [f"dropped {len(weak)} sentence(s)"] if weak else []) if kept else (None, ["no entailed sentence"])
+
+
 def evidence_block(f: dict, qs: list[dict]) -> str:
     lines = [f"Product: {f['title']}", f"Category: {f['category']}", f"Recommended age: {f['age']}",
              f"Price: {f['price'] or 'not listed'}", f"Rating: {f['rating']}"]
@@ -236,9 +297,15 @@ def write(request: str, form: PreferenceForm, f: dict, qs: list[dict], how: str,
     except Exception as e:  # noqa: BLE001 - any model failure falls back to the template (billed usage is kept)
         text, usage = "", _failed_usage(e)
     problems = check(text, f, qs, request, form) if text else ["generation failed"]
+    shown_model = None
+    if text and not problems:                                       # round-5b gates (constraint claims, local NLI)
+        shown_model, gate_problems = verify(text, f, qs, mode=(opts or {}).get("nli_mode"))
+        problems = gate_problems if shown_model is None else []
+        if shown_model is not None and gate_problems:
+            usage = {**usage, "gate_notes": gate_problems}
     out = {"evidence": qs, "facts": f, "model_text": text, "problems": problems, "latency_s": time.perf_counter() - t0, **usage}
     if problems:
         out.update(text=template.render(f, qs), source=f"template_fallback({how})")
     else:
-        out.update(text=text, source=how)
+        out.update(text=shown_model if shown_model is not None else text, source=how)
     return out

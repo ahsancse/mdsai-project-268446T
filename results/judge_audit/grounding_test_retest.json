@@ -1,0 +1,9 @@
+{
+  "texts_judged_twice": 487,
+  "any_unsupported_agreement": 0.934,
+  "mean_abs_diff_unsupported_rate": 0.0713,
+  "mean_claims_first_vs_second": [
+    4.11,
+    4.12
+  ]
+}

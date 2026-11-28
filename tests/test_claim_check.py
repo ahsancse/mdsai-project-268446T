@@ -124,3 +124,15 @@ def test_write_passes_the_form_to_the_claim_check(monkeypatch):
                                                                     {"tokens_in": 10, "tokens_out": 5, "usd": 0.001}))
     out = writer.write("a science kit for my 9 year old, under Rs 7,000", FORM, KIT, KQ, how="llm")
     assert out["problems"] == [] and out["source"] == "llm" and out["usd"] == 0.001
+
+
+def test_constraint_claims_need_evidence():
+    from toyrec.explain.writer import constraint_problems
+    f = {"title": "Race Track Set", "category": "Vehicles", "age": "3-8 years", "price": "Rs 4,500", "rating": "4.6/5 from 1,200 ratings"}
+    q = [{"id": "R1", "text": "My 4 year old plays with it every day."}]
+    assert constraint_problems("It has no small parts and needs no batteries [R1].", f, q) == [
+        "unsupported small_parts claim", "unsupported batteries claim"]
+    assert constraint_problems("It is not noisy and safe for toddlers [R1].", f, q)
+    q2 = [{"id": "R1", "text": "No batteries needed and there are no small parts, very safe."}]
+    assert constraint_problems("A parent says it needs no batteries and has no small parts [R1].", f, q2) == []
+    assert constraint_problems("A parent says their child plays with it every day [R1].", f, q) == []

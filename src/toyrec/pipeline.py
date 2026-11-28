@@ -108,9 +108,12 @@ def warm_up(system: System) -> None:
     if system.extractor == "slm":
         from .extract import slm
         slm._model()
-    if system.explainer == "slm":
+    if system.explainer in ("slm", "llm"):
         from .explain import writer
-        writer._base_slm({**load("explain")["writer"], **system.writer_opts}["slm_model"])
+        if system.explainer == "slm":
+            writer._base_slm({**load("explain")["writer"], **system.writer_opts}["slm_model"])
+        if (system.writer_opts.get("nli_mode") or load("explain")["claim_check"]["nli"]["mode"]) != "off":
+            writer._nli(load("explain")["claim_check"]["nli"]["model"])
     if system.scorer:
         from .recommend import scorer
         scorer._stemmed_titles()

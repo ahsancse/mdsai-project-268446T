@@ -7,3 +7,8 @@ top_n: 3              # explanations for the top-3 recommendations
 claim_check:
   allow_request_numbers: true    # the text may repeat numbers the parent wrote (age, budget)
   require_citation: true         # at least one [R#] when review quotes exist
+  constraint_claims: true        # round 5b: no safety / "no batteries" / "not noisy" claim unless the evidence says so
+  nli:                           # round 5b: small local verifier (no cloud call)
+    model: cross-encoder/nli-deberta-v3-small
+    min_entail: 0.5              # a priori threshold (softmax entailment probability), not tuned on the eval set
+    mode: "off"                  # off | reject (any non-entailed sentence -> template) | keep_entailed (drop those sentences)

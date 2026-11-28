@@ -50,7 +50,7 @@ def _load() -> dict[str, list[dict]]:
     if CACHE.exists():
         for line in CACHE.open():
             r = json.loads(line)
-            out[r["key"]] = r["claims"]
+            out.setdefault(r["key"], r["claims"])   # first judgment wins: parallel shards may have judged a text twice
     return out
 
 

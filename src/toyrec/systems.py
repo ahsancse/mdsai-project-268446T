@@ -28,8 +28,12 @@ for comp in ["w_type", "w_interest", "w_rating"]:
 SYSTEMS.update({
     "M_rules_final": System("M_rules_final", extractor="rules", retriever="hybrid", query_from_form=True, use_avoid=True,
                             scorer=False, relax=True, explainer="template"),
+    # writer chosen in round 5b by the rule "unsupported claims <= 2%, then show the model's own text as often as possible"
     "M_slm_final": System("M_slm_final", extractor="slm", retriever="hybrid", query_from_form=True, use_avoid=True,
-                          scorer=False, relax=True, explainer="slm"),
+                          scorer=False, relax=True, explainer="slm",
+                          writer_opts={"slm_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit", "prompt": "v2",
+                                       "nli_mode": "reject"}),
+    # the constraint-claim rule (safety) applies to every writer; the LLM needs no NLI gate to stay under 2%
     "L_llm_final": System("L_llm_final", extractor="llm", retriever="hybrid", query_from_form=True, use_avoid=True,
                           scorer=False, relax=True, explainer="llm"),
 })
