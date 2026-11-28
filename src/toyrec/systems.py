@@ -32,3 +32,12 @@ SYSTEMS.update({
     "L_llm_final": System("L_llm_final", extractor="llm", retriever="hybrid", query_from_form=True, use_avoid=True,
                           scorer=True, relax=True, explainer="llm"),
 })
+
+# Round 5 explanation-writer variants: same retrieval as M_slm_final, only the writer changes (one factor at a time)
+_W05 = "mlx-community/Qwen2.5-0.5B-Instruct-4bit"
+_W15 = "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+for _name, _opts in {"M_slm_w05_v1": {"slm_model": _W05, "prompt": "v1"},     # Milestone-1 spec: same small model, instructions only
+                     "M_slm_w05_v2": {"slm_model": _W05, "prompt": "v2"},     # + one worked example (local tokens only)
+                     "M_slm_w15_v2": {"slm_model": _W15, "prompt": "v2"}}.items():  # + larger base model (still no training)
+    SYSTEMS[_name] = System(_name, extractor="slm", retriever="hybrid", query_from_form=True, use_avoid=True,
+                            scorer=True, relax=True, explainer="slm", writer_opts=_opts)

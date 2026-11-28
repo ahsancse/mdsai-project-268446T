@@ -45,8 +45,9 @@ def model_id(how: str) -> str:
     if how == "slm":
         cfg = load("extractor")
         return f"{cfg['mlx_model']}+{cfg['adapter']}"
-    if how == "llm":
-        return load("llm")["comparison_model"]
+    if how == "llm":                                 # the prompt version is part of the key: v1 forms are never reused for v2
+        from .extract.llm import PROMPT_VERSION
+        return load("llm")["comparison_model"] if PROMPT_VERSION == "v1" else f"{load('llm')['comparison_model']}:{PROMPT_VERSION}"
     return how
 
 

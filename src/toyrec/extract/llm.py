@@ -6,7 +6,7 @@ from ..config import load
 from . import rules
 from .schema import PreferenceForm
 
-SYSTEM = """You read messages that parents send to a Sri Lankan online toy store and fill a preference form.
+SYSTEM_V1 = """You read messages that parents send to a Sri Lankan online toy store and fill a preference form.
 Rules:
 - child_age_years: the child's age in years (convert months: 18 months = 1.5). If several children, use the youngest. null if not stated or clearly implied (toddler = 2, newborn = 0.25, baby = 0.75).
 - budget_max_lkr: maximum price in Sri Lankan rupees ("5k" = 5000). null if not stated.
@@ -14,6 +14,28 @@ Rules:
 - product_type: one of the allowed values if the request clearly asks for that kind of toy, else null.
 - avoid: only constraints the parent states (small_parts, batteries, noise, screens, mess).
 Never guess information that is not in the message."""
+
+SYSTEM = """You read messages that parents send to a Sri Lankan online toy store and fill a preference form.
+Rules (the project's annotation guidelines):
+- child_age_years: the child's age in years (months / 12, 2 decimals: 18 months = 1.5). Several children: the youngest.
+  "almost 4" -> 4, "turns 3 next week" -> 3. Word ages only when no number is given: newborn 0.25, baby 0.75,
+  toddler 2. null if no age.
+- budget_max_lkr: maximum spend in Sri Lankan rupees. "around/about X" -> X, "5k" -> 5000, a range -> its upper end.
+  Words like "cheap" without a number -> null.
+- interests: 1-4 short lowercase topics the child likes or the parent asks for, including the kind of toy requested
+  ("a puzzle" -> "puzzles"). Keep the parent's words and spelling (fix only obvious typos). If a specific kind and a
+  broader topic are named, list both, the specific one first. [] only if the message names no topic at all.
+- product_type: one of the allowed values ONLY if the message clearly asks for that kind of toy. Use null for gift
+  requests that only say what the child likes ("a gift, she likes unicorns"), for learning goals ("educational",
+  "something he can learn from"), for themes ("dinosaur toys"), and for kinds that fit several types (ride-ons,
+  bug-catching kits, spy kits). baby_toddler is only for infant/toddler development toys (rattles, stackers, push
+  toys), not for every toy for a young child.
+- avoid: only constraints the parent states or directly implies: small_parts (also "puts everything in his mouth",
+  "safe to chew"), batteries, noise, screens (also apps, tablets, "not electronic"), mess (slime, glitter, paint,
+  "no mess").
+- Messages may mix Sinhala and English (Singlish); annotate the meaning.
+Never guess information that is not in the message."""
+PROMPT_VERSION = "v2"   # v1 (rounds 3-4) is kept above as SYSTEM_V1; v2 adds the conventions clarified in the eval review
 
 
 def extract(text: str) -> tuple[PreferenceForm, dict]:
