@@ -87,7 +87,7 @@ Validation loss ended at 0.077 instead of 0.000-0.005: the data is no longer mem
 
 | System | NDCG@10 | Recall@10 | Violation@10 | Latency p50 | JSON fallbacks |
 |---|---|---|---|---|---|
-| M_rules | 0.741 | 0.893 | 0.033 | 8 ms | - |
+| M_rules | 0.742 | 0.893 | 0.033 | 8 ms | - |
 | M_slm 3e | 0.735 [0.683, 0.786] | 0.881 | **0.020** | 214 ms | 0 |
 | L_llm | **0.786** [0.737, 0.833] | 0.920 | 0.013 | 1,475 ms | 0 |
 
