@@ -1,7 +1,7 @@
 # Toys & Games research dataset (Amazon Reviews'23)
 
-Data-preparation pipeline for the capstone project **"Evidence-Grounded Generative Recommendation for
-Children's E-commerce Using Large-Scale Public Data"**. It turns the 16.3M-review Toys_and_Games
+Data-preparation pipeline for the capstone project **"Small Models, Big Trust: Evidence-Grounded Toy
+Recommendations with Small Language Models"**. It turns the 16.3M-review Toys_and_Games
 category of Amazon Reviews'23 (McAuley Lab) into a ~610K-review, 31.9K-product research dataset
 without ever storing the 7.3 GB review dump on disk.
 
@@ -15,7 +15,7 @@ without ever storing the 7.3 GB review dump on disk.
 | `samples/*.csv` | 1,000 each | Open in Excel/Numbers to eyeball the data |
 | `stats.json` | - | Every stage count of the filtering funnel + summary statistics |
 
-`reports/data_card.md` is the human-readable data card (funnel, distributions, limitations, figures).
+`docs/data/data_card.md` is the human-readable data card (funnel, distributions, limitations, figures).
 
 Key numbers: 260,023 users; 67,992 users with >= 3 interactions form the **leave-last-out evaluation
 cohort** (`in_history_eval = true`; their last interaction is `split = test`, second-last `valid`).
@@ -46,27 +46,27 @@ The project's business context is the student's own Sri Lankan kids' toy store, 
    with >= 3 interactions are *labelled* for leave-last-out evaluation and nothing is dropped.
 
 The 500K target from the proposal became 610K because keeping the full qualifying catalogue was
-judged more valuable than an exact count; lower `max_reviews_per_product` in `config.yaml` to shrink it.
-All thresholds live in `config.yaml`; the funnel in `stats.json` / the data card cites each one.
+judged more valuable than an exact count; lower `max_reviews_per_product` in `configs/data.yaml` to shrink it.
+All thresholds live in `configs/data.yaml`; the funnel in `stats.json` / the data card cites each one.
 
 ## Reproduce
 
 ```bash
-./run_all.sh          # ~20 min on a MacBook: 1.2 GB downloaded + 7.3 GB streamed
+scripts/data/run_all.sh        # ~20 min on a MacBook: 1.2 GB downloaded + 7.3 GB streamed
 ```
 
-or step by step (Python 3.11 venv in `.venv`, `pip install -r requirements.txt`):
+or step by step (repo-level Python 3.11 venv: `uv venv --python 3.11 && uv pip install -r requirements.txt`):
 
 | Step | Script | Input -> output | Time |
 |---|---|---|---|
-| 01 | `scripts/01_download.py` | 5-core CSV (224 MB) + metadata Parquet shards (970 MB) -> `data/raw/` | 3-5 min |
-| 02 | `scripts/02_build_products.py` | metadata -> `data/interim/products_5core.parquet` (162K items, parsed details) | 5 s |
-| 03 | `scripts/03_stream_reviews.py` | streams 7.3 GB JSONL from Hugging Face, keeps 5-core rows -> `data/interim/reviews_5core/*.parquet` | ~12 min at 10 MB/s, resumable |
-| 04 | `scripts/04_build_research_subset.py` | interim -> `data/processed/` | 5 s |
-| 05 | `scripts/05_eda_report.py` | processed -> `reports/data_card.md`, `reports/figures/*.png` | 10 s |
-| 06 | `scripts/06_map_lamaa_categories.py` | labels each product with a Lamaa World store category (lamaaworld.lk) -> `products_lamaa_map.csv`, `lamaa_category_counts.json` | 2 s |
+| 01 | `scripts/data/01_download.py` | 5-core CSV (224 MB) + metadata Parquet shards (970 MB) -> `data/raw/` | 3-5 min |
+| 02 | `scripts/data/02_build_products.py` | metadata -> `data/interim/products_5core.parquet` (162K items, parsed details) | 5 s |
+| 03 | `scripts/data/03_stream_reviews.py` | streams 7.3 GB JSONL from Hugging Face, keeps 5-core rows -> `data/interim/reviews_5core/*.parquet` | ~12 min at 10 MB/s, resumable |
+| 04 | `scripts/data/04_build_research_subset.py` | interim -> `data/processed/` | 5 s |
+| 05 | `scripts/data/05_eda_report.py` | processed -> `docs/data/data_card.md`, `docs/data/figures/*.png` | 10 s |
+| 06 | `scripts/data/06_map_lamaa_categories.py` | labels each product with a Lamaa World store category (lamaaworld.lk) -> `products_lamaa_map.csv`, `lamaa_category_counts.json` | 2 s |
 
-Random seed: 42 (`config.yaml`). Hardware used: MacBook Pro, Apple M5 Pro, 24 GB RAM, macOS 25.4;
+Random seed: 42 (`configs/data.yaml`). Hardware used: MacBook Pro, Apple M5 Pro, 24 GB RAM, macOS 25.4;
 peak RSS of the stream step is < 2 GB. Checksums of raw inputs: `data/raw/CHECKSUMS.sha256`.
 
 Sources (McAuley Lab mirror on Hugging Face, `McAuley-Lab/Amazon-Reviews-2023`):

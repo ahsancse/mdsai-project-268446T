@@ -1,0 +1,21 @@
+# Environments
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.env
+
+# Data: large files are rebuilt with scripts/data/run_all.sh (see data/README.md)
+data/raw/
+data/interim/
+data/processed/*
+!data/processed/stats.json
+!data/processed/lamaa_category_counts.json
+!data/processed/samples/
+data/indexes/
+*.state.json
+logs/
+
+# Models: adapters are rebuilt with scripts/train_extractor.py
+models/

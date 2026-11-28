@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import duckdb
 
-ROOT = Path(__file__).resolve().parents[1]; P = ROOT / "data/processed/products.parquet"
+ROOT = Path(__file__).resolve().parents[2]; P = ROOT / "data/processed/products.parquet"
 RULES = {  # order matters: first match wins
     "RC & Hobby": "lower(title) similar to '.*(remote control|rc |r/c|radio control|drone|quadcopter|helicopter|robot).*' or list_contains(category_path,'Remote & App Controlled Vehicles & Parts') or list_contains(category_path,'Robots')",
     "Ride-On Toys": "lower(title) similar to '.*(ride[- ]on|balance bike|tricycle|scooter|electric car for kids|kids jeep).*' or list_contains(category_path,'Ride-On Toys') or list_contains(category_path,'Tricycles, Scooters & Wagons')",

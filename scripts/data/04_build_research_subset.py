@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Step 04 - Build the ~500K-review research dataset from the 5-core review stream + products.
 
-Stages (all thresholds in config.yaml, every stage logged for the report):
+Stages (all thresholds in configs/data.yaml, every stage logged for the report):
   1. exact 5-core membership (join on user_id+parent_asin), one review per pair (latest)
   2. review quality: text length window, recency window
   3. product quality: title + text, main_category Toys & Games, min Amazon rating count
@@ -16,8 +16,8 @@ import json, time
 from pathlib import Path
 import duckdb, numpy as np, pandas as pd, yaml
 
-ROOT = Path(__file__).resolve().parents[1]
-CFG = yaml.safe_load(open(ROOT / "config.yaml"))
+ROOT = Path(__file__).resolve().parents[2]
+CFG = yaml.safe_load(open(ROOT / "configs/data.yaml"))
 OUT = ROOT / "data/processed"; (OUT / "samples").mkdir(parents=True, exist_ok=True)
 R, P, S = CFG["reviews"], CFG["products"], CFG["subset"]
 SEED = CFG["seed"]

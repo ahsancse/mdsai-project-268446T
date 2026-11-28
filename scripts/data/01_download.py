@@ -5,7 +5,7 @@
 Resumable (curl -C -); verifies sizes against the Hugging Face API."""
 import json, subprocess, urllib.request
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[1]; RAW = ROOT / "data/raw"; (RAW / "meta").mkdir(parents=True, exist_ok=True)
+ROOT = Path(__file__).resolve().parents[2]; RAW = ROOT / "data/raw"; (RAW / "meta").mkdir(parents=True, exist_ok=True)
 REPO = "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023"
 API = "https://huggingface.co/api/datasets/McAuley-Lab/Amazon-Reviews-2023/tree/main/"
 

@@ -15,7 +15,7 @@ import orjson
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 FIVECORE = ROOT / "data/raw/5core_rating_only_Toys_and_Games.csv"
 OUT_DIR = ROOT / "data/interim/reviews_5core"
 STATE = ROOT / "data/interim/reviews_5core.state.json"

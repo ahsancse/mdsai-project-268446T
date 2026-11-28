@@ -7,8 +7,8 @@ import json, re, time
 from pathlib import Path
 import duckdb, pandas as pd, yaml
 
-ROOT = Path(__file__).resolve().parents[1]
-CFG = yaml.safe_load(open(ROOT / "config.yaml"))
+ROOT = Path(__file__).resolve().parents[2]
+CFG = yaml.safe_load(open(ROOT / "configs/data.yaml"))
 OUT = ROOT / "data/interim/products_5core.parquet"
 
 AGE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(month|year)s?", re.I)
