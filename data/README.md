@@ -75,7 +75,7 @@ or step by step (repo-level Python 3.11 venv: `uv venv --python 3.11 && uv pip i
 | 05 | `scripts/data/05_eda_report.py` | processed -> `docs/data/data_card.md`, `docs/data/figures/*.png` | 10 s |
 | 06 | `scripts/data/06_map_lamaa_categories.py` | labels each product with a Lamaa World store category (lamaaworld.lk) -> `products_lamaa_map.csv`, `lamaa_category_counts.json` | 2 s |
 
-Random seed: 42 (`configs/data.yaml`). Hardware used: MacBook Pro, Apple M5 Pro, 24 GB RAM, macOS 25.4;
+Random seed: 42 (`configs/data.yaml`). Hardware used: MacBook Pro, Apple M5 Pro, 24 GB RAM, macOS 26 (data steps 01/03 on macOS 26.4.1, rebuild and evaluation on macOS 26.7.1, Darwin 25.6.0);
 peak RSS of the stream step is < 2 GB. Checksums of raw inputs: `data/raw/CHECKSUMS.sha256`.
 
 Sources (McAuley Lab mirror on Hugging Face, `McAuley-Lab/Amazon-Reviews-2023`):

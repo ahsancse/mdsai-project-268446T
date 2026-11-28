@@ -9,7 +9,7 @@ Recall@10 = relevant found / all judged-relevant (its ceiling is min(10, |rel|)/
 | System | NDCG@10 | Recall@10 | R-cap@10 | P@10 | Violations@10 | age / budget / avoid | Unpriced@10 (budgeted requests) |
 |---|---|---|---|---|---|---|---|
 | Keyword baseline (store today) | 0.619 [0.562, 0.676] | 0.334 [0.305, 0.363] | 0.766 [0.710, 0.820] | 0.766 [0.709, 0.820] | 0.070 [0.036, 0.110] | 0.018 / 0.000 / 0.052 | 0.549 [0.456, 0.644] |
-| Rules + template (no model) | 0.736 [0.688, 0.780] | 0.396 [0.370, 0.423] | 0.898 [0.860, 0.932] | 0.898 [0.859, 0.932] | 0.036 [0.009, 0.069] | 0.017 / 0.000 / 0.019 | 0.518 [0.428, 0.608] |
+| Rules + template (no model) | 0.735 [0.688, 0.780] | 0.396 [0.370, 0.423] | 0.898 [0.860, 0.932] | 0.898 [0.859, 0.932] | 0.036 [0.009, 0.069] | 0.017 / 0.000 / 0.019 | 0.518 [0.428, 0.608] |
 | Small-model pipeline (proposed) | 0.745 [0.702, 0.786] | 0.394 [0.367, 0.421] | 0.896 [0.855, 0.933] | 0.896 [0.854, 0.932] | 0.021 [0.003, 0.050] | 0.007 / 0.000 / 0.014 | 0.505 [0.415, 0.595] |
 | Large-model version (Claude Sonnet 5.5) | 0.805 [0.769, 0.839] | 0.418 [0.395, 0.442] | 0.945 [0.922, 0.967] | 0.944 [0.920, 0.967] | 0.010 [0.000, 0.030] | 0.000 / 0.000 / 0.010 | 0.477 [0.387, 0.569] |
 
@@ -60,9 +60,9 @@ Unsupported-claim rate = share of factual claims in an explanation that the evid
 |---|---|---|---|---|---|---|
 | Keyword baseline (store today) | shown | 270 | 0.000 [0.000, 0.000] | 0.000 | 0.000 [0.000, 0.000] | 0.000 |
 | Rules + template (no model) | shown | 270 | 0.000 [0.000, 0.000] | 0.000 | 0.000 [0.000, 0.000] | 0.000 |
-| Small-model pipeline (proposed) | shown | 270 | 0.009 [0.004, 0.016] | 0.011 | 0.037 [0.018, 0.059] | 0.930 |
+| Small-model pipeline (proposed) | shown | 270 | 0.009 [0.004, 0.016] | 0.010 | 0.037 [0.019, 0.059] | 0.930 |
 | Small-model pipeline (proposed) | raw_model | 270 | 0.235 [0.207, 0.264] | 0.241 | 0.737 [0.674, 0.800] | 0.000 |
-| Large-model version (Claude Sonnet 5.5) | shown | 270 | 0.009 [0.004, 0.015] | 0.009 | 0.052 [0.026, 0.082] | 0.141 |
+| Large-model version (Claude Sonnet 5.5) | shown | 270 | 0.009 [0.004, 0.015] | 0.010 | 0.052 [0.026, 0.081] | 0.141 |
 | Large-model version (Claude Sonnet 5.5) | raw_model | 270 | 0.010 [0.005, 0.015] | 0.010 | 0.056 [0.030, 0.085] | 0.000 |
 
 CIs resample requests (cluster bootstrap), not individual explanations.
@@ -73,8 +73,8 @@ Writer ablation (round_5, claim-weighted unsupported share). The small-model wri
 
 | Writer | No evidence | With evidence (raw) | Shown after rule check |
 |---|---|---|---|
-| Small 0.5B, instructions only | 0.432 | 0.337 | 0.007 |
-| Small 0.5B + worked example | 0.432 | 0.340 | 0.248 |
+| Small 0.5B, instructions only | 0.433 | 0.337 | 0.007 |
+| Small 0.5B + worked example | 0.433 | 0.340 | 0.248 |
 | Small 1.5B + worked example | 0.358 | 0.247 | 0.128 |
 | Large model (Sonnet 5.5) | 0.385 | 0.007 | 0.007 |
 
@@ -116,7 +116,7 @@ Per request = understanding + three explanations. Cloud cost at list prices in `
 | System | Cloud tokens in / out | Local SLM tokens in / out | Latency p50 / p95 (s) | Cloud cost per 1,000 requests |
 |---|---|---|---|---|
 | Keyword baseline (store today) | 0 / 0 | 0 / 0 | 0.01 / 0.01 | $0.00 |
-| Rules + template (no model) | 0 / 0 | 0 / 0 | 0.02 / 0.04 | $0.00 |
+| Rules + template (no model) | 0 / 0 | 0 / 0 | 0.02 / 0.05 | $0.00 |
 | Small-model pipeline (proposed) | 0 / 0 | 1,254 / 285 | 1.46 / 1.68 | $0.00 |
 | Large-model version (Claude Sonnet 5.5) | 3,084 / 528 | 0 / 0 | 4.17 / 10.27 | $11.45 |
 

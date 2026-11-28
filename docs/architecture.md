@@ -38,8 +38,8 @@ flowchart LR
 - **Not** in the small-model pipeline at request time. The deployed loop makes no cloud call.
 - As the **comparison system** (Claude Sonnet 5.5 reads the request and writes explanations from the same evidence).
 - As the **judge** (Claude Opus 5.5 grades relevance and checks claims; audited in `docs/judge_audit.md`).
-- As the **teacher for the small model's training labels**, offline, in three rounds: paraphrasing (3b), distillation
-  (3e) and relabelling (4b; regenerated with label guide v3 after the final code review).
+- As the **teacher for the small model's training labels**, offline: paraphrasing (3b-3c), distillation (3e) and
+  relabelling (4b; regenerated with label guide v3 for the final round).
 - The evaluation requests were generated and reviewed by Claude agents (see the README honesty notes).
 - Every call made by the project code goes through `toyrec.llm.parse`, which logs tokens, latency and cost to
   `results/llm_costs.jsonl` (see `docs/cost_and_dependencies.md`).

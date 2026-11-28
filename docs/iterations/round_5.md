@@ -13,7 +13,8 @@ All small-model variants share the same retrieval (form from the round-4b adapte
 the writer differs. Writers: template (no model); the base Qwen2.5-0.5B with instructions only (the Milestone 1
 specification); 0.5B with one worked example (local tokens only); the 1.5B base model with the example; Claude Sonnet
 5.5. Each writes 2-3 sentences for the top-3 toys of all 90 requests (270 explanations per writer). Ablation: the same
-writer sees only the product title (no facts, no reviews). Claude Opus 5.5 splits each text into factual claims and
+model sees only the product title (no facts, no reviews) and no worked example (the example itself states facts), so both
+0.5B rows share one ablation run. Claude Opus 5.5 splits each text into factual claims and
 labels each supported/unsupported against exactly the evidence the writer had (`src/toyrec/eval/grounding.py`).
 CIs resample requests (cluster bootstrap).
 
@@ -22,7 +23,7 @@ CIs resample requests (cluster bootstrap).
 |---|---|---|---|---|
 | Template (no model) | - | - | **0.0%** | - |
 | Base 0.5B, instructions only (M1 spec) | 43.3% | 33.7% | 0.7% | 96.7% |
-| Base 0.5B + worked example | 43.3% | 34.0% | 24.8% | 25.2% |
+| Base 0.5B + worked example | 43.3% (same run as above) | 34.0% | 24.8% | 25.2% |
 | Base 1.5B + worked example | 35.8% | 24.7% | 12.8% | 35.6% |
 | Claude Sonnet 5.5 | 38.5% | **0.7%** | 0.7% | 9.3% |
 
@@ -37,7 +38,8 @@ local tokens, 1.35 s; Sonnet 1,673 cloud input + 466 output tokens, $0.008, 2.77
    from 38.5% to 0.7%. The base small models improve far less (0.5B 43% -> 34%, 1.5B 36% -> 25%): given the same evidence
    they still invent about a quarter to a third of their claims.
 2. **The Milestone 1 specification looks honest only because it almost never speaks.** The 0.5B model with
-   instructions alone never cites a review, so 96.7% of its texts fail the rule check and the template is shown.
+   instructions alone almost never cites a review (11 of 270 texts), so 96.7% of its texts fail the rule check and the
+   template is shown; the 3.3% that pass all cite reviews.
 3. **The rule check is necessary but not sufficient.** With a worked example the 0.5B model passes the check 75% of the
    time - and a quarter of the claims it then shows are unsupported. The worst kind: **the parent's constraints restated as
    product facts** ("has no small parts", "no batteries needed", "safe for newborns", "not noisy") - safety claims made from
@@ -83,8 +85,9 @@ possible. This rule was set after seeing the results on the same requests (see t
 ## Hardening - stress test (`scripts/stress_test.py`, 13 adversarial cases x 3 systems)
 39/39 cases ran without an exception. Observed behaviour:
 - Large model: read Sinhala script correctly (age 5, cars), ignored a prompt injection, left "$15" as no budget.
-- Small model (out of distribution): read "$15" as Rs 15 (silently returning only unpriced toys), put "no batteries, no
-  small parts, no screens" into interests instead of avoid, took "size 8" (a uniform) as age 8.
+- Small model (out of distribution): read "$15" as Rs 15 (silently returning only unpriced toys), read 4 of the 5 avoid values (missing
+  "nothing messy", like the rule reader) but also copied batteries, small_parts and screens into interests (and so into the
+  search query), took "size 8" (a uniform) as age 8.
 - Rules: converted "$15" to Rs 4,500; could not read Sinhala.
 Fixes: model budgets below Rs 100 (and any budget in a request that mentions dollars) defer to the rule reading;
 interests that are literally avoid values move to avoid; interests without letters are dropped. On the evaluation set this

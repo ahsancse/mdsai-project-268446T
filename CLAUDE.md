@@ -18,7 +18,8 @@ Read `docs/milestones/m1_project_definition.pdf` for scope; `docs/iterations/` f
 ## Rules
 - Never backdate commits or invent results. Numbers in docs must come from files in `results/`.
 - Every tunable value goes in `configs/*.yaml`; seed 42.
-- The cloud LLM is only the comparison system and the judge; never put it in the small-model pipeline.
+- The cloud LLM is the comparison system, the judge and (offline) the training-label teacher; never put it in the
+  small-model pipeline at request time.
   All calls go through `toyrec.llm.parse` (cost log, soft warning, optional hard cap in `configs/llm.yaml`).
 - Each improvement round gets `docs/iterations/round_N.md`: hypothesis, change, results with CIs, failures, decision.
 - Re-score earlier systems when the judged pool grows (pooled metrics depend on the pool).

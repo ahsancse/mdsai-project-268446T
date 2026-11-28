@@ -71,11 +71,11 @@ def summarise(df: pd.DataFrame, out) -> pd.DataFrame:
     summ = []
     for (system, gate), g in df.groupby(["system", "gate"], sort=False):
         j = g[g["judged"].astype(bool)]
-        s = {"system": system, "gate": gate, "n": len(g), "fallback_rate": round(float(g["fallback"].astype(bool).mean()), 4),
-             "model_text_shown": round(float(1 - g["fallback"].astype(bool).mean()), 4), "mean_words": round(float(g["words"].mean()), 1),
-             "claim_weighted_unsupported": round(float(j["n_unsupported"].sum() / max(j["n_claims"].sum(), 1)), 4)}
+        s = {"system": system, "gate": gate, "n": len(g), "fallback_rate": round(float(g["fallback"].astype(bool).mean()), 6),
+             "model_text_shown": round(float(1 - g["fallback"].astype(bool).mean()), 6), "mean_words": round(float(g["words"].mean()), 1),
+             "claim_weighted_unsupported": round(float(j["n_unsupported"].sum() / max(j["n_claims"].sum(), 1)), 6)}
         mean, lo, hi = bootstrap_ci_clustered(j["any_unsupported"], j["qid"])
-        s["any_unsupported"], s["any_unsupported_lo"], s["any_unsupported_hi"] = round(mean, 4), round(lo, 4), round(hi, 4)
+        s["any_unsupported"], s["any_unsupported_lo"], s["any_unsupported_hi"] = round(mean, 6), round(lo, 6), round(hi, 6)
         summ.append(s)
     summary = pd.DataFrame(summ)
     summary.to_csv(out / "gates_summary.csv", index=False)

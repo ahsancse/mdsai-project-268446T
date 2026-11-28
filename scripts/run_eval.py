@@ -192,9 +192,9 @@ def main():
             if m in g and g[m].notna().any():
                 vals = g[m].dropna() if m == "unpriced@10" else g[m].fillna(0)      # unpriced@10: budgeted requests only
                 mean, lo, hi = bootstrap_ci(vals)
-                s[m], s[m + "_lo"], s[m + "_hi"] = round(mean, 4), round(lo, 4), round(hi, 4)
-        s["latency_p50_s"] = round(float(g["total_s"].quantile(0.5)), 3)
-        s["latency_p95_s"] = round(float(g["total_s"].quantile(0.95)), 3)
+                s[m], s[m + "_lo"], s[m + "_hi"] = round(mean, 6), round(lo, 6), round(hi, 6)   # 6 dp: avoids double rounding in reports
+        s["latency_p50_s"] = round(float(g["total_s"].quantile(0.5)), 4)
+        s["latency_p95_s"] = round(float(g["total_s"].quantile(0.95)), 4)
         summ.append(s)
     summary = pd.DataFrame(summ)
     summary.to_csv(out / "summary.csv", index=False)

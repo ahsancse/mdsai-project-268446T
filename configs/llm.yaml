@@ -1,4 +1,4 @@
-# Cloud LLM used only as (a) the large-model comparison system and (b) the evaluation judge.
+# Cloud LLM: (a) the large-model comparison system, (b) the evaluation judge, (c) offline teacher for training labels.
 comparison_model: claude-sonnet-5-5
 judge_model: claude-opus-5-5
 effort:

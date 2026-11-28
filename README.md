@@ -34,11 +34,11 @@ Final comparison (`round_final`, 90 requests, 95% CIs; all tables, paired tests 
 
 | | Keyword baseline (store today) | Rules + template | **Small-model pipeline** | Large-model version |
 |---|---|---|---|---|
-| NDCG@10 | 0.619 [0.562, 0.676] | 0.736 [0.688, 0.780] | 0.745 [0.702, 0.786] | 0.805 [0.769, 0.839] |
+| NDCG@10 | 0.619 [0.562, 0.676] | 0.735 [0.688, 0.780] | 0.745 [0.702, 0.786] | 0.805 [0.769, 0.839] |
 | Top-10 items breaking a stated constraint | 7.0% | 3.6% | 2.1% | 1.0% |
 | Top-10 items with no price (budgeted requests) | 55% | 52% | 51% | 48% |
 | Reading the request: field accuracy (age, budget, type, avoid) | 0.900 | 0.900 | 0.903 | 0.969 |
-| Unsupported claims in shown explanations | 0.0% | 0.0% | 1.1% | 0.9% |
+| Unsupported claims in shown explanations | 0.0% | 0.0% | 1.0% | 1.0% |
 | Explanations showing the model's own text | 0% (template) | 0% (template) | 7% | 86% |
 | Cloud tokens / local tokens per request | 0 / 0 | 0 / 0 | 0 / 1,539 | 3,612 / 0 |
 | Median latency (incl. 3 explanations) | 0.01 s | 0.02 s | 1.46 s | 4.17 s |
@@ -84,17 +84,14 @@ The deployed small-model loop makes no cloud call. Every call made by the projec
 uv venv --python 3.11 && uv pip install -r requirements-lock.txt && uv pip install -e .   # exact versions used
 cp .env.example .env                            # only needed for the comparison system / judges (ANTHROPIC_API_KEY)
 scripts/data/run_all.sh                         # ~20 min: builds data/processed/ (1.2 GB download + 7.3 GB streamed)
-python scripts/train_extractor.py               # ~5 min on Apple silicon (M5 Pro): LoRA adapter -> models/ (see configs/extractor.yaml)
+python scripts/train_extractor.py --data data/extractor_distil_v3 --adapter models/extractor_lora_distil_v3   # ~5 min (M5 Pro)
 streamlit run app/streamlit_app.py              # demo
 pytest -q                                       # 260+ tests
 ```
-Reproducing the evaluation (needs `ANTHROPIC_API_KEY` for the comparison system and the judge; judged grades are cached in
-`eval/qrels/`, so re-scoring existing runs costs nothing):
-```bash
-python scripts/run_eval.py --round round_final --systems B0_bm25,M_rules_final,M_slm_final,L_llm_final --ref M_slm_final
-python scripts/eval_explanations.py --round round_5 --merge
-python scripts/make_summary.py --round round_final && python scripts/make_figures.py
-```
+Reproducing the evaluation (needs `ANTHROPIC_API_KEY` for anything not already cached; relevance and grounding judgments
+are cached in `eval/qrels/`, extraction forms in `results/cache/`): run `./reproduce.sh`, which lists the exact ordered
+commands behind every table and figure (final round with its ten systems, explanation judging, rescoring, stress test,
+summary, figures and cost report).
 Hardware used: MacBook Pro, Apple M5 Pro, 24 GB RAM. Seed 42 everywhere (`configs/*.yaml`).
 
 ## Repository map

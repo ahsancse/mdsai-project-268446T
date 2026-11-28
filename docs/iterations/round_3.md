@@ -66,11 +66,14 @@ bought nothing.** The training data is the bottleneck: validation loss reached 0
 accuracy on real phrasing stayed flat (a synthetic-to-real distribution shift).
 
 Note on comparability: 3a-3d share the same 80 requests. The judged pool grew between sub-rounds (+76 in 3b, +38 in
-3c, +48 in 3d, +36 in 3e: 1,865 -> 2,063 judgments), which moves NDCG of unchanged systems by at most 0.002.
+3c, +48 in 3d, +36 in 3e: 1,865 -> 2,063 judgments), which moves NDCG of unchanged systems by at most 0.0013 per sub-round and by 0.003-0.004 in total from 3a to 3e (their
+rankings are identical; the drift comes only from the added judgments).
 
 ## 3e - distillation from the large model
-Change: the large model wrote 1,997 realistic parent messages, each seeded by a random catalogue product (no eval
-requests involved; 0 dropped by the leakage check), and labelled them with the same instructions as the comparison
+Change: the large model wrote 1,997 realistic parent messages, each seeded by a random catalogue product (seeded by
+catalogue products, but the writing prompt quoted a clause from eval request q066 - "copies his dad fixing things" - as an
+example of indirect wording; the whole-message overlap check dropped none and could not see copied clauses. Correction
+(round 4 code review): 14 rows reusing evaluation phrases were removed and the adapter retrained), and labelled them with the same instructions as the comparison
 extractor. 1,798 of them were merged with the 2,700 v3 template training examples (4,498 training rows) and the other 199 with the 300
 v3 validation examples (499 validation rows). Same 0.5B model; iterations
 scaled from 600 to 1,000 to keep about 1.8 epochs. One-off cost: $3.60 (paraphrasing in 3b-3c cost $1.56).

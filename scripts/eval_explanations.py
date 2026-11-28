@@ -97,12 +97,12 @@ def summarise(df: pd.DataFrame, out) -> None:
         rated = judged[judged["n_claims"] > 0]
         s = {"system": system, "variant": variant, "n": len(g), "n_unjudged": int((~g["judged"]).sum()),
              "n_zero_claims": int((judged["n_claims"] == 0).sum()),
-             "fallback_rate": round(float(g["fallback"].astype(bool).mean()), 4),
+             "fallback_rate": round(float(g["fallback"].astype(bool).mean()), 6),
              "mean_claims": round(float(judged["n_claims"].mean()), 2),
-             "claim_weighted_unsupported": round(float(judged["n_unsupported"].sum() / max(judged["n_claims"].sum(), 1)), 4)}
+             "claim_weighted_unsupported": round(float(judged["n_unsupported"].sum() / max(judged["n_claims"].sum(), 1)), 6)}
         for m, frame in [("unsupported_rate", rated), ("any_unsupported", judged)]:
             mean, lo, hi = bootstrap_ci_clustered(frame[m], frame["qid"])      # resample queries, not explanations (C7)
-            s[m], s[m + "_lo"], s[m + "_hi"] = round(mean, 4), round(lo, 4), round(hi, 4)
+            s[m], s[m + "_lo"], s[m + "_hi"] = round(mean, 6), round(lo, 6), round(hi, 6)   # 6 dp: avoids double rounding in reports
         summ.append(s)
     summary = pd.DataFrame(summ)
     summary.to_csv(out / "explanations_summary.csv", index=False)
