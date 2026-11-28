@@ -1,0 +1,42 @@
+# System architecture
+
+![Architecture](figures/architecture.png)
+
+*Regenerate with `python scripts/make_architecture_figure.py`.*
+
+## Request path (what runs for every parent message)
+
+```mermaid
+flowchart LR
+    R[Parent request] --> U[1 Understand<br/>SLM + LoRA -> preference form<br/>fallback: rule reader]
+    U --> F[2 Find<br/>BM25 + dense, RRF fusion<br/>filters: age, budget, avoid]
+    F -->|fewer than 10 left| X[relax: drop avoid, then budget<br/>age is never relaxed]
+    X --> S
+    F --> S[3 Score + evidence<br/>visible weighted score<br/>review quotes chosen by rules]
+    S --> W[4 Respond<br/>2-3 sentences from evidence only<br/>claim check -> template fallback]
+    W --> O[Top-10 toys + explanations + evidence]
+```
+
+| Stage | Module | What it does | Model? |
+|---|---|---|---|
+| 1 Understand | `extract/slm.py` (`rules.py` fallback, `llm.py` comparison) | Turns the request into `PreferenceForm` {age, budget LKR, interests, product type, avoid} | Qwen2.5 + LoRA (local, MLX) |
+| 2 Find | `retrieval/bm25.py`, `dense.py`, `hybrid.py`, `filters.py` | BM25 (bm25s) and bge-small embeddings, fused by reciprocal rank; hard filters from the form; relax-on-empty | embeddings only |
+| 3 Score | `recommend/scorer.py` | `w_retrieval*rank + w_type*type_match + w_interest*interest_match + w_rating*bayes_rating` (weights in `configs/retrieval.yaml`) | none |
+| 3 Evidence | `explain/evidence.py` | Product facts + up to 3 review sentences ranked by overlap with the request, helpfulness, rating, verified purchase | none |
+| 4 Respond | `explain/writer.py`, `template.py` | The small model (no extra training) writes from the evidence; a rule claim check rejects invented numbers or missing / unknown citations; the template is the fallback | base SLM |
+
+## Offline components
+| Component | Where | Notes |
+|---|---|---|
+| Research dataset | `scripts/data/01-06`, `configs/data.yaml` | Amazon Reviews'23 Toys & Games -> 33,952 children's products, 648,752 reviews |
+| Indexes | `data/indexes/` (gitignored) | rebuilt automatically on first use |
+| Extractor training data | `scripts/make_extractor_data.py`, `paraphrase_extractor_data.py`, `distill_extractor_data.py` | template + paraphrase + distilled pairs; leakage check against the eval set |
+| Extractor training | `scripts/train_extractor.py`, `configs/extractor.yaml` | MLX LoRA on Apple silicon |
+| Evaluation | `scripts/run_eval.py`, `scripts/eval_explanations.py`, `src/toyrec/eval/` | pooled LLM relevance judging, bootstrap CIs, paired tests, unsupported-claim judging |
+
+## Where the cloud LLM is (and is not) used
+- **Not** in the small-model pipeline at request time. The deployed loop makes no cloud call.
+- As the **comparison system** (Claude Sonnet 5.5 reads the request and writes explanations from the same
+  evidence) and as the **judge** (Claude Opus 5.5 grades relevance and checks claims).
+- Once, offline, to paraphrase and distil training data for the small extractor.
+- Every call goes through `toyrec.llm.parse`, which logs tokens, latency and cost to `results/llm_costs.jsonl`.

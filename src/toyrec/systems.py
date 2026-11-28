@@ -16,3 +16,19 @@ SYSTEMS = {
     "L_llm_scored": System("L_llm_scored", extractor="llm", retriever="hybrid", query_from_form=True, use_avoid=True, scorer=True),
     "M_rules_scored": System("M_rules_scored", extractor="rules", retriever="hybrid", query_from_form=True, use_avoid=True, scorer=True),
 }
+
+# Round 4 ablations: switch off one scorer component at a time (on the LLM-read form, the best reader)
+for comp in ["w_type", "w_interest", "w_rating"]:
+    SYSTEMS[f"L_llm_scored_no_{comp[2:]}"] = System(f"L_llm_scored_no_{comp[2:]}", extractor="llm", retriever="hybrid",
+                                                    query_from_form=True, use_avoid=True, scorer=True,
+                                                    scorer_weights={comp: 0.0})
+
+# Round 5: full pipelines (scorer as decided in round 4, relax-on-empty, explanations from evidence)
+SYSTEMS.update({
+    "M_rules_final": System("M_rules_final", extractor="rules", retriever="hybrid", query_from_form=True, use_avoid=True,
+                            scorer=True, relax=True, explainer="template"),
+    "M_slm_final": System("M_slm_final", extractor="slm", retriever="hybrid", query_from_form=True, use_avoid=True,
+                          scorer=True, relax=True, explainer="slm"),
+    "L_llm_final": System("L_llm_final", extractor="llm", retriever="hybrid", query_from_form=True, use_avoid=True,
+                          scorer=True, relax=True, explainer="llm"),
+})

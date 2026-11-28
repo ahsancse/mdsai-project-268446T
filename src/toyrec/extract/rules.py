@@ -81,11 +81,11 @@ def extract_age(text: str) -> float | None:
 
 
 def extract_budget(text: str) -> float | None:
-    for pat in BUDGET_PATTERNS:
+    for i, pat in enumerate(BUDGET_PATTERNS):
         m = pat.search(text)
         if m:
             val = _num(m.group(1)) * (1000 if m.group(2) else 1)
-            if val >= 100:                      # ignore ages/quantities that slipped through
+            if i < 2 or val >= 100:             # explicit Rs/LKR marker: trust it; bare "under N": ignore ages/quantities
                 return val
     m = USD_PATTERN.search(text)
     if m:

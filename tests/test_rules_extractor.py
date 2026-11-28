@@ -27,3 +27,8 @@ def test_parse_form_rejects_bad_json():
     assert parse_form("not json") is None
     assert parse_form('{"child_age_years": "five"}') is None
     assert parse_form('Sure! {"child_age_years": 5, "interests": ["Cars"]}').interests == ["cars"]
+
+
+def test_small_explicit_rupee_budget_is_read_but_bare_small_number_is_not():
+    assert rules.extract("toy for a 5 year old under Rs 50").budget_max_lkr == 50
+    assert rules.extract("something under 5 for my son").budget_max_lkr is None

@@ -1,0 +1,83 @@
+"""Unsupported-claim rate: an LLM judge splits each explanation into factual claims and checks each one
+against exactly the evidence the writer was given (product facts + review quotes).
+
+Results are cached in eval/qrels/grounding_judgments.jsonl keyed by a hash of (text, evidence).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from typing import Literal
+
+from pydantic import BaseModel
+
+from .. import llm
+from ..config import EVAL, load
+from ..explain.writer import evidence_block
+
+CACHE = EVAL / "qrels" / "grounding_judgments.jsonl"
+PROMPT_VERSION = "v1"
+
+SYSTEM = """You check product explanations written for parents. For each explanation you get the EVIDENCE the
+writer was allowed to use and the EXPLANATION text. Split the explanation into atomic factual claims about the
+product (features, age suitability, price, rating, what reviewers said, safety, materials). Ignore pure opinions
+about the parent's request ("a great choice for your son") unless they assert a product fact.
+Label each claim:
+- supported: stated in or directly implied by the evidence;
+- unsupported: not in the evidence, goes beyond it, or contradicts it (e.g. an age, feature or price not given)."""
+
+
+class Claim(BaseModel):
+    claim: str
+    label: Literal["supported", "unsupported"]
+
+
+class Judged(BaseModel):
+    id: int
+    claims: list[Claim]
+
+
+class JudgedBatch(BaseModel):
+    items: list[Judged]
+
+
+def _key(text: str, ev: str) -> str:
+    return hashlib.sha1(f"{PROMPT_VERSION}\n{text}\n{ev}".encode()).hexdigest()
+
+
+def _load() -> dict[str, list[dict]]:
+    out = {}
+    if CACHE.exists():
+        for line in CACHE.open():
+            r = json.loads(line)
+            out[r["key"]] = r["claims"]
+    return out
+
+
+def judge(items: list[dict], batch: int = 6) -> list[list[dict]]:
+    """items: [{"text", "facts", "evidence"}] -> list of claim lists (same order)."""
+    cache = _load()
+    keyed = [(_key(it["text"], evidence_block(it["facts"], it["evidence"])), it) for it in items]
+    todo = [(k, it) for k, it in keyed if k not in cache]
+    todo = list({k: (k, it) for k, it in todo}.values())          # dedupe identical texts
+    model = load("llm")["judge_model"]
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    for i in range(0, len(todo), batch):
+        chunk = todo[i:i + batch]
+        listing = "\n\n".join(f"### id {j}\nEVIDENCE:\n{evidence_block(it['facts'], it['evidence'])}\nEXPLANATION:\n{it['text']}"
+                              for j, (_, it) in enumerate(chunk))
+        out, _ = llm.parse(model, SYSTEM, listing + "\n\nReturn the claims for every id.", JudgedBatch,
+                           purpose="judge_grounding", effort=load("llm")["effort"]["judge"], max_tokens=8000)
+        got = {x.id: [c.model_dump() for c in x.claims] for x in out.items}
+        with CACHE.open("a") as f:
+            for j, (k, _) in enumerate(chunk):
+                if j in got:
+                    cache[k] = got[j]
+                    f.write(json.dumps({"key": k, "claims": got[j], "judge": model, "prompt": PROMPT_VERSION}) + "\n")
+    return [cache.get(k, []) for k, _ in keyed]
+
+
+def rates(claims: list[dict]) -> dict:
+    n = len(claims)
+    bad = sum(c["label"] == "unsupported" for c in claims)
+    return {"n_claims": n, "n_unsupported": bad, "unsupported_rate": bad / n if n else 0.0, "any_unsupported": float(bad > 0)}

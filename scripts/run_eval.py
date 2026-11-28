@@ -47,10 +47,18 @@ def run_system(name: str, reqs: list[dict]) -> tuple[dict, list[dict]]:
                "llm_tokens_in": res.extract_info.get("tokens_in", 0), "llm_tokens_out": res.extract_info.get("tokens_out", 0),
                "llm_usd": res.extract_info.get("usd", 0.0), "slm_tokens_in": res.extract_info.get("slm_tokens_in", 0),
                "slm_tokens_out": res.extract_info.get("slm_tokens_out", 0),
-               "extract_fallback": bool(res.extract_info.get("fallback", False))}
+               "extract_fallback": bool(res.extract_info.get("fallback", False)), "relaxed": res.relaxed}
         if sysdef.extractor != "none":
             row.update({f"form_{k}": v for k, v in metrics.form_scores(row["pred_form"], r["gold"]).items()})
         if res.explanations:
+            ex = res.explanations.values()
+            row.update({"expl_n": len(res.explanations),
+                        "expl_fallbacks": sum("fallback" in e.get("source", "") for e in ex),
+                        "expl_tokens_in": sum(e.get("tokens_in", 0) for e in ex),
+                        "expl_tokens_out": sum(e.get("tokens_out", 0) for e in ex),
+                        "expl_usd": sum(e.get("usd", 0.0) for e in ex),
+                        "expl_slm_tokens_in": sum(e.get("slm_tokens_in", 0) for e in ex),
+                        "expl_slm_tokens_out": sum(e.get("slm_tokens_out", 0) for e in ex)})
             row["explanations"] = res.explanations
         rows.append(row)
     return ranked, rows
@@ -108,7 +116,9 @@ def main():
 
     metric_cols = ["ndcg@10", "recall@10", "p@10", "p@10_grade2", "violation@10", "form_field_accuracy",
                    "form_exact_hard_fields", "form_age", "form_budget", "form_product_type", "form_avoid",
-                   "form_interests_f1", "extract_s", "total_s", "llm_tokens_in", "llm_tokens_out", "llm_usd"]
+                   "form_interests_f1", "extract_s", "explain_s", "total_s", "llm_tokens_in", "llm_tokens_out", "llm_usd",
+                   "slm_tokens_in", "slm_tokens_out", "expl_fallbacks", "expl_tokens_in", "expl_tokens_out", "expl_usd",
+                   "expl_slm_tokens_in", "expl_slm_tokens_out"]
     summ = []
     for n, g in df.groupby("system", sort=False):
         s = {"system": n, "n": len(g), "empty_results": int((g["n_results"] == 0).sum()),

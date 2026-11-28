@@ -26,6 +26,8 @@ class System:
     use_avoid: bool = False           # apply avoid-constraints as filters
     scorer: bool = False              # transparent re-scoring (R4)
     explainer: str = "none"           # none | template | slm | llm
+    relax: bool = False               # if filters leave nothing: drop avoid, then budget (round 5)
+    scorer_weights: dict = field(default_factory=dict)   # per-system overrides of configs/retrieval.yaml scorer weights
 
 
 @dataclass
@@ -35,18 +37,36 @@ class Result:
     timings: dict = field(default_factory=dict)
     extract_info: dict = field(default_factory=dict)
     explanations: dict = field(default_factory=dict)
+    relaxed: bool = False
 
 
-def extract(text: str, how: str) -> tuple[PreferenceForm, dict]:
+def model_id(how: str) -> str:
+    if how == "slm":
+        cfg = load("extractor")
+        return f"{cfg['mlx_model']}+{cfg['adapter']}"
+    if how == "llm":
+        return load("llm")["comparison_model"]
+    return how
+
+
+def extract(text: str, how: str, use_cache: bool = True) -> tuple[PreferenceForm, dict]:
     if how == "rules":
         return rules.extract(text), {}
+    if how not in ("slm", "llm"):
+        return PreferenceForm(), {}
+    from .extract import cache
+    mid = model_id(how)
+    if use_cache and (hit := cache.get(how, mid, text)) is not None:
+        return hit
     if how == "slm":
         from .extract import slm
-        return slm.extract(text)
-    if how == "llm":
+        form, info = slm.extract(text)
+    else:
         from .extract import llm as llm_extract
-        return llm_extract.extract(text)
-    return PreferenceForm(), {}
+        form, info = llm_extract.extract(text)
+    if not info.get("error"):                       # never cache a failed call; the fallback form is not the model's
+        cache.put(how, mid, text, form, info)
+    return form, info
 
 
 def build_query(text: str, form: PreferenceForm, from_form: bool) -> str:
@@ -75,15 +95,23 @@ def recommend(text: str, system: System, k: int | None = None) -> Result:
     t0 = time.perf_counter()
     form, info = extract(text, system.extractor)
     t["extract_s"] = time.perf_counter() - t0
+    if info.get("cached") and "latency_s" in info:   # report the model's real latency, not the cache lookup
+        t["extract_s"] = info["latency_s"]
 
     t0 = time.perf_counter()
-    cand = retrieve(build_query(text, form, system.query_from_form), system.retriever)
-    if len(cand):
-        ok = filters.mask(p.iloc[cand], form, use_avoid=system.use_avoid)
-        cand = cand[ok]
+    relaxed_flag = False
+    raw = retrieve(build_query(text, form, system.query_from_form), system.retriever)
+    cand = raw[filters.mask(p.iloc[raw], form, use_avoid=system.use_avoid)] if len(raw) else raw
+    if system.relax and len(raw) and len(cand) < k:
+        for relaxed in (form.model_copy(update={"avoid": []}), form.model_copy(update={"avoid": [], "budget_max_lkr": None})):
+            more = raw[filters.mask(p.iloc[raw], relaxed, use_avoid=True)]
+            cand = np.concatenate([cand, more[~np.isin(more, cand)]])
+            relaxed_flag = True
+            if len(cand) >= k:
+                break
     if system.scorer and len(cand):
         from .recommend import scorer
-        cand = scorer.rerank(cand, form)
+        cand = scorer.rerank(cand, form, overrides=system.scorer_weights)
     top = cand[:k]
     t["retrieve_s"] = time.perf_counter() - t0
     ranked = p["parent_asin"].to_numpy()[top].tolist()
@@ -95,4 +123,4 @@ def recommend(text: str, system: System, k: int | None = None) -> Result:
         expl = generate.explain(text, form, ranked, system.explainer)
         t["explain_s"] = time.perf_counter() - t0
     t["total_s"] = sum(t.values())
-    return Result(form=form, ranked=ranked, timings=t, extract_info=info, explanations=expl)
+    return Result(form=form, ranked=ranked, timings=t, extract_info=info, explanations=expl, relaxed=relaxed_flag)

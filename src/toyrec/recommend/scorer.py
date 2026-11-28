@@ -36,17 +36,17 @@ def components(cand: np.ndarray, form: PreferenceForm) -> dict[str, np.ndarray]:
     return {"retrieval": retrieval, "type_match": type_match, "interest_match": interest, "rating": rating}
 
 
-def score(cand: np.ndarray, form: PreferenceForm) -> tuple[np.ndarray, dict[str, np.ndarray]]:
-    cfg = load("retrieval")["scorer"]
+def score(cand: np.ndarray, form: PreferenceForm, overrides: dict | None = None) -> tuple[np.ndarray, dict[str, np.ndarray]]:
+    cfg = {**load("retrieval")["scorer"], **(overrides or {})}
     comp = components(cand, form)
     total = (cfg["w_retrieval"] * comp["retrieval"] + cfg["w_type"] * comp["type_match"]
              + cfg["w_interest"] * comp["interest_match"] + cfg["w_rating"] * comp["rating"])
     return total, comp
 
 
-def rerank(cand: np.ndarray, form: PreferenceForm) -> np.ndarray:
+def rerank(cand: np.ndarray, form: PreferenceForm, overrides: dict | None = None) -> np.ndarray:
     k = load("retrieval")["scorer"]["candidates"]
     head, tail = cand[:k], cand[k:]
-    total, _ = score(head, form)
+    total, _ = score(head, form, overrides)
     order = np.argsort(-total, kind="stable")
     return np.concatenate([head[order], tail])

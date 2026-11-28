@@ -1,4 +1,4 @@
-"""Thin wrapper around the Claude API: structured output, cost logging, hard budget cap.
+"""Thin wrapper around the Claude API: structured output, cost logging, soft spend warning, optional hard cap.
 
 The cloud model is used only for the large-model comparison system and as the evaluation judge.
 Every call is appended to results/llm_costs.jsonl with tokens, latency and USD cost.
@@ -18,7 +18,7 @@ COST_LOG = RESULTS / "llm_costs.jsonl"
 
 
 class BudgetExceeded(RuntimeError):
-    pass
+    """Raised only when configs/llm.yaml sets hard_cap_usd and spend has reached it."""
 
 
 class LLMFailure(RuntimeError):
@@ -26,6 +26,7 @@ class LLMFailure(RuntimeError):
 
 
 _client: anthropic.Anthropic | None = None
+_warned = False
 
 
 def client() -> anthropic.Anthropic:
@@ -50,9 +51,14 @@ def cost_usd(model: str, tokens_in: int, tokens_out: int) -> float:
 def parse(model: str, system: str, user: str, schema: type[BaseModel], purpose: str,
           effort: str = "low", max_tokens: int = 4000) -> tuple[BaseModel, dict]:
     """One structured-output call. Returns (parsed object, usage dict). Raises LLMFailure / BudgetExceeded."""
+    global _warned
     cfg = load("llm")
-    if spent_usd() >= cfg["budget_usd"]:
-        raise BudgetExceeded(f"LLM budget of ${cfg['budget_usd']} reached")
+    spent = spent_usd()
+    if cfg.get("hard_cap_usd") is not None and spent >= cfg["hard_cap_usd"]:
+        raise BudgetExceeded(f"LLM hard cap of ${cfg['hard_cap_usd']} reached")
+    if not _warned and cfg.get("warn_usd") is not None and spent >= cfg["warn_usd"]:
+        print(f"[llm] note: cumulative LLM spend ${spent:.2f} has passed the ${cfg['warn_usd']} safeguard (no hard cap)")
+        _warned = True
     t0 = time.perf_counter()
     try:
         resp = client().messages.parse(
