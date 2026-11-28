@@ -1,0 +1,10 @@
+ref,system,metric,diff,ci_lo,ci_hi,wilcoxon_p
+M_rules,B2_hybrid,ndcg@10,0.0256,-0.0141,0.0703,0.9443
+M_rules,B2_hybrid,recall@10,-0.0066,-0.0472,0.0375,0.197
+M_rules,B2_hybrid,violation@10,0.0738,0.03,0.125,0.02
+M_rules,M_slm,ndcg@10,-0.0548,-0.0966,-0.0156,0.0093
+M_rules,M_slm,recall@10,-0.0641,-0.1091,-0.0225,0.0069
+M_rules,M_slm,violation@10,0.0025,-0.0363,0.04,0.9979
+M_rules,L_llm,ndcg@10,0.0454,0.0133,0.0776,0.0053
+M_rules,L_llm,recall@10,0.0272,-0.0012,0.0575,0.0393
+M_rules,L_llm,violation@10,-0.02,-0.0512,0.0,0.5202
