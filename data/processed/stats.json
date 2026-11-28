@@ -59,41 +59,47 @@
     },
     {
       "stage": "products: children's scope (min age known & <= 12y)",
-      "rows": 93384
+      "rows": 101685
     },
     {
       "stage": "reviews on quality products",
-      "rows": 1824382
+      "rows": 1974665
     },
     {
       "stage": "products with >=15 reviews (cap 20)",
-      "rows": 31913,
-      "capped_reviews": 609590
+      "rows": 34621,
+      "capped_reviews": 661541
+    },
+    {
+      "stage": "stratified product sample to budget 650,000",
+      "rows": 33952,
+      "reviews": 648752,
+      "keep_frac": 0.983
     },
     {
       "stage": "reviews after product selection + cap",
-      "rows": 609590
+      "rows": 648752
     },
     {
       "stage": "users with >=3 interactions (leave-last-out eval)",
-      "rows": 67992,
-      "their_reviews": 348767,
+      "rows": 74127,
+      "their_reviews": 381382,
       "min_reviews_per_item": 15
     }
   ],
   "final": {
-    "reviews": 609590,
-    "products": 31913,
-    "users": 260023,
-    "users_in_history_eval": 67992,
-    "reviews_of_history_users": 348767,
+    "reviews": 648752,
+    "products": 33952,
+    "users": 269413,
+    "users_in_history_eval": 74127,
+    "reviews_of_history_users": 381382,
     "split": {
-      "train": 473606,
-      "test": 67992,
-      "valid": 67992
+      "train": 500498,
+      "valid": 74127,
+      "test": 74127
     },
     "reviews_per_product": {
-      "count": 31913.0,
+      "count": 33952.0,
       "mean": 19.1,
       "std": 1.6,
       "min": 15.0,
@@ -103,39 +109,39 @@
       "max": 20.0
     },
     "reviews_per_user": {
-      "count": 260023.0,
-      "mean": 2.3,
-      "std": 3.7,
+      "count": 269413.0,
+      "mean": 2.4,
+      "std": 3.9,
       "min": 1.0,
       "25%": 1.0,
       "50%": 2.0,
       "75%": 3.0,
-      "max": 704.0
+      "max": 747.0
     },
     "text_chars": {
-      "count": 609590.0,
+      "count": 648752.0,
       "mean": 285.0,
-      "std": 346.0,
+      "std": 350.0,
       "min": 30.0,
-      "25%": 85.0,
-      "50%": 175.0,
-      "75%": 350.0,
+      "25%": 84.0,
+      "50%": 173.0,
+      "75%": 349.0,
       "max": 4999.0
     },
-    "verified_purchase_rate": 0.7932,
+    "verified_purchase_rate": 0.7974,
     "rating_distribution": {
-      "1.0": 38821,
-      "2.0": 25549,
-      "3.0": 48151,
-      "4.0": 85903,
-      "5.0": 411166
+      "1.0": 41568,
+      "2.0": 27206,
+      "3.0": 51176,
+      "4.0": 91433,
+      "5.0": 437369
     },
-    "products_with_price": 23447,
-    "products_with_age": 31913,
+    "products_with_price": 24808,
+    "products_with_age": 33952,
     "date_range": [
       "2015-01-01 00:00:00",
       "2023-09-11 00:00:00"
     ],
-    "seconds": 5.2
+    "seconds": 9.3
   }
 }

@@ -2,28 +2,35 @@
 
 Data-preparation pipeline for the capstone project **"Small Models, Big Trust: Evidence-Grounded Toy
 Recommendations with Small Language Models"**. It turns the 16.3M-review Toys_and_Games
-category of Amazon Reviews'23 (McAuley Lab) into a ~610K-review, 31.9K-product research dataset
+category of Amazon Reviews'23 (McAuley Lab) into a ~649K-review, 34.0K-product research dataset
 without ever storing the 7.3 GB review dump on disk.
 
 ## What you get (`data/processed/`)
 
 | File | Rows | Purpose in the project |
 |---|---|---|
-| `products.parquet` | 31,913 | Retrieval corpus (BM25 / embeddings): `doc_text` = title + features + description; structured fields for preference matching: `subcategory`, `brand`, `price`, `age_min_years`, `age_max_years`, `number_of_pieces`, `batteries_required`, `material`, `average_rating`, `rating_number` |
-| `reviews.parquet` | 609,590 | Evidence for grounded explanations (15-20 most-helpful reviews per product, 30-5000 chars, 2015-2023) plus user interactions |
-| `interactions.parquet` | 609,590 | Recommender-style view: `user_id`, `parent_asin`, `rating`, `timestamp`, `split` |
+| `products.parquet` | 33,952 | Retrieval corpus (BM25 / embeddings): `doc_text` = title + features + description; structured fields for preference matching: `subcategory`, `brand`, `price`, `age_min_years`, `age_max_years`, `number_of_pieces`, `batteries_required`, `material`, `average_rating`, `rating_number` |
+| `reviews.parquet` | 648,752 | Evidence for grounded explanations (15-20 most-helpful reviews per product, 30-5000 chars, 2015-2023) plus user interactions |
+| `interactions.parquet` | 648,752 | Recommender-style view: `user_id`, `parent_asin`, `rating`, `timestamp`, `split` |
 | `samples/*.csv` | 1,000 each | Open in Excel/Numbers to eyeball the data |
 | `stats.json` | - | Every stage count of the filtering funnel + summary statistics |
 
 `docs/data/data_card.md` is the human-readable data card (funnel, distributions, limitations, figures).
 
-Key numbers: 260,023 users; 67,992 users with >= 3 interactions form the **leave-last-out evaluation
+Key numbers: 269,413 users; 74,127 users with >= 3 interactions form the **leave-last-out evaluation
 cohort** (`in_history_eval = true`; their last interaction is `split = test`, second-last `valid`).
 Verified-purchase rate 79%. 73% of products have a price; 100% have a manufacturer recommended age
 (by construction). Ratings are 67% five-star, as in the source.
 
+## Correction (2026-11-28): age-range parsing
+The first version of `parse_age` (step 02) ignored the lower bound of ranges written as `"4 - 8 years"` (unit only after
+the second number), so 3,659 products (11.5%) got the upper bound as their minimum age and no maximum age. The parser
+now treats both numbers as one range (unit tests in `tests/test_age_parsing.py`). Rebuilding grew the subset from
+31,913 products / 609,590 reviews to 33,952 / 648,752, because ranges such as `"8 - 14 years"` now pass the
+min-age <= 12 rule.
+
 ## Link to Lamaa World
-The project's business context is the student's own Sri Lankan kids' toy store, Lamaa World (https://lamaaworld.lk). The children's-scope rule (recommended age <= 12) mirrors the store's customer base, and step 06 maps every research product to one of the store's categories: 13,320 of 31,913 products (42%) fall in categories the store sells today.
+The project's business context is the student's own Sri Lankan kids' toy store, Lamaa World (https://lamaaworld.lk). The children's-scope rule (recommended age <= 12) mirrors the store's customer base, and step 06 maps every research product to one of the store's categories: 14,025 of 33,952 products (41%) fall in categories the store sells today.
 
 ## Why this subset (design decisions)
 
@@ -40,12 +47,12 @@ The project's business context is the student's own Sri Lankan kids' toy store, 
 4. **Review quality.** 30-5000 characters, year >= 2015, one review per (user, item) (latest).
 5. **Evidence depth over raw volume.** Products need >= 15 qualifying reviews; the 20 most helpful
    (then most recent) are kept. This gives uniform evidence per product and keeps the whole
-   qualifying children's catalogue (31.9K products) instead of randomly dropping products.
+   qualifying children's catalogue (34.0K products) instead of randomly dropping products.
 6. **No k-core filtering after selection.** An earlier attempt (random product sample + k-core)
    collapsed 498K reviews to 151K because sampling products destroys user histories. Instead, users
    with >= 3 interactions are *labelled* for leave-last-out evaluation and nothing is dropped.
 
-The 500K target from the proposal became 610K because keeping the full qualifying catalogue was
+The 500K target from the proposal became ~649K because keeping the full qualifying catalogue was
 judged more valuable than an exact count; lower `max_reviews_per_product` in `configs/data.yaml` to shrink it.
 All thresholds live in `configs/data.yaml`; the funnel in `stats.json` / the data card cites each one.
 

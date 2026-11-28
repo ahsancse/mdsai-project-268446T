@@ -7,8 +7,8 @@ __pycache__/
 .env
 
 # Data: large files are rebuilt with scripts/data/run_all.sh (see data/README.md)
-data/raw/
-data/interim/
+data/raw
+data/interim
 data/processed/*
 !data/processed/stats.json
 !data/processed/lamaa_category_counts.json

@@ -12,12 +12,22 @@ CFG = yaml.safe_load(open(ROOT / "configs/data.yaml"))
 OUT = ROOT / "data/interim/products_5core.parquet"
 
 AGE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(month|year)s?", re.I)
+# "4 - 8 years": the unit follows only the second number, so the first number inherits it.
+RANGE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(month|year)?s?\s*-\s*(\d+(?:\.\d+)?)\s*(month|year)s?", re.I)
+def _years(v, unit):
+    return float(v) / (12 if unit.lower().startswith("month") else 1)
 def parse_age(s):
-    """'36 months - 12 years' -> (3.0, 12.0); '8 years and up' -> (8.0, None)"""
+    """'36 months - 12 years' -> (3.0, 12.0); '4 - 8 years' -> (4.0, 8.0); '8 years and up' -> (8.0, None)"""
     if not isinstance(s, str) or not s: return None, None
-    vals = [float(v) / (12 if u.lower().startswith("month") else 1) for v, u in AGE_RE.findall(s)]
-    if not vals: return None, None
-    lo = min(vals); hi = max(vals) if len(vals) > 1 else None
+    m = RANGE_RE.search(s)
+    if m:
+        lo_v, lo_u, hi_v, hi_u = m.groups()
+        lo, hi = _years(lo_v, lo_u or hi_u), _years(hi_v, hi_u)
+        if lo > hi: lo, hi = hi, lo
+    else:
+        vals = [_years(v, u) for v, u in AGE_RE.findall(s)]
+        if not vals: return None, None
+        lo = min(vals); hi = max(vals) if len(vals) > 1 else None
     if lo > 21 or (hi is not None and hi > 21):   # '204 years and up' style data-entry junk
         return None, None
     return lo, hi
