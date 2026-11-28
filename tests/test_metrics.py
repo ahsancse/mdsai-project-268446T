@@ -54,3 +54,10 @@ def test_cluster_bootstrap_is_wider_for_correlated_rows():
     m1, lo1, hi1 = bootstrap_ci(x)
     m2, lo2, hi2 = bootstrap_ci_clustered(x, g)
     assert m1 == m2 and (hi2 - lo2) > (hi1 - lo1)
+
+
+def test_mcnemar_exact():
+    from toyrec.eval.stats import mcnemar
+    r = mcnemar([1, 1, 1, 1, 1, 1, 1, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+    assert r["a_only"] == 8 and r["b_only"] == 0 and r["p"] < 0.01
+    assert mcnemar([1, 0], [1, 0])["p"] == 1.0

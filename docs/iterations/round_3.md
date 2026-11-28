@@ -65,13 +65,14 @@ Result: NDCG 0.714 [0.657, 0.769], product type 0.600, interests 0.221, latency 
 bought nothing.** The training data is the bottleneck: validation loss reached 0.000 on synthetic data while
 accuracy on real phrasing stayed flat (a synthetic-to-real distribution shift).
 
-Note on comparability: 3a-3d share the same 80 requests. The judged pool grew slightly between sub-rounds (+76
-judgments), which moves NDCG of unchanged systems by at most 0.002.
+Note on comparability: 3a-3d share the same 80 requests. The judged pool grew between sub-rounds (+76 in 3b, +38 in
+3c, +48 in 3d, +36 in 3e: 1,865 -> 2,063 judgments), which moves NDCG of unchanged systems by at most 0.002.
 
 ## 3e - distillation from the large model
 Change: the large model wrote 1,997 realistic parent messages, each seeded by a random catalogue product (no eval
 requests involved; 0 dropped by the leakage check), and labelled them with the same instructions as the comparison
-extractor. They were merged with the 2,700 v3 template examples (4,498 training rows). Same 0.5B model; iterations
+extractor. 1,798 of them were merged with the 2,700 v3 template training examples (4,498 training rows) and the other 199 with the 300
+v3 validation examples (499 validation rows). Same 0.5B model; iterations
 scaled from 600 to 1,000 to keep about 1.8 epochs. One-off cost: $3.60 (paraphrasing in 3b-3c cost $1.56).
 Validation loss ended at 0.077 instead of 0.000-0.005: the data is no longer memorisable.
 
@@ -105,7 +106,7 @@ SLM vs rules: NDCG -0.006, p = 0.79 (level).
    LLM), so the LLM may share the labeller's open-vocabulary wording. Author review of the eval set (pending) and the
    interest-independent metrics (field accuracy, violations) guard against over-reading the interest gap.
 4. Rounds 3a-3d were not wasted. They located the problem (data shift, label conventions), ruled out model size,
-   and produced the template data that is still half of the 3e training set.
+   and produced the template data that is still 60% of the 3e training set (2,700 of 4,498 rows).
 
 ## Decisions for Round 4
 - The small-model pipeline uses `extractor_lora_distil` (0.5B) from now on.

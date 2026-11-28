@@ -49,7 +49,7 @@ def main():
             listing = "\n".join(f"{k}: {rows[i]['messages'][1]['content']}" for k, i in enumerate(chunk))
             try:
                 got, _ = llm.parse(model, SYSTEM + "\nYou will get several numbered messages; return a form for each id.",
-                                   listing, Labels, purpose="relabel_distilled_v2", effort="low", max_tokens=12000)
+                                   listing, Labels, purpose=f"relabel_distilled_{PROMPT_VERSION}", effort="low", max_tokens=12000)
             except llm.LLMFailure as e:
                 print("batch failed:", e)
                 n_failed += len(chunk)

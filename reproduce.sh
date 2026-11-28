@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Ordered commands behind every Milestone 2 table and figure. Needs data/processed (scripts/data/run_all.sh) and, for
+# anything not already cached in eval/qrels/ and results/cache/, ANTHROPIC_API_KEY (comparison system and judges).
+# Each round writes results/<round>/run_meta.json (git commit, models, prompt, writer settings).
+set -euo pipefail
+cd "$(dirname "$0")"
+. .venv/bin/activate
+
+# 1) Small-model reader: training labels (guide v3, cached in data/extractor_distil_v3) and the LoRA adapter (~5 min)
+#    python scripts/relabel_distilled.py --src data/extractor_distil_clean --out data/extractor_distil_v3   # ~$2, optional
+python scripts/train_extractor.py --data data/extractor_distil_v3 --adapter models/extractor_lora_distil_v3
+
+# 2) Round 5 writer comparison (committed results used the v2 reader/prompt - see results/round_5/run_meta.json;
+#    set configs/extractor.yaml adapter=extractor_lora_distil_v2 and PROMPT_VERSION v2 to reproduce them exactly)
+#    python scripts/run_eval.py --round round_5 --systems B0_bm25,M_rules_final,M_slm_w05_v1,M_slm_w05_v2,M_slm_w15_v2,L_llm_final
+#    python scripts/eval_explanations.py --round round_5 --systems M_slm_w05_v1,M_slm_w05_v2,M_slm_w15_v2,L_llm_final,M_rules_final,B0_bm25 \
+#        --ablation M_slm_w05_v1,M_slm_w15_v2,L_llm_final
+python scripts/eval_gates.py --round round_5          # offline re-gating of the stored round-5 outputs
+python scripts/rescore_grounding.py --round round_5   # one judgment-cache snapshot for all round-5 tables
+
+# 3) Final round: final systems + error-analysis systems, explanations, stress test
+python scripts/run_eval.py --round round_final --ref M_slm_final \
+  --systems B0_bm25,M_rules_final,M_slm_final,L_llm_final,M_slm_ret,L_llm_ret,O_gold_ret,X_slm_llmint_ret,X_llm_slmint_ret,M_slm_ret_demote
+python scripts/eval_explanations.py --round round_final --systems M_slm_final,L_llm_final,M_rules_final,B0_bm25
+python scripts/rescore_grounding.py --round round_final
+python scripts/stress_test.py --round round_final --systems M_rules_final,M_slm_final,L_llm_final
+
+# 4) Reports and figures
+python scripts/judge_audit_stats.py
+python scripts/make_summary.py --round round_final --expl-round round_5
+python scripts/make_figures.py --final round_final --expl round_5
+python scripts/cost_report.py --final round_final

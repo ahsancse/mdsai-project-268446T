@@ -32,7 +32,7 @@ def arrow(x1, y1, x2, y2, color=INK2, ls="-"):
 
 
 for i, (c, label) in enumerate([(BLUE, "Own pipeline code (local, no API cost)"), (GREEN, "Small language model (local, MLX)"),
-                                (ORANGE, "Cloud LLM (comparison system and judge only)"), (GRAY, "Data / artefacts")]):
+                                (ORANGE, "Cloud LLM (comparison, judge, offline label teacher)"), (GRAY, "Data / artefacts")]):
     x = 0.2 + i * 3.5
     ax.add_patch(FancyBboxPatch((x, 6.0), 0.28, 0.2, boxstyle="round,pad=0.01", fc=c, ec="#b9b8b2" if c == GRAY else c))
     ax.text(x + 0.38, 6.1, label, va="center", fontsize=8, color=INK)
@@ -50,10 +50,10 @@ ax.text(7.0, 0.08, "Fallbacks: invalid JSON -> rule extractor  |  no results -> 
         fontsize=7.6, color=BLUE, ha="center")
 
 # data layer (each box sits under the step it feeds)
-box(0.2, 0.45, 3.0, 1.2, "Extractor training data", "4,485 request -> form pairs:\ntemplates + LLM-distilled\n(guide v2); leakage-checked")
+box(0.2, 0.45, 3.0, 1.2, "Extractor training data", "4,485 request -> form pairs:\ntemplates + LLM-distilled\n(guide v3); leakage-checked")
 box(3.5, 0.45, 2.3, 1.2, "Indexes", "BM25 (bm25s)\ndense (384-d, cosine)")
 box(6.1, 0.45, 3.0, 1.2, "Research dataset", "Amazon Reviews'23 Toys & Games\n33,952 products\n648,752 reviews")
-box(9.4, 0.45, 4.4, 1.2, "Evaluation harness", "90 reviewed requests + gold forms; pooled judging\nNDCG / Recall / violations; claim support;\ntokens, latency, cost; bootstrap CIs", BLUE)
+box(9.4, 0.45, 4.4, 1.2, "Evaluation harness", "90 AI-drafted, AI-reviewed requests; pooled judging\nNDCG / Recall / violations; claim support;\ntokens, latency, cost; bootstrap CIs", BLUE)
 arrow(2.6, 1.65, 3.6, 3.55, color="#9a9994", ls="--")
 arrow(5.2, 1.65, 6.2, 3.55, color="#9a9994", ls="--")
 arrow(7.3, 1.65, 8.7, 3.55, color="#9a9994", ls="--")

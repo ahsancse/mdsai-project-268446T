@@ -1,0 +1,8 @@
+{
+  "note": "written after the fact (run_meta.json was added later); values reconstructed from the configs at commit a373d95",
+  "git_commit": "a373d95",
+  "extractor": {"mlx_model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit", "adapter": "extractor_lora_distil_v2", "train_data": "data/extractor_distil_v2"},
+  "llm": {"comparison_model": "claude-sonnet-5-5", "judge_model": "claude-opus-5-5", "label_guide_prompt": "v2"},
+  "explain": "writer variants as in src/toyrec/systems.py (M_slm_w05_v1, M_slm_w05_v2, M_slm_w15_v2, L_llm_final); claim check without the constraint rule or NLI (added in round 5b, evaluated offline in gates_eval.csv)",
+  "eval_requests": {"n": 90, "status": ["ai_reviewed"]}
+}

@@ -30,8 +30,11 @@ def _load_script(name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--round", default="round_5")
-    args = ap.parse_args()
-    out = RESULTS / args.round
+    rescore(ap.parse_args().round)
+
+
+def rescore(round_name: str) -> None:
+    out = RESULTS / round_name
     src = {}
     for rec in (json.loads(line) for line in open(out / "explanations.jsonl")):
         for asin, e in rec["explanations"].items():

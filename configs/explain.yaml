@@ -4,6 +4,10 @@ writer:
   prompt: v1          # v1 = instructions only; v2 = instructions + one worked example (few-shot, local tokens only)
   max_tokens: 120
 top_n: 3              # explanations for the top-3 recommendations
+final_small_writer:   # chosen in round 5b: unsupported claims <= 2%, then show the model's own text as often as possible
+  slm_model: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+  prompt: v2
+  nli_mode: reject
 claim_check:
   allow_request_numbers: true    # the text may repeat numbers the parent wrote (age, budget)
   require_citation: true         # at least one [R#] when review quotes exist

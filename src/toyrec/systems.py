@@ -1,4 +1,5 @@
 """Named systems compared in the evaluation (see docs/iterations/)."""
+from .config import load
 from .pipeline import System
 
 SYSTEMS = {
@@ -31,8 +32,7 @@ SYSTEMS.update({
     # writer chosen in round 5b by the rule "unsupported claims <= 2%, then show the model's own text as often as possible"
     "M_slm_final": System("M_slm_final", extractor="slm", retriever="hybrid", query_from_form=True, use_avoid=True,
                           scorer=False, relax=True, explainer="slm",
-                          writer_opts={"slm_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit", "prompt": "v2",
-                                       "nli_mode": "reject"}),
+                          writer_opts=dict(load("explain")["final_small_writer"])),
     # the constraint-claim rule (safety) applies to every writer; the LLM needs no NLI gate to stay under 2%
     "L_llm_final": System("L_llm_final", extractor="llm", retriever="hybrid", query_from_form=True, use_avoid=True,
                           scorer=False, relax=True, explainer="llm"),
@@ -46,3 +46,15 @@ for _name, _opts in {"M_slm_w05_v1": {"slm_model": _W05, "prompt": "v1"},     # 
                      "M_slm_w15_v2": {"slm_model": _W15, "prompt": "v2"}}.items():  # + larger base model (still no training)
     SYSTEMS[_name] = System(_name, extractor="slm", retriever="hybrid", query_from_form=True, use_avoid=True,
                             scorer=False, relax=True, explainer="slm", writer_opts=_opts)
+
+
+# Final-round analysis systems (retrieval only, no explanations): error analysis and the unpriced-items ablation
+_RET = dict(retriever="hybrid", query_from_form=True, use_avoid=True, scorer=False, relax=True)
+SYSTEMS.update({
+    "M_slm_ret": System("M_slm_ret", extractor="slm", **_RET),
+    "L_llm_ret": System("L_llm_ret", extractor="llm", **_RET),
+    "O_gold_ret": System("O_gold_ret", extractor="gold", **_RET),                      # reading upper bound
+    "X_slm_llmint_ret": System("X_slm_llmint_ret", extractor="slm+llm_interests", **_RET),
+    "X_llm_slmint_ret": System("X_llm_slmint_ret", extractor="llm+slm_interests", **_RET),
+    "M_slm_ret_demote": System("M_slm_ret_demote", extractor="slm", demote_unpriced=True, **_RET),
+})

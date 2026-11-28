@@ -57,23 +57,68 @@ _AGE_TOL = 0.01         # years; f['age'] bounds are rounded (1 month -> "0.0833
 
 # Claims about the parent's constraints and safety must come from the evidence, never from the request (round 5b):
 # the base small models wrote "has no small parts", "no batteries needed", "safe for newborns" from the parent's wish.
-CONSTRAINT_CLAIMS = {
+CONSTRAINT_CLAIMS = {          # assertions that a constraint is satisfied / the toy is safe
     "small_parts": r"\b(?:no|without|free of|(?:doesn'?t|does not|do not|don'?t) (?:have|contain))\s+(?:any\s+)?(?:small|tiny|loose)\s+(?:parts?|pieces?)\b"
-                   r"|\bchoking\b|\bsafe (?:for|to) (?:newborns?|babies|infants|toddlers|chew|mouth)\b",
+                   r"|\bsafe (?:for|to) (?:newborns?|babies|infants|toddlers|chew|mouth)\b|\bchok(?:e|ing)[- ]free\b",
     "batteries": r"\b(?:no|without|(?:doesn'?t|does not|do not|don'?t)\s+(?:need|require|use))\s+(?:any\s+)?batter(?:y|ies)\b"
                  r"|\bbatter(?:y|ies)[- ](?:free|not (?:needed|required))\b",
     "noise": r"\b(?:not|isn'?t|is not|never)\s+(?:too\s+|very\s+|overly\s+)?(?:noisy|loud)\b|\bquiet\b|\bsilent\b",
-    "screens": r"\bscreen[- ]free\b|\b(?:no|without)\s+(?:any\s+)?(?:screens?|screen time|apps?|tablets?)\b|\boff (?:the )?screens?\b",
+    "screens": r"\bscreen[- ]free\b|\b(?:no|without)\s+(?:any\s+)?(?:screens?|screen time|apps?|tablets?|electronics|gadgets)\b"
+               r"|\boff (?:the )?screens?\b|\bnot (?:an? )?electronic\b|\bnon[- ]electronic\b",
     "mess": r"\bmess[- ]free\b|\b(?:no|without|not)\s+(?:any\s+)?(?:mess|messy)\b",
     "safety": r"\b(?:completely|totally|perfectly|very|100%)?\s*safe\b|\bnon[- ]toxic\b|\bbpa[- ]free\b",
 }
+CONSTRAINT_WARNINGS = {        # evidence that contradicts such an assertion (final code review K9: polarity)
+    "small_parts": r"\bchok(?:e|ing)\s+hazard\b|\b(?:contains?|has|have|with)\s+small (?:parts|pieces)\b"
+                   r"|\bsmall (?:parts|pieces) (?:may|can|could|came|come)\b|\bnot (?:safe|suitable|recommended) for (?:children |kids |babies |toddlers )?under\b",
+    "batteries": r"\b(?:requires?|needs?|uses?|runs on|powered by)\s+(?:\w+\s+)?(?:aa|aaa|lr44|button[- ]cell)?\s*batter(?:y|ies)\b"
+                 r"|\bbattery[- ](?:operated|powered)\b|(?<!no )(?<!without )\bbatteries (?:are )?(?:required|included|needed)\b",
+    "noise": r"(?<!not )(?<!n't )(?<!not too )(?<!not very )\b(?:loud|noisy)\b",
+    "screens": r"(?<!no )(?<!without )\b(?:app|screen|tablet|bluetooth)s?\b(?![- ]free)|\belectronic\b(?<!non-electronic)",
+    "mess": r"(?<!no )(?<!not )\b(?:messy|mess)\b(?![- ]free)",
+    "safety": r"\bnot safe\b|\bunsafe\b|\bdanger(?:ous)?\b|\bhazard\b|\bwarning\b",
+}
+# a sentence that only reports missing information is not a claim ("the listing doesn't say whether it is safe")
+_HEDGE = re.compile(r"\b(?:doesn'?t|does not|didn'?t|did not|don'?t|do not)\s+(?:say|mention|specify|state|list|confirm)\b"
+                    r"|\b(?:not|isn'?t|aren'?t)\s+(?:mentioned|stated|listed|specified|clear)\b|\bplease check\b|\bunclear\b"
+                    r"|\bno information\b|\bwe can'?t confirm\b", re.I)
 _CONSTRAINT_RES = {k: re.compile(v, re.I) for k, v in CONSTRAINT_CLAIMS.items()}
+_WARNING_RES = {k: re.compile(v, re.I) for k, v in CONSTRAINT_WARNINGS.items()}
 
 
 def constraint_problems(text: str, f: dict, qs: list[dict]) -> list[str]:
-    """A constraint/safety claim in the text must also appear in the evidence (facts + quotes)."""
+    """A constraint/safety claim in the text must be asserted by the evidence too, and the evidence must not warn
+    about that constraint (code reviews: round 5b; final review K2/K3/K9)."""
     ev = evidence_block(f, qs)
-    return [f"unsupported {k} claim" for k, rx in _CONSTRAINT_RES.items() if rx.search(text) and not rx.search(ev)]
+    claimed = " ".join(x for x in re.split(r"(?<=[.!?])\s+", text) if not _HEDGE.search(x))   # skip hedged sentences
+    out = []
+    for k, rx in _CONSTRAINT_RES.items():
+        if rx.search(claimed) and (not rx.search(ev) or _WARNING_RES[k].search(ev)):
+            out.append(f"unsupported {k} claim")
+    return out
+
+
+_TAG = r"\[\s*R\d+(?:\s*(?:[,;&]|and)\s*R\d+)*\s*\]"
+
+
+def _sentences(text: str) -> list[str]:
+    """Split into sentences; a citation-only fragment ('... puzzles. [R1]') joins the sentence before it (K1)."""
+    out = []
+    for x in (y.strip() for y in re.split(r"(?<=[.!?])\s+", text.strip()) if y.strip()):
+        if out and not re.sub(_TAG, "", x).strip(" .!?"):
+            out[-1] = f"{out[-1]} {x}"
+        else:
+            out.append(x)
+    return out
+
+
+_REPORT_VERB = r"(?:says?|said|notes?|noted|mentions?|mentioned|reports?|reported|adds?|added|confirms?|confirmed|writes?|wrote|calls?|called|describes?|described|praises?|praised|loves?|loved)\b"
+
+
+def _hypothesis(sentence: str) -> str:
+    """'[R1] says it is sturdy' -> 'A reviewer says it is sturdy'; any other tag is just removed."""
+    h = re.sub(rf"^\s*{_TAG}\s*(?={_REPORT_VERB})", "A reviewer ", sentence, flags=re.I)
+    return re.sub(rf"\s*{_TAG}\s*", " ", h).strip()
 
 
 @cache
@@ -89,12 +134,11 @@ def nli_sentences(text: str, f: dict, qs: list[dict]) -> list[tuple[str, float]]
     """(sentence, P(entailed by the evidence)) for each sentence; citation tags are removed from the hypothesis."""
     cfg = load("explain")["claim_check"]["nli"]
     model, ent = _nli(cfg["model"])
-    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x.strip()]
+    sents = _sentences(text)
     if not sents:
         return []
     premise = evidence_block(f, qs)
-    hyps = [re.sub(r"\s*\[R\d+(?:\s*,\s*R\d+)*\]", "", x) for x in sents]
-    probs = model.predict([(premise, h) for h in hyps], apply_softmax=True)
+    probs = model.predict([(premise, _hypothesis(x)) for x in sents], apply_softmax=True)
     return [(x, float(p[ent])) for x, p in zip(sents, probs, strict=True)]
 
 
@@ -301,7 +345,9 @@ def write(request: str, form: PreferenceForm, f: dict, qs: list[dict], how: str,
     if text and not problems:                                       # round-5b gates (constraint claims, local NLI)
         shown_model, gate_problems = verify(text, f, qs, mode=(opts or {}).get("nli_mode"))
         problems = gate_problems if shown_model is None else []
-        if shown_model is not None and gate_problems:
+        if shown_model is not None and shown_model != text:          # keep_entailed changed the text: re-check it (K5/K7)
+            problems = check(shown_model, f, qs, request, form)
+        if shown_model is not None and gate_problems and not problems:
             usage = {**usage, "gate_notes": gate_problems}
     out = {"evidence": qs, "facts": f, "model_text": text, "problems": problems, "latency_s": time.perf_counter() - t0, **usage}
     if problems:

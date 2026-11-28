@@ -36,14 +36,14 @@ fused retrieval rank alone, because it uses the form directly.
 ## Results (90 requests, shared judged pool, 95% bootstrap CIs)
 | System | NDCG@10 | Recall@10 | P@10 | Violations@10 (age / budget / avoid) | Latency p50 |
 |---|---|---|---|---|---|
-| B0_bm25 (store baseline) | 0.621 [0.564, 0.677] | 0.356 | 0.766 | 0.070 (0.018 / 0.000 / 0.052) | 6 ms |
+| B0_bm25 (store baseline) | 0.621 [0.564, 0.677] | 0.357 | 0.766 | 0.070 (0.018 / 0.000 / 0.052) | 6 ms |
 | B2_hybrid | 0.733 [0.684, 0.780] | 0.406 | 0.862 | 0.068 (0.016 / 0.000 / 0.052) | 8 ms |
 | M_rules | 0.738 [0.691, 0.782] | 0.426 | 0.898 | 0.036 (0.017 / 0.000 / 0.019) | 9 ms |
 | M_rules_scored | 0.735 [0.688, 0.781] | 0.426 | 0.894 | 0.038 | 12 ms |
 | M_slm | 0.725 [0.678, 0.769] | 0.413 | 0.874 | 0.037 (0.021 / 0.000 / 0.016) | 217 ms |
 | M_slm_scored | 0.723 [0.671, 0.772] | 0.406 | 0.866 | 0.042 | 217 ms |
 | L_llm | 0.794 [0.753, 0.832] | 0.448 | 0.938 | 0.011 (0.000 / 0.000 / 0.011) | 1,467 ms |
-| L_llm_scored | **0.799** [0.758, 0.837] | 0.447 | 0.938 | 0.012 | 1,457 ms |
+| L_llm_scored | **0.800** [0.758, 0.837] | 0.447 | 0.938 | 0.012 | 1,457 ms |
 
 Scorer effect (paired, scored minus unscored): rules -0.003 [-0.019, +0.014] p = 0.31; small model -0.001
 [-0.026, +0.023] p = 0.61; large model +0.006 [-0.013, +0.027] p = 0.42.
@@ -78,7 +78,7 @@ Reading the request (same run):
    p = 0.63.
 3. **New finding: convention drift.** The small model's product-type accuracy fell from 0.788 (round 3e, draft
    gold) to 0.689, while the large model's rose to 0.856. The review tightened the product-type convention (gift
-   requests, learning goals, themes and multi-type kinds -> null; 31% of the gold is now null). The small model learned
+   requests, learning goals, themes and multi-type kinds -> null; 39% of the gold is now null, 35 of 90). The small model learned
    the old conventions from its training labels: its errors are mostly over-assigning a type (null -> stem 7,
    null -> vehicles 5), with zero invalid outputs. The large model reads its instructions at inference time; the small
    model only knows what its labels taught it.
@@ -90,6 +90,14 @@ retrain the small model; re-run the readers. The prompt version is part of the e
 never reused for v2.
 
 ## Round 4b - aligning training labels and the comparison prompt with the guidelines
+
+> **Correction (final code review, K4).** Label guide v2 illustrated its rules with hard cases copied from specific
+> evaluation requests ("almost 4", "turns 3 next week", "something he can learn from", "dinosaur toys", ride-ons, spy
+> kits, "puts everything in his mouth", "not electronic"). Because v2 drove both the comparison extractor and the
+> relabelling of the small model's training data, the 4b-5 results below are kept as recorded but are **not** used for
+> the final comparison: label guide **v3** uses generic examples only (no 3- or 4-gram shared with any eval request), the
+> comparison extractor and the training labels were regenerated with it, the small model retrained, and the final round
+> re-run (see round 5 and `results/round_final/`).
 **Change:** label guide v2 (`extract/llm.py`, the clarified conventions) used (a) by the comparison extractor and
 (b) to relabel the 1,984 distilled training messages; small model retrained (`extractor_lora_distil_v2`). Rules and
 baselines were reused from round 4 (same requests and texts; re-scored on the grown pool).

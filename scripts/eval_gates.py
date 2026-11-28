@@ -21,7 +21,8 @@ from toyrec.config import RESULTS
 from toyrec.eval import grounding
 from toyrec.eval.stats import bootstrap_ci_clustered
 from toyrec.explain import template
-from toyrec.explain.writer import constraint_problems, nli_sentences
+from toyrec.explain.writer import check, constraint_problems, nli_sentences
+from toyrec.extract.schema import PreferenceForm
 
 WRITERS = {"M_slm_w05_v1", "M_slm_w05_v2", "M_slm_w15_v2", "L_llm_final"}
 
@@ -32,6 +33,10 @@ def main():
     ap.add_argument("--min-entail", type=float, default=0.5)
     args = ap.parse_args()
     out = RESULTS / args.round
+    import ast
+    reqs = {json.loads(line)["id"]: json.loads(line)["text"] for line in open(RESULTS.parent / "eval/queries/parent_requests.jsonl")}
+    pq = pd.read_csv(out / "per_query.csv")
+    forms = {(r.system, r.qid): PreferenceForm(**ast.literal_eval(r.pred_form)) for r in pq.itertuples()}
     rows = []
     for rec in (json.loads(line) for line in open(out / "explanations.jsonl")):
         if rec["system"] not in WRITERS:
@@ -47,6 +52,8 @@ def main():
             kept = [s for s, p in scored if p >= args.min_entail]
             g2 = g1 if g1 is tpl or not weak else tpl
             g3 = tpl if g1 is tpl or not kept else " ".join(kept)
+            if g3 is not tpl and g3 != raw and check(g3, f, qs, reqs[rec["qid"]], forms[(rec["system"], rec["qid"])]):
+                g3 = tpl                                      # the kept text must pass the rule check again (K7)
             for gate, text in (("G0", g0), ("G1", g1), ("G2", g2), ("G3", g3)):
                 rows.append({"system": rec["system"], "qid": rec["qid"], "asin": asin, "rank": rank, "gate": gate,
                              "text": text, "fallback": text == tpl, "words": len(text.split()), "facts": f, "evidence": qs,

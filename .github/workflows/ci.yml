@@ -8,9 +8,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install light dependencies
-        run: pip install -e . pandas pyarrow numpy scipy pydantic PyYAML bm25s pytest ruff
+      - name: Install light dependencies (no models, no data; data-dependent tests skip themselves)
+        run: pip install -e . pandas pyarrow numpy scipy pydantic PyYAML bm25s PyStemmer anthropic duckdb pytest ruff
       - name: Lint
-        run: ruff check src tests scripts --exclude scripts/data
+        run: ruff check src tests scripts app --exclude scripts/data
       - name: Test (no models, no network)
         run: pytest -q -m "not slow"

@@ -27,10 +27,10 @@ reviews:
   dedupe_user_item: latest                  # one review per (user, item)
 
 subset:
-  target_reviews: 650000                    # soft ceiling (~500-650K); with the rules below the output is ~610K
+  target_reviews: 650000                    # budget; since the age-parsing fix it binds (661,541 qualifying -> 648,752 kept)
   min_reviews_per_product: 15               # enough evidence per product for grounded explanations
   max_reviews_per_product: 20               # uniform evidence depth; keep by helpful_vote then recency
-  # If the selection still exceeds target_reviews, a seeded stratified product sample is applied (not triggered by default).
+  # If the selection exceeds target_reviews, a seeded subcategory-stratified product sample is applied (triggered since the fix).
   history_split:
     min_user_interactions: 3                # users with >=3 interactions get a leave-last-out split (test/valid/train);
     split: leave_last_out                   # users with fewer stay in the dataset as train/evidence rows

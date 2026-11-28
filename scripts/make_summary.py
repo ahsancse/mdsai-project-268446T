@@ -12,7 +12,7 @@ import json
 import pandas as pd
 
 from toyrec.config import RESULTS, load
-from toyrec.eval.stats import paired_test
+from toyrec.eval.stats import mcnemar, paired_test
 
 NAMES = {"B0_bm25": "Keyword baseline (store today)", "M_rules_final": "Rules + template (no model)",
          "M_slm_final": "Small-model pipeline (proposed)", "L_llm_final": "Large-model version (Claude Sonnet 5.5)"}
@@ -41,12 +41,15 @@ def main():
              "Recall@10 = relevant found / all judged-relevant (its ceiling is min(10, |rel|)/|rel|); R-cap@10 = relevant found / "
              "min(|rel|, 10) (BEIR; equals P@10 when 10+ products are relevant). Violations = share of the top-10 breaking the "
              "gold age, budget or avoid constraint (avoid checked by a word-bounded, negation-aware keyword matcher over catalogue text).", "",
-             "| System | NDCG@10 | Recall@10 | R-cap@10 | P@10 | Violations@10 | age / budget / avoid |", "|---|---|---|---|---|---|---|"]
+             "| System | NDCG@10 | Recall@10 | R-cap@10 | P@10 | Violations@10 | age / budget / avoid | Unpriced@10 (budgeted requests) |",
+             "|---|---|---|---|---|---|---|---|"]
     for s in systems:
         r = summ.loc[s]
         comp = " / ".join(f"{r[c]:.3f}" if c in r else "-" for c in ["viol_age@10", "viol_budget@10", "viol_avoid@10"])
         lines.append(f"| {NAMES[s]} | {ci(r, 'ndcg@10')} | {ci(r, 'recall@10')} | {ci(r, 'rcap@10')} | {ci(r, 'p@10')} | "
-                     f"{ci(r, 'violation@10')} | {comp} |")
+                     f"{ci(r, 'violation@10')} | {comp} | {ci(r, 'unpriced@10')} |")
+    lines += ["", "Unpriced@10: on requests that state a budget, the share of the top-10 with no listed price (unknown prices "
+              "pass the budget filter; 27% of the catalogue has no price)."]
 
     ref = "M_slm_final"
     if ref in systems:
@@ -77,6 +80,16 @@ def main():
         lines.append(f"| {NAMES[s]} | {f['form_field_accuracy']:.3f} | {f['form_exact_hard_fields']:.3f} | {f['form_age']:.3f} | "
                      f"{f['form_budget']:.3f} | {f['form_product_type']:.3f} | {f['form_avoid']:.3f} | {f['form_interests_f1']:.3f} |")
 
+    pairs_rq1 = [(a, b) for a, b in (("M_slm_final", "M_rules_final"), ("M_slm_final", "L_llm_final")) if a in systems and b in systems]
+    if pairs_rq1:
+        lines += ["", "Per-field differences (exact McNemar test on per-request correctness; 'a only' = requests only the "
+                  "small model got right):", "", "| Comparison | Field | a only | b only | p |", "|---|---|---|---|---|"]
+        for a_sys, b_sys in pairs_rq1:
+            ab = pq[pq.system == a_sys].merge(pq[pq.system == b_sys], on="qid", suffixes=("_a", "_b"))
+            for fld in ["age", "budget", "product_type", "avoid"]:
+                t = mcnemar(ab[f"form_{fld}_a"] == 1, ab[f"form_{fld}_b"] == 1)
+                lines.append(f"| {NAMES[a_sys]} vs {NAMES[b_sys]} | {fld} | {t['a_only']} | {t['b_only']} | {t['p']:.3f} |")
+
     reqs = [json.loads(line) for line in open(RESULTS.parent / "eval/queries/parent_requests.jsonl")]
     from collections import Counter
     top_type, top_n = Counter(r["gold"]["product_type"] for r in reqs).most_common(1)[0]
@@ -99,13 +112,30 @@ def main():
                          f"{r.claim_weighted_unsupported:.3f} | "
                          f"{r.any_unsupported:.3f} [{r.any_unsupported_lo:.3f}, {r.any_unsupported_hi:.3f}] | {r.fallback_rate:.3f} |")
         lines += ["", "CIs resample requests (cluster bootstrap), not individual explanations."]
+        ev_path = d / "explanations_eval.csv"
+        if ev_path.exists() and {"M_slm_final", "L_llm_final"} <= set(ex.system):
+            ev = pd.read_csv(ev_path)
+            sh = ev[(ev.variant == "shown") & ev.judged.astype(bool)]
+            per_q = sh.groupby(["system", "qid"]).apply(lambda g: g.n_unsupported.sum() / max(g.n_claims.sum(), 1), include_groups=False)
+            a = per_q.loc["M_slm_final"]
+            b = per_q.loc["L_llm_final"]
+            common = a.index.intersection(b.index)
+            t = paired_test(a.loc[common], b.loc[common])
+            shown = {k: 1 - float(ex[(ex.system == k) & (ex.variant == "shown")]["fallback_rate"].iloc[0]) for k in ("M_slm_final", "L_llm_final")}
+            lines += ["", f"Shown explanations, large-model minus small-model pipeline, unsupported-claim share per request: "
+                      f"{t['diff']:+.4f} [{t['ci_lo']:+.4f}, {t['ci_hi']:+.4f}], Wilcoxon p = {t['wilcoxon_p']:.3f} "
+                      f"({len(common)} requests). Share of explanations showing the model's own text: small-model pipeline "
+                      f"{shown['M_slm_final']:.1%}, large-model version {shown['L_llm_final']:.1%} (otherwise the evidence template)."]
 
     abl = RESULTS / args.expl_round / "explanations_summary.csv"
     if abl.exists():
         a = pd.read_csv(abl)
         wn = {"M_slm_w05_v1": "Small 0.5B, instructions only", "M_slm_w05_v2": "Small 0.5B + worked example",
               "M_slm_w15_v2": "Small 1.5B + worked example", "L_llm_final": "Large model (Sonnet 5.5)"}
-        lines += ["", f"Writer ablation ({args.expl_round}, same retrieval, claim-weighted unsupported share):", "",
+        lines += ["", f"Writer ablation ({args.expl_round}, claim-weighted unsupported share). The small-model writers share one "
+                  "retrieval; the large-model row reads the request and retrieves on its own, so its products differ. The "
+                  "no-evidence ablation is run without the worked example (the example itself states facts), so both 0.5B rows "
+                  "share one ablation.", "",
                   "| Writer | No evidence | With evidence (raw) | Shown after rule check |", "|---|---|---|---|"]
         for k, name in wn.items():
             g = a[a.system == k].set_index("variant")
@@ -134,6 +164,24 @@ def main():
             t = json.loads((ja / "grounding_test_retest.json").read_text())
             lines[-1] += (f" Grounding judge test-retest on {t['texts_judged_twice']} texts: "
                           f"{t['any_unsupported_agreement']} agreement on 'has an unsupported claim'.")
+
+    ana = {"M_slm_ret": "Small-model reader", "L_llm_ret": "Large-model reader", "O_gold_ret": "Gold form (oracle reader)",
+           "X_slm_llmint_ret": "Small-model form + large-model interests", "X_llm_slmint_ret": "Large-model form + small-model interests",
+           "M_slm_ret_demote": "Small-model reader, unpriced items ranked last"}
+    if {"M_slm_ret", "L_llm_ret"} <= set(summ.index):
+        lines += ["", "## Error analysis (retrieval only, same pipeline, only the form or the ranking rule changes)", "",
+                  "| Variant | NDCG@10 | Violations@10 | Unpriced@10 |", "|---|---|---|---|"]
+        for k, name in ana.items():
+            if k in summ.index:
+                r = summ.loc[k]
+                lines.append(f"| {name} | {ci(r, 'ndcg@10')} | {r['violation@10']:.3f} | {r['unpriced@10']:.3f} |")
+        lines += ["", "| Paired comparison (b minus a) | NDCG diff [95% CI] | Wilcoxon p |", "|---|---|---|"]
+        for a_k, b_k in [("M_slm_ret", "L_llm_ret"), ("M_slm_ret", "X_slm_llmint_ret"), ("L_llm_ret", "X_llm_slmint_ret"),
+                         ("M_slm_ret", "O_gold_ret"), ("L_llm_ret", "O_gold_ret"), ("M_slm_ret", "M_slm_ret_demote")]:
+            if a_k in summ.index and b_k in summ.index:
+                ab = pq[pq.system == a_k].merge(pq[pq.system == b_k], on="qid", suffixes=("_a", "_b"))
+                t = paired_test(ab["ndcg@10_a"], ab["ndcg@10_b"])
+                lines.append(f"| {ana[b_k]} minus {ana[a_k]} | {t['diff']:+.3f} [{t['ci_lo']:+.3f}, {t['ci_hi']:+.3f}] | {t['wilcoxon_p']:.3f} |")
 
     lines += ["", "## Tokens, time and cost per request (RQ4)", "",
               "Per request = understanding + three explanations. Cloud cost at list prices in `configs/llm.yaml`; "

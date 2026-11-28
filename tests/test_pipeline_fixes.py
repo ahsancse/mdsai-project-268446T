@@ -86,3 +86,9 @@ def test_guard_budget_and_misplaced_avoid():
     assert form.budget_max_lkr == 50                          # an explicit small rupee amount is kept
     form, info = guard_ranges("no batteries, no small parts", PreferenceForm(interests=["batteries", "small_parts", "cars"]), {})
     assert form.interests == ["cars"] and form.avoid == ["batteries", "small_parts"]
+
+
+def test_usd_budget_always_defers_to_rule_reading():
+    from toyrec.pipeline import guard_ranges
+    form, _ = guard_ranges("$150 toy for my son", PreferenceForm(budget_max_lkr=150), {})
+    assert form.budget_max_lkr == 45000                                       # 150 USD x 300

@@ -19,7 +19,7 @@ without ever storing the 7.3 GB review dump on disk.
 
 Key numbers: 269,413 users; 74,127 users with >= 3 interactions form the **leave-last-out evaluation
 cohort** (`in_history_eval = true`; their last interaction is `split = test`, second-last `valid`).
-Verified-purchase rate 79%. 73% of products have a price; 100% have a manufacturer recommended age
+Verified-purchase rate 79.7%. 73% of products have a price; 100% have a manufacturer recommended age
 (by construction). Ratings are 67% five-star, as in the source.
 
 ## Correction (2026-11-28): age-range parsing
@@ -46,15 +46,17 @@ The project's business context is the student's own Sri Lankan kids' toy store, 
    (drops items mis-filed under Home/Fashion), >= 10 Amazon ratings.
 4. **Review quality.** 30-5000 characters, year >= 2015, one review per (user, item) (latest).
 5. **Evidence depth over raw volume.** Products need >= 15 qualifying reviews; the 20 most helpful
-   (then most recent) are kept. This gives uniform evidence per product and keeps the whole
-   qualifying children's catalogue (34.0K products) instead of randomly dropping products.
+   (then most recent) are kept. This gives uniform evidence per product. Since the age-parsing fix the qualifying
+   catalogue is 34,621 products with 661,541 capped reviews - above the 650,000-review budget in `configs/data.yaml` - so
+   step 04's seeded, subcategory-stratified product sample is applied (keep fraction 0.983): 669 products and 12,789
+   reviews are dropped, leaving 33,952 products and 648,752 reviews. (Before the fix the selection stayed under the budget
+   and no sampling happened; see `stats.json`, stage "stratified product sample to budget 650,000".)
 6. **No k-core filtering after selection.** An earlier attempt (random product sample + k-core)
    collapsed 498K reviews to 151K because sampling products destroys user histories. Instead, users
    with >= 3 interactions are *labelled* for leave-last-out evaluation and nothing is dropped.
 
-The 500K target from the proposal became ~649K because keeping the full qualifying catalogue was
-judged more valuable than an exact count; lower `max_reviews_per_product` in `configs/data.yaml` to shrink it.
-All thresholds live in `configs/data.yaml`; the funnel in `stats.json` / the data card cites each one.
+The 500K target from the proposal became ~649K: the 650,000-review budget (`subset.target_reviews`) now binds and caps the
+dataset; lower `max_reviews_per_product` or `target_reviews` in `configs/data.yaml` to shrink it.
 
 ## Reproduce
 
@@ -69,7 +71,7 @@ or step by step (repo-level Python 3.11 venv: `uv venv --python 3.11 && uv pip i
 | 01 | `scripts/data/01_download.py` | 5-core CSV (224 MB) + metadata Parquet shards (970 MB) -> `data/raw/` | 3-5 min |
 | 02 | `scripts/data/02_build_products.py` | metadata -> `data/interim/products_5core.parquet` (162K items, parsed details) | 5 s |
 | 03 | `scripts/data/03_stream_reviews.py` | streams 7.3 GB JSONL from Hugging Face, keeps 5-core rows -> `data/interim/reviews_5core/*.parquet` | ~12 min at 10 MB/s, resumable |
-| 04 | `scripts/data/04_build_research_subset.py` | interim -> `data/processed/` | 5 s |
+| 04 | `scripts/data/04_build_research_subset.py` | interim -> `data/processed/` | 9 s |
 | 05 | `scripts/data/05_eda_report.py` | processed -> `docs/data/data_card.md`, `docs/data/figures/*.png` | 10 s |
 | 06 | `scripts/data/06_map_lamaa_categories.py` | labels each product with a Lamaa World store category (lamaaworld.lk) -> `products_lamaa_map.csv`, `lamaa_category_counts.json` | 2 s |
 

@@ -36,3 +36,12 @@ def paired_test(a, b, n: int = 10000, seed: int = 42) -> dict:
     except ValueError:
         p = 1.0
     return {"diff": mean, "ci_lo": lo, "ci_hi": hi, "wilcoxon_p": p}
+
+
+def mcnemar(a, b) -> dict:
+    """Exact (binomial) McNemar test on paired binary outcomes, e.g. per-request field correctness of two readers."""
+    a, b = np.asarray(a, bool), np.asarray(b, bool)
+    b_only, a_only = int((~a & b).sum()), int((a & ~b).sum())
+    n = a_only + b_only
+    p = 1.0 if n == 0 else float(min(1.0, 2 * stats.binom.cdf(min(a_only, b_only), n, 0.5)))
+    return {"a_only": a_only, "b_only": b_only, "p": p}

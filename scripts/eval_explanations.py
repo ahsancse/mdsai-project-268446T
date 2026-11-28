@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 
 import pandas as pd
 
@@ -34,8 +35,12 @@ def main():
         shards = sorted(out.glob("explanations_eval_*.csv"))
         df = pd.concat([pd.read_csv(f) for f in shards], ignore_index=True)
         df.to_csv(out / "explanations_eval.csv", index=False)
-        print(f"merged {len(shards)} shards, {len(df)} rows")
-        summarise(df, out)
+        print(f"merged {len(shards)} shards, {len(df)} rows; rescoring from one judgment-cache snapshot")
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("rescore_grounding", Path(__file__).with_name("rescore_grounding.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.rescore(args.round)                      # shards judged in parallel may disagree on duplicates (final review K8)
         return
     only = set(filter(None, args.systems.split(",")))
     ablate = set(filter(None, args.ablation.split(",")))

@@ -29,7 +29,7 @@ from toyrec.systems import SYSTEMS
 
 K = 10
 RANK_METRICS = ["ndcg@10", "recall@10", "rcap@10", "p@10", "p@10_grade2", "violation@10", "viol_age@10",
-                "viol_budget@10", "viol_avoid@10", "unjudged@10"]
+                "viol_budget@10", "viol_avoid@10", "unpriced@10", "unjudged@10"]
 
 
 def load_requests() -> list[dict]:
@@ -54,7 +54,7 @@ def run_system(name: str, reqs: list[dict]) -> tuple[dict, list[dict]]:
     warm_up(sysdef)                                   # load models/indexes before timing (code review C11)
     ranked, rows = {}, []
     for r in reqs:
-        res = recommend(r["text"], sysdef, k=K)
+        res = recommend(r["text"], sysdef, k=K, gold=r["gold"])
         ranked[r["id"]] = res.ranked
         info = res.extract_info
         row = {"system": name, "qid": r["id"], "text_sha": sha(r["text"]), "n_results": len(res.ranked),
@@ -76,6 +76,24 @@ def run_system(name: str, reqs: list[dict]) -> tuple[dict, list[dict]]:
             row["explanations"] = res.explanations
         rows.append(row)
     return ranked, rows
+
+
+def write_run_meta(out, names: list[str]) -> None:
+    """Record what produced this round: git commit, models, prompt and writer settings, evaluation-set status."""
+    import subprocess
+
+    from toyrec.config import load
+    from toyrec.extract.llm import PROMPT_VERSION
+    sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = bool(subprocess.run(["git", "status", "--porcelain", "src", "configs", "scripts"], capture_output=True, text=True).stdout.strip())
+    reqs = load_requests()
+    meta = {"git_commit": sha, "uncommitted_code_changes": dirty, "systems": names,
+            "extractor": {k: load("extractor")[k] for k in ("mlx_model", "adapter", "train_data")},
+            "llm": {"comparison_model": load("llm")["comparison_model"], "judge_model": load("llm")["judge_model"],
+                    "label_guide_prompt": PROMPT_VERSION},
+            "explain": {"final_small_writer": load("explain").get("final_small_writer"), "claim_check": load("explain")["claim_check"]},
+            "eval_requests": {"n": len(reqs), "status": sorted({r["status"] for r in reqs})}}
+    (out / "run_meta.json").write_text(json.dumps(meta, indent=2))
 
 
 def reusable(name: str, prev_runs: dict, prev_rows: pd.DataFrame, reqs: list[dict]) -> bool:
@@ -101,6 +119,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     reqs = load_requests()
     req_by_id = {r["id"]: r for r in reqs}
+    write_run_meta(out, names)
     p_idx = products().set_index("parent_asin", drop=False)
 
     prev_runs, prev_rows, prev_expl = {}, pd.DataFrame(), {}
@@ -148,6 +167,9 @@ def main():
                     "rcap@10": metrics.rcap_at_k(rk, q, K), "p@10": metrics.precision_at_k(rk, q, K),
                     "p@10_grade2": metrics.precision_at_k(rk, q, K, 2),
                     **violations(rk, req["gold"], p_idx),
+                    # share of the top-10 with no price, on requests that state a budget (unknown price passes the filter)
+                    "unpriced@10": (float(p_idx.loc[rk, "price"].isna().mean()) if rk else 0.0)
+                    if req["gold"]["budget_max_lkr"] is not None else float("nan"),
                     "unjudged@10": float(np.mean([a not in q for a in rk])) if rk else 0.0})
     df = pd.DataFrame(rows)
     df.drop(columns=[c for c in ["explanations"] if c in df]).to_csv(out / "per_query.csv", index=False)
@@ -168,7 +190,8 @@ def main():
              "guarded": int((g.get("guarded", pd.Series(dtype=str)).fillna("") != "").sum())}
         for m in metric_cols:
             if m in g and g[m].notna().any():
-                mean, lo, hi = bootstrap_ci(g[m].fillna(0))
+                vals = g[m].dropna() if m == "unpriced@10" else g[m].fillna(0)      # unpriced@10: budgeted requests only
+                mean, lo, hi = bootstrap_ci(vals)
                 s[m], s[m + "_lo"], s[m + "_hi"] = round(mean, 4), round(lo, 4), round(hi, 4)
         s["latency_p50_s"] = round(float(g["total_s"].quantile(0.5)), 3)
         s["latency_p95_s"] = round(float(g["total_s"].quantile(0.95)), 3)

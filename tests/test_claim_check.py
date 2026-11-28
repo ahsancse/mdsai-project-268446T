@@ -136,3 +136,23 @@ def test_constraint_claims_need_evidence():
     q2 = [{"id": "R1", "text": "No batteries needed and there are no small parts, very safe."}]
     assert constraint_problems("A parent says it needs no batteries and has no small parts [R1].", f, q2) == []
     assert constraint_problems("A parent says their child plays with it every day [R1].", f, q) == []
+
+
+def test_constraint_polarity_hedges_and_electronic():
+    from toyrec.explain.writer import constraint_problems
+    f = {"title": "Peg Blocks", "category": "Baby & Toddler Toys", "age": "1-3 years", "price": "Rs 3,000", "rating": "4.5/5 from 900 ratings"}
+    warn = [{"id": "R1", "text": "Not safe for kids under 3, the pegs are a choking hazard."}]
+    assert "unsupported small_parts claim" in constraint_problems("These have no small parts [R1].", f, warn)   # K9
+    ok = [{"id": "R1", "text": "Great quality, there are no small parts at all."}]
+    assert constraint_problems("A parent says there are no small parts [R1].", f, ok) == []
+    hedged = "The listing doesn't say whether it is safe to chew, so please check the details [R1]."
+    assert constraint_problems(hedged, f, ok) == []                                                          # K2
+    assert "unsupported screens claim" in constraint_problems("This drawing tablet is not electronic [R1].", f, ok)  # K3
+
+
+def test_citation_fragments_join_previous_sentence():
+    from toyrec.explain.writer import _hypothesis, _sentences
+    assert _sentences("It beats other cardboard puzzles [R3]. [R1]") == ["It beats other cardboard puzzles [R3]. [R1]"]
+    assert _sentences("It is sturdy. [R1] Kids love it [R2].") == ["It is sturdy.", "[R1] Kids love it [R2]."]
+    assert _hypothesis("[R1] says it is sturdy.") == "A reviewer says it is sturdy."
+    assert _hypothesis("[R1] Kids love it [R2].") == "Kids love it ."

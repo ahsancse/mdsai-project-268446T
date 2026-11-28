@@ -47,7 +47,7 @@ local tokens, 1.35 s; Sonnet 1,673 cloud input + 466 output tokens, $0.008, 2.77
 Changes (`src/toyrec/explain/writer.py`, `configs/explain.yaml`):
 - **G1 constraint-claim rule:** a claim about small parts, batteries, noise, screens, mess or safety must also appear in
   the evidence.
-- **G2 local NLI verifier** (`cross-encoder/nli-deberta-v3-small`, ~44M parameters, no cloud call): every sentence must be
+- **G2 local NLI verifier** (`cross-encoder/nli-deberta-v3-small`, ~44M backbone / ~142M parameters in total, no cloud call): every sentence must be
   entailed by the evidence (softmax P >= 0.5, set a priori), otherwise the template is shown.
 - **G3:** as G2 but only the non-entailed sentences are dropped.
 Because the writers are deterministic, the stored outputs were re-gated offline (`scripts/eval_gates.py`); only texts
