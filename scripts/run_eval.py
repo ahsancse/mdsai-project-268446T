@@ -91,6 +91,7 @@ def main():
     ap.add_argument("--round", required=True)
     ap.add_argument("--systems", required=True)
     ap.add_argument("--ref", default=None, help="reference system for paired tests")
+    ap.add_argument("--pairs", default="", help="extra paired tests as A:B,C:D (difference = B - A)")
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--rerun", default="", help="systems to run fresh even if --reuse-from has them")
     ap.add_argument("--reuse-from", default=None, help="earlier round whose runs may be reused (see module docstring)")
@@ -178,15 +179,15 @@ def main():
                         "form_field_accuracy", "latency_p50_s", "empty_results", "relaxed"] if c in summary]
     print(summary[show].to_string(index=False))
 
-    if args.ref and args.ref in names:
+    pairs = [(args.ref, n) for n in names if args.ref and args.ref in names and n != args.ref]
+    pairs += [tuple(x.split(":")) for x in args.pairs.split(",") if x]
+    if pairs:
         tests = []
-        a = df[df.system == args.ref][["qid"] + RANK_METRICS]
-        for n in names:
-            if n == args.ref:
-                continue
-            m_ab = a.merge(df[df.system == n][["qid"] + RANK_METRICS], on="qid", suffixes=("_a", "_b"))   # pair by qid
+        for ref, n in pairs:
+            m_ab = df[df.system == ref][["qid"] + RANK_METRICS].merge(
+                df[df.system == n][["qid"] + RANK_METRICS], on="qid", suffixes=("_a", "_b"))      # pair by qid
             for m in ["ndcg@10", "recall@10", "violation@10"]:
-                tests.append({"ref": args.ref, "system": n, "metric": m, "n_pairs": len(m_ab),
+                tests.append({"ref": ref, "system": n, "metric": m, "n_pairs": len(m_ab),
                               **paired_test(m_ab[m + "_a"], m_ab[m + "_b"])})
         pd.DataFrame(tests).round(4).to_csv(out / "paired_tests.csv", index=False)
         print(pd.DataFrame(tests).round(4).to_string(index=False))

@@ -26,9 +26,37 @@ preschool_leaf_types:     # "Preschool" holds 34% of products; split it by leaf 
   "Learning": stem
   "Bath Toys": baby_toddler
   "Pre-Kindergarten Toys": baby_toddler
-avoid_terms:              # what each "avoid" value means in product text
-  small_parts: ["small parts", "choking hazard", "tiny pieces", "small pieces"]
-  batteries: ["batteries required", "battery operated", "aa batteries", "aaa batteries", "requires batteries"]
-  noise: ["loud", "sound effects", "music", "sounds"]
-  screens: ["app", "screen", "tablet", "bluetooth"]
-  mess: ["slime", "paint", "glitter", "sand", "dough"]
+  "Role Play & Dress Up": pretend_play
+  "Music & Sound": baby_toddler
+  "Tools & Toolsets": pretend_play
+  "Trains & Train Sets": vehicles
+  "Push & Pull Toys": baby_toddler
+  "Dishes, Pots, Pans & Tea Sets": pretend_play
+  "Gardening": outdoor
+  "Gyms & Tables": baby_toddler
+  "Housekeeping": pretend_play
+  "Mechanics": pretend_play
+  "Electronic Learning Toys & Systems": stem
+  "Video & DVD Players": electronics
+  "Cash Registers": pretend_play
+  "Blocks": building
+  "Counting & Math": stem
+  "Reading & Writing": stem
+  "Dollhouse Sets": dolls
+avoid_terms:              # what each "avoid" value means in product text (applied by retrieval/filters.py)
+  # Format: avoid value -> list of Python regexes, one per attribute term, in YAML single quotes (backslashes stay
+  # literal). filters.avoid_ok wraps each as (?<![a-z])(?:TERM)(?![a-z]) and searches the product's own lowercased
+  # text (title + description, not the category labels), so a term only matches as a whole word: 'app' not in 'happy',
+  # 'tablet' not in 'tabletop', while '6aa batteries' still matches. Spell out inflections (screens? = screen/screens).
+  # Negated mentions are ignored ('no small parts', 'screen-free', 'reduces screen time'), and a term is skipped when
+  # the form's interests name it. List attributes only, never the things parents ask for ('music', 'sand', 'dough').
+  small_parts: ['small (?:parts?|pieces?)', 'tiny (?:parts?|pieces?)', 'cho(?:c?king|ke) hazards?']
+  batteries: ['batter(?:y|ies) (?:are |is )?(?:required|needed)', '(?:requires?|needs?) (?:\d+ )?batter(?:y|ies)',
+              'battery[\s-]?(?:operated|powered)', '(?:\d+\s*x\s*)?(?:aaa?|[cd]|9\s?v)[\s-]?batter(?:y|ies)',
+              'button[\s-]?(?:cell[\s-]?)?batter(?:y|ies)', '(?:lr|ag)\d{1,2}|cr\d{4}',
+              'rechargeable (?:[\w-]+ )?batter(?:y|ies)', 'batter(?:y|ies) (?:are )?(?:not )?included']
+  noise: ['(?<!\bout[\s-])loud(?:er|est|ly)?', 'nois(?:y|ier|iest|ily)', 'sound[\s-]?effects?']    # not 'laugh out loud'
+  screens: ['apps?', '(?<!big )(?<!silk[\s-])(?:touch[\s-]?)?screens?(?![\s-]?print)', 'tablets?', 'bluetooth']
+  mess: ['slimes?', 'glitter(?:s|y|ing)?',   # paint: not a painted finish ('water-based paint', 'non-toxic paint')
+         '(?<!based )(?<!toxic )(?<!safe )(?<!free )(?<!friendly )paints?|paintings?']
+avoid_negation_window: 3  # a cue ('no', 'not', 'without', ...) negates a term at most this many words later in its clause

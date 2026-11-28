@@ -2,11 +2,13 @@
 
 'slm': the base small model (no adapter, no extra training) writes 2-3 sentences from the evidence.
 'llm': the cloud comparison model writes from exactly the same evidence.
-check(): every number in the text must appear in the evidence, ages must not contradict the product's
-age range, and at least one review citation [R#] must be present. Failing text is replaced by the template.
+check(): every number in the text must appear in the evidence or be the parent's age or budget from the form, a
+stated price must be the listed price, ages stated for the product must lie in its recommended age range, and at
+least one review citation ([R1] or [R1, R2]) must be present. Failing text is replaced by the template.
 """
 from __future__ import annotations
 
+import math
 import re
 import time
 from functools import cache
@@ -22,6 +24,35 @@ INSTRUCTIONS = ("Write 2-3 short sentences telling the parent why this toy fits 
                 "Cite the review you use like [R1].")
 FREE_INSTRUCTIONS = ("Write 2-3 short sentences telling the parent why this toy fits their request.")   # ablation: no evidence
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+# Claim check. Citation labels and the rating scale carry digits that are not claims, so they are removed first.
+_CITE = re.compile(r"\[\s*(R\d+(?:\s*(?:[,;&]|and)\s*R\d+)*)\s*\]")                    # [R1], [R1, R2]
+_SCALE = re.compile(r"(?<=\d)(?:\s*stars?)?\s*(?:/|out\s+of)\s*5(?:\.0)?\b", re.I)     # 4.4/5, 4.4 out of 5
+_THOUSANDS = re.compile(r"\b(\d+(?:\.\d+)?)k\b", re.I)                                  # 5k = 5000
+# Money amounts: "Rs 6,600", "6,600 rupees", "costs about 6,600".
+_MONEY = re.compile(r"\b(?:Rs|LKR)\.?\s*(\d[\d,]*(?:\.\d+)?)"
+                    r"|(\d[\d,]*(?:\.\d+)?)\s*(?:rupees|LKR)\b"
+                    r"|\b(?:costs?|costing|priced\s+at|price\s+(?:is|of))\s+"
+                    r"(?:(?:about|around|roughly|approximately|only|just|under|below|less\s+than)\s+)?"
+                    r"(\d[\d,]*(?:\.\d+)?)", re.I)
+_CLAUSE_BREAK = re.compile(r"[;!?]|[.,](?!\d)|\s[-–—]\s")
+_COMPARE = re.compile(r"\b(?:under|below|within|less\s+than|up\s+to|no\s+more\s+than|not\s+more\s+than|at\s+most|"
+                      r"cheaper\s+than|lower\s+than)\s+(?:(?:your|the|a)\s+)?(?:budget\s+(?:of\s+)?)?$", re.I)
+_PRICE_WORD = re.compile(r"\b(budget|limit|costs?|costing|price[sd]?|pay|paid|sells?|sold|retails?)\b", re.I)
+_BUDGET_AFTER = re.compile(r"\s*(?:budget|limit)\b", re.I)
+# Ages stated for the product: "ages 3-5", "aged 6", "3-5 years", "3+ years", "4 and up", "2 year olds". A child's
+# age ("their 3 year old [R1]", "your 7 year old") is not a claim about the product and is not matched.
+_N = r"\d+(?:\.\d+)?"
+_U = r"\s*-?\s*(?:months?|mos?|mths?|m|years?|yrs?|y)\b"                       # 18 months, 18m, 3 yrs, 3y
+_TO = r"\s*(?:-|–|—|to)\s*"
+_AGE_CLAIM = re.compile(rf"\b(?:ages?|aged)\s+{_N}(?:\s*\+(?:{_U})?|(?:{_U})?(?:{_TO}{_N}(?:{_U})?)?)"
+                        rf"|\b{_N}(?:{_U})?{_TO}{_N}{_U}"
+                        rf"|\b{_N}\s*\+{_U}|\b{_N}{_U}\s*\+"
+                        rf"|\b{_N}(?:{_U})?(?:\s+old)?\s+(?:and|or)\s+(?:up|older|over|above)\b"
+                        rf"|\b{_N}{_U}[\s-]*olds\b", re.I)
+_AGE_VALUE = re.compile(rf"({_N})(?:\s*\+)?((?:{_U})?)", re.I)            # "18+ months" -> 18, months
+_PRODUCT_AGE = re.compile(r"\s*(\d+(?:\.\d+)?)\s*(?:[-–]\s*(\d+(?:\.\d+)?)|\+)")
+_AGE_TOL = 0.01         # years; f['age'] bounds are rounded (1 month -> "0.0833333")
 
 
 def evidence_block(f: dict, qs: list[dict]) -> str:
@@ -43,22 +74,105 @@ def _cfg(opts: dict | None = None) -> dict:
     return {**load("explain")["writer"], **(opts or {})}
 
 
-def check(text: str, f: dict, qs: list[dict], request: str = "") -> list[str]:
-    """Return a list of problems (empty = passes)."""
-    cc = load("explain")["claim_check"]
+def _canon(num: str | float) -> str:
+    """A number as the claim check compares it: '6,600' == '6600' == 6600.0 and '4.40' == '4.4'."""
+    v = float(num.replace(",", "")) if isinstance(num, str) else float(num)
+    return f"{v:.6f}".rstrip("0").rstrip(".")
+
+
+def _plain(s: str) -> str:
+    """Text as the claim check reads it: no citation labels or rating scale, and '5k' written out as 5000."""
+    s = _SCALE.sub(" ", _CITE.sub(" ", s))
+    return _THOUSANDS.sub(lambda m: _canon(float(m.group(1)) * 1000), s)
+
+
+def _numbers(s: str) -> set[str]:
+    return {_canon(n) for n in _NUM.findall(s)}
+
+
+def _form_numbers(form: PreferenceForm | None) -> set[str]:
+    """The parent's numbers the text may repeat: the form's child age (also in months under 3: '18 month old')
+    and budget. Other numbers in the request are not allowed."""
+    out: set[str] = set()
+    if form is None:
+        return out
+    if form.child_age_years is not None:
+        out.add(_canon(form.child_age_years))
+        if form.child_age_years < 3:
+            out.add(_canon(form.child_age_years * 12))
+    if form.budget_max_lkr is not None:
+        out.add(_canon(form.budget_max_lkr))
+    return out
+
+
+def _price_problems(text: str, price: str | None, budget: str | None) -> list[str]:
+    """A money amount must be the listed price. The parent's budget may appear only where it is named as the
+    budget ('your budget of Rs 7,000', 'your Rs 7,000 budget'), and 'under/within Rs X' - a claim that the price is
+    at most X - needs a listed price of at most X."""
     problems = []
-    ev = evidence_block(f, qs)
-    allowed = {n.replace(",", "").rstrip(".") for n in _NUM.findall(ev)}
+    for m in _MONEY.finditer(text):
+        amount = _canon(m.group(1) or m.group(2) or m.group(3))
+        if amount == price:
+            continue
+        pre = _CLAUSE_BREAK.split(text[:m.start(3) if m.group(3) else m.start()])[-1]
+        if _COMPARE.search(pre):
+            if price is not None and float(price) <= float(amount):
+                continue
+        elif amount == budget:
+            words = _PRICE_WORD.findall(pre)
+            if (words and words[-1].lower() in ("budget", "limit")) or _BUDGET_AFTER.match(text[m.end():]):
+                continue
+        problems.append(f"price not in evidence: {m.group(0).strip()}")
+    return problems
+
+
+def _age_values(phrase: str) -> list[float]:
+    """Ages in years in an age phrase; a number without a unit takes the next one ('ages 6-18 months')."""
+    vals, unit = [], ""
+    for num, u in reversed(_AGE_VALUE.findall(phrase)):
+        unit = u or unit
+        vals.append(float(num) / 12 if "m" in unit.lower() else float(num))
+    return vals
+
+
+def _age_problems(text: str, age: str | None) -> list[str]:
+    """Ages stated for the product must lie in its recommended range (f['age'], e.g. '3-8 years' or '8+ years')."""
+    m = _PRODUCT_AGE.match(age or "")
+    if not m:
+        return []
+    lo, hi = float(m.group(1)), float(m.group(2)) if m.group(2) else math.inf
+    return [f"age outside {age}: {c.group(0).strip()}" for c in _AGE_CLAIM.finditer(text)
+            if any(not lo - _AGE_TOL <= v <= hi + _AGE_TOL for v in _age_values(c.group(0)))]
+
+
+def check(text: str, f: dict, qs: list[dict], request: str = "", form: PreferenceForm | None = None) -> list[str]:
+    """Return a list of problems (empty = passes).
+
+    - Every number in the text must appear in the evidence. Citation labels ([R1]) and the rating scale ('/5',
+      'out of 5') do not count as numbers on either side. From the parent's request only the form's child age and
+      budget are allowed (claim_check.allow_request_numbers); `request` is kept for backward compatibility and
+      its other numbers are not allowed.
+    - A money amount must be the listed price, or the form's budget named as the budget.
+    - Ages stated for the product ('ages 3-5', '3+ years', '4 and up', '2 year olds') must lie in f['age'].
+    - At least one review citation ([R1] or [R1, R2]) when quotes exist, and only ids that exist.
+    """
+    cc = load("explain")["claim_check"]
+    clean = _plain(text)
+    allowed = _numbers(_plain(evidence_block(f, qs)))
+    budget = None
     if cc["allow_request_numbers"]:
-        allowed |= {n.replace(",", "").rstrip(".") for n in _NUM.findall(request)}
-    for n in _NUM.findall(text):
-        if n.replace(",", "").rstrip(".") not in allowed:
-            problems.append(f"number not in evidence: {n}")
-    if cc["require_citation"] and qs and not re.search(r"\[R\d\]", text):
+        allowed |= _form_numbers(form)
+        if form is not None and form.budget_max_lkr is not None:
+            budget = _canon(form.budget_max_lkr)
+    problems = [f"number not in evidence: {n.rstrip(',')}" for n in _NUM.findall(clean) if _canon(n) not in allowed]
+    listed = _NUM.search(f.get("price") or "")
+    problems += _price_problems(clean, _canon(listed.group()) if listed else None, budget)
+    problems += _age_problems(clean, f.get("age"))
+    cites = [c for group in _CITE.findall(text) for c in re.findall(r"R\d+", group)]
+    if cc["require_citation"] and qs and not cites:
         problems.append("no review citation")
-    for cite in re.findall(r"\[(R\d)\]", text):
-        if cite not in {q["id"] for q in qs}:
-            problems.append(f"unknown citation {cite}")
+    ids = {q["id"] for q in qs}
+    problems += [f"unknown citation {c}" for c in dict.fromkeys(cites) if c not in ids]
     if len(text.split()) < 8:
         problems.append("too short")
     return problems
@@ -96,6 +210,13 @@ def _write_llm(request: str, ev: str, instructions: str = INSTRUCTIONS) -> tuple
     return out.text.strip(), {"tokens_in": usage["tokens_in"], "tokens_out": usage["tokens_out"], "usd": usage["usd"]}
 
 
+def _failed_usage(e: Exception) -> dict:
+    """Usage entry for a failed writer call: the error plus the billed tokens/USD an LLMFailure carries in .usage."""
+    u = getattr(e, "usage", None)
+    u = u if isinstance(u, dict) else {}
+    return {"error": str(e), **{k: u[k] for k in ("tokens_in", "tokens_out", "usd") if k in u}}
+
+
 def write_free(request: str, f: dict, how: str, opts: dict | None = None) -> tuple[str, dict]:
     """Ablation: the same writer model sees only the product title - no facts, no reviews, no claim check."""
     ev = f"Product: {f['title']}"
@@ -104,7 +225,7 @@ def write_free(request: str, f: dict, how: str, opts: dict | None = None) -> tup
             return _write_slm(request, ev, FREE_INSTRUCTIONS, opts)
         return _write_llm(request, ev, FREE_INSTRUCTIONS)
     except Exception as e:  # noqa: BLE001
-        return "", {"error": str(e)}
+        return "", _failed_usage(e)
 
 
 def write(request: str, form: PreferenceForm, f: dict, qs: list[dict], how: str, opts: dict | None = None) -> dict:
@@ -112,9 +233,9 @@ def write(request: str, form: PreferenceForm, f: dict, qs: list[dict], how: str,
     t0 = time.perf_counter()
     try:
         text, usage = _write_slm(request, ev, INSTRUCTIONS, opts) if how == "slm" else _write_llm(request, ev)
-    except Exception as e:  # noqa: BLE001 - any model failure falls back to the template
-        text, usage = "", {"error": str(e)}
-    problems = check(text, f, qs, request) if text else ["generation failed"]
+    except Exception as e:  # noqa: BLE001 - any model failure falls back to the template (billed usage is kept)
+        text, usage = "", _failed_usage(e)
+    problems = check(text, f, qs, request, form) if text else ["generation failed"]
     out = {"evidence": qs, "facts": f, "model_text": text, "problems": problems, "latency_s": time.perf_counter() - t0, **usage}
     if problems:
         out.update(text=template.render(f, qs), source=f"template_fallback({how})")

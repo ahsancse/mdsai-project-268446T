@@ -17,10 +17,15 @@ Never guess information that is not in the message."""
 
 
 def extract(text: str) -> tuple[PreferenceForm, dict]:
-    """Returns (form, info). Falls back to the rule extractor if the LLM call fails."""
+    """Returns (form, info). Falls back to the rule extractor if the LLM call fails.
+
+    On a fallback, info still reports the tokens and USD of a billed failed call (refusal, max_tokens cut-off,
+    invalid output), taken from LLMFailure.usage; they are 0 only when no response arrived.
+    """
     try:
         form, usage = llm.parse(load("llm")["comparison_model"], SYSTEM, text, PreferenceForm,
                                 purpose="extract", effort=load("llm")["effort"]["comparison"], max_tokens=2000)
         return form, {**usage, "fallback": False}
     except llm.LLMFailure as e:
-        return rules.extract(text), {"fallback": True, "error": str(e), "tokens_in": 0, "tokens_out": 0, "usd": 0.0}
+        return rules.extract(text), {"tokens_in": 0, "tokens_out": 0, "usd": 0.0, **e.usage,
+                                     "fallback": True, "error": str(e)}

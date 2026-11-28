@@ -698,3 +698,4 @@
 {"model": "claude-opus-5-5", "purpose": "judge_relevance", "tokens_in": 947, "tokens_out": 32, "latency_s": 1.678, "usd": 0.004428, "stop_reason": "end_turn", "ts": "2026-11-28T19:24:08"}
 {"model": "claude-opus-5-5", "purpose": "judge_relevance", "tokens_in": 1615, "tokens_out": 91, "latency_s": 1.979, "usd": 0.00828, "stop_reason": "end_turn", "ts": "2026-11-28T19:24:10"}
 {"model": "claude-opus-5-5", "purpose": "judge_relevance", "tokens_in": 1076, "tokens_out": 50, "latency_s": 1.841, "usd": 0.005304, "stop_reason": "end_turn", "ts": "2026-11-28T19:24:12"}
+{"model": "claude-sonnet-5-5", "purpose": "extract", "tokens_in": 1055, "tokens_out": 52, "latency_s": 1.722, "usd": 0.00263, "stop_reason": "end_turn", "ts": "2026-11-28T20:53:30"}
