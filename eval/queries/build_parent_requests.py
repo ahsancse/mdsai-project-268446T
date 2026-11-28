@@ -93,6 +93,18 @@ R = [
     ("Something for a 9 year old who loves animals and nature, not a screen", 9, None, ["animals", "nature"], None, ["screens"], "hard"),
     ("Monster truck toy for 5yo, budget 4000 LKR", 5, 4000, ["trucks"], "vehicles", [], "easy"),
     ("Educational toy for a 4 year old, she's very curious, about 5000 rupees, no small parts and no batteries", 4, 5000, ["learning"], None, ["batteries", "small_parts"], "hard"),
+    # q081-q090: added after the 2026-11-28 review to cover gaps the critic found (no age, over 12, '/-' and range
+    # budgets, typos, Sinhala-English code-mixing, siblings of different ages)
+    ("Looking for a birthday present for a boy who loves dinosaurs, budget Rs 3000", None, 3000, ["dinosaurs"], None, [], "medium"),
+    ("Any good board games for the whole family? Nothing too expensive", None, None, ["board games", "family games"], "games", [], "medium"),
+    ("gift for my 13 year old nephew, he likes science experiments, upto 6000/-", 13, 6000, ["science experiments"], "stem", [], "medium"),
+    ("puthata avurudu 5i, cars walata godak asai. Rs 4000 withara budget ekak", 5, 4000, ["cars"], None, [], "hard"),
+    ("duwata avurudu 3i, soft toy ekak oni, podi kalla thiyena ewa epa", 3, None, ["soft toy"], "plush", ["small_parts"], "hard"),
+    ("hi, nead a gift for 6yr old gurl who luvs drawin and colorin, max 2500", 6, 2500, ["drawing", "colouring"], None, [], "hard"),
+    ("lego for 8 yr old, between 5000 and 8000 rupees", 8, 8000, ["lego"], "building", [], "medium"),
+    ("My twins turn 2 next month and my older one is 7. Something they can all play with together, no small parts", 2, None, ["playing together"], None, ["small_parts"], "hard"),
+    ("Rs 1500 ta adu, 4 year old kenekta gift ekak", 4, 1500, [], None, [], "hard"),
+    ("Does your shop have a doctor set? For my daughter, she's turning 5. Don't want anything with batteries", 5, None, ["doctor"], "pretend_play", ["batteries"], "medium"),
 ]
 
 

@@ -19,6 +19,19 @@ Applies to `parent_requests.jsonl` (built by `build_parent_requests.py`). Each r
 | `product_type` | One of `building, vehicles, dolls, plush, arts_crafts, puzzles, games, stem, pretend_play, outdoor, baby_toddler, figures, electronics` (mapping in `configs/taxonomy.yaml`) **only if the request clearly asks for that kind of toy**. Open, vague or multi-type requests -> null. `baby_toddler` is for infant/toddler development toys (rattles, stackers, push toys), not for every toy a young child might get. | "a jigsaw" -> puzzles; "a gift, she likes unicorns" -> null |
 | `avoid` | Only constraints the parent states or directly implies: `small_parts` (incl. "puts everything in the mouth", "safe to chew"), `batteries`, `noise`, `screens` (incl. apps, tablets, "not electronic"), `mess` (slime, glitter, paint, "no mess"). | "nothing too loud" -> ["noise"] |
 
+## Conventions clarified during the review (2026-11-28)
+- **Parent's words and spelling:** keep the parent's phrase and spelling ("aeroplanes", "colours", "ride on",
+  "jigsaw puzzles", "party bags"); only fix obvious typos ("drawin" -> "drawing").
+- **Kind + broader topic:** when the parent names a specific kind and a broader topic, list both, the specific one
+  first ("solar system model kit" -> ["solar system", "space"]).
+- **Multi-type kinds -> null:** if a named kind plausibly maps to two or more product types (ride-ons, bug-catching
+  kits, spy kits) or names only a theme ("dinosaur toys"), product_type is null. Do not relabel by where the
+  catalogue happens to file most matching products.
+- **Learning goals are not kinds:** "educational", "something he can learn from", "learn colours and shapes" ->
+  product_type null; the goal goes into interests.
+- **Code-mixed Sinhala/English (Singlish):** annotate the meaning ("puthata avurudu 5i" = my son is 5).
+- **Budget ranges:** "between 5000 and 8000" -> the maximum (8000).
+
 ## Difficulty
 - **easy**: one clear need, explicit wording.
 - **medium**: two or more constraints, or a small inference (months -> years, Sri Lankan words, "5k").
