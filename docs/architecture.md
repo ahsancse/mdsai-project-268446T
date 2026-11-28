@@ -12,8 +12,8 @@ flowchart LR
     U --> F[2 Find<br/>BM25 + dense, RRF fusion<br/>filters: age, budget, avoid]
     F -->|fewer than 10 left| X[relax: drop avoid, then budget<br/>age is never relaxed]
     X --> S
-    F --> S[3 Score + evidence<br/>visible weighted score<br/>review quotes chosen by rules]
-    S --> W[4 Respond<br/>2-3 sentences from evidence only<br/>claim check -> template fallback]
+    F --> S[3 Select evidence<br/>product facts + review quotes<br/>chosen by rules]
+    S --> W[4 Respond<br/>1.5B base model writes from evidence<br/>rule + constraint-claim + local NLI checks<br/>-> template fallback]
     W --> O[Top-10 toys + explanations + evidence]
 ```
 
@@ -21,9 +21,9 @@ flowchart LR
 |---|---|---|---|
 | 1 Understand | `extract/slm.py` (`rules.py` fallback, `llm.py` comparison) | Turns the request into `PreferenceForm` {age, budget LKR, interests, product type, avoid} | Qwen2.5 + LoRA (local, MLX) |
 | 2 Find | `retrieval/bm25.py`, `dense.py`, `hybrid.py`, `filters.py` | BM25 (bm25s) and bge-small embeddings, fused by reciprocal rank; hard filters from the form; relax-on-empty | embeddings only |
-| 3 Score | `recommend/scorer.py` | `w_retrieval*rank + w_type*type_match + w_interest*interest_match + w_rating*bayes_rating` (weights in `configs/retrieval.yaml`) | none |
+| (3 Score) | `recommend/scorer.py` | tested in round 4: `w_retrieval*rank + w_type*type_match + w_interest*interest_match + w_rating*bayes_rating`; **not used in the final pipelines** (no gain; amplified reading errors). Its components are still shown in the demo | none |
 | 3 Evidence | `explain/evidence.py` | Product facts + up to 3 review sentences ranked by overlap with the request, helpfulness, rating, verified purchase | none |
-| 4 Respond | `explain/writer.py`, `template.py` | The small model (no extra training) writes from the evidence; a rule claim check rejects invented numbers or missing / unknown citations; the template is the fallback | base SLM |
+| 4 Respond | `explain/writer.py`, `template.py` | Qwen2.5-1.5B base (one worked example, no extra training) writes from the evidence; rule check (numbers, product ages, price slot, citations), constraint-claim rule, local NLI verifier (`cross-encoder/nli-deberta-v3-small`); the template is the fallback | base SLM + NLI cross-encoder |
 
 ## Offline components
 | Component | Where | Notes |

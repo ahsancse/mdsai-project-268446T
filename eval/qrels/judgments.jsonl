@@ -2671,3 +2671,4 @@
 {"qid": "q088", "asin": "B078WL2FR2", "grade": 1, "judge": "claude-opus-5-5", "prompt": "v1", "text_sha": "cc8af2e61009"}
 {"qid": "q088", "asin": "B07GVYMLWH", "grade": 1, "judge": "claude-opus-5-5", "prompt": "v1", "text_sha": "cc8af2e61009"}
 {"qid": "q088", "asin": "B07NH55QSJ", "grade": 0, "judge": "claude-opus-5-5", "prompt": "v1", "text_sha": "cc8af2e61009"}
+{"qid": "q080", "asin": "B0BLC5H9YJ", "grade": 2, "judge": "claude-opus-5-5", "prompt": "v1", "text_sha": "677fc2f6c718"}

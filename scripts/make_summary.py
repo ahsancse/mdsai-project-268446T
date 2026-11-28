@@ -27,6 +27,7 @@ def ci(s: pd.Series, m: str, digits: int = 3) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--round", default="round_final")
+    ap.add_argument("--expl-round", default="round_5", help="round with the writer ablation and the gate comparison")
     args = ap.parse_args()
     d = RESULTS / args.round
     summ = pd.read_csv(d / "summary.csv").set_index("system")
@@ -62,7 +63,10 @@ def main():
                 t = paired_test(ab[m + "_a"], ab[m + "_b"])
                 lines.append(f"| {NAMES[s]} | {m} | {t['diff']:+.3f} [{t['ci_lo']:+.3f}, {t['ci_hi']:+.3f}] | {t['wilcoxon_p']:.3f} |")
 
-    lines += ["", "## Reading the request (RQ1)", "", "| System | Field accuracy | All 4 hard fields exact | Age | Budget | Type | Avoid | Interests F1 |",
+    lines += ["", "## Reading the request (RQ1)", "",
+              "The keyword baseline and the rules system both read the request with the rule reader (the baseline uses it "
+              "only for its age/budget filters), so their rows are identical.", "",
+              "| System | Field accuracy | All 4 hard fields exact | Age | Budget | Type | Avoid | Interests F1 |",
               "|---|---|---|---|---|---|---|---|"]
     for s in systems:
         g = pq[pq.system == s]
@@ -96,6 +100,41 @@ def main():
                          f"{r.any_unsupported:.3f} [{r.any_unsupported_lo:.3f}, {r.any_unsupported_hi:.3f}] | {r.fallback_rate:.3f} |")
         lines += ["", "CIs resample requests (cluster bootstrap), not individual explanations."]
 
+    abl = RESULTS / args.expl_round / "explanations_summary.csv"
+    if abl.exists():
+        a = pd.read_csv(abl)
+        wn = {"M_slm_w05_v1": "Small 0.5B, instructions only", "M_slm_w05_v2": "Small 0.5B + worked example",
+              "M_slm_w15_v2": "Small 1.5B + worked example", "L_llm_final": "Large model (Sonnet 5.5)"}
+        lines += ["", f"Writer ablation ({args.expl_round}, same retrieval, claim-weighted unsupported share):", "",
+                  "| Writer | No evidence | With evidence (raw) | Shown after rule check |", "|---|---|---|---|"]
+        for k, name in wn.items():
+            g = a[a.system == k].set_index("variant")
+            if g.empty:
+                continue
+            cell = lambda v, g=g: f"{g.loc[v, 'claim_weighted_unsupported']:.3f}" if v in g.index else "-"  # noqa: E731
+            lines.append(f"| {name} | {cell('no_evidence')} | {cell('raw_model')} | {cell('shown')} |")
+    gates = RESULTS / args.expl_round / "gates_summary.csv"
+    if gates.exists():
+        gs = pd.read_csv(gates)
+        lines += ["", "Gates (unsupported share / share of explanations showing the model's own text): G0 rule check, "
+                  "G1 + constraint-claim rule, G2 + local NLI verifier (reject), G3 + NLI (keep entailed sentences).", "",
+                  "| Writer | G0 | G1 | G2 | G3 |", "|---|---|---|---|---|"]
+        for k, name in wn.items():
+            g = gs[gs.system == k].set_index("gate")
+            if g.empty:
+                continue
+            lines.append(f"| {name} | " + " | ".join(
+                f"{g.loc[x, 'claim_weighted_unsupported']:.3f} / {g.loc[x, 'model_text_shown']:.2f}" for x in ["G0", "G1", "G2", "G3"]) + " |")
+    ja = RESULTS / "judge_audit"
+    if (ja / "summary.json").exists():
+        j = json.loads((ja / "summary.json").read_text())
+        lines += ["", f"Judge reliability: relevance judge vs blind double annotation weighted kappa "
+                  f"{j['judge_vs_consensus_kappa_w']} (exact {j['judge_vs_consensus_exact']}, n = {j['n_items']})."]
+        if (ja / "grounding_test_retest.json").exists():
+            t = json.loads((ja / "grounding_test_retest.json").read_text())
+            lines[-1] += (f" Grounding judge test-retest on {t['texts_judged_twice']} texts: "
+                          f"{t['any_unsupported_agreement']} agreement on 'has an unsupported claim'.")
+
     lines += ["", "## Tokens, time and cost per request (RQ4)", "",
               "Per request = understanding + three explanations. Cloud cost at list prices in `configs/llm.yaml`; "
               "local model cost is electricity only (not counted).", "",
@@ -111,8 +150,23 @@ def main():
         r = summ.loc[s]
         lines.append(f"| {NAMES[s]} | {cin:,.0f} / {cout:,.0f} | {sin:,.0f} / {sout:,.0f} | "
                      f"{r['latency_p50_s']:.2f} / {r['latency_p95_s']:.2f} | ${usd:.2f} |")
-    lines += ["", f"Models: comparison `{load('llm')['comparison_model']}`, judge `{load('llm')['judge_model']}`, "
-              f"small model `{load('extractor')['mlx_model']}` + adapter `{load('extractor')['adapter']}`."]
+    if {"M_slm_final", "L_llm_final"} <= set(systems):
+        def tok(k, cols):
+            g = pq[pq.system == k]
+            return float(sum(g[c].fillna(0).mean() for c in cols if c in g))
+        slm_all = tok("M_slm_final", ["slm_tokens_in", "slm_tokens_out", "expl_slm_tokens_in", "expl_slm_tokens_out"])
+        llm_all = tok("L_llm_final", ["llm_tokens_in", "llm_tokens_out", "expl_tokens_in", "expl_tokens_out"])
+        und_s, und_l = tok("M_slm_final", ["slm_tokens_in"]), tok("L_llm_final", ["llm_tokens_in"])
+        lines += ["", f"Understanding step alone: {und_s:,.0f} vs {und_l:,.0f} input tokens per request "
+                  f"({und_l / max(und_s, 1):.0f}x fewer for the small model). Whole request: {slm_all:,.0f} local vs "
+                  f"{llm_all:,.0f} cloud tokens ({llm_all / max(slm_all, 1):.1f}x fewer, and none of them paid)."]
+    from toyrec.systems import SYSTEMS
+    wo = {**load("explain")["writer"], **SYSTEMS["M_slm_final"].writer_opts}
+    lines += ["", f"Models: comparison and large-model writer `{load('llm')['comparison_model']}` (prompt v2), judge "
+              f"`{load('llm')['judge_model']}`; small-model pipeline: extractor `{load('extractor')['mlx_model']}` + adapter "
+              f"`{load('extractor')['adapter']}`, explanation writer `{wo['slm_model']}` (base, prompt {wo['prompt']}, no extra "
+              f"training) gated by the constraint rule and the local NLI verifier `{load('explain')['claim_check']['nli']['model']}` "
+              f"({wo.get('nli_mode', 'off')})."]
     (RESULTS / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

@@ -130,30 +130,38 @@ def fig_cost(final: str):
     fig.savefig(OUT / "cost_latency.png", bbox_inches="tight")
 
 
-def fig_grounding(expl: str):
+def fig_grounding(expl: str, final: str):
     ex = pd.read_csv(RESULTS / expl / "explanations_summary.csv")
-    writers = [("M_rules_final", "Template (no model)", AQUA), ("M_slm_w05_v1", "Small 0.5B, instructions", BLUE),
-               ("M_slm_w05_v2", "Small 0.5B, + worked example", BLUE), ("M_slm_w15_v2", "Small 1.5B, + worked example", BLUE),
-               ("L_llm_final", "Large model (Sonnet 5.5)", ORANGE)]
-    marks = {"no_evidence": ("o", "none", "No evidence given (ablation)"), "raw_model": ("o", None, "Evidence given, raw text"),
-             "shown": ("s", None, "Shown to parent (after claim check)")}
-    fig, ax = plt.subplots(figsize=(10, 3.8), dpi=170)
-    rows = [w for w in writers if w[0] in set(ex.system)]
-    for yi, (sysname, _lab, col) in enumerate(rows[::-1]):
-        for variant, (m, face, _) in marks.items():
-            r = ex[(ex.system == sysname) & (ex.variant == variant)]
+    fin = RESULTS / final / "explanations_summary.csv"
+    fx = pd.read_csv(fin) if fin.exists() else pd.DataFrame(columns=ex.columns)
+    rows = [(ex, "M_rules_final", "Template (no model)", AQUA), (ex, "M_slm_w05_v1", "Small 0.5B, instructions (M1 spec)", BLUE),
+            (ex, "M_slm_w05_v2", "Small 0.5B + worked example", BLUE), (ex, "M_slm_w15_v2", "Small 1.5B + worked example", BLUE),
+            (ex, "L_llm_final", "Large model (Sonnet 5.5)", ORANGE),
+            (fx, "M_slm_final", "FINAL small pipeline (1.5B + constraint rule + NLI)", BLUE),
+            (fx, "L_llm_final", "FINAL large model (+ constraint rule)", ORANGE)]
+    marks = [("no_evidence", "o", "white", +0.22, "No evidence given (ablation)"),
+             ("raw_model", "o", None, 0.0, "Evidence given, raw model text"),
+             ("shown", "s", None, -0.22, "Shown to the parent (after the checks)")]
+    rows = [r for r in rows if r[1] in set(r[0].system)]
+    fig, ax = plt.subplots(figsize=(10.5, 5.2), dpi=170)
+    n = len(rows)
+    for i, (df, sysname, _lab, col) in enumerate(rows):
+        y = n - 1 - i - (0.6 if i >= 5 else 0)            # a gap before the final pipelines
+        for variant, m, face, dy, _ in marks:
+            r = df[(df.system == sysname) & (df.variant == variant)]
             if r.empty:
                 continue
             v = float(r["claim_weighted_unsupported"].iloc[0]) * 100
-            ax.scatter(v, yi, s=80, marker=m, facecolors=col if face is None else "white", edgecolors=col, linewidths=2,
-                       zorder=3)
-            ax.text(v, yi + 0.22, f"{v:.0f}%", ha="center", fontsize=8, color=INK)
-    ax.set_yticks(range(len(rows)), [r[1] for r in rows[::-1]])
-    for _variant, (m, face, lab) in marks.items():
-        ax.scatter([], [], s=70, marker=m, facecolors="white" if face == "none" else INK2, edgecolors=INK2, label=lab)
-    ax.legend(frameon=False, fontsize=8.5, loc="lower right")
-    style(ax, "Share of claims in explanations that the evidence does not support (claim-weighted, %)")
-    ax.set_xlim(left=-2)
+            ax.scatter(v, y + dy, s=70, marker=m, facecolors=col if face is None else face, edgecolors=col, linewidths=2, zorder=3)
+            ax.text(v + 0.8, y + dy, f"{v:.1f}%", va="center", fontsize=8, color=INK)
+    ys = [n - 1 - i - (0.6 if i >= 5 else 0) for i in range(n)]
+    ax.set_yticks(ys, [r[2] for r in rows])
+    ax.set_ylim(min(ys) - 0.6, max(ys) + 0.6)
+    for _v, m, face, _dy, lab in marks:
+        ax.scatter([], [], s=60, marker=m, facecolors="white" if face == "white" else INK2, edgecolors=INK2, label=lab)
+    ax.legend(frameon=False, fontsize=8.5, loc="upper center", bbox_to_anchor=(0.45, -0.1), ncol=3)
+    style(ax, "Claims the evidence does not support (claim-weighted share, %) - round 5 writers and the final pipelines")
+    ax.set_xlim(-1, 50)
     fig.tight_layout()
     fig.savefig(OUT / "grounding.png", bbox_inches="tight")
 
@@ -169,7 +177,7 @@ def main():
         fig_final(args.final)
         fig_cost(args.final)
     if (RESULTS / args.expl / "explanations_summary.csv").exists():
-        fig_grounding(args.expl)
+        fig_grounding(args.expl, args.final)
     print("wrote", sorted(p.name for p in OUT.glob("*.png")))
 
 

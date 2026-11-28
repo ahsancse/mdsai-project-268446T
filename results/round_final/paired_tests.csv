@@ -1,0 +1,10 @@
+ref,system,metric,n_pairs,diff,ci_lo,ci_hi,wilcoxon_p
+M_slm_final,B0_bm25,ndcg@10,90,-0.125,-0.1729,-0.0777,0.0
+M_slm_final,B0_bm25,recall@10,90,-0.0635,-0.0879,-0.0404,0.0
+M_slm_final,B0_bm25,violation@10,90,0.0489,0.0133,0.0856,0.0147
+M_slm_final,M_rules_final,ndcg@10,90,-0.0084,-0.0353,0.0188,0.9207
+M_slm_final,M_rules_final,recall@10,90,0.0015,-0.0107,0.0145,0.7886
+M_slm_final,M_rules_final,violation@10,90,0.0144,-0.0133,0.0422,0.5589
+M_slm_final,L_llm_final,ndcg@10,90,0.0501,0.0242,0.0773,0.0003
+M_slm_final,L_llm_final,recall@10,90,0.0229,0.0083,0.0418,0.0344
+M_slm_final,L_llm_final,violation@10,90,-0.0111,-0.03,0.0,0.5425

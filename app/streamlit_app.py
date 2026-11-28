@@ -8,8 +8,9 @@ import pandas as pd
 import streamlit as st
 
 from toyrec.catalog import products, usd_to_lkr
-from toyrec.pipeline import System, recommend
+from toyrec.pipeline import recommend
 from toyrec.recommend import scorer
+from toyrec.systems import SYSTEMS
 
 st.set_page_config(page_title="Small Models, Big Trust - toy recommender", layout="wide")
 st.title("Small Models, Big Trust")
@@ -21,26 +22,24 @@ EXAMPLES = [
     "my 6 yo daughter wants a microscope",
     "Something to keep a 5 year old busy on a long flight, no screens and not noisy",
 ]
-SYSTEMS = {
-    "Small-model pipeline (local SLM extractor + SLM explanation)": dict(extractor="slm", explainer="slm"),
-    "Rules + template (no model at all)": dict(extractor="rules", explainer="template"),
-    "Large-model version (Claude Sonnet 5.5, uses API credit)": dict(extractor="llm", explainer="llm"),
-    "Store baseline (keyword search + filters)": dict(extractor="rules", explainer="template", retriever="bm25",
-                                                      query_from_form=False, use_avoid=False, scorer=False),
+SYSTEM_CHOICES = {                      # the final systems of round_final (src/toyrec/systems.py)
+    "Small-model pipeline (local: 0.5B reader + 1.5B writer + NLI check)": "M_slm_final",
+    "Rules + template (no model at all)": "M_rules_final",
+    "Large-model version (Claude Sonnet 5.5, uses API credit)": "L_llm_final",
+    "Store baseline (keyword search + filters)": "B0_bm25",
 }
 
 with st.sidebar:
-    choice = st.radio("System", list(SYSTEMS))
+    choice = st.radio("System", list(SYSTEM_CHOICES))
     example = st.selectbox("Example requests", ["(type your own)"] + EXAMPLES)
     st.markdown("**How it works**  \n1. Understand: fill a preference form  \n2. Find: BM25 + embeddings, "
-                "hard filters  \n3. Score: visible weighted score  \n4. Respond: only from product facts and reviews")
+                "hard filters, relax if too few  \n3. Evidence: product facts + review quotes  \n4. Respond: only from "
+                "the evidence; checked by rules and a small NLI model, else a template")
 
 text = st.text_area("Parent request", value="" if example == "(type your own)" else example, height=90)
 if st.button("Recommend", type="primary") and text.strip():
-    cfg = dict(retriever="hybrid", query_from_form=True, use_avoid=True, scorer=True, relax=True)
-    cfg.update(SYSTEMS[choice])
     with st.spinner("Thinking..."):
-        res = recommend(text, System("demo", **cfg))
+        res = recommend(text, SYSTEMS[SYSTEM_CHOICES[choice]])
 
     c1, c2 = st.columns([1, 2])
     with c1:
@@ -70,7 +69,8 @@ if st.button("Recommend", type="primary") and text.strip():
                              "age": f"{r.age_min_years:g}-{r.age_hi:g}", "price": "-" if lkr is None else f"Rs {lkr:,.0f}",
                              "type match": int(comp["type_match"][i]), "interest match": round(float(comp["interest_match"][i]), 2),
                              "rating": f"{r.average_rating:.1f}"})
-            st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+            st.caption("Ranked by the fused search rank; type/interest match are shown for transparency (not used to re-rank).")
+            st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
     if res.explanations:
         st.subheader("4 · Why these toys (written only from the evidence)")
