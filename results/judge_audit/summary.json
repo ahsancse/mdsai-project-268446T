@@ -1,0 +1,30 @@
+{
+  "n_items": 120,
+  "inter_annotator_exact": 0.958,
+  "inter_annotator_kappa_w": 0.971,
+  "tie_breaks": 5,
+  "judge_vs_consensus_exact": 0.833,
+  "judge_vs_consensus_kappa_w": 0.862,
+  "judge_vs_consensus_within_1": 0.992,
+  "binary_relevant_agreement": 0.925,
+  "judge_more_lenient_share": 0.025,
+  "judge_stricter_share": 0.142,
+  "confusion_judge_rows_annotator_cols": {
+    "0": {
+      "0": 34,
+      "1": 2,
+      "2": 1
+    },
+    "1": {
+      "0": 6,
+      "1": 27,
+      "2": 0
+    },
+    "2": {
+      "0": 0,
+      "1": 11,
+      "2": 39
+    }
+  },
+  "note": "Annotators are Claude agents (same model family as the judge), blind to the judge's grade; this measures consistency, not agreement with independent human raters."
+}
