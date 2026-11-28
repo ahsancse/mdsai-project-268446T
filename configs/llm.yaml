@@ -1,0 +1,12 @@
+# Cloud LLM used only as (a) the large-model comparison system and (b) the evaluation judge.
+comparison_model: claude-sonnet-5-5
+judge_model: claude-opus-5-5
+effort:
+  comparison: low
+  judge: low
+timeout_seconds: 60
+max_retries: 2
+budget_usd: 20.0            # hard cap for Milestone 2; every call is logged to results/llm_costs.jsonl
+price_per_mtok:             # USD per million tokens (input, output), Anthropic list prices 2026-11
+  claude-sonnet-5-5: [2.0, 10.0]
+  claude-opus-5-5: [4.0, 20.0]

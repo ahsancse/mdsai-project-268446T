@@ -1,0 +1,20 @@
+# Retrieval and ranking settings. Every value used in results/ is read from here.
+seed: 42
+currency:
+  lkr_per_usd: 300          # Amazon prices are USD; parents state budgets in Sri Lankan rupees
+bm25:
+  k1: 1.5
+  b: 0.75
+  candidates: 200           # top-N passed to filters / fusion
+dense:
+  model: BAAI/bge-small-en-v1.5
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  max_doc_chars: 1500
+  batch_size: 128
+  candidates: 200
+hybrid:
+  rrf_k: 60                 # reciprocal rank fusion constant
+filters:
+  age_slack_years: 0        # child age must be >= age_min - slack
+  default_age_span_years: 6 # when a product has no max age, assume min + span
+top_k: 10

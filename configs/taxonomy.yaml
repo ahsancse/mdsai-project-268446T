@@ -1,0 +1,21 @@
+# Controlled vocabulary for the preference form, mapped to catalogue fields.
+product_types:
+  building: ["Building Toys"]
+  vehicles: ["Vehicles", "Remote & App Controlled Vehicles & Parts", "Tricycles, Scooters & Wagons"]
+  dolls: ["Dolls & Accessories"]
+  plush: ["Stuffed Animals & Plush Toys"]
+  arts_crafts: ["Arts & Crafts"]
+  puzzles: ["Puzzles"]
+  games: ["Games & Accessories"]
+  stem: ["STEM Toys", "Learning & Education"]
+  pretend_play: ["Dress Up & Pretend Play", "Puppets & Puppet Theaters"]
+  outdoor: ["Sports & Outdoor Play", "Tricycles, Scooters & Wagons"]
+  baby_toddler: ["Baby & Toddler Toys", "Preschool"]
+  figures: ["Toy Figures & Playsets", "Collectible Toys"]
+  electronics: ["Kids' Electronics"]
+avoid_terms:              # what each "avoid" value means in product text
+  small_parts: ["small parts", "choking hazard", "tiny pieces", "small pieces"]
+  batteries: ["batteries required", "battery operated", "aa batteries", "aaa batteries", "requires batteries"]
+  noise: ["loud", "sound effects", "music", "sounds"]
+  screens: ["app", "screen", "tablet", "bluetooth"]
+  mess: ["slime", "paint", "glitter", "sand", "dough"]

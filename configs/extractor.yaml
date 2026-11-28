@@ -1,0 +1,17 @@
+# Preference-form extractor (small language model, LoRA)
+seed: 42
+base_model: Qwen/Qwen2.5-0.5B-Instruct
+mlx_model: mlx-community/Qwen2.5-0.5B-Instruct-4bit
+train:
+  n_examples: 3000
+  valid_fraction: 0.1
+  lora_rank: 16
+  lora_alpha: 32
+  dropout: 0.05
+  learning_rate: 2.0e-4
+  iters: 600
+  batch_size: 8
+  max_seq_length: 512
+inference:
+  max_tokens: 160
+  temperature: 0.0
