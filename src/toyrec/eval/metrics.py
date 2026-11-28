@@ -35,16 +35,46 @@ def _num_match(pred, gold, tol: float) -> bool:
     return abs(float(pred) - float(gold)) <= tol * max(1.0, abs(float(gold)))
 
 
+GENERIC = {"toy", "toys", "set", "sets", "kit", "kits", "game", "games", "thing", "things", "stuff", "for", "and",
+           "the", "a", "an", "of", "with", "play", "fun", "gift", "gifts"}
+
+
+def _stem(tok: str) -> str:
+    if len(tok) > 4 and tok.endswith("ies"):
+        return tok[:-3] + "y"
+    if len(tok) > 4 and tok.endswith(("ches", "shes", "xes", "ses", "zes")):
+        return tok[:-2]
+    if len(tok) > 3 and tok.endswith("s") and not tok.endswith("ss"):
+        return tok[:-1]
+    return tok
+
+
+def _topic_tokens(topic: str) -> set[str]:
+    import re
+    toks = re.findall(r"[a-z0-9]+", topic.lower().replace("-", " "))
+    content = {_stem(t) for t in toks if t not in GENERIC}
+    return content or {_stem(t) for t in toks}
+
+
+def _tok_match(a: str, b: str) -> bool:
+    return a == b or (min(len(a), len(b)) >= 4 and (a in b or b in a))
+
+
+def topics_match(p: str, g: str) -> bool:
+    """Topics match if they share a content-token stem (plural/hyphen-insensitive; partial only for stems >= 4 chars)."""
+    tp, tg = _topic_tokens(p), _topic_tokens(g)
+    return any(_tok_match(a, b) for a in tp for b in tg)
+
+
 def interests_f1(pred: list[str], gold: list[str]) -> float:
-    """Soft set F1: a predicted topic matches a gold topic if either contains the other (cars ~ racing cars)."""
+    """Soft set F1 over topics (v2, 2026-11-28): 'ride on' ~ 'ride-on', 'jigsaw puzzle' ~ 'puzzles', 'dinos' ~ 'dinosaurs',
+    but 'art' no longer matches 'party bags' (v1 compared whole strings with `in`)."""
     if not pred and not gold:
         return 1.0
     if not pred or not gold:
         return 0.0
-    def hit(a, bs):
-        return any(a in b or b in a or a.rstrip("s") == b.rstrip("s") for b in bs)
-    p = sum(hit(a, gold) for a in pred) / len(pred)
-    r = sum(hit(b, pred) for b in gold) / len(gold)
+    p = sum(any(topics_match(a, b) for b in gold) for a in pred) / len(pred)
+    r = sum(any(topics_match(b, a) for a in pred) for b in gold) / len(gold)
     return 0.0 if p + r == 0 else 2 * p * r / (p + r)
 
 
