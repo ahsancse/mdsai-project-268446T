@@ -1,0 +1,7 @@
+ref,system,metric,diff,ci_lo,ci_hi,wilcoxon_p
+B0_bm25,B1_dense,ndcg@10,0.102,0.0485,0.1545,0.0
+B0_bm25,B1_dense,recall@10,0.1062,0.0638,0.1504,0.0
+B0_bm25,B1_dense,violation@10,-0.0138,-0.0338,0.0062,0.1937
+B0_bm25,B2_hybrid,ndcg@10,0.1034,0.0674,0.1391,0.0
+B0_bm25,B2_hybrid,recall@10,0.0876,0.0544,0.1227,0.0
+B0_bm25,B2_hybrid,violation@10,-0.0025,-0.0137,0.01,0.5583
