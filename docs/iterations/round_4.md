@@ -96,7 +96,7 @@ baselines were reused from round 4 (same requests and texts; re-scored on the gr
 
 **Label drift measured on the training data:** product type changed for 433 of 1,984 rows (22%), 399 of them from a
 type to null - the old labels over-assigned types, the same error pattern seen on the eval set. Interests changed in
-1,799 rows (wording: the parent's words, kind + topic), avoid in 96, age in 15. Relabelling cost $2.4.
+1,799 rows (wording: the parent's words, kind + topic), avoid in 96, age in 15. Relabelling cost $1.92 (100 calls).
 
 | Field | Rules | SLM (v2 labels) | LLM (prompt v2) |
 |---|---|---|---|
