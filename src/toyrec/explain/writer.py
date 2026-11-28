@@ -31,15 +31,30 @@ def evidence_block(f: dict, qs: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def check(text: str, f: dict, qs: list[dict]) -> list[str]:
+EXAMPLE_INPUT = ("Parent request: my daughter is 3 and loves trains, under Rs 7,000\n\n"
+                 "Product: Wooden Train Set with Bridge\nCategory: Vehicles\nRecommended age: 3-6 years\n"
+                 "Price: Rs 6,000\nRating: 4.7/5 from 2,100 ratings\n"
+                 "[R1] \"My 3 year old plays with it every day.\"\n[R2] \"The pieces are big and sturdy.\"")
+EXAMPLE_OUTPUT = ("This wooden train set is made for ages 3-6 and costs about Rs 6,000, within your budget. One parent says "
+                  "their 3 year old plays with it every day [R1], and another found the pieces big and sturdy [R2].")
+
+
+def _cfg(opts: dict | None = None) -> dict:
+    return {**load("explain")["writer"], **(opts or {})}
+
+
+def check(text: str, f: dict, qs: list[dict], request: str = "") -> list[str]:
     """Return a list of problems (empty = passes)."""
+    cc = load("explain")["claim_check"]
     problems = []
     ev = evidence_block(f, qs)
-    ev_nums = {n.replace(",", "") for n in _NUM.findall(ev)}
+    allowed = {n.replace(",", "").rstrip(".") for n in _NUM.findall(ev)}
+    if cc["allow_request_numbers"]:
+        allowed |= {n.replace(",", "").rstrip(".") for n in _NUM.findall(request)}
     for n in _NUM.findall(text):
-        if n.replace(",", "") not in ev_nums:
+        if n.replace(",", "").rstrip(".") not in allowed:
             problems.append(f"number not in evidence: {n}")
-    if qs and not re.search(r"\[R\d\]", text):
+    if cc["require_citation"] and qs and not re.search(r"\[R\d\]", text):
         problems.append("no review citation")
     for cite in re.findall(r"\[(R\d)\]", text):
         if cite not in {q["id"] for q in qs}:
@@ -50,20 +65,24 @@ def check(text: str, f: dict, qs: list[dict]) -> list[str]:
 
 
 @cache
-def _base_slm():
+def _base_slm(model_id: str):
     from mlx_lm import load as mlx_load
-    return mlx_load(load("extractor")["mlx_model"])          # base model, no adapter
+    return mlx_load(model_id)                                # base model, no adapter, no extra training
 
 
-def _write_slm(request: str, ev: str, instructions: str = INSTRUCTIONS) -> tuple[str, dict]:
+def _write_slm(request: str, ev: str, instructions: str = INSTRUCTIONS, opts: dict | None = None) -> tuple[str, dict]:
     from mlx_lm import generate
     from mlx_lm.sample_utils import make_sampler
-    model, tok = _base_slm()
-    msgs = [{"role": "system", "content": instructions},
-            {"role": "user", "content": f"Parent request: {request}\n\n{ev}"}]
+    cfg = _cfg(opts)
+    model, tok = _base_slm(cfg["slm_model"])
+    msgs = [{"role": "system", "content": instructions}]
+    if cfg["prompt"] == "v2" and instructions == INSTRUCTIONS:   # one worked example as a prior turn
+        msgs += [{"role": "user", "content": EXAMPLE_INPUT}, {"role": "assistant", "content": EXAMPLE_OUTPUT}]
+    msgs.append({"role": "user", "content": f"Parent request: {request}\n\n{ev}"})
     prompt = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
-    out = generate(model, tok, prompt=prompt, max_tokens=120, sampler=make_sampler(temp=0.0), verbose=False)
-    return out.strip(), {"slm_tokens_in": len(tok.encode(prompt)), "slm_tokens_out": len(tok.encode(out))}
+    out = generate(model, tok, prompt=prompt, max_tokens=cfg["max_tokens"], sampler=make_sampler(temp=0.0), verbose=False)
+    return out.strip(), {"slm_tokens_in": len(tok.encode(prompt)), "slm_tokens_out": len(tok.encode(out)),
+                         "writer_model": cfg["slm_model"], "prompt": cfg["prompt"]}
 
 
 class _Expl(BaseModel):
@@ -77,23 +96,25 @@ def _write_llm(request: str, ev: str, instructions: str = INSTRUCTIONS) -> tuple
     return out.text.strip(), {"tokens_in": usage["tokens_in"], "tokens_out": usage["tokens_out"], "usd": usage["usd"]}
 
 
-def write_free(request: str, f: dict, how: str) -> tuple[str, dict]:
+def write_free(request: str, f: dict, how: str, opts: dict | None = None) -> tuple[str, dict]:
     """Ablation: the same writer model sees only the product title - no facts, no reviews, no claim check."""
     ev = f"Product: {f['title']}"
     try:
-        return (_write_slm if how == "slm" else _write_llm)(request, ev, FREE_INSTRUCTIONS)
+        if how == "slm":
+            return _write_slm(request, ev, FREE_INSTRUCTIONS, opts)
+        return _write_llm(request, ev, FREE_INSTRUCTIONS)
     except Exception as e:  # noqa: BLE001
         return "", {"error": str(e)}
 
 
-def write(request: str, form: PreferenceForm, f: dict, qs: list[dict], how: str) -> dict:
+def write(request: str, form: PreferenceForm, f: dict, qs: list[dict], how: str, opts: dict | None = None) -> dict:
     ev = evidence_block(f, qs)
     t0 = time.perf_counter()
     try:
-        text, usage = (_write_slm if how == "slm" else _write_llm)(request, ev)
+        text, usage = _write_slm(request, ev, INSTRUCTIONS, opts) if how == "slm" else _write_llm(request, ev)
     except Exception as e:  # noqa: BLE001 - any model failure falls back to the template
         text, usage = "", {"error": str(e)}
-    problems = check(text, f, qs) if text else ["generation failed"]
+    problems = check(text, f, qs, request) if text else ["generation failed"]
     out = {"evidence": qs, "facts": f, "model_text": text, "problems": problems, "latency_s": time.perf_counter() - t0, **usage}
     if problems:
         out.update(text=template.render(f, qs), source=f"template_fallback({how})")

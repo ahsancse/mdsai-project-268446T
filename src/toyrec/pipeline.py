@@ -28,6 +28,7 @@ class System:
     explainer: str = "none"           # none | template | slm | llm
     relax: bool = False               # if filters leave nothing: drop avoid, then budget (round 5)
     scorer_weights: dict = field(default_factory=dict)   # per-system overrides of configs/retrieval.yaml scorer weights
+    writer_opts: dict = field(default_factory=dict)      # per-system overrides of configs/explain.yaml writer settings
 
 
 @dataclass
@@ -120,7 +121,7 @@ def recommend(text: str, system: System, k: int | None = None) -> Result:
     if system.explainer != "none" and ranked:
         t0 = time.perf_counter()
         from .explain import generate
-        expl = generate.explain(text, form, ranked, system.explainer)
+        expl = generate.explain(text, form, ranked, system.explainer, opts=system.writer_opts)
         t["explain_s"] = time.perf_counter() - t0
     t["total_s"] = sum(t.values())
     return Result(form=form, ranked=ranked, timings=t, extract_info=info, explanations=expl, relaxed=relaxed_flag)

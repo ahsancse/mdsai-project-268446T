@@ -1,0 +1,9 @@
+# Explanation writer (round 5). The small model writes WITHOUT extra training (Milestone 1 scope).
+writer:
+  slm_model: mlx-community/Qwen2.5-0.5B-Instruct-4bit   # base model, no adapter
+  prompt: v1          # v1 = instructions only; v2 = instructions + one worked example (few-shot, local tokens only)
+  max_tokens: 120
+top_n: 3              # explanations for the top-3 recommendations
+claim_check:
+  allow_request_numbers: true    # the text may repeat numbers the parent wrote (age, budget)
+  require_citation: true         # at least one [R#] when review quotes exist

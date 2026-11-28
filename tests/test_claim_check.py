@@ -16,3 +16,9 @@ def test_invented_number_and_missing_citation_fail():
 
 def test_unknown_citation_fails():
     assert "unknown citation R3" in check("Kids love it according to one parent review here [R3].", F, Q)
+
+
+def test_numbers_from_the_request_are_allowed():
+    text = "Good for your 7 year old: rated 4.6/5 and a parent says their child plays daily [R1]."
+    assert check(text, F, Q, request="dinosaur toys for my 7yo son") == []
+    assert any("7" in p for p in check(text, F, Q, request=""))      # 7 is neither in the evidence nor the request
