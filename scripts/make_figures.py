@@ -1,0 +1,177 @@
+#!/usr/bin/env python
+"""Result figures for the report and demo video (static PNG, light mode) -> results/figures/.
+
+    python scripts/make_figures.py --final round_final --expl round_5
+
+Colour = entity (validated categorical slots 1-3 + neutral gray for the baseline context, `dataviz` validator:
+all-pairs CVD dE >= 12.6). Orange/aqua are < 3:1 on white, so every mark carries a direct value label.
+"""
+from __future__ import annotations
+
+import argparse
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import pandas as pd  # noqa: E402
+
+from toyrec.config import RESULTS  # noqa: E402
+
+BLUE, ORANGE, AQUA, GRAY = "#257de0", "#f47230", "#00b894", "#8c8c8c"
+INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
+COLOR = {"B0_bm25": GRAY, "M_rules_final": AQUA, "M_slm_final": BLUE, "L_llm_final": ORANGE,
+         "M_rules": AQUA, "M_slm": BLUE, "L_llm": ORANGE}
+LABEL = {"B0_bm25": "Keyword baseline", "M_rules_final": "Rules + template", "M_slm_final": "Small-model pipeline",
+         "L_llm_final": "Large-model version"}
+OUT = RESULTS / "figures"
+
+
+def style(ax, title, xlabel=None):
+    ax.set_title(title, loc="left", fontsize=11, color=INK, pad=10)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    ax.tick_params(colors=INK2, labelsize=9, length=0)
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    if xlabel:
+        ax.set_xlabel(xlabel, color=INK2, fontsize=9)
+
+
+def hbar(ax, names, vals, lo=None, hi=None, fmt="{:.3f}", colors=None):
+    y = range(len(names))[::-1]
+    ax.barh(list(y), vals, height=0.42, color=colors, edgecolor="white", linewidth=2)
+    if lo is not None:
+        ax.errorbar(vals, list(y), xerr=[[v - a for v, a in zip(vals, lo, strict=True)],
+                                          [b - v for v, b in zip(vals, hi, strict=True)]],
+                    fmt="none", ecolor=INK2, elinewidth=1, capsize=3)
+    xmax = max(hi if hi is not None else vals)
+    for yi, v in zip(y, vals, strict=True):
+        ax.text(v + xmax * 0.02 if hi is None else xmax * 1.04, yi, fmt.format(v), va="center", fontsize=9, color=INK)
+    ax.set_yticks(list(y), names)
+    ax.set_xlim(0, xmax * 1.22)
+
+
+def fig_slm_iterations():
+    rounds = [("round_3", "3a\ntemplates"), ("round_3b", "3b\n+phrasing"), ("round_3c", "3c\n+label fixes"),
+              ("round_3d", "3d\n1.5B model"), ("round_3e", "3e\n+distilled")]
+    rows = []
+    for r, lab in rounds:
+        d = pd.read_csv(RESULTS / r / "per_query.csv")
+        for sysname in ("M_slm", "M_rules", "L_llm"):
+            g = d[d.system == sysname]
+            rows.append({"round": lab, "system": sysname, "product type": g.form_product_type.mean(),
+                         "all 4 fields exact": g.form_exact_hard_fields.mean()})
+    df = pd.DataFrame(rows)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), dpi=170, sharey=True)
+    for ax, metric in zip(axes, ["product type", "all 4 fields exact"], strict=True):
+        slm = df[df.system == "M_slm"]
+        x = range(len(slm))
+        ax.plot(list(x), slm[metric], color=BLUE, linewidth=2, marker="o", markersize=7, label="Small model (0.5B, LoRA)")
+        refs = [df[df.system == sname][metric].iloc[-1] for sname in ("M_rules", "L_llm")]
+        for xi, v in zip(x, slm[metric], strict=True):
+            below = any(0 <= r - v < 0.07 for r in refs)            # a reference line just above: label below
+            ax.text(xi, v - 0.055 if below else v + 0.025, f"{v:.2f}", ha="center", fontsize=8.5, color=INK)
+        for sysname, col, lab in (("M_rules", AQUA, "Rules"), ("L_llm", ORANGE, "Large model")):
+            v = df[(df.system == sysname)][metric].iloc[-1]
+            ax.axhline(v, color=col, linewidth=1.6, linestyle="--", xmax=(len(slm) - 0.4) / (len(slm) + 0.9))
+            ax.text(len(slm) - 0.25, v, f"{lab}\n{v:.2f}", fontsize=8.5, color=INK, ha="left", va="center")
+        ax.set_xlim(-0.4, len(slm) + 0.5)
+        ax.set_xticks(list(x), slm["round"], fontsize=8.5)
+        ax.set_ylim(0.3, 1.0)
+        style(ax, f"Small model - {metric} accuracy")
+        ax.grid(axis="y", color=GRID, linewidth=0.8)
+        ax.grid(axis="x", visible=False)
+    axes[0].legend(frameon=False, fontsize=8.5, loc="lower right")
+    fig.suptitle("Round 3: what fixed the small model was realistic (distilled) training data, not size",
+                 x=0.01, ha="left", fontsize=12, color=INK)
+    fig.text(0.01, -0.02, "Same 80 draft requests in all sub-rounds, scored as recorded in round 3 (before the eval review and "
+             "code-review fixes). Dashed lines: rules and large model in round 3e.",
+             fontsize=8, color=INK2)
+    fig.tight_layout()
+    fig.savefig(OUT / "slm_iterations.png", bbox_inches="tight")
+
+
+def fig_final(final: str):
+    s = pd.read_csv(RESULTS / final / "summary.csv").set_index("system")
+    order = [k for k in LABEL if k in s.index]
+    names = [LABEL[k] for k in order]
+    cols = [COLOR[k] for k in order]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.2), dpi=170)
+    hbar(axes[0], names, [s.loc[k, "ndcg@10"] for k in order], [s.loc[k, "ndcg@10_lo"] for k in order],
+         [s.loc[k, "ndcg@10_hi"] for k in order], colors=cols)
+    style(axes[0], "Recommendation quality: NDCG@10 (95% CI)")
+    hbar(axes[1], names, [s.loc[k, "violation@10"] * 100 for k in order],
+         [s.loc[k, "violation@10_lo"] * 100 for k in order], [s.loc[k, "violation@10_hi"] * 100 for k in order],
+         fmt="{:.1f}%", colors=cols)
+    axes[1].set_yticks([])
+    style(axes[1], "Top-10 items breaking a stated constraint (%)")
+    fig.tight_layout()
+    fig.savefig(OUT / "final_quality.png", bbox_inches="tight")
+
+
+def fig_cost(final: str):
+    s = pd.read_csv(RESULTS / final / "summary.csv").set_index("system")
+    pq = pd.read_csv(RESULTS / final / "per_query.csv")
+    order = [k for k in LABEL if k in s.index]
+    names = [LABEL[k] for k in order]
+    cols = [COLOR[k] for k in order]
+    usd = [(pq[pq.system == k][["llm_usd"] + (["expl_usd"] if "expl_usd" in pq else [])].fillna(0).sum(axis=1).mean()) * 1000
+           for k in order]
+    lat = [s.loc[k, "latency_p50_s"] for k in order]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.2), dpi=170)
+    hbar(axes[0], names, usd, fmt="${:.2f}", colors=cols)
+    style(axes[0], "Cloud API cost per 1,000 requests (USD)")
+    hbar(axes[1], names, lat, fmt="{:.2f} s", colors=cols)
+    axes[1].set_yticks([])
+    style(axes[1], "Median latency per request, incl. 3 explanations (s)")
+    fig.tight_layout()
+    fig.savefig(OUT / "cost_latency.png", bbox_inches="tight")
+
+
+def fig_grounding(expl: str):
+    ex = pd.read_csv(RESULTS / expl / "explanations_summary.csv")
+    writers = [("M_rules_final", "Template (no model)", AQUA), ("M_slm_w05_v1", "Small 0.5B, instructions", BLUE),
+               ("M_slm_w05_v2", "Small 0.5B, + worked example", BLUE), ("M_slm_w15_v2", "Small 1.5B, + worked example", BLUE),
+               ("L_llm_final", "Large model (Sonnet 5.5)", ORANGE)]
+    marks = {"no_evidence": ("o", "none", "No evidence given (ablation)"), "raw_model": ("o", None, "Evidence given, raw text"),
+             "shown": ("s", None, "Shown to parent (after claim check)")}
+    fig, ax = plt.subplots(figsize=(10, 3.8), dpi=170)
+    rows = [w for w in writers if w[0] in set(ex.system)]
+    for yi, (sysname, _lab, col) in enumerate(rows[::-1]):
+        for variant, (m, face, _) in marks.items():
+            r = ex[(ex.system == sysname) & (ex.variant == variant)]
+            if r.empty:
+                continue
+            v = float(r["claim_weighted_unsupported"].iloc[0]) * 100
+            ax.scatter(v, yi, s=80, marker=m, facecolors=col if face is None else "white", edgecolors=col, linewidths=2,
+                       zorder=3)
+            ax.text(v, yi + 0.22, f"{v:.0f}%", ha="center", fontsize=8, color=INK)
+    ax.set_yticks(range(len(rows)), [r[1] for r in rows[::-1]])
+    for _variant, (m, face, lab) in marks.items():
+        ax.scatter([], [], s=70, marker=m, facecolors="white" if face == "none" else INK2, edgecolors=INK2, label=lab)
+    ax.legend(frameon=False, fontsize=8.5, loc="lower right")
+    style(ax, "Share of claims in explanations that the evidence does not support (claim-weighted, %)")
+    ax.set_xlim(left=-2)
+    fig.tight_layout()
+    fig.savefig(OUT / "grounding.png", bbox_inches="tight")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--final", default="round_final")
+    ap.add_argument("--expl", default="round_5")
+    args = ap.parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig_slm_iterations()
+    if (RESULTS / args.final / "summary.csv").exists():
+        fig_final(args.final)
+        fig_cost(args.final)
+    if (RESULTS / args.expl / "explanations_summary.csv").exists():
+        fig_grounding(args.expl)
+    print("wrote", sorted(p.name for p in OUT.glob("*.png")))
+
+
+if __name__ == "__main__":
+    main()

@@ -45,8 +45,9 @@ def main():
             raise ValueError(f"unknown field {d['field']}")
         applied += 1
     checked = {d["qid"] for d in decisions if d.get("stage") == "checked"}
+    author = {d["qid"] for d in decisions if d.get("stage") == "author_checked"}
     for r in reqs:
-        r["status"] = "ai_reviewed" if r["id"] in checked else "draft"
+        r["status"] = "reviewed" if r["id"] in author else ("ai_reviewed" if r["id"] in checked else "draft")
     with open(HERE / "parent_requests.jsonl", "w") as f:
         for r in reqs:
             f.write(json.dumps(r) + "\n")
