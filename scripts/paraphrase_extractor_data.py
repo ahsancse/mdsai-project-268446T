@@ -17,6 +17,7 @@ from pydantic import BaseModel
 
 from toyrec import llm
 from toyrec.config import ROOT, load
+from toyrec.eval import leakage
 from toyrec.extract import rules
 
 SYSTEM = """You rewrite customer messages to a Sri Lankan online toy store so they sound like real parents typing
@@ -71,7 +72,7 @@ def main():
             for j in chunk:
                 stats["asked"] += 1
                 gold = json.loads(rows[j]["messages"][2]["content"])
-                if j in got and consistent(got[j], gold):
+                if j in got and consistent(got[j], gold) and not leakage.leaks(got[j], 4):
                     rows[j]["messages"][1]["content"] = got[j]
                     rows[j]["paraphrased"] = True
                     stats["accepted"] += 1

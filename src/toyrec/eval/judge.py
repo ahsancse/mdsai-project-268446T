@@ -5,6 +5,7 @@ systems are scored on the same labels. Unjudged products count as not relevant.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from typing import Literal
 
@@ -43,18 +44,27 @@ def product_card(row) -> str:
     return f"[{row.parent_asin}] {row.title} | category: {row.subcategory} / {row.leaf_category} | age: {age} years | price: {price} | {desc}"
 
 
-def load_judgments() -> dict[str, dict[str, int]]:
+def text_sha(text: str) -> str:
+    return hashlib.sha1(text.encode()).hexdigest()[:12]
+
+
+def load_judgments(requests: list[dict] | None = None) -> dict[str, dict[str, int]]:
+    """Grades by qid -> asin. With `requests`, a grade only counts if it was given for the request's current text
+    (code review S2: grades are tied to the exact wording)."""
+    current = {r["id"]: text_sha(r["text"]) for r in requests} if requests else None
     q: dict[str, dict[str, int]] = {}
     if JUDGMENTS.exists():
         for line in JUDGMENTS.open():
             r = json.loads(line)
+            if current is not None and r.get("text_sha") != current.get(r["qid"]):
+                continue
             q.setdefault(r["qid"], {})[r["asin"]] = r["grade"]
     return q
 
 
 def judge_pool(requests: list[dict], runs: dict[str, dict[str, list[str]]], depth: int = 10, batch: int = 15) -> int:
     """Judge every (query, product) in the top-`depth` of any run that is not judged yet. Returns #new judgments."""
-    done = load_judgments()
+    done = load_judgments(requests)
     p = products().set_index("parent_asin", drop=False)
     model = load("llm")["judge_model"]
     new = 0
@@ -77,7 +87,7 @@ def judge_pool(requests: list[dict], runs: dict[str, dict[str, list[str]]], dept
                 for a in chunk:
                     if a in got:
                         f.write(json.dumps({"qid": qid, "asin": a, "grade": got[a], "judge": model,
-                                            "prompt": PROMPT_VERSION}) + "\n")
+                                            "prompt": PROMPT_VERSION, "text_sha": text_sha(req["text"])}) + "\n")
                         done.setdefault(qid, {})[a] = got[a]
                         new += 1
     return new

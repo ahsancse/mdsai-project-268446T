@@ -20,9 +20,11 @@ def _model():
     from mlx_lm import load as mlx_load
     cfg = load("extractor")
     path = MODELS / cfg["adapter"]
-    adapter = str(path) if (path / "adapters.safetensors").exists() else None
-    model, tok = mlx_load(cfg["mlx_model"], adapter_path=adapter)
-    return model, tok, adapter is not None
+    if not (path / "adapters.safetensors").exists():          # never silently run the base model (code review C29)
+        raise FileNotFoundError(f"LoRA adapter missing: {path}/adapters.safetensors - train it with "
+                                f"scripts/train_extractor.py --data {cfg['train_data']} --adapter {path}")
+    model, tok = mlx_load(cfg["mlx_model"], adapter_path=str(path))
+    return model, tok, True
 
 
 def generate_raw(text: str) -> tuple[str, int, int]:
@@ -38,6 +40,7 @@ def generate_raw(text: str) -> tuple[str, int, int]:
 
 
 def extract(text: str) -> tuple[PreferenceForm, dict]:
+    _model()                                  # load outside the timed region (code review C33)
     t0 = time.perf_counter()
     raw, n_in, n_out = generate_raw(text)
     form = parse_form(raw)

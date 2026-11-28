@@ -65,9 +65,42 @@ def extract(text: str, how: str, use_cache: bool = True) -> tuple[PreferenceForm
     else:
         from .extract import llm as llm_extract
         form, info = llm_extract.extract(text)
-    if not info.get("error"):                       # never cache a failed call; the fallback form is not the model's
+    form, info = guard_ranges(text, form, info)
+    if not info.get("error") and not info.get("fallback"):   # never cache a failed call or a rules fallback form
         cache.put(how, mid, text, form, info)
     return form, info
+
+
+def guard_ranges(text: str, form: PreferenceForm, info: dict) -> tuple[PreferenceForm, dict]:
+    """Model ages outside 0-16 or non-positive budgets would empty the results (age is never relaxed); replace them
+    with what the rule reader finds, which may be None (code review C23)."""
+    upd = {}
+    if form.child_age_years is not None and not 0 <= form.child_age_years <= 16:
+        upd["child_age_years"] = rules.extract_age(text)
+    if form.budget_max_lkr is not None and form.budget_max_lkr <= 0:
+        upd["budget_max_lkr"] = rules.extract_budget(text)
+    if upd:
+        info = {**info, "guarded": sorted(upd)}
+        form = form.model_copy(update=upd)
+    return form, info
+
+
+def warm_up(system: System) -> None:
+    """Load models and indexes before timing so one-time load cost is not reported as request latency (C11)."""
+    bm25._model()
+    if system.retriever in ("dense", "hybrid"):
+        from .retrieval import dense
+        dense._encoder()
+        dense._matrix()
+    if system.extractor == "slm":
+        from .extract import slm
+        slm._model()
+    if system.explainer == "slm":
+        from .explain import writer
+        writer._base_slm({**load("explain")["writer"], **system.writer_opts}["slm_model"])
+    if system.scorer:
+        from .recommend import scorer
+        scorer._stemmed_titles()
 
 
 def build_query(text: str, form: PreferenceForm, from_form: bool) -> str:
@@ -96,23 +129,29 @@ def recommend(text: str, system: System, k: int | None = None) -> Result:
     t0 = time.perf_counter()
     form, info = extract(text, system.extractor)
     t["extract_s"] = time.perf_counter() - t0
-    if info.get("cached") and "latency_s" in info:   # report the model's real latency, not the cache lookup
+    if "latency_s" in info:          # the model's own latency (fresh or cached), excluding load time and cache I/O
         t["extract_s"] = info["latency_s"]
 
     t0 = time.perf_counter()
     relaxed_flag = False
     raw = retrieve(build_query(text, form, system.query_from_form), system.retriever)
-    cand = raw[filters.mask(p.iloc[raw], form, use_avoid=system.use_avoid)] if len(raw) else raw
-    if system.relax and len(raw) and len(cand) < k:
+    tiers = [raw[filters.mask(p.iloc[raw], form, use_avoid=system.use_avoid)] if len(raw) else raw]
+    if system.relax and len(raw) and len(tiers[0]) < k:
+        seen = set(tiers[0].tolist())
+        # relax step by step: drop avoid, then budget; age is never relaxed (safety)
         for relaxed in (form.model_copy(update={"avoid": []}), form.model_copy(update={"avoid": [], "budget_max_lkr": None})):
             more = raw[filters.mask(p.iloc[raw], relaxed, use_avoid=True)]
-            cand = np.concatenate([cand, more[~np.isin(more, cand)]])
-            relaxed_flag = True
-            if len(cand) >= k:
+            new = more[~np.isin(more, list(seen))]
+            if len(new):                                   # only flag relaxation when it actually added items (C20)
+                tiers.append(new)
+                seen |= set(new.tolist())
+                relaxed_flag = True
+            if len(seen) >= k:
                 break
-    if system.scorer and len(cand):
+    if system.scorer:                                      # re-rank within each tier: compliant items always come first (C15)
         from .recommend import scorer
-        cand = scorer.rerank(cand, form, overrides=system.scorer_weights)
+        tiers = [scorer.rerank(tier, form, overrides=system.scorer_weights) if len(tier) else tier for tier in tiers]
+    cand = np.concatenate(tiers) if len(tiers) > 1 else tiers[0]
     top = cand[:k]
     t["retrieve_s"] = time.perf_counter() - t0
     ranked = p["parent_asin"].to_numpy()[top].tolist()

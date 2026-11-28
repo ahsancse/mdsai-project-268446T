@@ -34,3 +34,23 @@ def test_ndcg_and_recall_basics():
     assert metrics.ndcg_at_k(["a", "b", "c"], q) == 1.0
     assert metrics.ndcg_at_k(["c", "b", "a"], q) < 1.0
     assert metrics.recall_at_k(["a", "x"], q, k=2) == 0.5
+
+
+def test_recall_variants_and_age_tolerance():
+    q = {f"r{i}": 1 for i in range(20)}                     # 20 judged relevant
+    ranked = [f"r{i}" for i in range(10)]
+    assert metrics.recall_at_k(ranked, q) == 0.5           # standard pooled recall
+    assert metrics.rcap_at_k(ranked, q) == 1.0             # capped recall (= P@10 here)
+    assert metrics.form_scores({"child_age_years": 0.17}, {"child_age_years": 0.25, "budget_max_lkr": None,
+                                "interests": [], "product_type": None, "avoid": []})["age"] == 0.0   # 2 months != newborn
+    assert metrics.form_scores({"child_age_years": 1.5}, {"child_age_years": 1.5, "budget_max_lkr": None,
+                                "interests": [], "product_type": None, "avoid": []})["age"] == 1.0
+
+
+def test_cluster_bootstrap_is_wider_for_correlated_rows():
+    from toyrec.eval.stats import bootstrap_ci, bootstrap_ci_clustered
+    x = [0, 0, 0, 1, 1, 1] * 10                             # each query's 3 rows are identical (fully correlated)
+    g = [i // 3 for i in range(60)]
+    m1, lo1, hi1 = bootstrap_ci(x)
+    m2, lo2, hi2 = bootstrap_ci_clustered(x, g)
+    assert m1 == m2 and (hi2 - lo2) > (hi1 - lo1)

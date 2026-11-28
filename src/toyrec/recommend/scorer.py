@@ -6,12 +6,37 @@ All weights live in configs/retrieval.yaml (scorer section).
 from __future__ import annotations
 
 import re
+from functools import cache
 
 import numpy as np
+import Stemmer
 
 from ..catalog import products
 from ..config import load
 from ..extract.schema import PreferenceForm
+
+_STEM = Stemmer.Stemmer("english")          # same stemmer as retrieval/bm25.py
+_WORD = re.compile(r"[a-z0-9]+")
+
+
+def _stems(text: str) -> str:
+    return " " + " ".join(_STEM.stemWords(_WORD.findall(text.lower()))) + " "
+
+
+@cache
+def _stemmed_titles() -> np.ndarray:
+    p = products()
+    return np.array([_stems(t) for t in (p["title"].fillna("") + " " + p["leaf_category"].fillna(""))], dtype=object)
+
+
+def interest_match(cand: np.ndarray, interests: list[str]) -> np.ndarray:
+    """Share of interests whose stemmed words appear as whole words in the title / leaf category (code review C19:
+    the old prefix regex matched 'cars' in 'cards' and 'mess' in 'Melissa')."""
+    if not interests or not len(cand):
+        return np.zeros(len(cand))
+    phrases = [_stems(i) for i in interests]
+    titles = _stemmed_titles()[cand]
+    return np.array([sum(ph in t for ph in phrases) / len(phrases) for t in titles])
 
 
 def components(cand: np.ndarray, form: PreferenceForm) -> dict[str, np.ndarray]:
@@ -19,17 +44,11 @@ def components(cand: np.ndarray, form: PreferenceForm) -> dict[str, np.ndarray]:
     p = products().iloc[cand]
     n = len(cand)
     retrieval = 1.0 - np.arange(n) / max(n - 1, 1)                     # candidates arrive in fused-rank order
-    if form.product_type:
-        subs = set(load("taxonomy")["product_types"][form.product_type])
-        type_match = p["subcategory"].isin(subs).to_numpy().astype(float)
+    if form.product_type:                       # leaf-aware types (code review C16)
+        type_match = np.array([form.product_type in s for s in p["ptypes"]], dtype=float)
     else:
         type_match = np.zeros(n)
-    if form.interests:
-        text = (p["title"].fillna("") + " " + p["leaf_category"].fillna("")).str.lower().to_numpy()
-        pats = [re.compile(rf"\b{re.escape(i.rstrip('s'))}") for i in form.interests]
-        interest = np.array([sum(bool(pt.search(t)) for pt in pats) / len(pats) for t in text])
-    else:
-        interest = np.zeros(n)
+    interest = interest_match(cand, form.interests)
     m, c = cfg["rating_prior_mean"], cfg["rating_prior_count"]
     bayes = (p["average_rating"].fillna(m) * p["rating_number"].fillna(0) + m * c) / (p["rating_number"].fillna(0) + c)
     rating = ((bayes - 3.0) / 2.0).clip(0, 1).to_numpy()

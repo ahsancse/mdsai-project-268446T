@@ -18,10 +18,21 @@ def ndcg_at_k(ranked: list[str], qrels: dict[str, int], k: int = 10) -> float:
 
 
 def recall_at_k(ranked: list[str], qrels: dict[str, int], k: int = 10, min_grade: int = 1) -> float:
+    """Standard pooled recall: relevant found in the top-k / all judged-relevant (code review C3).
+    Its per-query ceiling is min(k, |rel|) / |rel|, so report it next to rcap@k."""
     rel = {d for d, g in qrels.items() if g >= min_grade}
     if not rel:
         return 0.0
-    return len(rel & set(ranked[:k])) / min(len(rel), k)   # capped: a perfect top-k scores 1.0
+    return len(rel & set(ranked[:k])) / len(rel)
+
+
+def rcap_at_k(ranked: list[str], qrels: dict[str, int], k: int = 10, min_grade: int = 1) -> float:
+    """Capped recall (BEIR's R_cap@k): hits / min(|rel|, k). Equals P@k whenever >= k products are judged relevant.
+    This is what rounds 1-3 reported under the name 'Recall@10'."""
+    rel = {d for d, g in qrels.items() if g >= min_grade}
+    if not rel:
+        return 0.0
+    return len(rel & set(ranked[:k])) / min(len(rel), k)
 
 
 def precision_at_k(ranked: list[str], qrels: dict[str, int], k: int = 10, min_grade: int = 1) -> float:
@@ -78,9 +89,16 @@ def interests_f1(pred: list[str], gold: list[str]) -> float:
     return 0.0 if p + r == 0 else 2 * p * r / (p + r)
 
 
+def _age_match(pred, gold) -> bool:
+    """Within half a month: absorbs months/12 rounding only (code review C6; was 10% relative)."""
+    if gold is None or pred is None:
+        return pred is None and gold is None
+    return abs(float(pred) - float(gold)) < 0.5 / 12
+
+
 def form_scores(pred: dict, gold: dict) -> dict:
     s = {
-        "age": float(_num_match(pred.get("child_age_years"), gold["child_age_years"], 0.1)),
+        "age": float(_age_match(pred.get("child_age_years"), gold["child_age_years"])),
         "budget": float(_num_match(pred.get("budget_max_lkr"), gold["budget_max_lkr"], 0.01)),
         "product_type": float(pred.get("product_type") == gold["product_type"]),
         "avoid": float(sorted(pred.get("avoid") or []) == sorted(gold["avoid"])),

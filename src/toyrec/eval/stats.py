@@ -12,6 +12,20 @@ def bootstrap_ci(x, n: int = 10000, alpha: float = 0.05, seed: int = 42) -> tupl
     return float(x.mean()), float(np.quantile(means, alpha / 2)), float(np.quantile(means, 1 - alpha / 2))
 
 
+def bootstrap_ci_clustered(x, groups, n: int = 10000, alpha: float = 0.05, seed: int = 42) -> tuple[float, float, float]:
+    """Mean of x with a cluster bootstrap over groups (e.g. queries): resample whole groups, keep the row-level mean.
+    Used for per-explanation metrics, where the ~3 explanations of one query are correlated (code review C7)."""
+    x = np.asarray(x, float)
+    groups = np.asarray(groups)
+    keys, inv = np.unique(groups, return_inverse=True)
+    sums = np.bincount(inv, weights=x, minlength=len(keys))
+    cnts = np.bincount(inv, minlength=len(keys)).astype(float)
+    rng = np.random.default_rng(seed)
+    pick = rng.integers(0, len(keys), size=(n, len(keys)))
+    means = sums[pick].sum(axis=1) / cnts[pick].sum(axis=1)
+    return float(x.mean()), float(np.quantile(means, alpha / 2)), float(np.quantile(means, 1 - alpha / 2))
+
+
 def paired_test(a, b, n: int = 10000, seed: int = 42) -> dict:
     """Paired bootstrap on the mean difference (b - a) plus Wilcoxon signed-rank p-value."""
     a, b = np.asarray(a, float), np.asarray(b, float)

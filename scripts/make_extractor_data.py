@@ -18,6 +18,7 @@ import numpy as np
 
 from toyrec.catalog import products
 from toyrec.config import EVAL, ROOT, load
+from toyrec.eval import leakage
 from toyrec.extract.slm import SYSTEM_PROMPT
 
 RELATIONS = ["my son", "my daughter", "my nephew", "my niece", "my grandson", "my granddaughter", "my kid",
@@ -204,7 +205,7 @@ def main():
     while len(rows) < args.n:
         text, gold = make_example(rng, p.iloc[rng.randrange(len(p))], args.style)
         t = _tokens(text)
-        if any(len(t & e) / len(t | e) >= 0.6 for e in evals):
+        if any(len(t & e) / len(t | e) >= 0.6 for e in evals) or leakage.leaks(text, 4):
             rejected += 1
             continue
         rows.append({"messages": [{"role": "system", "content": SYSTEM_PROMPT},

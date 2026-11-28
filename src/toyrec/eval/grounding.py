@@ -54,8 +54,9 @@ def _load() -> dict[str, list[dict]]:
     return out
 
 
-def judge(items: list[dict], batch: int = 6) -> list[list[dict]]:
-    """items: [{"text", "facts", "evidence"}] -> list of claim lists (same order)."""
+def judge(items: list[dict], batch: int = 6) -> list[list[dict] | None]:
+    """items: [{"text", "facts", "evidence"}] -> list of claim lists (same order); None where the judge returned
+    nothing for an item, so skipped items are never scored as perfectly grounded (code review S1)."""
     cache = _load()
     keyed = [(_key(it["text"], evidence_block(it["facts"], it["evidence"])), it) for it in items]
     todo = [(k, it) for k, it in keyed if k not in cache]
@@ -74,10 +75,16 @@ def judge(items: list[dict], batch: int = 6) -> list[list[dict]]:
                 if j in got:
                     cache[k] = got[j]
                     f.write(json.dumps({"key": k, "claims": got[j], "judge": model, "prompt": PROMPT_VERSION}) + "\n")
-    return [cache.get(k, []) for k, _ in keyed]
+    return [cache.get(k) for k, _ in keyed]
 
 
-def rates(claims: list[dict]) -> dict:
+def rates(claims: list[dict] | None) -> dict:
+    """Per-explanation rates. Unjudged -> judged=False and NaN rates; zero claims -> unsupported_rate NaN (undefined)
+    but any_unsupported 0. Aggregate with nan-aware means and report the zero-claim count separately."""
+    nan = float("nan")
+    if claims is None:
+        return {"judged": False, "n_claims": nan, "n_unsupported": nan, "unsupported_rate": nan, "any_unsupported": nan}
     n = len(claims)
     bad = sum(c["label"] == "unsupported" for c in claims)
-    return {"n_claims": n, "n_unsupported": bad, "unsupported_rate": bad / n if n else 0.0, "any_unsupported": float(bad > 0)}
+    return {"judged": True, "n_claims": n, "n_unsupported": bad, "unsupported_rate": bad / n if n else nan,
+            "any_unsupported": float(bad > 0)}

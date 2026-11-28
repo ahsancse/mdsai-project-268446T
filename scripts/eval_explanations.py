@@ -14,7 +14,7 @@ import pandas as pd
 
 from toyrec.config import EVAL, RESULTS
 from toyrec.eval import grounding
-from toyrec.eval.stats import bootstrap_ci
+from toyrec.eval.stats import bootstrap_ci_clustered
 from toyrec.explain import template
 from toyrec.explain.writer import write_free
 
@@ -31,6 +31,8 @@ def main():
         expl = rec["explanations"]
         if isinstance(expl, str):
             expl = json.loads(expl)
+        if not expl:                                  # no explanations for this row (code review C5)
+            continue
         for rank, (asin, e) in enumerate(expl.items(), 1):
             base = {"system": rec["system"], "qid": rec["qid"], "asin": asin, "rank": rank, "facts": e.get("facts"),
                     "evidence": e.get("evidence", [])}
@@ -63,10 +65,14 @@ def main():
 
     summ = []
     for (system, variant), g in df.groupby(["system", "variant"], sort=False):
-        s = {"system": system, "variant": variant, "n": len(g), "fallback_rate": round(float(g["fallback"].mean()), 4),
-             "mean_claims": round(float(g["n_claims"].mean()), 2)}
-        for m in ["unsupported_rate", "any_unsupported"]:
-            mean, lo, hi = bootstrap_ci(g[m])
+        judged = g[g["judged"]]
+        rated = judged[judged["n_claims"] > 0]
+        s = {"system": system, "variant": variant, "n": len(g), "n_unjudged": int((~g["judged"]).sum()),
+             "n_zero_claims": int((judged["n_claims"] == 0).sum()),
+             "fallback_rate": round(float(g["fallback"].mean()), 4), "mean_claims": round(float(judged["n_claims"].mean()), 2),
+             "claim_weighted_unsupported": round(float(judged["n_unsupported"].sum() / max(judged["n_claims"].sum(), 1)), 4)}
+        for m, frame in [("unsupported_rate", rated), ("any_unsupported", judged)]:
+            mean, lo, hi = bootstrap_ci_clustered(frame[m], frame["qid"])      # resample queries, not explanations (C7)
             s[m], s[m + "_lo"], s[m + "_hi"] = round(mean, 4), round(lo, 4), round(hi, 4)
         summ.append(s)
     summary = pd.DataFrame(summ)

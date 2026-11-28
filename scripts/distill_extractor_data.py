@@ -20,6 +20,7 @@ from pydantic import BaseModel
 from toyrec import llm
 from toyrec.catalog import products, usd_to_lkr
 from toyrec.config import EVAL, ROOT, load
+from toyrec.eval import leakage
 from toyrec.extract.llm import SYSTEM as LABEL_SYSTEM
 from toyrec.extract.schema import PreferenceForm
 from toyrec.extract.slm import SYSTEM_PROMPT
@@ -29,7 +30,8 @@ WhatsApp). For each product given, write ONE message from a parent for whom this
 Do not name the product or brand. Vary everything: length (5-45 words), tone, Sri Lankan English, typos; who the
 child is; age in years or months, or sometimes no age; a budget in rupees only sometimes (Rs, LKR, 5k, /-); what
 the child likes; occasionally constraints (no small parts, no batteries, not noisy, no screens, no mess); sometimes
-two children, gift occasions, vague requests, or indirect wording ("he copies his dad fixing things")."""
+two children, gift occasions, vague requests, or indirect wording ("she lines up all her stuffed animals and plays
+teacher")."""   # an earlier version quoted an evaluation request here (code review); rows reusing it were removed
 
 
 class Message(BaseModel):
@@ -85,7 +87,7 @@ def main():
         forms = {lab.id: lab.form for lab in labels.labels}
         for k, t in enumerate(texts):
             tok = _tokens(t)
-            if k not in forms or any(len(tok & e) / len(tok | e) >= 0.6 for e in evals):
+            if k not in forms or any(len(tok & e) / len(tok | e) >= 0.6 for e in evals) or leakage.leaks(t, 4):
                 dropped += 1
                 continue
             rows.append({"messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": t},

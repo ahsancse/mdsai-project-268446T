@@ -17,10 +17,35 @@ PRODUCT_COLS = ["parent_asin", "title", "subcategory", "leaf_category", "brand",
 def products() -> pd.DataFrame:
     df = pd.read_parquet(DATA / "products.parquet", columns=PRODUCT_COLS).reset_index(drop=True)
     span = load("retrieval")["filters"]["default_age_span_years"]
+    # "36 months - 3 years" / "4 - 4 years": the seller entered max == min; treat it as "N and up" (code review C18)
+    deg = df["age_max_years"] <= df["age_min_years"]
+    df.loc[deg, "age_max_years"] = np.nan
     df["age_hi"] = df["age_max_years"].fillna(df["age_min_years"] + span)
+    df["ptypes"] = product_types(df)
     df["search_text"] = (df["title"].fillna("") + ". " + df["subcategory"].fillna("") + ". "
                          + df["leaf_category"].fillna("") + ". " + df["doc_text"].fillna("")).str.lower()
     return df
+
+
+def product_types(df: pd.DataFrame) -> pd.Series:
+    """Set of preference-form product types each product belongs to (code review C16).
+
+    Subcategories map through configs/taxonomy.yaml product_types; "Preschool" (34% of the catalogue) maps by leaf
+    category through preschool_leaf_types, falling back to its subcategory mapping (baby_toddler) for unmapped leaves.
+    """
+    tx = load("taxonomy")
+    sub2 = {}
+    for t, subs in tx["product_types"].items():
+        for sub in subs:
+            sub2.setdefault(sub, set()).add(t)
+    leaf_map = tx.get("preschool_leaf_types", {})
+    out = []
+    for sub, leaf in zip(df["subcategory"], df["leaf_category"], strict=True):
+        if sub == "Preschool" and leaf in leaf_map:
+            out.append(frozenset({leaf_map[leaf]}))
+        else:
+            out.append(frozenset(sub2.get(sub, set())))
+    return pd.Series(out, index=df.index, dtype=object)
 
 
 @cache
