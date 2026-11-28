@@ -59,27 +59,39 @@ def extract(text: str, how: str, use_cache: bool = True) -> tuple[PreferenceForm
     from .extract import cache
     mid = model_id(how)
     if use_cache and (hit := cache.get(how, mid, text)) is not None:
-        return hit
+        return guard_ranges(text, *hit)                         # guards run on every read, so guard fixes apply
     if how == "slm":
         from .extract import slm
         form, info = slm.extract(text)
     else:
         from .extract import llm as llm_extract
         form, info = llm_extract.extract(text)
-    form, info = guard_ranges(text, form, info)
-    if not info.get("error") and not info.get("fallback"):   # never cache a failed call or a rules fallback form
+    if not info.get("error") and not info.get("fallback"):   # cache the model's own form; never a failed call or fallback
         cache.put(how, mid, text, form, info)
-    return form, info
+    return guard_ranges(text, form, info)
+
+
+MISPLACED_AVOID = {"small_parts": "small_parts", "small parts": "small_parts", "batteries": "batteries",
+                   "battery": "batteries", "screens": "screens"}
 
 
 def guard_ranges(text: str, form: PreferenceForm, info: dict) -> tuple[PreferenceForm, dict]:
-    """Model ages outside 0-16 or non-positive budgets would empty the results (age is never relaxed); replace them
-    with what the rule reader finds, which may be None (code review C23)."""
+    """Output validation for model-read forms.
+    - Ages outside 0-16 would empty the results (age is never relaxed) -> the rule reading, which may be None (C23).
+    - Budgets below Rs 100 are implausible (cheapest toys cost more; "$15" read as Rs 15 in the stress test) -> the
+      rule reading, which converts USD and keeps an explicit small rupee amount.
+    - An interest that is literally an avoid value ("batteries", "small_parts") is a misplaced constraint -> avoid."""
     upd = {}
     if form.child_age_years is not None and not 0 <= form.child_age_years <= 16:
         upd["child_age_years"] = rules.extract_age(text)
-    if form.budget_max_lkr is not None and form.budget_max_lkr <= 0:
-        upd["budget_max_lkr"] = rules.extract_budget(text)
+    if form.budget_max_lkr is not None and form.budget_max_lkr < 100:
+        rb = rules.extract_budget(text)
+        if rb != form.budget_max_lkr:
+            upd["budget_max_lkr"] = rb
+    moved = [MISPLACED_AVOID[i] for i in form.interests if i in MISPLACED_AVOID]
+    if moved:
+        upd["interests"] = [i for i in form.interests if i not in MISPLACED_AVOID]
+        upd["avoid"] = sorted(set(form.avoid) | set(moved))
     if upd:
         info = {**info, "guarded": sorted(upd)}
         form = form.model_copy(update=upd)

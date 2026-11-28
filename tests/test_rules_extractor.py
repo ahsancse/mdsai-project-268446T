@@ -32,3 +32,7 @@ def test_parse_form_rejects_bad_json():
 def test_small_explicit_rupee_budget_is_read_but_bare_small_number_is_not():
     assert rules.extract("toy for a 5 year old under Rs 50").budget_max_lkr == 50
     assert rules.extract("something under 5 for my son").budget_max_lkr is None
+
+
+def test_numeric_interests_are_dropped():
+    assert PreferenceForm(interests=["educational toy", "5000.0", "Cars"]).interests == ["educational toy", "cars"]

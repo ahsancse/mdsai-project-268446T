@@ -76,3 +76,13 @@ def test_leakage_check_catches_copied_clause_not_generic_words():
     leakage.eval_ngrams.cache_clear()
     assert leakage.leaks("My 4 year old copies his dad fixing things all day, want a toolbox", 4)
     assert not leakage.leaks("Looking for a toy for my 5 year old son, budget Rs 3000", 4)
+
+
+def test_guard_budget_and_misplaced_avoid():
+    from toyrec.pipeline import guard_ranges
+    form, info = guard_ranges("$15 toy for a 6 year old", PreferenceForm(child_age_years=6, budget_max_lkr=15), {})
+    assert form.budget_max_lkr == 4500 and "budget_max_lkr" in info["guarded"]
+    form, _ = guard_ranges("toy for a 5 year old under Rs 50", PreferenceForm(budget_max_lkr=50), {})
+    assert form.budget_max_lkr == 50                          # an explicit small rupee amount is kept
+    form, info = guard_ranges("no batteries, no small parts", PreferenceForm(interests=["batteries", "small_parts", "cars"]), {})
+    assert form.interests == ["cars"] and form.avoid == ["batteries", "small_parts"]

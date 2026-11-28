@@ -27,7 +27,7 @@ class PreferenceForm(BaseModel):
         out = []
         for s in v:
             s = s.strip().lower()
-            if s and s not in out:
+            if s and any(c.isalpha() for c in s) and s not in out:   # a topic has words ('5000.0' is not one)
                 out.append(s)
         return out[:4]
 
