@@ -88,3 +88,55 @@ Align the training labels with the published guidelines (not with any eval insta
 the clarified conventions, used by both the comparison extractor and a relabelling of the distilled training data;
 retrain the small model; re-run the readers. The prompt version is part of the extraction-cache key so v1 forms are
 never reused for v2.
+
+## Round 4b - aligning training labels and the comparison prompt with the guidelines
+**Change:** label guide v2 (`extract/llm.py`, the clarified conventions) used (a) by the comparison extractor and
+(b) to relabel the 1,984 distilled training messages; small model retrained (`extractor_lora_distil_v2`). Rules and
+baselines were reused from round 4 (same requests and texts; re-scored on the grown pool).
+
+**Label drift measured on the training data:** product type changed for 433 of 1,984 rows (22%), 399 of them from a
+type to null - the old labels over-assigned types, the same error pattern seen on the eval set. Interests changed in
+1,799 rows (wording: the parent's words, kind + topic), avoid in 96, age in 15. Relabelling cost $2.4.
+
+| Field | Rules | SLM (v2 labels) | LLM (prompt v2) |
+|---|---|---|---|
+| Age | 0.933 | 0.978 | 1.000 |
+| Budget | 1.000 | 1.000 | 1.000 |
+| Product type | 0.722 | 0.711 | 0.822 |
+| Avoid | 0.944 | 0.956 | 1.000 |
+| Interests F1 (v2) | 0.386 | 0.407 | 0.877 |
+| Field accuracy | 0.900 | **0.911** | 0.956 |
+| Input tokens per request | 0 | 37 | 1,427 |
+
+| System | NDCG@10 | Violations@10 |
+|---|---|---|
+| M_rules | 0.736 [0.689, 0.781] | 0.036 |
+| M_slm (v2 labels) | 0.738 [0.692, 0.781] | **0.027** |
+| M_slm_scored | 0.714 [0.663, 0.763] | 0.028 |
+| L_llm (prompt v2) | 0.795 [0.757, 0.830] | 0.010 |
+| L_llm_scored | 0.807 [0.769, 0.842] | 0.007 |
+
+Paired, same pool: SLM with v2 labels minus SLM with old labels: NDCG +0.015 [-0.007, +0.039] (p = 0.72), field
+accuracy +0.014 (p = 0.42), product type +0.022 (p = 0.73). SLM vs rules NDCG +0.001 (p = 0.66). Scorer effect: small
+model -0.024 [-0.048, -0.002] (p = 0.068), large model +0.012 [-0.004, +0.029] (p = 0.29). Large vs small model
+(scored): NDCG +0.093 [+0.058, +0.131], p < 0.001.
+
+**Analysis.**
+1. Realignment helped a little, not significantly. The product-type convention ("only if the request clearly asks for
+   that kind of toy") needs judgement that 4.5k examples do not teach a 0.5B model reliably; the large model applies it
+   from the instructions (0.822 vs 0.711).
+2. The scorer amplifies the reader: its type and interest bonuses help a little when the form is accurate (LLM) and
+   hurt when it is not (SLM). Combined with round 4 (no significant gain for any reader), **the final pipelines drop the
+   scorer** and rank by the fused retrieval rank; the visible components stay in the demo as explanation metadata.
+3. The guideline-length prompt raised the large model's input from ~1,040 to 1,427 tokens per request (+37%) for no
+   accuracy gain - relevant to RQ4's cost comparison.
+4. **Limitation:** every decision in rounds 2-4b was taken on the same evaluation requests (no held-out split), so the
+   final comparison carries some selection bias for all systems. A fresh test set (author-written requests and the Lamaa
+   World catalogue test) is planned for Milestone 3.
+
+## Decisions for Round 5
+- Final pipelines: form-driven hybrid retrieval, filters, relax-on-empty, no scorer; small model = `extractor_lora_distil_v2`,
+  comparison = Claude Sonnet 5.5 with prompt v2.
+- Round 5 measures the explanation step (RQ3): the base small model writing from evidence (v1 instructions as in the
+  Milestone 1 scope, v2 with one worked example, and the 1.5B base model), the large-model writer, the template, and a
+  no-evidence ablation; plus the stress test and the demo.

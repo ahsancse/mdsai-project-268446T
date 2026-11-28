@@ -23,14 +23,15 @@ for comp in ["w_type", "w_interest", "w_rating"]:
                                                     query_from_form=True, use_avoid=True, scorer=True,
                                                     scorer_weights={comp: 0.0})
 
-# Round 5: full pipelines (scorer as decided in round 4, relax-on-empty, explanations from evidence)
+# Round 5: full pipelines. Round 4/4b found the transparent scorer never helped (and amplified the small model's
+# reading errors), so the final pipelines rank by the fused retrieval rank; relax-on-empty; explanations from evidence.
 SYSTEMS.update({
     "M_rules_final": System("M_rules_final", extractor="rules", retriever="hybrid", query_from_form=True, use_avoid=True,
-                            scorer=True, relax=True, explainer="template"),
+                            scorer=False, relax=True, explainer="template"),
     "M_slm_final": System("M_slm_final", extractor="slm", retriever="hybrid", query_from_form=True, use_avoid=True,
-                          scorer=True, relax=True, explainer="slm"),
+                          scorer=False, relax=True, explainer="slm"),
     "L_llm_final": System("L_llm_final", extractor="llm", retriever="hybrid", query_from_form=True, use_avoid=True,
-                          scorer=True, relax=True, explainer="llm"),
+                          scorer=False, relax=True, explainer="llm"),
 })
 
 # Round 5 explanation-writer variants: same retrieval as M_slm_final, only the writer changes (one factor at a time)
@@ -40,4 +41,4 @@ for _name, _opts in {"M_slm_w05_v1": {"slm_model": _W05, "prompt": "v1"},     # 
                      "M_slm_w05_v2": {"slm_model": _W05, "prompt": "v2"},     # + one worked example (local tokens only)
                      "M_slm_w15_v2": {"slm_model": _W15, "prompt": "v2"}}.items():  # + larger base model (still no training)
     SYSTEMS[_name] = System(_name, extractor="slm", retriever="hybrid", query_from_form=True, use_avoid=True,
-                            scorer=True, relax=True, explainer="slm", writer_opts=_opts)
+                            scorer=False, relax=True, explainer="slm", writer_opts=_opts)

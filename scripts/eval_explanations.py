@@ -2,8 +2,10 @@
 """Evaluate explanations from a round: unsupported-claim rate of (a) the raw model text, (b) the text shown after
 the claim check / template fallback, and (c) an ablation where the same writer sees only the product title.
 
-    python scripts/eval_explanations.py --round round_5 [--no-ablation]
-Writes results/<round>/explanations_eval.csv and explanations_summary.csv.
+    python scripts/eval_explanations.py --round round_5 [--systems A,B] [--ablation A] [--tag x]   # one shard
+    python scripts/eval_explanations.py --round round_5 --merge                                    # combine shards
+Each shard writes results/<round>/explanations_eval[_tag].csv; --merge concatenates all shards and writes
+explanations_eval.csv and explanations_summary.csv. The no-evidence ablation runs only for systems in --ablation.
 """
 from __future__ import annotations
 
@@ -22,9 +24,21 @@ from toyrec.explain.writer import write_free
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--round", required=True)
-    ap.add_argument("--no-ablation", action="store_true")
+    ap.add_argument("--systems", default="", help="only these systems (default: all in explanations.jsonl)")
+    ap.add_argument("--ablation", default="", help="systems that also get the no-evidence ablation")
+    ap.add_argument("--tag", default="", help="shard name for parallel runs")
+    ap.add_argument("--merge", action="store_true", help="combine shard files and write the summary")
     args = ap.parse_args()
     out = RESULTS / args.round
+    if args.merge:
+        shards = sorted(out.glob("explanations_eval_*.csv"))
+        df = pd.concat([pd.read_csv(f) for f in shards], ignore_index=True)
+        df.to_csv(out / "explanations_eval.csv", index=False)
+        print(f"merged {len(shards)} shards, {len(df)} rows")
+        summarise(df, out)
+        return
+    only = set(filter(None, args.systems.split(",")))
+    ablate = set(filter(None, args.ablation.split(",")))
     reqs = {json.loads(line)["id"]: json.loads(line)["text"] for line in open(EVAL / "queries" / "parent_requests.jsonl")}
     rows = []
     for rec in (json.loads(line) for line in open(out / "explanations.jsonl")):
@@ -32,6 +46,8 @@ def main():
         if isinstance(expl, str):
             expl = json.loads(expl)
         if not expl:                                  # no explanations for this row (code review C5)
+            continue
+        if only and rec["system"] not in only:
             continue
         for rank, (asin, e) in enumerate(expl.items(), 1):
             base = {"system": rec["system"], "qid": rec["qid"], "asin": asin, "rank": rank, "facts": e.get("facts"),
@@ -46,7 +62,7 @@ def main():
             if writer != "template" and e.get("model_text"):
                 rows.append({**base, "variant": "raw_model", "writer": writer, "source": src, "text": e["model_text"],
                              "fallback": False, "problems": ""})
-                if not args.no_ablation:
+                if rec["system"] in ablate:
                     opts = {k: e[k] for k in ("writer_model", "prompt") if k in e}
                     opts = {"slm_model": opts["writer_model"], "prompt": opts.get("prompt", "v1")} if "writer_model" in opts else None
                     free, _ = write_free(reqs[rec["qid"]], base["facts"], writer, opts)
@@ -61,15 +77,23 @@ def main():
         r.update(grounding.rates(c))
         r["claims"] = json.dumps(c)
     df = pd.DataFrame(rows)
-    df.drop(columns=["facts", "evidence"]).to_csv(out / "explanations_eval.csv", index=False)
+    df = df.drop(columns=["facts", "evidence"])
+    df.to_csv(out / (f"explanations_eval_{args.tag}.csv" if args.tag else "explanations_eval.csv"), index=False)
+    if not args.tag:
+        summarise(df, out)
 
+
+def summarise(df: pd.DataFrame, out) -> None:
+    df = df.copy()
+    df["judged"] = df["judged"].astype(bool)
     summ = []
     for (system, variant), g in df.groupby(["system", "variant"], sort=False):
         judged = g[g["judged"]]
         rated = judged[judged["n_claims"] > 0]
         s = {"system": system, "variant": variant, "n": len(g), "n_unjudged": int((~g["judged"]).sum()),
              "n_zero_claims": int((judged["n_claims"] == 0).sum()),
-             "fallback_rate": round(float(g["fallback"].mean()), 4), "mean_claims": round(float(judged["n_claims"].mean()), 2),
+             "fallback_rate": round(float(g["fallback"].astype(bool).mean()), 4),
+             "mean_claims": round(float(judged["n_claims"].mean()), 2),
              "claim_weighted_unsupported": round(float(judged["n_unsupported"].sum() / max(judged["n_claims"].sum(), 1)), 4)}
         for m, frame in [("unsupported_rate", rated), ("any_unsupported", judged)]:
             mean, lo, hi = bootstrap_ci_clustered(frame[m], frame["qid"])      # resample queries, not explanations (C7)
