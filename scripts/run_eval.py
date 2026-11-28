@@ -62,6 +62,9 @@ def main():
     ap.add_argument("--systems", required=True)
     ap.add_argument("--ref", default=None, help="reference system for paired tests")
     ap.add_argument("--no-judge", action="store_true")
+    ap.add_argument("--rerun", default="", help="systems to run fresh even if --reuse-from has them")
+    ap.add_argument("--reuse-from", default=None,
+                    help="earlier round whose runs are reused (not re-run) for systems it contains; they are re-scored on the current pool")
     args = ap.parse_args()
     names = args.systems.split(",")
     out = RESULTS / args.round
@@ -70,7 +73,18 @@ def main():
     p_idx = products().set_index("parent_asin", drop=False)
 
     runs, rows = {}, []
+    prev_runs, prev_rows = {}, pd.DataFrame()
+    if args.reuse_from:
+        prev_runs = json.load(open(RESULTS / args.reuse_from / "runs.json"))
+        prev_rows = pd.read_csv(RESULTS / args.reuse_from / "per_query.csv")
+    metric_names = {"ndcg@10", "recall@10", "p@10", "p@10_grade2", "violation@10", "unjudged@10"}
     for n in names:
+        if n in prev_runs and n not in args.rerun.split(","):
+            runs[n] = prev_runs[n]
+            keep = prev_rows[prev_rows.system == n].drop(columns=[c for c in metric_names if c in prev_rows])
+            rows += [{**r, "pred_form": eval(r["pred_form"])} for r in keep.to_dict("records")]
+            print(f"{n}: reused from {args.reuse_from}")
+            continue
         t0 = time.time()
         runs[n], r = run_system(n, reqs)
         rows += r

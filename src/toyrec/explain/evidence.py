@@ -37,7 +37,7 @@ def quotes(asin: str, request: str, form: PreferenceForm, n: int = 3, max_chars:
             cands.append((score, s, int(r.rating)))
     cands.sort(key=lambda x: -x[0])
     out, seen = [], set()
-    for score, s, rating in cands:
+    for _score, s, rating in cands:
         key = s[:40].lower()
         if key in seen:
             continue

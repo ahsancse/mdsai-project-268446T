@@ -13,14 +13,14 @@ from . import rules
 from .schema import PreferenceForm, parse_form
 
 SYSTEM_PROMPT = "Fill the toy preference form as JSON."
-ADAPTER = MODELS / "extractor_lora"
 
 
 @cache
 def _model():
     from mlx_lm import load as mlx_load
     cfg = load("extractor")
-    adapter = str(ADAPTER) if (ADAPTER / "adapters.safetensors").exists() else None
+    path = MODELS / cfg["adapter"]
+    adapter = str(path) if (path / "adapters.safetensors").exists() else None
     model, tok = mlx_load(cfg["mlx_model"], adapter_path=adapter)
     return model, tok, adapter is not None
 

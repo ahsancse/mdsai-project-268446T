@@ -13,6 +13,19 @@ product_types:
   baby_toddler: ["Baby & Toddler Toys", "Preschool"]
   figures: ["Toy Figures & Playsets", "Collectible Toys"]
   electronics: ["Kids' Electronics"]
+preschool_leaf_types:     # "Preschool" holds 34% of products; split it by leaf category instead of calling it all baby_toddler
+  "Cars, Trucks, Boats & Planes": vehicles
+  "Dolls & Dollhouses": dolls
+  "Stuffed Animals & Toys": plush
+  "Building Sets": building
+  "Puzzles": puzzles
+  "Kitchen Sets & Play Food": pretend_play
+  "Outdoor Play": outdoor
+  "Art & Creativity": arts_crafts
+  "Toy Figure Playsets": figures
+  "Learning": stem
+  "Bath Toys": baby_toddler
+  "Pre-Kindergarten Toys": baby_toddler
 avoid_terms:              # what each "avoid" value means in product text
   small_parts: ["small parts", "choking hazard", "tiny pieces", "small pieces"]
   batteries: ["batteries required", "battery operated", "aa batteries", "aaa batteries", "requires batteries"]

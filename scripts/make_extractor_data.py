@@ -52,8 +52,42 @@ AVOID_PHRASES = {
 OPENERS = ["", "Hi, ", "Hello! ", "Good evening, ", "Hi there. ", "Hey, ", "Ayubowan, "]
 ASK = ["Looking for", "I need", "Can you suggest", "Please recommend", "Do you have", "I want to buy", "Searching for",
        "Any ideas for", "What do you have for", "Help me find"]
+LEAF_TOPICS = {"chemistry": ["science", "chemistry"], "robotics": ["robots", "coding"], "dinosaur": ["dinosaurs"],
+               "archaeology": ["dinosaurs", "science"], "magnet": ["science", "magnets"], "geology": ["rocks", "science"],
+               "anatomy": ["science", "human body"], "math": ["math", "numbers"], "arithmetic": ["math", "numbers"],
+               "drum": ["music"], "piano": ["music"], "guitar": ["music"], "musical": ["music"], "karaoke": ["music", "singing"],
+               "letter": ["letters", "reading"], "flash card": ["learning"], "book": ["reading"], "jewelry": ["jewellery making"],
+               "drawing": ["drawing"], "coloring": ["colouring"], "paint": ["painting"], "sticker": ["stickers"],
+               "bubble": ["bubbles"], "beach": ["beach"], "pool": ["swimming"], "water": ["water play"], "bath": ["bath time"],
+               "kitchen": ["cooking"], "cooking": ["cooking"], "medical": ["doctor"], "makeup": ["makeup"], "costume": ["dress up"],
+               "money": ["shopping"], "race": ["racing", "cars"], "car": ["cars"], "truck": ["trucks"], "train": ["trains"],
+               "excavator": ["construction"], "construction": ["construction"], "tractor": ["farm"], "animal": ["animals"],
+               "action figure": ["superheroes"], "creature": ["fantasy creatures"], "electronic pet": ["pets"],
+               "walkie": ["walkie talkies"], "dance": ["dancing"], "story": ["stories"], "nature": ["nature"], "meteorology": ["weather"],
+               "physics": ["science"], "circuit": ["electronics"], "marble run": ["building"], "magnetic building": ["building"],
+               "puzzle": ["puzzles"], "doll": ["dolls"], "plush": ["soft toys"], "stuffed": ["soft toys"], "slot car": ["racing", "cars"]}
+GENERIC_LEAVES = {"toys", "toy", "vehicles", "learning & education", "arts & crafts", "kids' electronics", "building toys",
+                  "dress up & pretend play", "toy figures & playsets", "baby & toddler toys", "learning", "figures"}
 TYPE_TO_SUBCATS = load("taxonomy")["product_types"]
 SUBCAT_TO_TYPE = {s: t for t, subs in TYPE_TO_SUBCATS.items() for s in subs}
+PRESCHOOL_LEAF = load("taxonomy")["preschool_leaf_types"]
+TYPE_TOPIC = {"building": "building", "dolls": "dolls", "plush": "soft toys", "arts_crafts": "crafts", "puzzles": "puzzles",
+              "games": "games", "stem": "learning", "pretend_play": "pretend play", "outdoor": "outdoor play",
+              "figures": "figures", "vehicles": "cars", "electronics": None, "baby_toddler": None}
+
+
+def product_type_of(row, style: str) -> str | None:
+    if style == "v3" and row.subcategory == "Preschool":
+        return PRESCHOOL_LEAF.get(row.leaf_category)
+    return SUBCAT_TO_TYPE.get(row.subcategory)
+
+
+def thing_topic(thing: str, ptype: str | None) -> str | None:
+    low = thing.lower()
+    for key, topics in LEAF_TOPICS.items():
+        if key in low:
+            return topics[0]
+    return TYPE_TOPIC.get(ptype) if ptype else None
 
 
 def age_phrase(rng, age):
@@ -72,21 +106,43 @@ def budget_phrase(rng, lkr):
                        f"up to Rs {k}", f"within {n:,}/-", f"less than {n} LKR", f"budget is {k}"])
 
 
-def interests_of(title: str, rng) -> list[str]:
-    low = title.lower()
+def interests_of(row, rng, style: str) -> list[str]:
+    low = row.title.lower()
     found = [t for t in TOPICS if re.search(rf"\b{t.rstrip('s')}s?\b", low)]
+    if style in ("v2", "v3"):
+        ctx = f"{row.leaf_category if isinstance(row.leaf_category, str) else ''} {row.title}".lower()
+        for key, topics in LEAF_TOPICS.items():
+            if key in ctx:
+                found += [t for t in topics if t not in found]
     rng.shuffle(found)
     return found[:2]
 
 
-def make_example(rng: random.Random, row) -> tuple[str, dict]:
+def leaf_noun(row) -> str | None:
+    leaf = (row.leaf_category if isinstance(row.leaf_category, str) else "").split("&")[0].strip().lower()
+    if not leaf or leaf in GENERIC_LEAVES or leaf == str(row.subcategory).lower():
+        return None
+    words = leaf.split()
+    if words[-1].endswith("ies"):
+        words[-1] = words[-1][:-3] + "y"
+    elif words[-1].endswith("s") and not words[-1].endswith("ss"):
+        words[-1] = words[-1][:-1]
+    noun = " ".join(words)
+    return noun + rng_choice_suffix(noun)
+
+
+def rng_choice_suffix(noun: str) -> str:
+    return " set" if noun in {"chemistry", "geology", "physics", "anatomy", "meteorology", "robotics", "magnet", "jewelry"} else ""
+
+
+def make_example(rng: random.Random, row, style: str = "v2") -> tuple[str, dict]:
     hi = row.age_hi if row.age_hi == row.age_hi else row.age_min_years + 4
     age = rng.uniform(max(row.age_min_years, 0.3), min(hi, 12))
     include_age = rng.random() < 0.9
     a_txt, a_val = age_phrase(rng, age)
-    ptype = SUBCAT_TO_TYPE.get(row.subcategory)
+    ptype = product_type_of(row, style)
     use_type = ptype is not None and rng.random() < 0.7
-    interests = interests_of(row.title, rng) if rng.random() < 0.8 else []
+    interests = interests_of(row, rng, style) if rng.random() < (0.9 if style in ("v2", "v3") else 0.8) else []
     budget = None
     if rng.random() < 0.55:
         base = (row.price * 300) if row.price == row.price else rng.uniform(1500, 15000)
@@ -97,6 +153,13 @@ def make_example(rng: random.Random, row) -> tuple[str, dict]:
     parts = []
     lead = rng.choice(OPENERS)
     thing = rng.choice(TYPE_WORDS[ptype]) if use_type else rng.choice(["a gift", "a toy", "something", "a present"])
+    noun = leaf_noun(row) if style in ("v2", "v3") else None
+    if use_type and noun and rng.random() < 0.6:
+        thing = rng.choice(["a ", "an " if noun[0] in "aeiou" else "a ", "some ", ""]) + noun
+    if style == "v3" and use_type:
+        topic = thing_topic(thing, ptype)          # the toy asked for is also a topic (same convention as eval gold)
+        if topic and topic not in interests:
+            interests = ([topic] + interests)[:3]
     style = rng.randrange(3)
     if style == 0:
         parts.append(f"{lead}{rng.choice(ASK)} {thing} for {rel}" + (f", {a_txt}" if include_age else ""))
@@ -131,6 +194,7 @@ def main():
     cfg = load("extractor")
     ap.add_argument("--n", type=int, default=cfg["train"]["n_examples"])
     ap.add_argument("--out", default=str(ROOT / "data" / "extractor"))
+    ap.add_argument("--style", choices=["v1", "v2", "v3"], default="v3", help="v1 = round 3a; v2 = leaf nouns + topic map; v3 = + preschool split, toy topic as interest")
     args = ap.parse_args()
     rng = random.Random(cfg["seed"])
     p = products()
@@ -138,7 +202,7 @@ def main():
     evals = [_tokens(json.loads(line)["text"]) for line in open(EVAL / "queries" / "parent_requests.jsonl")]
     rows, rejected = [], 0
     while len(rows) < args.n:
-        text, gold = make_example(rng, p.iloc[rng.randrange(len(p))])
+        text, gold = make_example(rng, p.iloc[rng.randrange(len(p))], args.style)
         t = _tokens(text)
         if any(len(t & e) / len(t | e) >= 0.6 for e in evals):
             rejected += 1

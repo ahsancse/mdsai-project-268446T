@@ -1,7 +1,9 @@
 # Preference-form extractor (small language model, LoRA)
 seed: 42
-base_model: Qwen/Qwen2.5-0.5B-Instruct
-mlx_model: mlx-community/Qwen2.5-0.5B-Instruct-4bit
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+mlx_model: mlx-community/Qwen2.5-1.5B-Instruct-4bit   # rounds 3a-3c used Qwen2.5-0.5B-Instruct-4bit
+adapter: extractor_lora_v3_1p5b   # 3d = 1.5B; models/<adapter>; 3a = extractor_lora (templates), 3b = _v2 (leaf nouns + paraphrase), 3c = _v3
+train_data: data/extractor_v3
 train:
   n_examples: 3000
   valid_fraction: 0.1
