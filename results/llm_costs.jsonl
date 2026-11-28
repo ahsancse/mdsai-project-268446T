@@ -1,0 +1,1 @@
+{"model": "claude-sonnet-5-5", "purpose": "extract", "tokens_in": 1047, "tokens_out": 51, "latency_s": 2.092, "usd": 0.002604, "stop_reason": "end_turn", "ts": "2026-11-28T17:44:42"}
