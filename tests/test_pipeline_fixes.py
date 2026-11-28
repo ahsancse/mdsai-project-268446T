@@ -92,3 +92,9 @@ def test_usd_budget_always_defers_to_rule_reading():
     from toyrec.pipeline import guard_ranges
     form, _ = guard_ranges("$150 toy for my son", PreferenceForm(budget_max_lkr=150), {})
     assert form.budget_max_lkr == 45000                                       # 150 USD x 300
+
+
+def test_usd_budget_filled_when_model_reads_none():
+    from toyrec.pipeline import guard_ranges
+    form, _ = guard_ranges("$15 toy for a 6 year old", PreferenceForm(child_age_years=6), {})
+    assert form.budget_max_lkr == 4500

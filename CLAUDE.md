@@ -23,5 +23,7 @@ Read `docs/milestones/m1_project_definition.pdf` for scope; `docs/iterations/` f
 - Each improvement round gets `docs/iterations/round_N.md`: hypothesis, change, results with CIs, failures, decision.
 - Re-score earlier systems when the judged pool grows (pooled metrics depend on the pool).
 - Never use evaluation requests to design components or training data; data scripts run a phrase-level leakage check.
-- Bump `PROMPT_VERSION` (extract/llm.py) when the label guide changes - it is part of the extraction-cache key.
+- Bump `PROMPT_VERSION` (extract/llm.py) when the label guide changes - it is part of the extraction-cache key. Label-guide
+  examples must be generic: check them with `toyrec.eval.leakage` (no 3/4-gram shared with any evaluation request).
+- README results come from `scripts/update_readme_results.py` (between the RESULTS markers) - never type them by hand.
 - `pytest -q` and `ruff check src scripts tests --exclude scripts/data` must pass before committing.

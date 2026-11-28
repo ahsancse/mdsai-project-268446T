@@ -12,6 +12,7 @@ committer dates show when work was added to this repository. Everything else was
 | 2026-11-28 | Independent multi-agent review of the evaluation set (17 + 4 agents), 10 gap-covering requests added, guidelines clarified; blind audit of the relevance judge (kappa 0.86) | `eval/queries/`, `docs/judge_audit.md` |
 | 2026-11-28 | Adversarial code review (86 agents, 33 confirmed findings) and fixes with regression tests; leakage of eval phrases into training data found and removed | `docs/iterations/round_4.md`, `docs/failure_modes.md` |
 | 2026-11-28 | Rounds 4-5b (scorer, label realignment, explanation honesty with a local NLI verifier), stress test, final comparison, figures, README and checkpoint documents | `docs/iterations/round_4-5.md`, `results/` |
+| 2026-11-28/29 | Final verification (54 agents): 13 number errors and 11 code defects confirmed and fixed; label guide v2 found to contain evaluation examples -> guide v3, training labels regenerated, small model retrained, final round re-run; error analysis (oracle and interest swaps), unpriced-items metric, executable stress expectations, provenance manifest, cost report, reproduce.sh | `docs/code_review_findings.md`, `docs/cost_and_dependencies.md`, `results/round_final/` |
 
 ## Still to do (author)
 - Review the evaluation requests (`python eval/queries/export_for_review.py`), import corrections, re-run the final round.

@@ -18,24 +18,42 @@ LLM-based project requirements at the Technical Checkpoint (guide, "How this is 
 |---|---|
 | Own pipeline logic | rule reader, LoRA-fine-tuned small extractor, hybrid retrieval, negation-aware constraint filters, relax-on-empty, evidence selection, claim checks and a local NLI verifier - all local code/models; the cloud LLM is only the comparison system and the judge |
 | At least one comparison or ablation | retrieval ablation (BM25 / dense / hybrid, round 2); reader comparison and training-data ablations (rounds 3a-3e, 4b); scorer component ablation (round 4); writer ablation with/without evidence and four gate variants (round 5/5b) |
-| Evidence of understanding failure modes | [`docs/failure_modes.md`](../failure_modes.md) (15 failure modes with handling and measurements), stress test (39/39 cases), [`docs/judge_audit.md`](../judge_audit.md) |
+| Evidence of understanding failure modes | [`docs/failure_modes.md`](../failure_modes.md) (failure modes with handling and measurements); stress test: 39/39 cases without an exception, written expectations met 13/13 (large model), 11/13 (rules), 11/13 (small model); [`docs/judge_audit.md`](../judge_audit.md); [`docs/code_review_findings.md`](../code_review_findings.md) |
 
-## Research questions - state at the checkpoint (`round_final`, 90 requests)
+## Research questions - state at the checkpoint (`round_final`, 90 requests; numbers from `results/summary.md`)
 | RQ | Answer so far |
 |---|---|
-| RQ1 Does the small model read requests as accurately as the large model? | On the four hard fields, nearly: field accuracy 0.914 vs 0.956 (age 0.978 vs 1.000, budget 1.000 both, avoid 0.967 vs 1.000, product type 0.711 vs 0.822). It is far behind on open-vocabulary interests (F1 0.407 vs 0.877). Distilled realistic training data, not model size, closed most of the gap (round 3). |
-| RQ2 Does the pipeline find the right toys at least as well as keyword search and the large-model version? | Much better than keyword search (NDCG 0.745 vs 0.620, p < 0.001; violations 2.1% vs 7.0%); level with a well-engineered rule reader (+0.008, p = 0.92); below the large-model version (-0.050, p < 0.001), mostly from reading interests. |
-| RQ3 Does writing only from evidence reduce untrue claims? | Yes for the large model (38.5% -> 0.7% unsupported claims); only partly for base small models (0.5B 43% -> 34%, 1.5B 36% -> 25%). A constraint-claim rule plus a small local NLI verifier make what the parent sees honest (1.2% unsupported, vs 1.4% for the large-model version in the same run) - mostly by falling back to the evidence template. |
-| RQ4 How much smaller are tokens, time and cost? | Reading the request: 37 vs 1,427 input tokens (38x). Whole request: 1,541 local tokens and $0 vs 3,627 cloud tokens and $11.47 per 1,000 requests; median latency 1.51 s vs 3.77 s. |
+| RQ1 Does the small model read requests as accurately as the large model? | Not yet. Field accuracy 0.903 vs 0.969 (age 0.956 vs 1.000, budget 1.000 both, avoid 0.978 vs 1.000, product type 0.678 vs 0.878 - McNemar 1 vs 19 requests, p < 0.001); interests F1 0.589 vs 0.911. Against the rule reader no field differs significantly (McNemar p >= 0.25). Distilled realistic training data, not model size, was what moved the small model (round 3). |
+| RQ2 Does the pipeline find the right toys at least as well as keyword search and the large-model version? | Much better than keyword search (NDCG 0.745 vs 0.619, +0.126, p < 0.0001; violations 2.1% vs 7.0%); level with a well-engineered rule reader (+0.009, p = 0.21); below the large-model version (-0.060, p < 0.0001). Error analysis: swapping in the large model's interests recovers +0.034 of the gap (p = 0.008) and swapping the small model's interests into the large-model form costs it 0.036 - interests explain roughly 55-60% of the gap. |
+| RQ3 Does writing only from evidence reduce untrue claims? | Yes for the large model (38.5% -> 0.7% unsupported claims, round 5); only partly for base small models (0.5B 43% -> 34%, 1.5B 36% -> 25%). With a constraint-claim rule and a small local NLI verifier what the parent sees is equally honest in both pipelines (1.1% vs 0.9% unsupported, difference -0.0008, p = 0.67) - but the small pipeline shows its own text in only 7% of explanations (the large model 86%); the rest is the evidence template. |
+| RQ4 How much smaller are tokens, time and cost? | Reading the request: 37 vs 1,412 input tokens (38x). Whole request: 1,539 local tokens and $0 vs 3,612 cloud tokens and $11.45 per 1,000 requests; median latency 1.46 s vs 4.17 s. |
+
+## Changes since Milestone 1 (the approved scope)
+| Milestone 1 commitment | What exists now | Why | Evidence |
+|---|---|---|---|
+| One small model (0.5-3B), fine-tuned to fill the form; the same model writes explanations without extra training | Reader: Qwen2.5-0.5B + LoRA. Writer: Qwen2.5-1.5B base (no extra training) behind a rule check, a constraint-claim rule and a small NLI cross-encoder (~142M parameters) | The base 0.5B writer never cited reviews and invented 34% of its claims; honesty needed a stronger writer and a verifier | rounds 5 and 5b |
+| Filter and rank with a simple, visible score | Ranking by the fused retrieval rank; the score components are shown in the demo but not used to re-rank | The scorer never helped and amplified the small model's reading errors | rounds 4 and 4b |
+| The large model is used only as a comparison and as a judge | Also the teacher for the small model's training labels (paraphrasing, distillation, relabelling) | Distillation closed the synthetic-to-real gap on the structured fields | rounds 3b-3e, 4b, final |
+| 60-100 realistic parent requests written and checked by hand | 90 requests generated by the AI coding agent and reviewed by AI agents against written guidelines | Time; review tooling for the author is ready | `eval/queries/`, README honesty notes |
+| Training examples checked by hand | Automatic fact checks (paraphrases) and phrase-level leakage checks; not hand-checked | Volume (4,485 rows) | `scripts/*extractor*`, `src/toyrec/eval/leakage.py` |
+| A human check of relevance and honesty | Not yet; the LLM judges were audited by AI agents (blind double annotation, test-retest) | Planned with the author's review | `docs/judge_audit.md` |
+| Training and test splits | The dataset's leave-last-out interaction splits exist but the request-based evaluation does not use them | The research questions are about parent requests, not purchase histories | `data/README.md` |
+| Small Lamaa World catalogue test | Not yet | Scheduled for Milestone 3 ("only if it causes no delay") | - |
+
+## Still open
+- Author review of the 90 requests and their gold forms; then re-run the final round.
+- Human labels: blind grading of the 120 audit pairs, and claim-support labels for a sample of explanations.
+- Demo video (script ready) and pushing the repository (all work is committed locally).
+- A fresh held-out test set; the Lamaa World catalogue test; pinned Hugging Face revisions; published adapters.
 
 ## How the evaluation itself was checked
 - **Pooled relevance judging** (Claude Opus 5.5, 0/1/2) with a **blind double-annotation audit**: weighted kappa 0.86 vs
   consensus, judge errs strict. Grounding-judge test-retest: 93.4% agreement on 487 texts judged twice.
 - **Evaluation set review:** three independent AI reviewers per batch + adjudicator + global critic; 63 accepted changes,
   10 gap-covering requests added; every change logged (`eval/queries/review_log.jsonl`). Status `ai_reviewed`.
-- **Adversarial code review:** 86 agents, 33 confirmed findings (e.g. a substring avoid filter removing 32% of the catalogue,
-  capped recall reported as recall, a wrong-sign summary caption, eval phrases leaking into training data), all fixed with
-  regression tests (263 tests).
+- **Adversarial code reviews:** 86 + 54 agents; 33 + 11 confirmed code findings (e.g. a substring avoid filter removing 32%
+  of the catalogue, capped recall reported as recall, a wrong-sign summary caption, evaluation phrases leaking into training
+  data and into the label guide) and 13 number errors in the documents - all fixed, with regression tests (268 tests).
 
 ## Limitations and next steps (Milestone 3)
 - **Author review of the 90 requests is pending** (`eval/queries/export_for_review.py`); results must be re-run after it.
@@ -45,5 +63,5 @@ LLM-based project requirements at the Technical Checkpoint (guide, "How this is 
 - Interests remain the small model's weak point; more distilled data or a slightly larger extractor are candidates.
 
 ## Cost of the project's LLM use so far
-All calls are logged in `results/llm_costs.jsonl` ($34.62 by the end of the checkpoint work: judging, training-data
-paraphrasing/distillation/relabelling, the comparison system).
+Every call made by the project code is logged in `results/llm_costs.jsonl`; totals by role are in
+[`docs/cost_and_dependencies.md`](../cost_and_dependencies.md) (generated). The coding agent's own usage is not included.

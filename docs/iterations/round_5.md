@@ -55,16 +55,18 @@ not judged before were sent to the judge.
 
 | Writer | G0 rule check | G1 + constraint rule | G2 + NLI reject | G3 + NLI keep entailed |
 |---|---|---|---|---|
-| 0.5B + example | 24.8% / 75% | 23.7% / 73% | 1.4% / 5% | 9.9% / 58% |
-| 1.5B + example | 12.8% / 64% | 10.2% / 56% | **1.2% / 7%** | 6.4% / 49% |
-| Sonnet 5.5 | 0.7% / 91% | **0.6% / 87%** | 0.4% / 5% | 0.7% / 72% |
+| 0.5B + example | 24.8% / 75% | 23.5% / 72% | 1.0% / 4% | 7.2% / 40% |
+| 1.5B + example | 12.8% / 64% | 10.0% / 55% | **1.1% / 7%** | 5.1% / 42% |
+| Sonnet 5.5 | 0.7% / 91% | **0.6% / 87%** | 0.4% / 4% | 0.5% / 53% |
 
-(unsupported claims, claim-weighted / share of explanations showing the model's own text)
+(unsupported claims, claim-weighted / share of explanations showing the model's own text; recomputed after the final code
+review fixed four gate bugs: citation fragments in the NLI check, warning polarity, hedged sentences and "not electronic"
+in the constraint rule, and the missing rule re-check of G3's kept text)
 
 - The constraint rule removes the most dangerous error class at a small cost in shown model text.
-- The NLI verifier is the step that makes small-model text trustworthy (12.8% -> 1.2%) - but it accepts only 7% of it:
+- The NLI verifier is the step that makes small-model text trustworthy (12.8% -> 1.1%) - but it accepts only 7% of it:
   the base small model rarely writes a fully supported paragraph. Keeping only entailed sentences (G3) shows more model
-  text but leaves 6-10% unsupported claims (NLI misses misattributed review content).
+  text but leaves 5-7% unsupported claims (NLI misses misattributed review content).
 
 **Judge stability.** Parallel judging shards judged 487 identical texts twice: agreement on "has an unsupported claim"
 93.4%, mean absolute difference in unsupported rate 0.071 per text (`results/judge_audit/grounding_test_retest.json`). The
@@ -73,7 +75,7 @@ cache now keeps the first judgment and every table is computed from one snapshot
 ## Decision - final configuration
 Rule (trust first): a configuration must keep unsupported claims <= 2%; among those, show the model's own text as often as
 possible. This rule was set after seeing the results on the same requests (see the selection-bias limitation in round 4).
-- **Small-model pipeline:** 1.5B base writer + worked example + G1 + G2 (1.2% unsupported, model text 7%, otherwise the
+- **Small-model pipeline:** 1.5B base writer + worked example + G1 + G2 (1.1% unsupported, model text 7%, otherwise the
   evidence template).
 - **Large-model version:** Sonnet 5.5 + G1 (0.6%, model text 87%). The constraint rule applies to every writer as a safety
   rule.
@@ -84,9 +86,13 @@ possible. This rule was set after seeing the results on the same requests (see t
 - Small model (out of distribution): read "$15" as Rs 15 (silently returning only unpriced toys), put "no batteries, no
   small parts, no screens" into interests instead of avoid, took "size 8" (a uniform) as age 8.
 - Rules: converted "$15" to Rs 4,500; could not read Sinhala.
-Fixes: model budgets below Rs 100 defer to the rule reading; interests that are literally avoid values move to avoid;
-interests without letters are dropped. On the evaluation set this changed one small-model form (q080, found while checking
-the guard's effect - disclosed here).
+Fixes: model budgets below Rs 100 (and any budget in a request that mentions dollars) defer to the rule reading;
+interests that are literally avoid values move to avoid; interests without letters are dropped. On the evaluation set this
+changed one small-model form (q080, found while checking the guard's effect - disclosed here). After the final code review
+the stress test checks each written expectation instead of only "no exception": on the final systems
+(`results/round_final/stress.csv`) all 39 cases run without an exception and the expectations are met in 13/13 (large
+model), 11/13 (rules: misses "nothing messy" and "undr 3k") and 11/13 (small model: reads "newborn" as age 0 and reads only two (batteries, small parts)
+of the five avoid values).
 
 ## Limits
 Honesty is measured, helpfulness and fluency are not (the template is honest but plain); the human check of relevance

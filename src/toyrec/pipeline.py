@@ -94,9 +94,9 @@ def guard_ranges(text: str, form: PreferenceForm, info: dict) -> tuple[Preferenc
     if form.child_age_years is not None and not 0 <= form.child_age_years <= 16:
         upd["child_age_years"] = rules.extract_age(text)
     usd = re.search(r"\$|\busd\b|\bdollars?\b", text, re.I)
-    if form.budget_max_lkr is not None and (form.budget_max_lkr < 100 or usd):   # "$150" read as Rs 150 too (K6)
+    if usd or (form.budget_max_lkr is not None and form.budget_max_lkr < 100):  # "$150" read as Rs 150, or not read (K6)
         rb = rules.extract_budget(text)
-        if rb != form.budget_max_lkr and (rb is not None or form.budget_max_lkr < 100):
+        if rb != form.budget_max_lkr and (rb is not None or (form.budget_max_lkr or 0) < 100):
             upd["budget_max_lkr"] = rb
     moved = [MISPLACED_AVOID[i] for i in form.interests if i in MISPLACED_AVOID]
     if moved:

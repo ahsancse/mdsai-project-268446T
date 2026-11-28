@@ -6,23 +6,25 @@
 
 Recall@10 = relevant found / all judged-relevant (its ceiling is min(10, |rel|)/|rel|); R-cap@10 = relevant found / min(|rel|, 10) (BEIR; equals P@10 when 10+ products are relevant). Violations = share of the top-10 breaking the gold age, budget or avoid constraint (avoid checked by a word-bounded, negation-aware keyword matcher over catalogue text).
 
-| System | NDCG@10 | Recall@10 | R-cap@10 | P@10 | Violations@10 | age / budget / avoid |
-|---|---|---|---|---|---|---|
-| Keyword baseline (store today) | 0.620 [0.562, 0.676] | 0.346 [0.316, 0.376] | 0.766 [0.710, 0.820] | 0.766 [0.709, 0.820] | 0.070 [0.036, 0.110] | 0.018 / 0.000 / 0.052 |
-| Rules + template (no model) | 0.736 [0.689, 0.781] | 0.411 [0.384, 0.438] | 0.898 [0.860, 0.932] | 0.898 [0.859, 0.932] | 0.036 [0.009, 0.069] | 0.017 / 0.000 / 0.019 |
-| Small-model pipeline (proposed) | 0.745 [0.701, 0.786] | 0.409 [0.383, 0.436] | 0.905 [0.864, 0.941] | 0.904 [0.863, 0.941] | 0.021 [0.000, 0.051] | 0.010 / 0.000 / 0.011 |
-| Large-model version (Claude Sonnet 5.5) | 0.795 [0.757, 0.830] | 0.432 [0.409, 0.457] | 0.939 [0.914, 0.961] | 0.937 [0.911, 0.960] | 0.010 [0.000, 0.030] | 0.000 / 0.000 / 0.010 |
+| System | NDCG@10 | Recall@10 | R-cap@10 | P@10 | Violations@10 | age / budget / avoid | Unpriced@10 (budgeted requests) |
+|---|---|---|---|---|---|---|---|
+| Keyword baseline (store today) | 0.619 [0.562, 0.676] | 0.334 [0.305, 0.363] | 0.766 [0.710, 0.820] | 0.766 [0.709, 0.820] | 0.070 [0.036, 0.110] | 0.018 / 0.000 / 0.052 | 0.549 [0.456, 0.644] |
+| Rules + template (no model) | 0.736 [0.688, 0.780] | 0.396 [0.370, 0.423] | 0.898 [0.860, 0.932] | 0.898 [0.859, 0.932] | 0.036 [0.009, 0.069] | 0.017 / 0.000 / 0.019 | 0.518 [0.428, 0.608] |
+| Small-model pipeline (proposed) | 0.745 [0.702, 0.786] | 0.394 [0.367, 0.421] | 0.896 [0.855, 0.933] | 0.896 [0.854, 0.932] | 0.021 [0.003, 0.050] | 0.007 / 0.000 / 0.014 | 0.505 [0.415, 0.595] |
+| Large-model version (Claude Sonnet 5.5) | 0.805 [0.769, 0.839] | 0.418 [0.395, 0.442] | 0.945 [0.922, 0.967] | 0.944 [0.920, 0.967] | 0.010 [0.000, 0.030] | 0.000 / 0.000 / 0.010 | 0.477 [0.387, 0.569] |
+
+Unpriced@10: on requests that state a budget, the share of the top-10 with no listed price (unknown prices pass the budget filter; 27% of the catalogue has no price).
 
 Paired differences, system minus small-model pipeline (proposed) (Wilcoxon signed-rank). Higher NDCG is better; LOWER violations are better (a negative violation difference means fewer violations than the small-model pipeline).
 
 | System | Metric | Difference [95% CI] | Wilcoxon p |
 |---|---|---|---|
-| Keyword baseline (store today) | ndcg@10 | -0.125 [-0.173, -0.078] | 0.000 |
-| Keyword baseline (store today) | violation@10 | +0.049 [+0.013, +0.086] | 0.015 |
-| Rules + template (no model) | ndcg@10 | -0.008 [-0.035, +0.019] | 0.921 |
-| Rules + template (no model) | violation@10 | +0.014 [-0.013, +0.042] | 0.559 |
-| Large-model version (Claude Sonnet 5.5) | ndcg@10 | +0.050 [+0.024, +0.077] | 0.000 |
-| Large-model version (Claude Sonnet 5.5) | violation@10 | -0.011 [-0.030, +0.000] | 0.543 |
+| Keyword baseline (store today) | ndcg@10 | -0.126 [-0.169, -0.082] | 0.000 |
+| Keyword baseline (store today) | violation@10 | +0.049 [+0.020, +0.080] | 0.014 |
+| Rules + template (no model) | ndcg@10 | -0.009 [-0.037, +0.018] | 0.211 |
+| Rules + template (no model) | violation@10 | +0.014 [-0.009, +0.040] | 0.680 |
+| Large-model version (Claude Sonnet 5.5) | ndcg@10 | +0.060 [+0.038, +0.084] | 0.000 |
+| Large-model version (Claude Sonnet 5.5) | violation@10 | -0.011 [-0.024, -0.001] | 0.422 |
 
 ## Reading the request (RQ1)
 
@@ -32,8 +34,21 @@ The keyword baseline and the rules system both read the request with the rule re
 |---|---|---|---|---|---|---|---|
 | Keyword baseline (store today) | 0.900 | 0.656 | 0.933 | 1.000 | 0.722 | 0.944 | 0.386 |
 | Rules + template (no model) | 0.900 | 0.656 | 0.933 | 1.000 | 0.722 | 0.944 | 0.386 |
-| Small-model pipeline (proposed) | 0.914 | 0.667 | 0.978 | 1.000 | 0.711 | 0.967 | 0.407 |
-| Large-model version (Claude Sonnet 5.5) | 0.956 | 0.822 | 1.000 | 1.000 | 0.822 | 1.000 | 0.877 |
+| Small-model pipeline (proposed) | 0.903 | 0.633 | 0.956 | 1.000 | 0.678 | 0.978 | 0.589 |
+| Large-model version (Claude Sonnet 5.5) | 0.969 | 0.878 | 1.000 | 1.000 | 0.878 | 1.000 | 0.911 |
+
+Per-field differences (exact McNemar test on per-request correctness; 'a only' = requests only the small model got right):
+
+| Comparison | Field | a only | b only | p |
+|---|---|---|---|---|
+| Small-model pipeline (proposed) vs Rules + template (no model) | age | 4 | 2 | 0.688 |
+| Small-model pipeline (proposed) vs Rules + template (no model) | budget | 0 | 0 | 1.000 |
+| Small-model pipeline (proposed) vs Rules + template (no model) | product_type | 9 | 13 | 0.523 |
+| Small-model pipeline (proposed) vs Rules + template (no model) | avoid | 3 | 0 | 0.250 |
+| Small-model pipeline (proposed) vs Large-model version (Claude Sonnet 5.5) | age | 0 | 4 | 0.125 |
+| Small-model pipeline (proposed) vs Large-model version (Claude Sonnet 5.5) | budget | 0 | 0 | 1.000 |
+| Small-model pipeline (proposed) vs Large-model version (Claude Sonnet 5.5) | product_type | 1 | 19 | 0.000 |
+| Small-model pipeline (proposed) vs Large-model version (Claude Sonnet 5.5) | avoid | 0 | 2 | 0.500 |
 
 Majority-class reference for product type: always answering `None` scores 0.389.
 
@@ -45,14 +60,16 @@ Unsupported-claim rate = share of factual claims in an explanation that the evid
 |---|---|---|---|---|---|---|
 | Keyword baseline (store today) | shown | 270 | 0.000 [0.000, 0.000] | 0.000 | 0.000 [0.000, 0.000] | 0.000 |
 | Rules + template (no model) | shown | 270 | 0.000 [0.000, 0.000] | 0.000 | 0.000 [0.000, 0.000] | 0.000 |
-| Small-model pipeline (proposed) | shown | 270 | 0.010 [0.004, 0.018] | 0.012 | 0.044 [0.022, 0.070] | 0.930 |
-| Small-model pipeline (proposed) | raw_model | 270 | 0.242 [0.216, 0.269] | 0.247 | 0.744 [0.681, 0.804] | 0.000 |
-| Large-model version (Claude Sonnet 5.5) | shown | 270 | 0.013 [0.008, 0.019] | 0.014 | 0.078 [0.048, 0.111] | 0.159 |
-| Large-model version (Claude Sonnet 5.5) | raw_model | 270 | 0.019 [0.012, 0.026] | 0.019 | 0.107 [0.067, 0.152] | 0.000 |
+| Small-model pipeline (proposed) | shown | 270 | 0.009 [0.004, 0.016] | 0.011 | 0.037 [0.018, 0.059] | 0.930 |
+| Small-model pipeline (proposed) | raw_model | 270 | 0.235 [0.207, 0.264] | 0.241 | 0.737 [0.674, 0.800] | 0.000 |
+| Large-model version (Claude Sonnet 5.5) | shown | 270 | 0.009 [0.004, 0.015] | 0.009 | 0.052 [0.026, 0.082] | 0.141 |
+| Large-model version (Claude Sonnet 5.5) | raw_model | 270 | 0.010 [0.005, 0.015] | 0.010 | 0.056 [0.030, 0.085] | 0.000 |
 
 CIs resample requests (cluster bootstrap), not individual explanations.
 
-Writer ablation (round_5, same retrieval, claim-weighted unsupported share):
+Shown explanations, large-model minus small-model pipeline, unsupported-claim share per request: -0.0008 [-0.0102, +0.0072], Wilcoxon p = 0.671 (90 requests). Share of explanations showing the model's own text: small-model pipeline 7.0%, large-model version 85.9% (otherwise the evidence template).
+
+Writer ablation (round_5, claim-weighted unsupported share). The small-model writers share one retrieval; the large-model row reads the request and retrieves on its own, so its products differ. The no-evidence ablation is run without the worked example (the example itself states facts), so both 0.5B rows share one ablation.
 
 | Writer | No evidence | With evidence (raw) | Shown after rule check |
 |---|---|---|---|
@@ -66,11 +83,31 @@ Gates (unsupported share / share of explanations showing the model's own text): 
 | Writer | G0 | G1 | G2 | G3 |
 |---|---|---|---|---|
 | Small 0.5B, instructions only | 0.007 / 0.03 | 0.007 / 0.03 | 0.002 / 0.00 | 0.002 / 0.02 |
-| Small 0.5B + worked example | 0.248 / 0.75 | 0.237 / 0.73 | 0.013 / 0.05 | 0.099 / 0.58 |
-| Small 1.5B + worked example | 0.128 / 0.64 | 0.102 / 0.56 | 0.012 / 0.07 | 0.064 / 0.49 |
-| Large model (Sonnet 5.5) | 0.007 / 0.91 | 0.006 / 0.87 | 0.004 / 0.05 | 0.007 / 0.72 |
+| Small 0.5B + worked example | 0.248 / 0.75 | 0.235 / 0.72 | 0.010 / 0.04 | 0.072 / 0.40 |
+| Small 1.5B + worked example | 0.128 / 0.64 | 0.100 / 0.55 | 0.011 / 0.07 | 0.051 / 0.42 |
+| Large model (Sonnet 5.5) | 0.007 / 0.91 | 0.006 / 0.87 | 0.004 / 0.04 | 0.005 / 0.53 |
 
 Judge reliability: relevance judge vs blind double annotation weighted kappa 0.862 (exact 0.833, n = 120). Grounding judge test-retest on 487 texts: 0.934 agreement on 'has an unsupported claim'.
+
+## Error analysis (retrieval only, same pipeline, only the form or the ranking rule changes)
+
+| Variant | NDCG@10 | Violations@10 | Unpriced@10 |
+|---|---|---|---|
+| Small-model reader | 0.745 [0.702, 0.786] | 0.021 | 0.505 |
+| Large-model reader | 0.805 [0.769, 0.839] | 0.010 | 0.477 |
+| Gold form (oracle reader) | 0.792 [0.755, 0.828] | 0.000 | 0.487 |
+| Small-model form + large-model interests | 0.779 [0.737, 0.819] | 0.024 | 0.479 |
+| Large-model form + small-model interests | 0.769 [0.728, 0.808] | 0.013 | 0.505 |
+| Small-model reader, unpriced items ranked last | 0.737 [0.690, 0.781] | 0.020 | 0.095 |
+
+| Paired comparison (b minus a) | NDCG diff [95% CI] | Wilcoxon p |
+|---|---|---|
+| Large-model reader minus Small-model reader | +0.060 [+0.038, +0.084] | 0.000 |
+| Small-model form + large-model interests minus Small-model reader | +0.034 [+0.015, +0.056] | 0.008 |
+| Large-model form + small-model interests minus Large-model reader | -0.036 [-0.056, -0.018] | 0.007 |
+| Gold form (oracle reader) minus Small-model reader | +0.048 [+0.024, +0.073] | 0.000 |
+| Gold form (oracle reader) minus Large-model reader | -0.013 [-0.029, +0.003] | 0.093 |
+| Small-model reader, unpriced items ranked last minus Small-model reader | -0.008 [-0.028, +0.011] | 0.503 |
 
 ## Tokens, time and cost per request (RQ4)
 
@@ -79,10 +116,10 @@ Per request = understanding + three explanations. Cloud cost at list prices in `
 | System | Cloud tokens in / out | Local SLM tokens in / out | Latency p50 / p95 (s) | Cloud cost per 1,000 requests |
 |---|---|---|---|---|
 | Keyword baseline (store today) | 0 / 0 | 0 / 0 | 0.01 / 0.01 | $0.00 |
-| Rules + template (no model) | 0 / 0 | 0 / 0 | 0.02 / 0.05 | $0.00 |
-| Small-model pipeline (proposed) | 0 / 0 | 1,255 / 286 | 1.51 / 1.76 | $0.00 |
-| Large-model version (Claude Sonnet 5.5) | 3,100 / 527 | 0 / 0 | 3.77 / 4.58 | $11.47 |
+| Rules + template (no model) | 0 / 0 | 0 / 0 | 0.02 / 0.04 | $0.00 |
+| Small-model pipeline (proposed) | 0 / 0 | 1,254 / 285 | 1.46 / 1.68 | $0.00 |
+| Large-model version (Claude Sonnet 5.5) | 3,084 / 528 | 0 / 0 | 4.17 / 10.27 | $11.45 |
 
-Understanding step alone: 37 vs 1,427 input tokens per request (38x fewer for the small model). Whole request: 1,541 local vs 3,627 cloud tokens (2.4x fewer, and none of them paid).
+Understanding step alone: 37 vs 1,412 input tokens per request (38x fewer for the small model). Whole request: 1,539 local vs 3,612 cloud tokens (2.3x fewer, and none of them paid).
 
-Models: comparison and large-model writer `claude-sonnet-5-5` (prompt v2), judge `claude-opus-5-5`; small-model pipeline: extractor `mlx-community/Qwen2.5-0.5B-Instruct-4bit` + adapter `extractor_lora_distil_v2`, explanation writer `mlx-community/Qwen2.5-1.5B-Instruct-4bit` (base, prompt v2, no extra training) gated by the constraint rule and the local NLI verifier `cross-encoder/nli-deberta-v3-small` (reject).
+Models: comparison and large-model writer `claude-sonnet-5-5` (prompt v2), judge `claude-opus-5-5`; small-model pipeline: extractor `mlx-community/Qwen2.5-0.5B-Instruct-4bit` + adapter `extractor_lora_distil_v3`, explanation writer `mlx-community/Qwen2.5-1.5B-Instruct-4bit` (base, prompt v2, no extra training) gated by the constraint rule and the local NLI verifier `cross-encoder/nli-deberta-v3-small` (reject).
