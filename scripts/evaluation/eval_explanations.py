@@ -21,6 +21,16 @@ from toyrec.eval.stats import bootstrap_ci_clustered
 from toyrec.explain import template
 from toyrec.explain.writer import write_free
 
+# Every source label a writer can store (round 6, step 1): an unknown label raises instead of being scored as template.
+WRITER_OF = {"slm": "slm", "template_fallback(slm)": "slm", "llm": "llm", "template_fallback(llm)": "llm",
+             "template": "template"}
+
+
+def writer_of(source: str) -> str:
+    if source not in WRITER_OF:
+        raise ValueError(f"unknown explanation source {source!r}")
+    return WRITER_OF[source]
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -61,7 +71,7 @@ def main():
                 from toyrec.explain import evidence
                 base["facts"] = evidence.facts(asin)
             src = e.get("source", "template")
-            writer = "slm" if src.endswith("slm)") or src == "slm" else "llm" if src.endswith("llm)") or src == "llm" else "template"
+            writer = writer_of(src)
             rows.append({**base, "variant": "shown", "writer": writer, "source": src, "text": e["text"],
                          "fallback": "fallback" in src, "problems": "; ".join(e.get("problems", []))})
             if writer != "template" and e.get("model_text"):

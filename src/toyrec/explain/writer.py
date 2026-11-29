@@ -322,13 +322,21 @@ def _failed_usage(e: Exception) -> dict:
     return {"error": str(e), **{k: u[k] for k in ("tokens_in", "tokens_out", "usd") if k in u}}
 
 
+def _generate(how: str, request: str, ev: str, opts: dict | None, free: bool = False) -> tuple[str, dict]:
+    """Route to the writer model. Only 'slm' (local) and 'llm' (cloud) exist; any other name raises, so a misspelled
+    writer falls back to the template instead of silently reaching the paid cloud writer (round 6, step 1)."""
+    if how == "slm":
+        return _write_slm(request, ev, FREE_INSTRUCTIONS if free else INSTRUCTIONS, opts)
+    if how == "llm":
+        return _write_llm(request, ev, FREE_INSTRUCTIONS) if free else _write_llm(request, ev)
+    raise ValueError(f"unknown writer {how!r}")
+
+
 def write_free(request: str, f: dict, how: str, opts: dict | None = None) -> tuple[str, dict]:
     """Ablation: the same writer model sees only the product title - no facts, no reviews, no claim check."""
     ev = f"Product: {f['title']}"
     try:
-        if how == "slm":
-            return _write_slm(request, ev, FREE_INSTRUCTIONS, opts)
-        return _write_llm(request, ev, FREE_INSTRUCTIONS)
+        return _generate(how, request, ev, opts, free=True)
     except Exception as e:  # noqa: BLE001
         return "", _failed_usage(e)
 
@@ -337,7 +345,7 @@ def write(request: str, form: PreferenceForm, f: dict, qs: list[dict], how: str,
     ev = evidence_block(f, qs)
     t0 = time.perf_counter()
     try:
-        text, usage = _write_slm(request, ev, INSTRUCTIONS, opts) if how == "slm" else _write_llm(request, ev)
+        text, usage = _generate(how, request, ev, opts)
     except Exception as e:  # noqa: BLE001 - any model failure falls back to the template (billed usage is kept)
         text, usage = "", _failed_usage(e)
     problems = check(text, f, qs, request, form) if text else ["generation failed"]

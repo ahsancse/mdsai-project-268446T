@@ -17,11 +17,15 @@ from .extract import rules
 from .extract.schema import PreferenceForm
 from .retrieval import bm25, filters, hybrid
 
+EXTRACTORS = ("rules", "slm", "llm", "none", "gold", "slm+llm_interests", "llm+slm_interests")
+RETRIEVERS = ("bm25", "dense", "hybrid")
+EXPLAINERS = ("none", "template", "slm", "llm")
+
 
 @dataclass
 class System:
     name: str
-    extractor: str = "rules"          # rules | slm | llm | none
+    extractor: str = "rules"          # rules | slm | llm | none (gold and the interest swaps: analysis only)
     retriever: str = "bm25"           # bm25 | dense | hybrid
     query_from_form: bool = False     # add extracted interests/type to the search query
     use_avoid: bool = False           # apply avoid-constraints as filters
@@ -31,6 +35,15 @@ class System:
     scorer_weights: dict = field(default_factory=dict)   # per-system overrides of configs/retrieval.yaml scorer weights
     writer_opts: dict = field(default_factory=dict)      # per-system overrides of configs/explain.yaml writer settings
     demote_unpriced: bool = False     # analysis: with a budget, rank priced in-budget items before unpriced ones
+    extractor_opts: dict = field(default_factory=dict)   # per-system reader settings (round 6: local runtimes)
+
+    def __post_init__(self):
+        """Fail loudly on a misspelled component: an unknown reader used to give an empty form, an unknown writer
+        went to the paid cloud writer (round 6, step 1)."""
+        for value, allowed, what in ((self.extractor, EXTRACTORS, "extractor"), (self.retriever, RETRIEVERS, "retriever"),
+                                     (self.explainer, EXPLAINERS, "explainer")):
+            if value not in allowed:
+                raise ValueError(f"system {self.name!r}: unknown {what} {value!r} (allowed: {', '.join(allowed)})")
 
 
 @dataclass
@@ -63,8 +76,10 @@ def extract(text: str, how: str, use_cache: bool = True, gold: dict | None = Non
         f_base, info = extract(text, base, use_cache)
         f_other, _ = extract(text, other, use_cache)
         return f_base.model_copy(update={"interests": f_other.interests}), info
-    if how not in ("slm", "llm"):
+    if how == "none":
         return PreferenceForm(), {}
+    if how not in ("slm", "llm"):                    # a misspelled reader must not silently become an empty form
+        raise ValueError(f"unknown extractor {how!r}")
     from .extract import cache
     mid = model_id(how)
     if use_cache and (hit := cache.get(how, mid, text)) is not None:
