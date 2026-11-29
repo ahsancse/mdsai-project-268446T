@@ -2,6 +2,11 @@
 """Run systems on the parent requests, judge the pooled top-10, and write results/<round>/.
 
     python scripts/evaluation/run_eval.py --round round_4 --systems A,B --ref A [--reuse-from round_3e --rerun B] [--no-judge]
+    python scripts/evaluation/run_eval.py --round round_6 --systems ... --reuse-from round_6/parts/a,round_6/parts/b,round_final
+
+--reuse-from takes several rounds (the first one that has a reusable run of a system wins), so local-model systems can
+run one server at a time into sub-rounds and be merged (round 6). --strict-local (default) stops the run when a system
+records an infrastructure error (local server down, timeout); --no-extract-cache times fresh model calls.
 
 Reuse (--reuse-from) is only allowed when the earlier run covered exactly the current requests with the same texts
 (per-row text hashes); reused rows are re-scored against the CURRENT gold forms and judged pool, and their
@@ -11,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import dataclasses
 import hashlib
 import json
 import time
@@ -49,12 +55,12 @@ def violations(ranked: list[str], gold: dict, p_idx: pd.DataFrame) -> dict:
     return {"violation@10": v["any"], "viol_age@10": v["age"], "viol_budget@10": v["budget"], "viol_avoid@10": v["avoid"]}
 
 
-def run_system(name: str, reqs: list[dict]) -> tuple[dict, list[dict]]:
+def run_system(name: str, reqs: list[dict], use_cache: bool = True, strict: bool = True) -> tuple[dict, list[dict]]:
     sysdef = SYSTEMS[name]
     warm_up(sysdef)                                   # load models/indexes before timing (code review C11)
     ranked, rows = {}, []
     for r in reqs:
-        res = recommend(r["text"], sysdef, k=K, gold=r["gold"])
+        res = recommend(r["text"], sysdef, k=K, gold=r["gold"], use_cache=use_cache)
         ranked[r["id"]] = res.ranked
         info = res.extract_info
         row = {"system": name, "qid": r["id"], "text_sha": sha(r["text"]), "n_results": len(res.ranked),
@@ -63,7 +69,8 @@ def run_system(name: str, reqs: list[dict]) -> tuple[dict, list[dict]]:
                "llm_usd": info.get("usd", 0.0), "slm_tokens_in": info.get("slm_tokens_in", 0),
                "slm_tokens_out": info.get("slm_tokens_out", 0), "extract_fallback": bool(info.get("fallback", False)),
                "extract_cached": bool(info.get("cached", False)), "guarded": ";".join(info.get("guarded", [])),
-               "relaxed": res.relaxed, "has_extractor": sysdef.extractor != "none"}
+               "relaxed": res.relaxed, "has_extractor": sysdef.extractor != "none",
+               "extract_error": info.get("error", ""), "thinking_leak": bool(info.get("thinking_leak", False))}
         if res.explanations:
             ex = res.explanations.values()
             row.update({"expl_n": len(res.explanations),
@@ -72,9 +79,15 @@ def run_system(name: str, reqs: list[dict]) -> tuple[dict, list[dict]]:
                         "expl_tokens_out": sum(e.get("tokens_out", 0) for e in ex),
                         "expl_usd": sum(e.get("usd", 0.0) for e in ex),
                         "expl_slm_tokens_in": sum(e.get("slm_tokens_in", 0) for e in ex),
-                        "expl_slm_tokens_out": sum(e.get("slm_tokens_out", 0) for e in ex)})
+                        "expl_slm_tokens_out": sum(e.get("slm_tokens_out", 0) for e in ex),
+                        "expl_errors": sum(bool(e.get("error")) for e in ex)})
             row["explanations"] = res.explanations
         rows.append(row)
+        if strict and (row["extract_error"] or row.get("expl_errors")):
+            # an infrastructure failure (e.g. a local server crashed) is not model behaviour: stop instead of silently
+            # scoring rules/template fallbacks as this system's results (round 6)
+            raise SystemExit(f"{name}: infrastructure error on {r['id']}: "
+                             f"{row['extract_error'] or 'explanation error'} - fix it and re-run (or --no-strict-local)")
     return ranked, rows
 
 
@@ -92,8 +105,47 @@ def write_run_meta(out, names: list[str]) -> None:
             "llm": {"comparison_model": load("llm")["comparison_model"], "judge_model": load("llm")["judge_model"],
                     "label_guide_prompt": PROMPT_VERSION},
             "explain": {"final_small_writer": load("explain").get("final_small_writer"), "claim_check": load("explain")["claim_check"]},
-            "eval_requests": {"n": len(reqs), "status": sorted({r["status"] for r in reqs})}}
-    (out / "run_meta.json").write_text(json.dumps(meta, indent=2))
+            "eval_requests": {"n": len(reqs), "status": sorted({r["status"] for r in reqs})},
+            "systems_detail": {n: dataclasses.asdict(SYSTEMS[n]) for n in names if n in SYSTEMS},
+            "host": host_info(), "runtime_versions": runtime_versions()}
+    from toyrec import local_llm
+    if local_llm.SERVED:                               # identities of the local servers actually used (round 6)
+        meta["served"] = local_llm.SERVED
+    (out / "run_meta.json").write_text(json.dumps(meta, indent=2, default=str))
+
+
+def host_info() -> dict:
+    import platform
+    import subprocess
+
+    def run(*cmd):
+        try:
+            return subprocess.run(cmd, capture_output=True, text=True, timeout=10).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            return ""
+    return {"platform": platform.platform(), "chip": run("sysctl", "-n", "machdep.cpu.brand_string"),
+            "memory_bytes": run("sysctl", "-n", "hw.memsize"), "macos": run("sw_vers", "-productVersion"),
+            "power": (run("pmset", "-g", "batt").splitlines() or [""])[0]}
+
+
+def runtime_versions() -> dict:
+    import shutil
+    import subprocess
+    from importlib import metadata
+    out = {}
+    for pkg in ("mlx", "mlx-lm", "torch", "transformers", "sentence-transformers", "httpx2"):
+        try:
+            out[pkg] = metadata.version(pkg)
+        except metadata.PackageNotFoundError:
+            pass
+    if shutil.which("llama-server"):
+        try:
+            v = subprocess.run(["llama-server", "--version"], capture_output=True, text=True, timeout=10)
+            out["llama-server"] = next((ln.strip() for ln in (v.stdout + v.stderr).splitlines()
+                                        if ln.strip().startswith("version:")), "")
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return out
 
 
 def reusable(name: str, prev_runs: dict, prev_rows: pd.DataFrame, reqs: list[dict]) -> bool:
@@ -112,7 +164,10 @@ def main():
     ap.add_argument("--pairs", default="", help="extra paired tests as A:B,C:D (difference = B - A)")
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--rerun", default="", help="systems to run fresh even if --reuse-from has them")
-    ap.add_argument("--reuse-from", default=None, help="earlier round whose runs may be reused (see module docstring)")
+    ap.add_argument("--reuse-from", default=None, help="earlier round(s), comma-separated, whose runs may be reused")
+    ap.add_argument("--no-extract-cache", action="store_true", help="call the readers fresh (latency repeats)")
+    ap.add_argument("--strict-local", action=argparse.BooleanOptionalAction, default=True,
+                    help="stop on infrastructure errors instead of scoring fallbacks (default on)")
     args = ap.parse_args()
     names = args.systems.split(",")
     out = RESULTS / args.round
@@ -122,20 +177,22 @@ def main():
     write_run_meta(out, names)
     p_idx = products().set_index("parent_asin", drop=False)
 
-    prev_runs, prev_rows, prev_expl = {}, pd.DataFrame(), {}
-    if args.reuse_from:
-        d = RESULTS / args.reuse_from
-        prev_runs = json.load(open(d / "runs.json"))
-        prev_rows = pd.read_csv(d / "per_query.csv")
+    sources = []                                       # (round, runs, rows, explanations), first match wins
+    for rd in filter(None, (args.reuse_from or "").split(",")):
+        d = RESULTS / rd
+        prev_expl = {}
         if (d / "explanations.jsonl").exists():
             for line in open(d / "explanations.jsonl"):
                 e = json.loads(line)
                 if e.get("explanations"):
                     prev_expl[(e["system"], e["qid"])] = e["explanations"]
+        sources.append((rd, json.load(open(d / "runs.json")), pd.read_csv(d / "per_query.csv"), prev_expl))
 
     runs, rows = {}, []
     for n in names:
-        if n not in args.rerun.split(",") and reusable(n, prev_runs, prev_rows, reqs):
+        src = next((s for s in sources if reusable(n, s[1], s[2], reqs)), None) if n not in args.rerun.split(",") else None
+        if src is not None:
+            rd, prev_runs, prev_rows, prev_expl = src
             runs[n] = prev_runs[n]
             keep = prev_rows[prev_rows.system == n].drop(columns=[c for c in prev_rows if c in RANK_METRICS
                                                                    or c.startswith("form_") or c == "difficulty"])
@@ -144,15 +201,16 @@ def main():
                 if (n, rec["qid"]) in prev_expl:
                     rec["explanations"] = prev_expl[(n, rec["qid"])]
                 rows.append(rec)
-            print(f"{n}: reused from {args.reuse_from}")
+            print(f"{n}: reused from {rd}")
             continue
-        if n in prev_runs and n not in args.rerun.split(","):
+        if any(n in s[1] for s in sources) and n not in args.rerun.split(","):
             print(f"{n}: not reusable (requests or texts changed) - running fresh")
         t0 = time.time()
-        runs[n], r = run_system(n, reqs)
+        runs[n], r = run_system(n, reqs, use_cache=not args.no_extract_cache, strict=args.strict_local)
         rows += r
         print(f"{n}: ran {len(reqs)} requests in {time.time() - t0:.1f}s")
     json.dump(runs, open(out / "runs.json", "w"), indent=1)
+    write_run_meta(out, names)                         # again, now with the identities of the local servers used
 
     if not args.no_judge:
         print(f"judged {judge.judge_pool(reqs, runs, depth=K)} new (query, product) pairs")
@@ -178,7 +236,7 @@ def main():
             if row.get("explanations"):
                 f.write(json.dumps({"system": row["system"], "qid": row["qid"], "explanations": row["explanations"]}) + "\n")
 
-    metric_cols = RANK_METRICS + ["form_field_accuracy", "form_exact_hard_fields", "form_age", "form_budget",
+    metric_cols = RANK_METRICS + ["form_score5", "form_field_accuracy", "form_exact_hard_fields", "form_age", "form_budget",
                                   "form_product_type", "form_avoid", "form_interests_f1", "extract_s", "explain_s",
                                   "total_s", "llm_tokens_in", "llm_tokens_out", "llm_usd", "slm_tokens_in",
                                   "slm_tokens_out", "expl_fallbacks", "expl_tokens_in", "expl_tokens_out", "expl_usd",
@@ -187,6 +245,9 @@ def main():
     for n, g in df.groupby("system", sort=False):
         s = {"system": n, "n": len(g), "empty_results": int((g["n_results"] == 0).sum()),
              "extract_fallbacks": int(g["extract_fallback"].sum()), "relaxed": int(g["relaxed"].sum()),
+             "extract_errors": int((g.get("extract_error", pd.Series(dtype=str)).fillna("") != "").sum()),
+             "expl_errors": int(g["expl_errors"].fillna(0).sum()) if "expl_errors" in g else 0,
+             "thinking_leaks": int(g["thinking_leak"].fillna(False).astype(bool).sum()) if "thinking_leak" in g else 0,
              "guarded": int((g.get("guarded", pd.Series(dtype=str)).fillna("") != "").sum())}
         for m in metric_cols:
             if m in g and g[m].notna().any():
@@ -206,10 +267,13 @@ def main():
     pairs += [tuple(x.split(":")) for x in args.pairs.split(",") if x]
     if pairs:
         tests = []
+        cols = RANK_METRICS + [c for c in ["form_score5"] if c in df]
         for ref, n in pairs:
-            m_ab = df[df.system == ref][["qid"] + RANK_METRICS].merge(
-                df[df.system == n][["qid"] + RANK_METRICS], on="qid", suffixes=("_a", "_b"))      # pair by qid
-            for m in ["ndcg@10", "recall@10", "violation@10"]:
+            m_ab = df[df.system == ref][["qid"] + cols].merge(
+                df[df.system == n][["qid"] + cols], on="qid", suffixes=("_a", "_b"))      # pair by qid
+            for m in ["ndcg@10", "recall@10", "violation@10", "form_score5"]:
+                if m not in cols or m_ab[m + "_a"].isna().any() or m_ab[m + "_b"].isna().any():
+                    continue                           # reading scores only when both systems have a reader
                 tests.append({"ref": ref, "system": n, "metric": m, "n_pairs": len(m_ab),
                               **paired_test(m_ab[m + "_a"], m_ab[m + "_b"])})
         pd.DataFrame(tests).round(4).to_csv(out / "paired_tests.csv", index=False)

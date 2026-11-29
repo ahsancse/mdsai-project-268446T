@@ -48,13 +48,22 @@ def text_sha(text: str) -> str:
     return hashlib.sha1(text.encode()).hexdigest()[:12]
 
 
-def load_judgments(requests: list[dict] | None = None) -> dict[str, dict[str, int]]:
+def guard_official(path, parse) -> None:
+    """Round 6: grades from any judge other than the Claude judge must never be written into the official
+    eval/qrels/ caches (they are kept under results/round_6/local_judge/)."""
+    from pathlib import Path
+    if parse is not llm.parse and Path(path).resolve().is_relative_to((EVAL / "qrels").resolve()):
+        raise ValueError(f"a non-Claude judge may not write to the official cache {path}")
+
+
+def load_judgments(requests: list[dict] | None = None, path=None) -> dict[str, dict[str, int]]:
     """Grades by qid -> asin. With `requests`, a grade only counts if it was given for the request's current text
-    (code review S2: grades are tied to the exact wording)."""
+    (code review S2: grades are tied to the exact wording). `path`: another cache (round-6 local-judge study)."""
+    path = path or JUDGMENTS
     current = {r["id"]: text_sha(r["text"]) for r in requests} if requests else None
     q: dict[str, dict[str, int]] = {}
-    if JUDGMENTS.exists():
-        for line in JUDGMENTS.open():
+    if path.exists():
+        for line in path.open():
             r = json.loads(line)
             if current is not None and r.get("text_sha") != current.get(r["qid"]):
                 continue
@@ -62,13 +71,18 @@ def load_judgments(requests: list[dict] | None = None) -> dict[str, dict[str, in
     return q
 
 
-def judge_pool(requests: list[dict], runs: dict[str, dict[str, list[str]]], depth: int = 10, batch: int = 15) -> int:
-    """Judge every (query, product) in the top-`depth` of any run that is not judged yet. Returns #new judgments."""
-    done = load_judgments(requests)
+def judge_pool(requests: list[dict], runs: dict[str, dict[str, list[str]]], depth: int = 10, batch: int = 15, *,
+               path=None, parse=None, model=None) -> int:
+    """Judge every (query, product) in the top-`depth` of any run that is not judged yet. Returns #new judgments.
+    `path`/`parse`/`model` let the round-6 local-judge study use a local model and its own cache; the prompt, the
+    product cards and the schema stay identical."""
+    path, parse = path or JUDGMENTS, parse or llm.parse
+    guard_official(path, parse)
+    done = load_judgments(requests, path)
     p = products().set_index("parent_asin", drop=False)
-    model = load("llm")["judge_model"]
+    model = model or load("llm")["judge_model"]
     new = 0
-    JUDGMENTS.parent.mkdir(parents=True, exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     for req in requests:
         qid = req["id"]
         pool = []
@@ -80,10 +94,10 @@ def judge_pool(requests: list[dict], runs: dict[str, dict[str, list[str]]], dept
             chunk = pool[i:i + batch]
             cards = "\n".join(product_card(p.loc[a]) for a in chunk)
             user = f"Parent request: \"{req['text']}\"\n\nCandidates:\n{cards}\n\nReturn a grade for every candidate id."
-            out, _ = llm.parse(model, SYSTEM, user, Grades, purpose="judge_relevance",
-                               effort=load("llm")["effort"]["judge"], max_tokens=4000)
+            out, _ = parse(model, SYSTEM, user, Grades, purpose="judge_relevance",
+                           effort=load("llm")["effort"]["judge"], max_tokens=4000)
             got = {g.id.strip("[]"): g.grade for g in out.grades}
-            with JUDGMENTS.open("a") as f:
+            with path.open("a") as f:
                 for a in chunk:
                     if a in got:
                         f.write(json.dumps({"qid": qid, "asin": a, "grade": got[a], "judge": model,

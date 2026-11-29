@@ -15,6 +15,9 @@ sentence-transformers
 torch
 mlx-lm
 anthropic
+# Round 6: local open-weight models (llama.cpp and macmon come from Homebrew: brew install llama.cpp macmon)
+psutil
+huggingface-hub
 pydantic>=2
 scipy
 streamlit

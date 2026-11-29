@@ -40,6 +40,24 @@ class PreferenceForm(BaseModel):
         return self.model_dump_json(exclude_none=False)
 
 
+def form_json_schema() -> dict:
+    """JSON schema for constrained decoding of a PreferenceForm (llama.cpp turns it into a grammar; round 6). The
+    enumerations come from the same Literal types as the pydantic model, so the two cannot disagree. Output is still
+    validated with parse_form, because the runtime ignores schema keywords it does not support."""
+    return {
+        "type": "object",
+        "properties": {
+            "child_age_years": {"type": ["number", "null"]},
+            "budget_max_lkr": {"type": ["number", "null"]},
+            "interests": {"type": "array", "items": {"type": "string"}, "maxItems": 4},
+            "product_type": {"enum": [*PRODUCT_TYPES, None]},
+            "avoid": {"type": "array", "items": {"enum": list(AVOIDS)}, "uniqueItems": True},
+        },
+        "required": ["child_age_years", "budget_max_lkr", "interests", "product_type", "avoid"],
+        "additionalProperties": False,
+    }
+
+
 def parse_form(text: str) -> PreferenceForm | None:
     """Parse model output into a form. Returns None for invalid JSON or schema violations."""
     text = text.strip()

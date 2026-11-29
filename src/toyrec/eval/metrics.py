@@ -106,4 +106,6 @@ def form_scores(pred: dict, gold: dict) -> dict:
     }
     s["exact_hard_fields"] = float(s["age"] and s["budget"] and s["product_type"] and s["avoid"])
     s["field_accuracy"] = float(np.mean([s["age"], s["budget"], s["product_type"], s["avoid"]]))
+    # round 6: one reading score that includes interests (they explain most of the NDCG gap to the cloud model)
+    s["score5"] = float(np.mean([s["age"], s["budget"], s["product_type"], s["avoid"], s["interests_f1"]]))
     return s

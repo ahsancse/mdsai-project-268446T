@@ -289,15 +289,36 @@ def _base_slm(model_id: str):
     return mlx_load(model_id)                                # base model, no adapter, no extra training
 
 
-def _write_slm(request: str, ev: str, instructions: str = INSTRUCTIONS, opts: dict | None = None) -> tuple[str, dict]:
-    from mlx_lm import generate
-    from mlx_lm.sample_utils import make_sampler
-    cfg = _cfg(opts)
-    model, tok = _base_slm(cfg["slm_model"])
+def _writer_messages(request: str, ev: str, instructions: str, cfg: dict) -> list[dict]:
     msgs = [{"role": "system", "content": instructions}]
     if cfg["prompt"] == "v2" and instructions == INSTRUCTIONS:   # one worked example as a prior turn
         msgs += [{"role": "user", "content": EXAMPLE_INPUT}, {"role": "assistant", "content": EXAMPLE_OUTPUT}]
     msgs.append({"role": "user", "content": f"Parent request: {request}\n\n{ev}"})
+    return msgs
+
+
+def _write_local(request: str, ev: str, instructions: str, cfg: dict) -> tuple[str, dict]:
+    """Round 6: the same messages sent to a local llama.cpp / MLX server (writer_opts backend: local)."""
+    from .. import local_llm
+    opts = {"local_model": cfg.get("local_model"), "format": cfg.get("format") or "gguf", "quant": cfg.get("quant"),
+            "adapter": cfg.get("adapter")}
+    text, usage = local_llm.chat(_writer_messages(request, ev, instructions, cfg), role="writer",
+                                 max_tokens=cfg["max_tokens"], expect=local_llm.expected_identity(opts))
+    return local_llm.strip_thinking(text).strip(), {
+        "slm_tokens_in": usage["tokens_in"], "slm_tokens_out": usage["tokens_out"], "writer_model": cfg["local_model"],
+        "writer_backend": "local", "prompt": cfg["prompt"], "finish_reason": usage.get("finish_reason"),
+        "writer_opts": {k: cfg.get(k) for k in ("backend", "local_model", "format", "quant", "adapter", "prompt",
+                                                "max_tokens", "nli_mode")}}
+
+
+def _write_slm(request: str, ev: str, instructions: str = INSTRUCTIONS, opts: dict | None = None) -> tuple[str, dict]:
+    cfg = _cfg(opts)
+    if cfg.get("backend") == "local":
+        return _write_local(request, ev, instructions, cfg)
+    from mlx_lm import generate
+    from mlx_lm.sample_utils import make_sampler
+    model, tok = _base_slm(cfg["slm_model"])
+    msgs = _writer_messages(request, ev, instructions, cfg)
     prompt = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
     out = generate(model, tok, prompt=prompt, max_tokens=cfg["max_tokens"], sampler=make_sampler(temp=0.0), verbose=False)
     return out.strip(), {"slm_tokens_in": len(tok.encode(prompt)), "slm_tokens_out": len(tok.encode(out)),

@@ -58,3 +58,35 @@ SYSTEMS.update({
     "X_llm_slmint_ret": System("X_llm_slmint_ret", extractor="llm+slm_interests", **_RET),
     "M_slm_ret_demote": System("M_slm_ret_demote", extractor="slm", demote_unpriced=True, **_RET),
 })
+
+
+# Round 6: local open-weight models served by llama.cpp (GGUF) or MLX (configs/local_models.yaml). Generated, so every
+# model x condition has a stable name. Reader systems change only the reader (retrieval as M_slm_ret); writer systems
+# keep the M_slm_final reader and change only the writer; M6_final / C6_final are defined once the shortlist is set (CP5).
+_R6 = load("local_models")
+
+
+def _r6_reader_opts(key: str, cond: str) -> dict:
+    c = dict(_R6["reader_conditions"][cond])
+    if c.get("adapter"):
+        c["adapter"] = c["adapter"].format(key=key)
+    return {"backend": "local", "local_model": key, **c}
+
+
+def _r6_writer_opts(key: str) -> dict:
+    return {"backend": "local", "local_model": key, **_R6["round6"]["writer_protocol"]}
+
+
+for _key, _cand in _R6["candidates"].items():
+    if "reader" in _cand["roles"]:
+        for _cond in _R6["reader_conditions"]:
+            _n = f"M6_{_key}_{_cond}_ret"
+            SYSTEMS[_n] = System(_n, extractor="slm", extractor_opts=_r6_reader_opts(_key, _cond), **_RET)
+    if "writer" in _cand["roles"] and not _cand.get("baseline"):
+        _n = f"M6w_{_key}"
+        SYSTEMS[_n] = System(_n, extractor="slm", explainer="slm", writer_opts=_r6_writer_opts(_key), **_RET)
+
+for _spec in _R6["round6"].get("systems") or []:          # Stage C combinations, filled at CP5
+    _ext = _r6_reader_opts(_spec["reader"], _spec["condition"]) if _spec.get("reader") else {}
+    _wr = _r6_writer_opts(_spec["writer"]) if _spec.get("writer") else dict(load("explain")["final_small_writer"])
+    SYSTEMS[_spec["name"]] = System(_spec["name"], extractor="slm", extractor_opts=_ext, explainer="slm", writer_opts=_wr, **_RET)

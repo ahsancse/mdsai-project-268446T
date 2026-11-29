@@ -1,0 +1,144 @@
+# Round 6: local open-weight models run with llama.cpp (GGUF) and MLX on the M5 Pro laptop.
+# Every tunable value for the local runtimes lives here (seed 42). Model pins (repo@revision, per-file sha256) are
+# written into `models:` by scripts/local/fetch_models.py --resolve and reviewed before anything is downloaded.
+seed: 42
+download_dir: models/hf            # inside models/ (gitignored)
+servers_dir: logs/local_servers    # server records, API keys, ABORT marker (gitignored)
+monitor_dir: logs/local_monitor    # raw 1 s samples (gitignored); summaries go to results/round_6/
+
+runtimes:
+  llama_cpp:
+    bin: llama-server
+    args: ["--host", "127.0.0.1", "-np", "1", "-ngl", "99", "-fa", "on", "--temp", "0", "--seed", "42",
+           "--jinja", "--no-webui", "--reasoning", "off"]
+    cpu_args: ["--host", "127.0.0.1", "-np", "1", "-ngl", "0", "--temp", "0", "--seed", "42", "--jinja", "--no-webui",
+               "--reasoning", "off"]
+  mlx:
+    module: mlx_lm.server
+    args: ["--host", "127.0.0.1", "--temp", "0", "--decode-concurrency", "1", "--prompt-concurrency", "1",
+           "--prompt-cache-size", "4", "--prompt-cache-bytes", "1GB", "--allowed-origins", "http://127.0.0.1",
+           "--log-level", "WARNING"]
+    max_tokens: 512                 # server-side cap; each request sets its own max_tokens below this
+
+roles:                              # one server per role; context caps keep the KV cache small
+  reader: {port: 8091, ctx: 2048, timeout_s: 30}
+  writer: {port: 8092, ctx: 2048, timeout_s: 60}
+  judge: {port: 8093, ctx: 8192, timeout_s: 300}
+
+request: {temperature: 0.0, seed: 42, connect_timeout_s: 5, cache_prompt: true}
+
+safety:                             # see docs/iterations/round_6.md "Safety protocol"
+  require_ac: true
+  min_battery_pct: 30
+  max_swap_preflight_gb: 4
+  headroom_gb: 8                    # never planned for models: macOS, WindowServer and apps
+  overhead_gb: 0.6                  # runtime buffers on top of file + KV cache
+  kv_allowance_gb: {2048: 0.5, 8192: 1.0}   # conservative KV-cache allowance by context cap (checked after load)
+  budgets_gb: {small_server: 5.0, ceiling_server: 9.0, training: 10.0, all_servers: 10.0}
+  max_servers: 2
+  min_disk_free_gb: 50
+  abort: {wired_gb: 16, swap_growth_gb: 2, pressure_level: 4, temp_c: 105, temp_sustained_s: 60, battery_temp_c: 45}
+  # timed runs start when CPU and GPU are below start_below_c (this laptop idles at ~62-66 C under light load)
+  cooldown: {between_models_s: 120, after_training_s: 600, start_below_c: 70, max_wait_s: 600, poll_s: 10}
+  ladder: {load_timeout_s: 180, first_token_timeout_s: 60}
+
+# Candidates to resolve. `gguf`/`mlx` list repos in order of preference (official org first); the resolver pins the
+# first repo that exists and has the wanted files. `params_b` = total parameters (billions) as published.
+candidates:
+  q25_0p5b: {label: "Qwen2.5-0.5B-Instruct (baseline reader base)", params_b: 0.5, license_expect: apache-2.0,
+             roles: [reader], mlx: ["mlx-community/Qwen2.5-0.5B-Instruct-4bit"], baseline: true}
+  q25_1p5b: {label: "Qwen2.5-1.5B-Instruct (baseline writer)", params_b: 1.5, license_expect: apache-2.0,
+             roles: [writer], mlx: ["mlx-community/Qwen2.5-1.5B-Instruct-4bit"], baseline: true}
+  q35_0p8b: {label: Qwen3.5-0.8B, params_b: 0.8, license_expect: apache-2.0, roles: [reader, writer],
+             gguf: ["unsloth/Qwen3.5-0.8B-GGUF", "ggml-org/Qwen3.5-0.8B-GGUF", "bartowski/Qwen_Qwen3.5-0.8B-GGUF"],
+             mlx: ["mlx-community/Qwen3.5-0.8B-MLX-4bit", "mlx-community/Qwen3.5-0.8B-4bit"],
+             chat_template_kwargs: {enable_thinking: false}}
+  q35_2b: {label: Qwen3.5-2B, params_b: 2.0, license_expect: apache-2.0, roles: [reader, writer],
+           gguf: ["ggml-org/Qwen3.5-2B-GGUF", "unsloth/Qwen3.5-2B-GGUF", "bartowski/Qwen_Qwen3.5-2B-GGUF"],
+           mlx: ["mlx-community/Qwen3.5-2B-MLX-4bit", "mlx-community/Qwen3.5-2B-4bit"],
+           chat_template_kwargs: {enable_thinking: false}}
+  q35_4b: {label: Qwen3.5-4B, params_b: 4.0, license_expect: apache-2.0, roles: [reader, writer, judge],
+           gguf: ["ggml-org/Qwen3.5-4B-GGUF", "unsloth/Qwen3.5-4B-GGUF", "bartowski/Qwen_Qwen3.5-4B-GGUF"],
+           mlx: ["mlx-community/Qwen3.5-4B-MLX-4bit", "mlx-community/Qwen3.5-4B-4bit"],
+           chat_template_kwargs: {enable_thinking: false}}
+  gr42_3b: {label: Granite-4.2-3B, params_b: 3.0, license_expect: apache-2.0, roles: [reader, writer],
+            gguf: ["ibm-granite/granite-4.2-3b-GGUF"], mlx: ["ibm-granite/granite-4.2-3b-q4-mlx"],
+            chat_template_kwargs: {enable_thinking: false}}
+  lfm3_1p7b: {label: LFM3-1.7B, params_b: 1.7, license_expect: lfm, roles: [reader, writer],
+              gguf: ["LiquidAI/LFM3-1.7B-GGUF"], chat_template_kwargs: {}}
+  nux2_2b: {label: NuExtract-2.0-2B, params_b: 2.0, license_expect: mit, roles: [reader],
+            gguf: ["numind/NuExtract-2.0-2B-GGUF"], chat_template_kwargs: {}}
+  g4_e2b: {label: Gemma-4-E2B-it, params_b: 2.0, license_expect: gemma, gated: true, roles: [reader, writer],
+           gguf: ["ggml-org/gemma-4-E2B-it-GGUF", "unsloth/gemma-4-E2B-it-GGUF"], mlx: ["mlx-community/gemma-4-E2B-it-4bit"],
+           chat_template_kwargs: {}}
+  g4_e4b: {label: Gemma-4-E4B-it, params_b: 4.0, license_expect: gemma, gated: true, roles: [reader, writer],
+           gguf: ["ggml-org/gemma-4-E4B-it-GGUF", "unsloth/gemma-4-E4B-it-GGUF"], mlx: ["mlx-community/gemma-4-E4B-it-4bit"],
+           chat_template_kwargs: {}}
+  q35_9b: {label: "Qwen3.5-9B (ceiling)", params_b: 9.0, license_expect: apache-2.0, roles: [reader, writer, judge],
+           ceiling: true, gguf: ["ggml-org/Qwen3.5-9B-GGUF", "unsloth/Qwen3.5-9B-GGUF", "bartowski/Qwen_Qwen3.5-9B-GGUF"],
+           chat_template_kwargs: {enable_thinking: false}}
+
+gguf_quants: {q4_k_m: ["Q4_K_M", "q4_k_m"], q8_0: ["Q8_0", "q8_0"]}   # file-name patterns, in preference order
+
+# model pins (repo@revision, per-file checksums): configs/local_model_pins.yaml, written by fetch_models.py --resolve
+
+reader_prompts:
+  finetuned: {}                      # the one-line SYSTEM_PROMPT the LoRA readers were trained with
+  # label guide v3 + 4 distilled training rows (0-based lines of data/extractor_distil_v3/train.jsonl), chosen for
+  # coverage (all fields / no type + avoid / no age / no budget) and leakage-tested: no 3- or 4-gram shared with any
+  # evaluation request (tests/test_local_reader.py)
+  guide_v3_fs4: {fewshot_rows: [3, 372, 33, 45]}
+  nuextract: {}                      # NuExtract's own template, passed as chat_template_kwargs["template"]
+
+# Reader conditions screened in Stage B (format, quant, prompt, decoding; adapter only for LoRA conditions)
+reader_conditions:
+  fs_json: {format: gguf, quant: q4_k_m, prompt: guide_v3_fs4, constrained: true}     # few-shot + JSON grammar
+  fs_free: {format: gguf, quant: q4_k_m, prompt: guide_v3_fs4, constrained: false}    # few-shot, free decoding
+  bare_json: {format: gguf, quant: q4_k_m, prompt: finetuned, constrained: true}      # one-line prompt + grammar only
+  fs_mlx: {format: mlx, quant: 4bit, prompt: guide_v3_fs4, constrained: false}        # few-shot on MLX (parity with LoRA)
+  lora: {format: mlx, quant: 4bit, prompt: finetuned, constrained: false, adapter: "extractor_lora_r6_{key}"}
+  srv: {format: mlx, quant: 4bit, prompt: finetuned, constrained: false, adapter: extractor_lora_distil_v3}  # baseline via server
+  tpl: {format: gguf, quant: q4_k_m, prompt: nuextract, constrained: true}             # NuExtract template
+
+round6:
+  dev: {reader_rows: data/extractor_distil_v3/valid.jsonl, writer_requests: 60, determinism_rows: 50, parity_rows: 100}
+  # size ladder (Stage A): ordered by file size; stop climbing a runtime at its first failure
+  ladder:
+    gguf: [[q35_0p8b, q4_k_m], [nux2_2b, q4_k_m], [lfm3_1p7b, q4_k_m], [q35_2b, q4_k_m], [gr42_3b, q4_k_m],
+           [q35_4b, q4_k_m], [q35_9b, q4_k_m]]
+    mlx: [[q25_0p5b, 4bit], [q35_0p8b, 4bit], [q25_1p5b, 4bit], [q35_2b, 4bit], [gr42_3b, 4bit], [q35_4b, 4bit]]
+  # LoRA settings for the new bases: "auto" = every linear layer (Qwen3.5 mixes attention and GatedDeltaNet layers,
+  # Granite 4 has Mamba layers, so fixed Qwen2-style key names would leave most layers untrained)
+  lora: {keys: auto, batch_size: 8, grad_accumulation_steps: 1, grad_checkpoint: false}
+  # writer protocol for every local writer (Stage B screening and Stage C systems)
+  writer_protocol: {format: gguf, quant: q4_k_m, prompt: v2, nli_mode: reject}
+  ladder_probe: {short_text: "A toy for a 5 year old.", short_max_tokens: 32, reader_rows: 5, reader_prompt: guide_v3_fs4,
+                 reader_max_tokens: null, filler: "The weather was calm and the streets were quiet that morning.",
+                 calibration_reps: 64, long_fill: 0.9, long_max_tokens: 16, exit_grace_s: 5, temp_poll_s: 10,
+                 log_tail_lines: 20}
+  bench: {out: round_6/stage_a, llama_bench: {bin: llama-bench, timeout_s: 1800,
+          args: ["-p", "512", "-n", "128", "-fa", "on", "-ngl", "99", "-r", "3", "-o", "json"]},
+          http: {first_row: 100, n_requests: 40, idle_s: 30, prompt: guide_v3_fs4}, temp_poll_s: 10}
+  judge_study: {format: gguf, quant: q4_k_m, d1_pairs_per_call: 1, d3_sample: 300, d3_rounds: [round_final, round_5],
+                ndcg_runs: round_final, n_boot: 10000, alpha: 0.05, max_consecutive_failures: 5, temp_poll_s: 10,
+                max_tokens_cap: 4096}     # cap keeps prompt + reply inside the judge context (8192)
+  systems: []                        # Stage C systems, filled at CP5: [{name, reader, condition, writer}]
+
+# Pre-registered decision rules (CP4): written before any screening run; the commit hash is recorded in round_6.md.
+# Reading scores: form_score5 = mean of age, budget, type, avoid and interests F1 (toyrec.eval.metrics.form_scores).
+decision:
+  reader:
+    eligible: {json_valid_min: 0.99, infra_errors_max: 0, thinking_leak_max: 0.01, p95_latency_s_max: 2.0, server_gb_max: 5.0}
+    choose_within: 0.02          # Milestone-1 rule adapted: smallest eligible reader (parameters, then file size) within 0.02 of the best dev form_score5
+    lora_top_n: 2                # the two best MLX-loadable eligible readers <= 4B get LoRA (same data and hyperparameters as the baseline)
+    adopt: {form_score5_gain_ci_excludes_zero: true, holm: true, ndcg_noninferiority: -0.01, stress_expected_min: 11,
+            p95_latency_s_max: 2.0}
+  writer:
+    eligible: {p95_explain_s_max: 5.0, server_gb_max: 5.0}       # three explanations per request
+    choose_within: 0.02          # smallest writer within 0.02 of the best dev shown share (model text shown after all gates)
+    adopt: {shown_unsupported_max: 0.02, shown_share_above: 0.070, paired_ci_excludes_zero: true, holm: true}
+  pipeline: {total_p95_s_max: 8.0, all_servers_gb_max: 10.0, no_stress_regression: true}   # M1 target: <= 8 s end to end
+  judge_fit_for_screening: {kappa_w_vs_claude_min: 0.70, kappa_w_lower_ci_min: 0.60, kappa_w_vs_consensus_min: 0.70,
+                            kendall_tau_final4: 1.0, grounding_agreement_min: 0.85, grounding_kappa_min: 0.6}
+  quantization: {q4_within: 0.01}   # 4-bit is acceptable if within 0.01 of 8-bit/bf16, or the CI of the difference includes 0
+  ceiling: reference_only           # the 9B model is reported, never adopted (outside the small-model scope)

@@ -45,32 +45,37 @@ def _key(text: str, ev: str) -> str:
     return hashlib.sha1(f"{PROMPT_VERSION}\n{text}\n{ev}".encode()).hexdigest()
 
 
-def _load() -> dict[str, list[dict]]:
+def _load(path=None) -> dict[str, list[dict]]:
+    path = path or CACHE
     out = {}
-    if CACHE.exists():
-        for line in CACHE.open():
+    if path.exists():
+        for line in path.open():
             r = json.loads(line)
             out.setdefault(r["key"], r["claims"])   # first judgment wins: parallel shards may have judged a text twice
     return out
 
 
-def judge(items: list[dict], batch: int = 6) -> list[list[dict] | None]:
+def judge(items: list[dict], batch: int = 6, *, cache_path=None, parse=None, model=None) -> list[list[dict] | None]:
     """items: [{"text", "facts", "evidence"}] -> list of claim lists (same order); None where the judge returned
-    nothing for an item, so skipped items are never scored as perfectly grounded (code review S1)."""
-    cache = _load()
+    nothing for an item, so skipped items are never scored as perfectly grounded (code review S1).
+    `cache_path`/`parse`/`model`: round-6 local-judge study (same prompt and schema, separate cache)."""
+    from .judge import guard_official
+    cache_path, parse = cache_path or CACHE, parse or llm.parse
+    guard_official(cache_path, parse)
+    cache = _load(cache_path)
     keyed = [(_key(it["text"], evidence_block(it["facts"], it["evidence"])), it) for it in items]
     todo = [(k, it) for k, it in keyed if k not in cache]
     todo = list({k: (k, it) for k, it in todo}.values())          # dedupe identical texts
-    model = load("llm")["judge_model"]
-    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    model = model or load("llm")["judge_model"]
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
     for i in range(0, len(todo), batch):
         chunk = todo[i:i + batch]
         listing = "\n\n".join(f"### id {j}\nEVIDENCE:\n{evidence_block(it['facts'], it['evidence'])}\nEXPLANATION:\n{it['text']}"
                               for j, (_, it) in enumerate(chunk))
-        out, _ = llm.parse(model, SYSTEM, listing + "\n\nReturn the claims for every id.", JudgedBatch,
-                           purpose="judge_grounding", effort=load("llm")["effort"]["judge"], max_tokens=8000)
+        out, _ = parse(model, SYSTEM, listing + "\n\nReturn the claims for every id.", JudgedBatch,
+                       purpose="judge_grounding", effort=load("llm")["effort"]["judge"], max_tokens=8000)
         got = {x.id: [c.model_dump() for c in x.claims] for x in out.items}
-        with CACHE.open("a") as f:
+        with cache_path.open("a") as f:
             for j, (k, _) in enumerate(chunk):
                 if j in got:
                     cache[k] = got[j]

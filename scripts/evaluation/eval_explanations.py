@@ -78,8 +78,11 @@ def main():
                 rows.append({**base, "variant": "raw_model", "writer": writer, "source": src, "text": e["model_text"],
                              "fallback": False, "problems": ""})
                 if rec["system"] in ablate:
-                    opts = {k: e[k] for k in ("writer_model", "prompt") if k in e}
-                    opts = {"slm_model": opts["writer_model"], "prompt": opts.get("prompt", "v1")} if "writer_model" in opts else None
+                    if e.get("writer_opts"):                   # round-6 local writer: its full settings were stored
+                        opts = e["writer_opts"]
+                    else:
+                        opts = {k: e[k] for k in ("writer_model", "prompt") if k in e}
+                        opts = {"slm_model": opts["writer_model"], "prompt": opts.get("prompt", "v1")} if "writer_model" in opts else None
                     free, _ = write_free(reqs[rec["qid"]], base["facts"], writer, opts)
                     if free:
                         rows.append({**base, "variant": "no_evidence", "writer": writer, "source": f"{writer}_free",

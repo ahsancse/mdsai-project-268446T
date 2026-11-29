@@ -23,10 +23,22 @@ and results. `reproduce.sh` (repository root) runs them in order. Settings come 
 | `relabel_distilled.py` | relabels the distilled requests with the current label guide | `data/extractor_distil_v*/` |
 All four run a phrase-level leakage check against the evaluation requests (`src/toyrec/eval/leakage.py`).
 
+## `local/` - round 6: local open-weight models (llama.cpp / MLX), run safely on the laptop
+Every script runs the hardware pre-flight first and supervises each server with the resource monitor
+(`src/toyrec/local_monitor.py`); settings and safety thresholds are in `configs/local_models.yaml`, model pins in
+`configs/local_model_pins.yaml`. Each script has `--dry-run`.
+| Script | What it does | Output |
+|---|---|---|
+| `fetch_models.py` | resolves the candidate models to pinned revisions and checksums (`--resolve`), downloads and verifies them (`--download`, `--verify`) | `configs/local_model_pins.yaml`, `models/hf/` |
+| `preflight.py` | the safety checks (power, swap, memory pressure, free memory for a model, wired limit, disk) | PASS / FAIL |
+| `serve.py` | runs a command while supervised servers are up (127.0.0.1 only, one slot, context cap) | `results/<out>/resources.jsonl` |
+| `ladder.py` | Stage A size ladder: loads models in order of size, detects GPU out-of-memory / hangs, CPU retry | `results/round_6/stage_a/ladder.json` |
+| `bench.py` | Stage A speed, memory and energy (`llama-bench`, HTTP suite), server/in-process parity, determinism | `results/round_6/stage_a/` |
+
 ## `training/`
 | Script | What it does | Output |
 |---|---|---|
-| `train_extractor.py` | LoRA fine-tuning of Qwen2.5-0.5B with MLX (`configs/extractor.yaml`) | `models/<adapter>/` |
+| `train_extractor.py` | LoRA fine-tuning with MLX (`configs/extractor.yaml`): the baseline Qwen2.5-0.5B by default; round 6 `--base <model>` trains a pinned newer base (every linear layer), with `--check-template`, a memory `--probe N` under the resource monitor and `--dry-run`; refuses to overwrite an adapter (`--force`) | `models/<adapter>/` (+ `lora_config.yaml`, `train_meta.json`) |
 
 ## `evaluation/` - produce the numbers
 | Script | What it does | Output |
@@ -36,6 +48,8 @@ All four run a phrase-level leakage check against the evaluation requests (`src/
 | `eval_gates.py` | re-gates stored explanations offline (rule check, constraint rule, NLI) | `gates_eval.csv`, `gates_summary.csv` |
 | `rescore_grounding.py` | recomputes grounding tables from one judgment-cache snapshot; judge test-retest | rescored tables |
 | `stress_test.py` | adversarial inputs; reports "no exception" and "behaved as expected" separately | `stress.csv` |
+| `local_screen.py` | round 6 Stage B: screens local readers and writers on development data only (never the 90 requests) | `results/round_6/stage_b/` |
+| `local_judge_study.py` | round 6 Stage D: agreement of local judges with the Claude judge (audit pairs, cached grades, claim support) | `results/round_6/stage_d/` |
 | `judge_audit_stats.py` | agreement between the relevance judge and blind double annotation | `results/judge_audit/` |
 
 ## `reports/` - documents and figures (read result files only; no number is typed by hand)

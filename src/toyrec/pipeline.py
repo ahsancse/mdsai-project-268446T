@@ -56,7 +56,15 @@ class Result:
     relaxed: bool = False
 
 
-def model_id(how: str) -> str:
+def is_local(opts: dict | None) -> bool:
+    """Round 6: the component runs on a local llama.cpp / MLX server instead of in-process MLX."""
+    return bool(opts) and opts.get("backend") == "local"
+
+
+def model_id(how: str, opts: dict | None = None) -> str:
+    if how == "slm" and is_local(opts):              # round 6: runtime, pinned model, quant, adapter, prompt, decoding
+        from .local_llm import cache_id
+        return cache_id(opts)
     if how == "slm":
         cfg = load("extractor")
         return f"{cfg['mlx_model']}+{cfg['adapter']}"
@@ -66,7 +74,8 @@ def model_id(how: str) -> str:
     return how
 
 
-def extract(text: str, how: str, use_cache: bool = True, gold: dict | None = None) -> tuple[PreferenceForm, dict]:
+def extract(text: str, how: str, use_cache: bool = True, gold: dict | None = None,
+            opts: dict | None = None) -> tuple[PreferenceForm, dict]:
     if how == "rules":
         return rules.extract(text), {}
     if how == "gold":                                # analysis only: the annotated form (upper bound for reading)
@@ -81,12 +90,12 @@ def extract(text: str, how: str, use_cache: bool = True, gold: dict | None = Non
     if how not in ("slm", "llm"):                    # a misspelled reader must not silently become an empty form
         raise ValueError(f"unknown extractor {how!r}")
     from .extract import cache
-    mid = model_id(how)
+    mid = model_id(how, opts)
     if use_cache and (hit := cache.get(how, mid, text)) is not None:
         return guard_ranges(text, *hit)                         # guards run on every read, so guard fixes apply
     if how == "slm":
         from .extract import slm
-        form, info = slm.extract(text)
+        form, info = slm.extract(text, opts)
     else:
         from .extract import llm as llm_extract
         form, info = llm_extract.extract(text)
@@ -131,11 +140,18 @@ def warm_up(system: System) -> None:
         dense._encoder()
         dense._matrix()
     if system.extractor == "slm":
-        from .extract import slm
-        slm._model()
+        if is_local(system.extractor_opts):         # round 6: the server must answer and serve the expected model
+            from . import local_llm
+            local_llm.warm("reader")
+        else:
+            from .extract import slm
+            slm._model()
     if system.explainer in ("slm", "llm"):
         from .explain import writer
-        if system.explainer == "slm":
+        if system.explainer == "slm" and is_local(system.writer_opts):
+            from . import local_llm
+            local_llm.warm("writer")
+        elif system.explainer == "slm":
             writer._base_slm({**load("explain")["writer"], **system.writer_opts}["slm_model"])
         if (system.writer_opts.get("nli_mode") or load("explain")["claim_check"]["nli"]["mode"]) != "off":
             writer._nli(load("explain")["claim_check"]["nli"]["model"])
@@ -163,12 +179,13 @@ def retrieve(query: str, how: str) -> np.ndarray:
     return hybrid.rrf(bm25.search(query)[0], dense.search(query)[0])[0]
 
 
-def recommend(text: str, system: System, k: int | None = None, gold: dict | None = None) -> Result:
+def recommend(text: str, system: System, k: int | None = None, gold: dict | None = None,
+              use_cache: bool = True) -> Result:
     k = k or load("retrieval")["top_k"]
     p = products()
     t = {}
     t0 = time.perf_counter()
-    form, info = extract(text, system.extractor, gold=gold)
+    form, info = extract(text, system.extractor, use_cache=use_cache, gold=gold, opts=system.extractor_opts)
     t["extract_s"] = time.perf_counter() - t0
     if "latency_s" in info:          # the model's own latency (fresh or cached), excluding load time and cache I/O
         t["extract_s"] = info["latency_s"]

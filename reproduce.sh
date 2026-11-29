@@ -9,7 +9,9 @@ cd "$(dirname "$0")"
 
 # 1) Small-model reader: training labels (guide v3, cached in data/extractor_distil_v3) and the LoRA adapter (~5 min)
 #    python scripts/training_data/relabel_distilled.py --src data/extractor_distil_clean --out data/extractor_distil_v3   # ~$2, optional
-python scripts/training/train_extractor.py --data data/extractor_distil_v3 --adapter models/extractor_lora_distil_v3
+# (training refuses to overwrite an existing adapter; pass --force to retrain on purpose)
+[ -f models/extractor_lora_distil_v3/adapters.safetensors ] || \
+  python scripts/training/train_extractor.py --data data/extractor_distil_v3 --adapter models/extractor_lora_distil_v3
 
 # 2) Round 5 writer comparison (committed results used the v2 reader/prompt - see results/round_5/run_meta.json;
 #    set configs/extractor.yaml adapter=extractor_lora_distil_v2 and PROMPT_VERSION v2 to reproduce them exactly)
