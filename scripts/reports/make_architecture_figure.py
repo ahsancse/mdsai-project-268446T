@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 
 BLUE, ORANGE, GREEN, GRAY, INK, INK2 = "#2a78d6", "#eb6834", "#1f9d6b", "#e6e5e1", "#0b0b0b", "#52514e"
-OUT = Path(__file__).resolve().parents[1] / "docs/figures/architecture.png"
+OUT = Path(__file__).resolve().parents[2] / "docs/figures/architecture.png"
 
 fig, ax = plt.subplots(figsize=(14, 6.4), dpi=170)
 ax.set_xlim(0, 14)

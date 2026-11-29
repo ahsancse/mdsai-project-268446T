@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Agreement between the LLM relevance judge and blind double annotation (with tie-breaks).
 
-    python scripts/judge_audit_stats.py --annotations results/judge_audit/annotations.jsonl --key eval/qrels/audit/sample_key.jsonl
+    python scripts/evaluation/judge_audit_stats.py --annotations results/judge_audit/annotations.jsonl --key eval/qrels/audit/sample_key.jsonl
 Writes results/judge_audit/summary.json and items.csv.
 Consensus grade: the two annotators' grade if they agree, else the tie-breaker's grade if it matches one of them,
 else the median of the three.

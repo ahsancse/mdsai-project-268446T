@@ -7,7 +7,7 @@ requests; seed 42; `eval/qrels/audit/sample_blind.jsonl`). Two independent annot
 **blind** (they saw the same product card as the judge and the same rubric, but not the judge's grade, and the
 answer key was kept outside the repository until grading finished). A third annotator graded only the 5 pairs the
 first two disagreed on. Consensus = the two annotators' grade if they agree, else the tie-breaker's if it matches one
-of them, else the median. Statistics: `scripts/judge_audit_stats.py` -> `results/judge_audit/summary.json`.
+of them, else the median. Statistics: `scripts/evaluation/judge_audit_stats.py` -> `results/judge_audit/summary.json`.
 
 **Results**
 

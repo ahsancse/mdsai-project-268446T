@@ -3,7 +3,7 @@
 the explanation table and the gate table agree. Needed because parallel judging shards judged some identical
 template texts twice and the judge's claim splitting is not deterministic (unsupported was 0 in every duplicate).
 
-    python scripts/rescore_grounding.py --round round_5
+    python scripts/evaluation/rescore_grounding.py --round round_5
 """
 from __future__ import annotations
 

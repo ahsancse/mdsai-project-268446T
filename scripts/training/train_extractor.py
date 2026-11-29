@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Fine-tune the small extractor with LoRA (MLX) using configs/extractor.yaml.
 
-    python scripts/train_extractor.py [--data data/extractor] [--adapter models/extractor_lora]
+    python scripts/training/train_extractor.py [--data data/extractor] [--adapter models/extractor_lora]
 """
 from __future__ import annotations
 

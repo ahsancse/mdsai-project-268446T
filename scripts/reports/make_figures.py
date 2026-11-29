@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Result figures for the report and demo video (static PNG, light mode) -> results/figures/.
 
-    python scripts/make_figures.py --final round_final --expl round_5
+    python scripts/reports/make_figures.py --final round_final --expl round_5
 
 Colour = entity (validated categorical slots 1-3 + neutral gray for the baseline context, `dataviz` validator:
 all-pairs CVD dE >= 12.6). Orange/aqua are < 3:1 on white, so every mark carries a direct value label.

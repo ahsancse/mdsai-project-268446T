@@ -5,7 +5,7 @@ Requests are composed from catalogue products and phrase templates, so the gold 
 construction. Templates are independent of eval/queries; a leakage check rejects any generated request that
 is too similar to an evaluation request (token Jaccard >= 0.6).
 
-    python scripts/make_extractor_data.py [--n 3000] [--out data/extractor]
+    python scripts/training_data/make_extractor_data.py [--n 3000] [--out data/extractor]
 """
 from __future__ import annotations
 

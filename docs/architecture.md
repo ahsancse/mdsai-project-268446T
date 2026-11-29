@@ -2,7 +2,7 @@
 
 ![Architecture](figures/architecture.png)
 
-*Regenerate with `python scripts/make_architecture_figure.py`.*
+*Regenerate with `python scripts/reports/make_architecture_figure.py`.*
 
 ## Request path (what runs for every parent message)
 
@@ -30,9 +30,9 @@ flowchart LR
 |---|---|---|
 | Research dataset | `scripts/data/01-06`, `configs/data.yaml` | Amazon Reviews'23 Toys & Games -> 33,952 children's products, 648,752 reviews |
 | Indexes | `data/indexes/` (gitignored) | rebuilt automatically on first use |
-| Extractor training data | `scripts/make_extractor_data.py`, `paraphrase_extractor_data.py`, `distill_extractor_data.py` | template + paraphrase + distilled pairs; leakage check against the eval set |
-| Extractor training | `scripts/train_extractor.py`, `configs/extractor.yaml` | MLX LoRA on Apple silicon |
-| Evaluation | `scripts/run_eval.py`, `scripts/eval_explanations.py`, `src/toyrec/eval/` | pooled LLM relevance judging, bootstrap CIs, paired tests, unsupported-claim judging |
+| Extractor training data | `scripts/training_data/make_extractor_data.py`, `paraphrase_extractor_data.py`, `distill_extractor_data.py` | template + paraphrase + distilled pairs; leakage check against the eval set |
+| Extractor training | `scripts/training/train_extractor.py`, `configs/extractor.yaml` | MLX LoRA on Apple silicon |
+| Evaluation | `scripts/evaluation/run_eval.py`, `scripts/evaluation/eval_explanations.py`, `src/toyrec/eval/` | pooled LLM relevance judging, bootstrap CIs, paired tests, unsupported-claim judging |
 
 ## Where the cloud LLM is (and is not) used
 - **Not** in the small-model pipeline at request time. The deployed loop makes no cloud call.

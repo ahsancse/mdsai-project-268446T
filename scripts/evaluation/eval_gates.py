@@ -8,7 +8,7 @@ Gates (applied to each model-written explanation):
   G2  G1 + local NLI verifier: every sentence entailed by the evidence, else template
   G3  G1 + local NLI verifier: keep only entailed sentences (template if none)
 
-    python scripts/eval_gates.py --round round_5
+    python scripts/evaluation/eval_gates.py --round round_5
 """
 from __future__ import annotations
 

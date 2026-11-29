@@ -22,7 +22,7 @@ def _model():
     path = MODELS / cfg["adapter"]
     if not (path / "adapters.safetensors").exists():          # never silently run the base model (code review C29)
         raise FileNotFoundError(f"LoRA adapter missing: {path}/adapters.safetensors - train it with "
-                                f"scripts/train_extractor.py --data {cfg['train_data']} --adapter {path}")
+                                f"scripts/training/train_extractor.py --data {cfg['train_data']} --adapter {path}")
     model, tok = mlx_load(cfg["mlx_model"], adapter_path=str(path))
     return model, tok, True
 

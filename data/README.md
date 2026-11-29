@@ -102,10 +102,21 @@ import duckdb
 duckdb.sql("select subcategory, count(*) from 'data/processed/products.parquet' group by 1 order by 2 desc")
 ```
 
-## Next steps for the project (not part of this repo yet)
+## How the rest of the project uses this data
+The retrieval indexes, the evaluation requests, the evidence selection and the claim checks described in the original
+plan are implemented in `src/toyrec/` and evaluated in `docs/iterations/`; `data/indexes/` (gitignored) is rebuilt on
+first use.
 
-- Build the BM25 index over `products.doc_text` (baseline) and a sentence-embedding index (improved).
-- Construct the natural-language query evaluation set: e.g. derive queries from eval-cohort users'
-  review history / held-out item, plus hand-written parent queries with age, budget and interest.
-- Define the evidence-selection rule (top-k helpful reviews per candidate) and the hallucination check
-  (claims must be supported by `doc_text` or the selected reviews).
+## Training data for the small request reader (`data/extractor*`)
+Each folder holds `train.jsonl` / `valid.jsonl` (chat-format request -> preference-form pairs). Older versions are kept
+because each round's results were produced with them (see `results/<round>/run_meta.json`).
+
+| Folder | Built by | Contents | Used in |
+|---|---|---|---|
+| `extractor/` | `scripts/training_data/make_extractor_data.py --style v1` | template requests only | round 3a |
+| `extractor_v2/` | `make_extractor_data.py --style v2` + `paraphrase_extractor_data.py` | catalogue-noun phrasing, 40% paraphrased | round 3b |
+| `extractor_v3/` | `make_extractor_data.py --style v3` + paraphrasing | + Preschool type split, requested toy as an interest | rounds 3c-3d |
+| `extractor_distil/` | `distill_extractor_data.py` | v3 templates + 1,997 LLM-written, LLM-labelled requests | round 3e (first run) |
+| `extractor_distil_clean/` | phrase-level leakage filter | 14 rows reusing evaluation phrases removed | round 3e (retrained) |
+| `extractor_distil_v2/` | `relabel_distilled.py` | distilled rows relabelled with label guide v2 | rounds 4b-5 |
+| `extractor_distil_v3/` | `relabel_distilled.py` | distilled rows relabelled with label guide v3 (generic examples) | **final** |

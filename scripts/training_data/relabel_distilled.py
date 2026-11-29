@@ -4,7 +4,7 @@
 Template rows keep their constructed labels; only rows marked "distilled" are relabelled. Prints how many labels
 changed per field (label drift between guide versions, measured on TRAINING data only).
 
-    python scripts/relabel_distilled.py --src data/extractor_distil_clean --out data/extractor_distil_v2
+    python scripts/training_data/relabel_distilled.py --src data/extractor_distil_clean --out data/extractor_distil_v2
 """
 from __future__ import annotations
 

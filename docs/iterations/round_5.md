@@ -52,7 +52,7 @@ Changes (`src/toyrec/explain/writer.py`, `configs/explain.yaml`):
 - **G2 local NLI verifier** (`cross-encoder/nli-deberta-v3-small`, ~44M backbone / ~142M parameters in total, no cloud call): every sentence must be
   entailed by the evidence (softmax P >= 0.5, set a priori), otherwise the template is shown.
 - **G3:** as G2 but only the non-entailed sentences are dropped.
-Because the writers are deterministic, the stored outputs were re-gated offline (`scripts/eval_gates.py`); only texts
+Because the writers are deterministic, the stored outputs were re-gated offline (`scripts/evaluation/eval_gates.py`); only texts
 not judged before were sent to the judge.
 
 | Writer | G0 rule check | G1 + constraint rule | G2 + NLI reject | G3 + NLI keep entailed |
@@ -72,7 +72,7 @@ in the constraint rule, and the missing rule re-check of G3's kept text)
 
 **Judge stability.** Parallel judging shards judged 487 identical texts twice: agreement on "has an unsupported claim"
 93.4%, mean absolute difference in unsupported rate 0.071 per text (`results/judge_audit/grounding_test_retest.json`). The
-cache now keeps the first judgment and every table is computed from one snapshot (`scripts/rescore_grounding.py`).
+cache now keeps the first judgment and every table is computed from one snapshot (`scripts/evaluation/rescore_grounding.py`).
 
 ## Decision - final configuration
 Rule (trust first): a configuration must keep unsupported claims <= 2%; among those, show the model's own text as often as
@@ -82,7 +82,7 @@ possible. This rule was set after seeing the results on the same requests (see t
 - **Large-model version:** Sonnet 5.5 + G1 (0.6%, model text 87%). The constraint rule applies to every writer as a safety
   rule.
 
-## Hardening - stress test (`scripts/stress_test.py`, 13 adversarial cases x 3 systems)
+## Hardening - stress test (`scripts/evaluation/stress_test.py`, 13 adversarial cases x 3 systems)
 39/39 cases ran without an exception. Observed behaviour:
 - Large model: read Sinhala script correctly (age 5, cars), ignored a prompt injection, left "$15" as no budget.
 - Small model (out of distribution): read "$15" as Rs 15 (silently returning only unpriced toys), read 4 of the 5 avoid values (missing

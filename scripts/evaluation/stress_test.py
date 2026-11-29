@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Failure-mode stress test: adversarial and out-of-scope requests through the full pipeline.
 
-    python scripts/stress_test.py --round round_5 --systems M_rules_final,M_slm_final[,L_llm_final]
+    python scripts/evaluation/stress_test.py --round round_5 --systems M_rules_final,M_slm_final[,L_llm_final]
 Writes results/<round>/stress.csv with two separate outcomes per case: `ok` (no exception) and `expected` (the written
 expectation, checked by the lambda next to it).
 """

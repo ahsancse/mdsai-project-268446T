@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Run systems on the parent requests, judge the pooled top-10, and write results/<round>/.
 
-    python scripts/run_eval.py --round round_4 --systems A,B --ref A [--reuse-from round_3e --rerun B] [--no-judge]
+    python scripts/evaluation/run_eval.py --round round_4 --systems A,B --ref A [--reuse-from round_3e --rerun B] [--no-judge]
 
 Reuse (--reuse-from) is only allowed when the earlier run covered exactly the current requests with the same texts
 (per-row text hashes); reused rows are re-scored against the CURRENT gold forms and judged pool, and their

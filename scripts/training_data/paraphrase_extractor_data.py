@@ -5,7 +5,7 @@ The gold form is unchanged, so every paraphrase is fact-checked: the rule extrac
 age and budget from the new text, and every stated avoid-constraint must still be detectable. Paraphrases that
 fail the check are discarded and the template text is kept.
 
-    python scripts/paraphrase_extractor_data.py --data data/extractor_v2 --share 0.4
+    python scripts/training_data/paraphrase_extractor_data.py --data data/extractor_v2 --share 0.4
 """
 from __future__ import annotations
 

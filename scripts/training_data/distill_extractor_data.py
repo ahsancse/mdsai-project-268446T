@@ -6,7 +6,7 @@
 3. Messages too similar to any evaluation request are dropped (token Jaccard >= 0.6).
 The result is merged with the template data (data/extractor_v3) into data/extractor_distil.
 
-    python scripts/distill_extractor_data.py --n 2000
+    python scripts/training_data/distill_extractor_data.py --n 2000
 """
 from __future__ import annotations
 

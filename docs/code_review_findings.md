@@ -2,24 +2,25 @@
 
 Two adversarial code reviews were run with Claude Code workflows: each finding came from one of several finder agents
 with a distinct lens and was kept only if **both** of two independent refute-by-default skeptics confirmed it.
-Regression tests for the fixes are in `tests/`.
+Regression tests for the fixes are in `tests/`. File paths below reflect the repository layout after `scripts/` was
+regrouped into `data/`, `training_data/`, `training/`, `evaluation/` and `reports/` (2026-11-29).
 
 ## Review 1 - before round 4 (86 agents: 4 finders, 82 skeptics)
 
 | ID | Lens | File | Finding | Severity | Fixed in |
 |---|---|---|---|---|---|
-| C1 | metrics-stats | `scripts/make_summary.py` | Final paired-difference table says "positive = better", but for violation@10 a positive value means more violations | high | 3c437de |
-| C2 | metrics-stats | `scripts/run_eval.py` | violation@10 is scored with the systems' own negation-blind substring avoid filter, so compliant products count as violations | medium | 3c437de |
+| C1 | metrics-stats | `scripts/reports/make_summary.py` | Final paired-difference table says "positive = better", but for violation@10 a positive value means more violations | high | 3c437de |
+| C2 | metrics-stats | `scripts/evaluation/run_eval.py` | violation@10 is scored with the systems' own negation-blind substring avoid filter, so compliant products count as violations | medium | 3c437de |
 | C3 | metrics-stats | `src/toyrec/eval/metrics.py` | "Recall@10" divides by min(/rel/, k), which makes it P@10 for almost every query | medium | 3c437de |
-| C4 | metrics-stats | `scripts/run_eval.py` | --reuse-from keeps old form_* scores and old runs when the eval set changes | medium | 3c437de |
-| C5 | metrics-stats | `scripts/eval_explanations.py` | eval_explanations crashes on rows whose explanations are null, and reused systems lose their explanations | low | 3c437de |
+| C4 | metrics-stats | `scripts/evaluation/run_eval.py` | --reuse-from keeps old form_* scores and old runs when the eval set changes | medium | 3c437de |
+| C5 | metrics-stats | `scripts/evaluation/eval_explanations.py` | eval_explanations crashes on rows whose explanations are null, and reused systems lose their explanations | low | 3c437de |
 | C6 | metrics-stats | `src/toyrec/eval/metrics.py` | 10% relative age tolerance counts wrong ages as exact (±1.2 months for infants, ±1 year at ages 10-12) | low | 3c437de |
-| C7 | metrics-stats | `scripts/eval_explanations.py` | Explanation-metric CIs resample individual explanations, not queries | low | 3c437de |
-| C8 | eval-validity | `scripts/run_eval.py` | violation@10 reuses the systems' own substring keyword filter: false positives for baselines, and 0 by construction for systems that filter | medium | 3c437de |
-| C9 | eval-validity | `scripts/run_eval.py` | --reuse-from keeps stale form_* and difficulty columns and reuses runs made for old texts or configs | medium | 3c437de |
+| C7 | metrics-stats | `scripts/evaluation/eval_explanations.py` | Explanation-metric CIs resample individual explanations, not queries | low | 3c437de |
+| C8 | eval-validity | `scripts/evaluation/run_eval.py` | violation@10 reuses the systems' own substring keyword filter: false positives for baselines, and 0 by construction for systems that filter | medium | 3c437de |
+| C9 | eval-validity | `scripts/evaluation/run_eval.py` | --reuse-from keeps stale form_* and difficulty columns and reuses runs made for old texts or configs | medium | 3c437de |
 | C10 | eval-validity | `src/toyrec/eval/metrics.py` | Reported Recall@10 is capped recall and equals P@10 on 95-97.5% of queries | low | 3c437de |
 | C11 | eval-validity | `src/toyrec/pipeline.py` | Model and index load time is timed as request latency and frozen into the cache | low | 3c437de |
-| C12 | eval-validity | `scripts/eval_explanations.py` | Reused and non-explainer systems are written with null explanations, so eval_explanations crashes or drops them | low | 3c437de |
+| C12 | eval-validity | `scripts/evaluation/eval_explanations.py` | Reused and non-explainer systems are written with null explanations, so eval_explanations crashes or drops them | low | 3c437de |
 | C13 | eval-validity | `src/toyrec/extract/llm.py` | Failed LLM calls are billed in the cost log but reported as $0 per request | low | 778bf97 |
 | C14 | pipeline | `src/toyrec/retrieval/filters.py` | Avoid filter (and violation@10) matches unanchored substrings and ignores negation | high | 778bf97 |
 | C15 | pipeline | `src/toyrec/pipeline.py` | Relaxed (constraint-breaking) candidates are re-scored together with compliant ones and push them out of the top-10 | high | 3c437de |
@@ -56,10 +57,10 @@ Refuted by both skeptics (kept for the record): The distillation prompt quotes e
 | K4 | correctness | `src/toyrec/extract/llm.py` | Label guide v2, used as the LLM extractor prompt and to relabel the small model's training data, copies phrases from evaluation requests | medium | final-verification commit |
 | K5 | correctness | `src/toyrec/explain/writer.py` | The keep_entailed gate (G3) returns the kept sentences without re-running the rule check, so it can show uncited fragments | low | final-verification commit |
 | K6 | correctness | `src/toyrec/pipeline.py` | The budget guard only catches dollar budgets under $100 that were read as rupees | low | final-verification commit |
-| K7 | eval-scripts | `scripts/eval_gates.py` | G3 / keep_entailed shows text that no longer passes the rule check (citation, minimum length) | medium | final-verification commit |
-| K8 | eval-scripts | `scripts/eval_explanations.py` | --merge rebuilds round_5 tables from shard CSVs that were never rescored, so the README reproduction step undoes rescore_grounding | medium | final-verification commit |
+| K7 | eval-scripts | `scripts/evaluation/eval_gates.py` | G3 / keep_entailed shows text that no longer passes the rule check (citation, minimum length) | medium | final-verification commit |
+| K8 | eval-scripts | `scripts/evaluation/eval_explanations.py` | --merge rebuilds round_5 tables from shard CSVs that were never rescored, so the README reproduction step undoes rescore_grounding | medium | final-verification commit |
 | K9 | eval-scripts | `src/toyrec/explain/writer.py` | The constraint-claim rule (G1) ignores negation: a warning in the evidence lets the opposite safety claim through | medium | final-verification commit |
-| K10 | eval-scripts | `scripts/make_summary.py` | Writer-ablation table says 'same retrieval', but the large-model row uses its own LLM-based retrieval | low | final-verification commit |
-| K11 | eval-scripts | `scripts/eval_explanations.py` | No-evidence ablation for the '+ worked example' writers drops the example, so the 0.5B v2 row repeats v1 | low | final-verification commit |
+| K10 | eval-scripts | `scripts/reports/make_summary.py` | Writer-ablation table says 'same retrieval', but the large-model row uses its own LLM-based retrieval | low | final-verification commit |
+| K11 | eval-scripts | `scripts/evaluation/eval_explanations.py` | No-evidence ablation for the '+ worked example' writers drops the example, so the 0.5B v2 row repeats v1 | low | final-verification commit |
 
 The same verification confirmed 13 number errors in the documents (all corrected) and listed 15 deliverable gaps, addressed in the README, `docs/milestones/m2_checkpoint.md` ('Changes since Milestone 1' and 'Still open') and the documents named there.

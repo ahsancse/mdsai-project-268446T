@@ -2,8 +2,8 @@
 """Evaluate explanations from a round: unsupported-claim rate of (a) the raw model text, (b) the text shown after
 the claim check / template fallback, and (c) an ablation where the same writer sees only the product title.
 
-    python scripts/eval_explanations.py --round round_5 [--systems A,B] [--ablation A] [--tag x]   # one shard
-    python scripts/eval_explanations.py --round round_5 --merge                                    # combine shards
+    python scripts/evaluation/eval_explanations.py --round round_5 [--systems A,B] [--ablation A] [--tag x]   # one shard
+    python scripts/evaluation/eval_explanations.py --round round_5 --merge                                    # combine shards
 Each shard writes results/<round>/explanations_eval[_tag].csv; --merge concatenates all shards and writes
 explanations_eval.csv and explanations_summary.csv. The no-evidence ablation runs only for systems in --ablation.
 """
