@@ -69,6 +69,8 @@ CIs resample requests (cluster bootstrap), not individual explanations.
 
 Shown explanations, large-model minus small-model pipeline, unsupported-claim share per request: -0.0008 [-0.0102, +0.0072], Wilcoxon p = 0.671 (90 requests). Share of explanations showing the model's own text: small-model pipeline 7.0%, large-model version 85.9% (otherwise the evidence template).
 
+Model-written explanations that were shown (passed every check; template fallbacks excluded): small-model pipeline 19 texts, 10 with at least one unsupported claim (13/105 claims, 12.4%); large-model version 232 texts, 14 with at least one unsupported claim (14/1300 claims, 1.1%). The small pipeline's low pooled rate comes mainly from showing the template.
+
 Writer ablation (round_5, claim-weighted unsupported share). The small-model writers share one retrieval; the large-model row reads the request and retrieves on its own, so its products differ. The no-evidence ablation is run without the worked example (the example itself states facts), so both 0.5B rows share one ablation.
 
 | Writer | No evidence | With evidence (raw) | Shown after rule check |
@@ -122,4 +124,4 @@ Per request = understanding + three explanations. Cloud cost at list prices in `
 
 Understanding step alone: 37 vs 1,412 input tokens per request (38x fewer for the small model). Whole request: 1,539 local vs 3,612 cloud tokens (2.3x fewer, and none of them paid).
 
-Models: comparison and large-model writer `claude-sonnet-5-5` (prompt v2), judge `claude-opus-5-5`; small-model pipeline: extractor `mlx-community/Qwen2.5-0.5B-Instruct-4bit` + adapter `extractor_lora_distil_v3`, explanation writer `mlx-community/Qwen2.5-1.5B-Instruct-4bit` (base, prompt v2, no extra training) gated by the constraint rule and the local NLI verifier `cross-encoder/nli-deberta-v3-small` (reject).
+Models: comparison and large-model writer `claude-sonnet-5-5` (reader label guide v3), judge `claude-opus-5-5`; small-model pipeline: extractor `mlx-community/Qwen2.5-0.5B-Instruct-4bit` + adapter `extractor_lora_distil_v3`, explanation writer `mlx-community/Qwen2.5-1.5B-Instruct-4bit` (base, prompt v2, no extra training) gated by the constraint rule and the local NLI verifier `cross-encoder/nli-deberta-v3-small` (reject).

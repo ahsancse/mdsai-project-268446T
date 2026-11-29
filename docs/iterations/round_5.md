@@ -15,7 +15,8 @@ specification); 0.5B with one worked example (local tokens only); the 1.5B base 
 5.5. Each writes 2-3 sentences for the top-3 toys of all 90 requests (270 explanations per writer). Ablation: the same
 model sees only the product title (no facts, no reviews) and no worked example (the example itself states facts), so both
 0.5B rows share one ablation run. Claude Opus 5.5 splits each text into factual claims and
-labels each supported/unsupported against exactly the evidence the writer had (`src/toyrec/eval/grounding.py`).
+labels each supported/unsupported against the selected evidence (`src/toyrec/eval/grounding.py`) - exactly what the
+writer saw, except in the no-evidence ablation, whose texts are judged against the same full evidence.
 CIs resample requests (cluster bootstrap).
 
 ## Results - unsupported claims (claim-weighted share of claims; 3,780 judged texts, 0 skipped)

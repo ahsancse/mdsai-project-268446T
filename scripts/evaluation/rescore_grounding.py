@@ -1,7 +1,8 @@
 #!/usr/bin/env python
 """Recompute grounding rates for a round from ONE snapshot of the judgment cache (first judgment per text wins), so
 the explanation table and the gate table agree. Needed because parallel judging shards judged some identical
-template texts twice and the judge's claim splitting is not deterministic (unsupported was 0 in every duplicate).
+template texts twice and the judge's claim splitting is not deterministic (the judge's test-retest agreement on
+duplicates is written to results/judge_audit/grounding_test_retest.json).
 
     python scripts/evaluation/rescore_grounding.py --round round_5
 """

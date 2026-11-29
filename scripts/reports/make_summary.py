@@ -126,6 +126,17 @@ def main():
                       f"{t['diff']:+.4f} [{t['ci_lo']:+.4f}, {t['ci_hi']:+.4f}], Wilcoxon p = {t['wilcoxon_p']:.3f} "
                       f"({len(common)} requests). Share of explanations showing the model's own text: small-model pipeline "
                       f"{shown['M_slm_final']:.1%}, large-model version {shown['L_llm_final']:.1%} (otherwise the evidence template)."]
+            # the pooled shown rates above mix model-written texts with template fallbacks (grounded by construction);
+            # report the model-written texts that passed every check on their own (final review of the report draft)
+            own = sh[~sh.fallback.astype(bool) & sh.writer.isin(["slm", "llm"])]
+            parts = []
+            for k, label in (("M_slm_final", "small-model pipeline"), ("L_llm_final", "large-model version")):
+                g = own[own.system == k]
+                n_cl, n_un = int(g.n_claims.sum()), int(g.n_unsupported.sum())
+                parts.append(f"{label} {len(g)} texts, {int((g.n_unsupported > 0).sum())} with at least one unsupported "
+                             f"claim ({n_un}/{n_cl} claims, {n_un / max(n_cl, 1):.1%})")
+            lines += ["", "Model-written explanations that were shown (passed every check; template fallbacks excluded): "
+                      + "; ".join(parts) + ". The small pipeline's low pooled rate comes mainly from showing the template."]
 
     abl = RESULTS / args.expl_round / "explanations_summary.csv"
     if abl.exists():
@@ -210,7 +221,9 @@ def main():
                   f"{llm_all:,.0f} cloud tokens ({llm_all / max(slm_all, 1):.1f}x fewer, and none of them paid)."]
     from toyrec.systems import SYSTEMS
     wo = {**load("explain")["writer"], **SYSTEMS["M_slm_final"].writer_opts}
-    lines += ["", f"Models: comparison and large-model writer `{load('llm')['comparison_model']}` (prompt v2), judge "
+    from toyrec.extract.llm import PROMPT_VERSION
+    lines += ["", f"Models: comparison and large-model writer `{load('llm')['comparison_model']}` (reader label guide "
+              f"{PROMPT_VERSION}), judge "
               f"`{load('llm')['judge_model']}`; small-model pipeline: extractor `{load('extractor')['mlx_model']}` + adapter "
               f"`{load('extractor')['adapter']}`, explanation writer `{wo['slm_model']}` (base, prompt {wo['prompt']}, no extra "
               f"training) gated by the constraint rule and the local NLI verifier `{load('explain')['claim_check']['nli']['model']}` "

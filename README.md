@@ -40,6 +40,7 @@ Final comparison (`round_final`, 90 requests, 95% CIs; all tables, paired tests 
 | Reading the request: field accuracy (age, budget, type, avoid) | 0.900 | 0.900 | 0.903 | 0.969 |
 | Unsupported claims in shown explanations | 0.0% | 0.0% | 1.0% | 1.0% |
 | Explanations showing the model's own text | 0% (template) | 0% (template) | 7% | 86% |
+| Unsupported claims within the model's own shown text | - (template) | - (template) | 12.4% (13/105 claims) | 1.1% (14/1,300 claims) |
 | Cloud tokens / local tokens per request | 0 / 0 | 0 / 0 | 0 / 1,539 | 3,612 / 0 |
 | Median latency (incl. 3 explanations) | 0.01 s | 0.02 s | 1.46 s | 4.17 s |
 | Cloud cost per 1,000 requests | $0.00 | $0.00 | $0.00 | $11.45 |
@@ -125,7 +126,8 @@ Hardware used: MacBook Pro, Apple M5 Pro, 24 GB RAM. Seed 42 everywhere (`config
   re-run.
 - **Judging.** Relevance and claim support are judged by Claude Opus 5.5; a blind double-annotation audit gives weighted
   kappa 0.86 against consensus ([`docs/judge_audit.md`](docs/judge_audit.md)). The annotators are the same model family.
-- **Selection.** All rounds were evaluated on the same requests (no held-out split), so the final comparison carries some
+- **Selection.** All rounds were evaluated on the same development requests (80 up to round 3e, 90 from round 4; no
+  held-out split), so the final comparison carries some
   selection bias; a fresh test set is planned for Milestone 3.
 - **Tools.** Built with Claude Code, which was already used for the 26 Sep 2026 work (data pipeline, Milestone 1 report,
   design notes and figures). From 2026-11-28 the coding agent wrote most of the code, documents and figures, and the EDA
