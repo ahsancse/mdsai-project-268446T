@@ -2,8 +2,6 @@
 
 ![Architecture](figures/architecture.png)
 
-*Regenerate with `python scripts/reports/make_architecture_figure.py`.*
-
 ## Request path (what runs for every parent message)
 
 ```mermaid

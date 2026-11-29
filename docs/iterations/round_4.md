@@ -1,14 +1,16 @@
-# Round 4 - Transparent scoring, on a reviewed eval set and corrected code
+# Round 4 - Transparent scoring, on an AI-reviewed eval set and corrected code
 
 **Date:** 2026-11-28 · **Results:** [`round_4`](../../results/round_4/), [`round_4b`](../../results/round_4b/)
 
 ## What changed before this round (and why earlier numbers are not directly comparable)
-Round 4 is the first round on a **reviewed** evaluation set and on code corrected by an **adversarial code review**.
-Earlier rounds are kept as they were run; every system that is compared here was re-run.
+Round 4 is the first round on an **AI-reviewed** evaluation set (`ai_reviewed`) and on code corrected by an
+**adversarial code review**. Earlier rounds are kept as they were run; every system that is compared here was re-run.
 
 1. **Eval set review** (`eval/queries/review_log.jsonl`, `ANNOTATION_GUIDELINES.md`). Three independent AI reviewers per
    batch (gold labels, realism, cross-request consistency), one adjudicator per batch and a global critic: 63 accepted
-   changes (difficulty, interests, product type; no text edits), clarified conventions written into the guidelines, and
+   changes (difficulty, interests, product type; no text edits; 50 decided by the adjudicators, 13 by the main
+   coding-agent session - the one that drafted the requests - ruling on the critic's 14 proposals), clarified
+   conventions written into the guidelines, and
    **10 requests added** (q081-q090) to cover gaps the critic found: no age, over 12, '/-' and range budgets, typos,
    Sinhala-English code-mixing, siblings. All 90 are `ai_reviewed`; author review is still pending.
 2. **Code review** (86 agents: 4 finders, every finding checked by 2 refute-by-default skeptics): 33 confirmed

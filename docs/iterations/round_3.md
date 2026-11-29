@@ -115,4 +115,4 @@ SLM vs rules: NDCG -0.006, p = 0.79 (level).
 - The small-model pipeline uses `extractor_lora_distil` (0.5B) from now on.
 - Interests matter for ranking, so the transparent scorer must not lean on exact interest matches alone: keep the
   fused retrieval rank as the main signal and add type match and interests as visible bonuses.
-- Rounds 4-5 run on the reviewed eval set (see `eval/queries/review_log.jsonl`).
+- Rounds 4-5 run on the AI-reviewed eval set (`ai_reviewed`; see [`round_4.md`](round_4.md)).

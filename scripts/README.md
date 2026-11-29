@@ -42,8 +42,6 @@ All four run a phrase-level leakage check against the evaluation requests (`src/
 | Script | What it does | Output |
 |---|---|---|
 | `make_summary.py` | final comparison, RQ tables, ablations, error analysis | `results/summary.md` |
-| `update_readme_results.py` | the results block of the README | `README.md` |
 | `make_figures.py` | result figures | `results/figures/` |
-| `make_architecture_figure.py` | system architecture diagram | `docs/figures/architecture.png` |
 | `cost_report.py` | API spend by role, per-request cost, dependency risks | `docs/cost_and_dependencies.md` |
 | `compare_requests_training.py` | evaluation requests vs training data | `docs/data/requests_vs_training.md` |

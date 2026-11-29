@@ -3,7 +3,8 @@
 Two adversarial code reviews were run with Claude Code workflows: each finding came from one of several finder agents
 with a distinct lens and was kept only if **both** of two independent refute-by-default skeptics confirmed it.
 Regression tests for the fixes are in `tests/`. File paths below reflect the repository layout after `scripts/` was
-regrouped into `data/`, `training_data/`, `training/`, `evaluation/` and `reports/` (2026-11-29).
+regrouped into `data/`, `training_data/`, `training/`, `evaluation/` and `reports/` (2026-11-29). `apply_review` (S2) is
+part of the evaluation-set tooling, which is kept outside the repository since the same date.
 
 ## Review 1 - before round 4 (86 agents: 4 finders, 82 skeptics)
 

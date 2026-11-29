@@ -103,9 +103,9 @@ duckdb.sql("select subcategory, count(*) from 'data/processed/products.parquet' 
 ```
 
 ## How the rest of the project uses this data
-The retrieval indexes, the evaluation requests, the evidence selection and the claim checks described in the original
-plan are implemented in `src/toyrec/` and evaluated in `docs/iterations/`; `data/indexes/` (gitignored) is rebuilt on
-first use.
+The retrieval indexes, the evidence selection and the claim checks described in the original plan are implemented in
+`src/toyrec/`, the evaluation requests are in `eval/queries/`, and both are evaluated in `docs/iterations/`;
+`data/indexes/` (gitignored) is rebuilt on first use.
 
 ## Training data for the small request reader (`data/extractor*`)
 Each folder holds `train.jsonl` / `valid.jsonl` (chat-format request -> preference-form pairs). Older versions are kept

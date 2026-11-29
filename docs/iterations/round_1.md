@@ -43,8 +43,8 @@ By difficulty: violation@10 is 0.000 (easy), 0.081 (medium), **0.365 (hard)**.
    batteries") returns only LCD tablets: P@10 = 0, violation = 1.0. Negation is invisible to BM25.
 4. **Rules read numbers well and meaning badly.** Age and budget are nearly perfect, but product type
    (0.63) and interests (0.40) are weak: "microscope", "bath toys", "marble run" and "superheroes" don't
-   map to a type without world knowledge. Caveat: the rules and the draft requests were written by the
-   same author, so the age and budget scores are optimistic.
+   map to a type without world knowledge. Caveat: the rules and the draft requests were both written by the
+   AI coding agent, so the age and budget scores are optimistic.
 
 ## Decisions for Round 2
 - Fix the harness: judge the union of all systems' top-10 and re-score every system on the shared pool.

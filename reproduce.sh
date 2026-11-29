@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Ordered commands behind every Milestone 2 table and figure. Needs data/processed (scripts/data/run_all.sh) and, for
+# Ordered commands behind the final Milestone 2 results (results/summary.md, results/figures/, docs/cost_and_dependencies.md,
+# docs/data/requests_vs_training.md); earlier rounds' tables come from the stored results/round_*/ files. Needs data/processed (scripts/data/run_all.sh) and, for
 # anything not already cached in eval/qrels/ and results/cache/, ANTHROPIC_API_KEY (comparison system and judges).
 # Each round writes results/<round>/run_meta.json (git commit, models, prompt, writer settings).
 set -euo pipefail
@@ -31,5 +32,3 @@ python scripts/reports/make_summary.py --round round_final --expl-round round_5
 python scripts/reports/make_figures.py --final round_final --expl round_5
 python scripts/reports/cost_report.py --final round_final
 python scripts/reports/compare_requests_training.py --train data/extractor_distil_v3
-python scripts/reports/update_readme_results.py --final round_final
-python scripts/reports/make_architecture_figure.py
