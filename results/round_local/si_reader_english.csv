@@ -1,0 +1,3 @@
+requests,n,original_reader,retrained_reader,diff,ci_lo,ci_hi,wilcoxon_p
+development,90,0.8399,0.8383,-0.0016,-0.0296,0.0261,0.8847
+held-out test,120,0.7946,0.7959,0.0013,-0.0285,0.0324,0.6396
