@@ -29,3 +29,6 @@ data/lamaa/
 # Local-context dataset: indexes and intermediate files are rebuilt by scripts/local_data/
 data/local/indexes/
 data/local/interim/
+
+# Office lock files
+~$*
