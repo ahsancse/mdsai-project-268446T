@@ -308,9 +308,10 @@ Holm-corrected together):
   that. This comparison was not pre-registered and is reported as a finding, not as the decision.
 - The monitor stopped runs seven times, each time as designed: one memory stop in the fine-tuning probe (batch 8), two
   stops of the Qwen3.5-4B training and one of the first Qwen3.5-0.8B writer run after losses of mains power, one
-  stop of the Qwen3.5-4B writer on swap growth, and one stop under memory pressure with two servers loaded. The
-  records are under `results/round_6/training/` and in `results/round_6/stage_b/failures.jsonl` (which shows a
-  monitor stop as the server disconnecting). The writer runs listed in the table are complete re-runs.
+  stop of the Qwen3.5-4B writer on swap growth, one stop under memory pressure with two servers loaded, and one stop
+  of the judge server under memory pressure. The records are under `results/round_6/training/` and in
+  `results/round_6/stage_b/failures.jsonl` (which shows a monitor stop as the server disconnecting). The writer runs
+  listed in the table are complete re-runs.
 - The fine-tuned reader was trained with one optimizer restart and stopped at 80% of the planned steps (see above).
 
 ## Limits

@@ -2,15 +2,13 @@
 
 Student 268446T, MSc in Data Science and Artificial Intelligence
 
-*Draft of 30 November 2026. Passages marked PENDING are results that are still being computed.*
-
 <!-- Source comments ("src") name the repository files behind each paragraph or table; paths are relative to the repository root. -->
 
 ## Abstract
 
-Small businesses can cut language-model costs by running small specialised models on hardware they already have, keeping a large cloud model only where it earns its price. We test this for evidence-grounded toy recommendation for Lamaa World, a Sri Lankan toy store. A fine-tuned 0.5-billion-parameter reader turns a parent's request into a preference form, hybrid retrieval finds toys, and a 1.5-billion-parameter writer explains each choice from product facts and reviews, behind rule checks, an entailment verifier and a template fallback. On 90 development requests the pipeline raises ranking quality (NDCG@10) over keyword search from 0.619 to 0.745 at no cloud cost, but stays below a cloud-model version (0.805). Only 1.0% of the claims it shows are unsupported, yet its writer's own text appears in 7.0% of explanations: the honesty comes from abstention. On a held-out, double-annotated test set a hand-written rule reader falls from 0.900 to 0.715 field accuracy. In a pre-registered study a fine-tuned 4-billion-parameter reader is adopted, although the same model prompted reads the evaluation requests better. On local-language requests of a modelled Sri Lankan dataset, the rule reader scores 0.539 against 0.935 for the cloud model. Small-model results on the held-out and local-context sets are being computed.
+Small businesses can cut language-model costs by running small specialised models on hardware they already have, keeping a large cloud model only where it earns its price. We test this for evidence-grounded toy recommendation for Lamaa World, a Sri Lankan toy store. A fine-tuned 0.5-billion-parameter reader turns a parent's request into a preference form, hybrid retrieval finds toys, and a 1.5-billion-parameter writer explains each choice from product facts and reviews, behind rule checks, a verifier and a template fallback. On 120 held-out requests the pipeline reaches ranking quality (NDCG@10) of 0.656, against 0.354 for keyword search, 0.536 for a rules-and-template system that had matched it on the development set, and 0.719 for a cloud-model version costing $12.32 per 1,000 requests. Its explanations are honest by abstention: the writer's own text is shown in 1.9% of them, and a risk-coverage analysis shows the verifier removes text rather than selecting supported text. A fine-tuned 4-billion-parameter reader, adopted under pre-registered rules, shows no significant NDCG@10 difference from the cloud model on held-out requests. In a modelled Sri Lankan dataset the English-trained reader degrades on Singlish and Sinhala; 810 rewritten training rows recover reading but not ranking, and the cloud model stays far ahead.
 
-<!-- src: results/summary.md; results/round_test/pre/summary.csv; results/round_6/stage_c/adoption.csv; results/round_6/stage_c/summary.csv; results/round_local/parts/cloud/summary.csv -->
+<!-- src: results/round_test/final/summary.csv; results/round_test/final/paired_tests.csv; results/round_test/final/explanations_summary.csv; results/analysis/risk_coverage_summary.csv; results/round_6/stage_c/adoption.csv; results/round_local/final/summary.csv; results/round_local/final/paired_tests.csv -->
 
 ## 1 Introduction
 
@@ -18,11 +16,11 @@ Lamaa World is a Sri Lankan online toy store whose customers write to it by chat
 
 <!-- src: docs/report/final_report.md (Section 1.1); eval/queries/parent_requests.jsonl (q001) -->
 
-The motivation of this work is economic. A small business can cut LLM and token costs by running small specialised language models (SLMs) on hardware it already has, and keep a large cloud model only where it earns its price. A fine-tuned small model holds its instructions in its weights, so it also needs far fewer tokens per request. The open question is trust: a recommendation that wrongly states "no small parts" is worse than no recommendation, and small generators add statements that their evidence does not support.
+A small business can cut LLM and token costs by running small specialised language models (SLMs) on hardware it already has, and keep a large cloud model only where it earns its price. The open question is trust: a recommendation that wrongly states "no small parts" is worse than no recommendation, and small generators add statements that their evidence does not support.
 
 <!-- src: docs/report/final_report.md (Sections 1.1, 2.1, 2.4) -->
 
-We build a pipeline in which a fine-tuned model of 0.5 billion parameters (0.5B), the *reader*, turns the request into a preference form (age, budget, interests, product type, things to avoid). Hybrid retrieval finds toys, and a 1.5B model, the *writer*, explains each choice only from product facts and customer reviews. Rule checks and a small natural language inference (NLI) verifier decide whether the writer's text is shown; otherwise an evidence template is shown. A cloud LLM is the comparison system, the judge and the offline teacher for training labels, and the small pipeline never calls it at request time.
+We build a pipeline in which a fine-tuned model of 0.5 billion parameters (0.5B), the *reader*, turns the request into a preference form (age, budget, interests, product type, things to avoid), hybrid retrieval finds toys, and a 1.5B *writer* explains each choice only from product facts and customer reviews. Rule checks and a small natural language inference (NLI) verifier decide whether the writer's text or an evidence template is shown. A cloud LLM is the comparison system, the judge and the offline teacher for training labels; the small pipeline never calls it at request time.
 
 <!-- src: docs/report/final_report.md (Sections 1.1, 4.1) -->
 
@@ -30,19 +28,19 @@ Six research questions (RQs) structure the study. RQ1: does the small model read
 
 <!-- src: docs/report/final_report.md (Section 1.2, Table 1); docs/data/evaluation_sets_card.md -->
 
-The answers are two-sided. The small pipeline is useful and cheap, but its trust comes from grounding and abstention, not from the small writer. Hand-written rules that looked adequate on development requests do not hold on held-out or local-language requests. A newer 4B reader passes a pre-registered adoption test, yet the selection procedure picked the weaker of two variants of that model.
+The answers are two-sided. On unseen requests the small pipeline ranks clearly better than keyword search and hand-written rules, at no cloud cost. But the trust in its explanations comes from grounding and abstention, not from the small writer, and in the local languages both the reader and the verifier lose much of their strength.
 
-<!-- src: results/summary.md; results/round_test/pre/summary.csv; docs/iterations/round_6.md -->
+<!-- src: results/round_test/final/summary.csv; results/round_test/final/paired_tests.csv; results/round_local/final/summary.csv -->
 
 The paper makes five contributions:
 
-1. **A local pipeline and a controlled comparison** with keyword search, a rules-and-template system and a cloud-LLM version on shared judgments, with confidence intervals and paired tests.
-2. **A risk-coverage analysis of the explanation gates**, which separates the unsupported-claim rate of the text a reader sees from the rate within the model's own text, and shows that the small pipeline is honest mainly by abstaining.
-3. **A held-out, double-annotated test set**, frozen before any system ran on it, which shows how far hand-written rules had been fitted to the development requests.
-4. **A pre-registered, safety-monitored study of newer local models**, including a lesson on selecting models with teacher-labelled data.
-5. **A local-context model study**: a modelled Sri Lankan dataset with local-language requests and reviews, on which the same pipeline runs unchanged.
+1. **A local pipeline and a controlled comparison** with keyword search, a rules-and-template system and a cloud-LLM version on shared judgments.
+2. **A risk-coverage analysis of the explanation gates**, which shows that the small pipeline is honest mainly by abstaining.
+3. **A held-out, double-annotated test set**, frozen before any system ran on it, which shows that hand-written rules had been fitted to the development requests while the fine-tuned reader generalises.
+4. **A pre-registered, safety-monitored study of newer local models**, with an adoption confirmed on held-out data and a lesson on selection sets.
+5. **A local-context model study**: a modelled Sri Lankan dataset with local-language requests and reviews, which measures what an English-trained pipeline loses in Singlish and Sinhala and what a small adaptation recovers.
 
-<!-- src: docs/report/final_report.md (Section 1.3); docs/data/evaluation_sets_card.md; docs/iterations/round_6.md; scripts/evaluation/risk_coverage.py (docstring) -->
+<!-- src: docs/report/final_report.md (Section 1.3); docs/data/evaluation_sets_card.md; docs/iterations/round_6.md; scripts/evaluation/risk_coverage.py (docstring); results/round_test/final/paired_tests.csv; results/round_local/final/paired_tests.csv -->
 
 ## 2 Related work
 
@@ -50,13 +48,9 @@ The paper makes five contributions:
 
 <!-- src: docs/report/final_report.md (Sections 2.1, 2.2) -->
 
-**Hybrid retrieval.** BM25 weights query terms that are frequent in a document and rare in the collection (Robertson and Zaragoza, 2009). Dense retrieval compares separately encoded query and document vectors (Reimers and Gurevych, 2019); we use a model of the BGE family (Xiao et al., 2023). Reciprocal rank fusion (RRF) combines ranked lists without training (Cormack et al., 2009).
+**Retrieval and grounded generation.** We fuse BM25 (Robertson and Zaragoza, 2009) with dense retrieval (Reimers and Gurevych, 2019; Xiao et al., 2023) by reciprocal rank fusion (RRF; Cormack et al., 2009). Retrieval-augmented generation (RAG) conditions a generator on retrieved passages (Lewis et al., 2020), yet hallucination persists (Ji et al., 2023). FActScore measures factual precision by checking atomic claims against a source (Min et al., 2023), and NLI models detect inconsistency when applied sentence by sentence (Laban et al., 2022); our verifier is a cross-encoder built on DeBERTaV3 (He et al., 2023).
 
-<!-- src: docs/report/final_report.md (Section 2.3) -->
-
-**Grounded generation.** Retrieval-augmented generation (RAG) conditions a generator on retrieved passages (Lewis et al., 2020), yet hallucination persists (Ji et al., 2023). FActScore measures factual precision by splitting a text into atomic claims and checking each against a source (Min et al., 2023). NLI models detect inconsistency well when applied sentence by sentence (Laban et al., 2022); our verifier is a cross-encoder built on DeBERTaV3 (He et al., 2023).
-
-<!-- src: docs/report/final_report.md (Section 2.4) -->
+<!-- src: docs/report/final_report.md (Sections 2.3, 2.4) -->
 
 **LLM judges and pooled relevance.** Normalised discounted cumulative gain (NDCG) rewards highly relevant items near the top of a list (Järvelin and Kekäläinen, 2002). System comparisons are fairly stable across assessors (Voorhees, 2000), but unjudged items distort measures (Buckley and Voorhees, 2004). LLM judges can approach human agreement yet show self-enhancement and other biases (Zheng et al., 2023; Thomas et al., 2024; Faggioli et al., 2023).
 
@@ -64,7 +58,7 @@ The paper makes five contributions:
 
 ## 3 System
 
-A parent's message passes through four stages: the reader fills the preference form; retrieval and filters find candidate toys; rules select evidence for the top three; and the writer explains them, subject to gates that can replace its text with a template.
+A message passes through four stages: reading into the preference form, retrieval with filters, rule-based evidence selection for the top three toys, and gated explanation.
 
 <!-- src: docs/report/final_report.md (Section 4.1) -->
 
@@ -72,11 +66,11 @@ A parent's message passes through four stages: the reader fills the preference f
 
 <!-- src: docs/iterations/round_6.md (Setup: machine) -->
 
-**Reader.** The reader is Qwen2.5-0.5B-Instruct in 4-bit precision with a LoRA adapter (rank 16, alpha 32, dropout 0.05), trained for 1,000 iterations at batch size 8 and learning rate 2.0e-4. At inference it receives a one-line instruction and the request, about 37 input tokens, and decodes greedily with no grammar constraint. Output that fails the form's schema goes to a rule reader built from regular expressions, which also serves as a model-free baseline.
+**Reader.** The reader is Qwen2.5-0.5B-Instruct in 4-bit precision with a LoRA adapter (rank 16, alpha 32, dropout 0.05). At inference it receives a one-line instruction and the request, about 37 input tokens, and decodes greedily with no grammar constraint. Output that fails the form's schema goes to a rule reader built from regular expressions, which also serves as a model-free baseline.
 
 <!-- src: docs/report/final_report.md (Section 4.2); configs/extractor.yaml -->
 
-**Retrieval.** BM25 (k1 = 1.5, b = 0.75) and a dense index (bge-small-en-v1.5) each pass up to 200 candidates to RRF (k = 60); the form's interests and product type extend the query. Hard filters then apply the form. The child's age must lie within the product's recommended range. The price, converted at Rs 300 per US dollar, must not exceed the budget, but a product without a price passes. Avoid values are matched as whole words in the product text, ignoring negated mentions. If fewer than ten candidates survive, the avoid filter and then the budget filter are relaxed, never the age filter.
+**Retrieval.** BM25 (k1 = 1.5, b = 0.75) and a dense index (bge-small-en-v1.5) each pass up to 200 candidates to RRF (k = 60); the form's interests and product type extend the query. Hard filters then apply the form: the child's age must lie within the product's recommended range, the price (converted at Rs 300 per US dollar) must not exceed the budget, and avoid values are matched as whole words in the product text. If fewer than ten candidates survive, the avoid filter and then the budget filter are relaxed, never the age filter.
 
 <!-- src: docs/report/final_report.md (Section 4.3); configs/retrieval.yaml -->
 
@@ -119,7 +113,7 @@ The reader is trained on 4,485 request-form pairs: 2,699 composed from catalogue
 
 <!-- src: docs/report/final_report.md (Sections 3.3, 5.5); docs/data/evaluation_sets_card.md -->
 
-To adapt the reader to the customers' languages, the teacher rewrote a seeded sample of training rows into Sinhala script and Singlish, with labels unchanged. Each rewrite was fact-checked for age and budget and checked against every evaluation request; 445 of 450 Sinhala and 365 of 450 Singlish rewrites were kept. The extended set has 5,295 training rows and 586 validation rows.
+To adapt the reader to the customers' languages, the teacher rewrote a seeded sample of training rows into Sinhala script and Singlish, with labels unchanged. After a fact check on age and budget and a leakage check, 445 of 450 Sinhala and 365 of 450 Singlish rewrites were kept. The extended set has 5,295 training rows and 586 validation rows.
 
 <!-- src: data/extractor_distil_v4_si/translate_report.json; docs/data/evaluation_sets_card.md; scripts/training_data/translate_extractor_data.py (docstring) -->
 
@@ -141,15 +135,15 @@ Table 2: Data splits and their roles.
 
 <!-- src: docs/data/evaluation_sets_card.md (Roles of the splits) -->
 
-**Development requests.** The 90 requests and gold forms were written by an LLM agent from annotation guidelines that ask for messages a parent might send to a Sri Lankan toy store. Independent LLM reviewers (three reviewers and one adjudicator per batch, plus a global critic) cross-checked them; 63 label changes were accepted and logged. Every development round used these requests, so results on them carry selection bias.
+**Development requests.** The 90 requests and gold forms were written by an LLM agent from annotation guidelines that ask for messages a parent might send to a Sri Lankan toy store. Independent LLM reviewers (three reviewers and an adjudicator per batch) cross-checked them; 63 label changes were accepted and logged. Every development round used these requests, so results on them carry selection bias.
 
 <!-- src: docs/report/final_report.md (Sections 3.4, 9.3); eval/queries/review_log.jsonl -->
 
-**Held-out test requests.** A seeded grid of 120 scenarios is stratified by sender, age band, budget phrasing, request shape, constraint and writing style. Claude Opus 5.5 wrote one request per scenario, under automatic checks against wording shared with the training rows or the development requests. Two annotators on different models (Claude Opus 5.5, and a Claude Fable 5.2 agent with no access to the first annotator's labels) produced gold forms independently. A third, blinded adjudicator ruled on the 58 requests where they differed. The comparison system took no part. Before adjudication the annotators agreed on age for 99.2% of requests, budget 99.2%, avoid 93.3% and product type 85.8% (Cohen's kappa 0.78); interests F1 was 0.87. Scored as a reader, one annotator reaches a `form_score5` (the mean of age, budget, type and avoid accuracy and interests F1) of 0.93 against the other, a practical ceiling for readers. The set was frozen by a committed hash before any system ran on it.
+**Held-out test requests.** A seeded grid of 120 scenarios is stratified by sender, age band, budget phrasing, request shape, constraint and writing style. Claude Opus 5.5 wrote one request per scenario, under automatic leakage checks. Two annotators on different models (Claude Opus 5.5, and a Claude Fable 5.2 agent with no access to the first annotator's labels) produced gold forms independently. A third, blinded adjudicator ruled on the 58 requests where they differed. The comparison system took no part. Before adjudication the annotators agreed on age for 99.2% of requests, budget 99.2%, avoid 93.3% and product type 85.8% (Cohen's kappa 0.78); interests F1 was 0.87. Scored as a reader, one annotator reaches a `form_score5` (the mean of age, budget, type and avoid accuracy and interests F1) of 0.93 against the other, a practical ceiling for readers. The set was frozen by a committed hash before any system ran on it.
 
 <!-- src: docs/data/evaluation_sets_card.md (Held-out test requests); results/test_set/annotation_agreement.json -->
 
-**Local-language requests.** A third set has 90 requests in the customers' languages: 40 in Singlish, 30 in Sinhala script and 20 in Sri Lankan English. The content comes from a seeded grid over the store's catalogue categories, and the protocol is that of the held-out set. For style, the writer was given a description of the customers' register and a few anonymised messages as examples, read at run time and stored nowhere. Gold forms annotate the meaning. The annotators agreed on every structured field, and 5 interest lists were adjudicated.
+**Local-language requests.** A third set has 90 requests in the customers' languages: 40 in Singlish, 30 in Sinhala script and 20 in Sri Lankan English. The content comes from a seeded grid over the store's catalogue categories, and the protocol is that of the held-out set. For style, the writer was given a description of the customers' register and a few anonymised messages as examples, read at run time and stored nowhere. The annotators agreed on every structured field, and 5 interest lists were adjudicated.
 
 <!-- src: docs/data/evaluation_sets_card.md (Lamaa-style requests); results/local/requests_annotation_agreement.json -->
 
@@ -163,7 +157,7 @@ Two things in it are real. The first is the store's catalogue export: names, cat
 
 <!-- src: docs/data/evaluation_sets_card.md (Local-context dataset); data/local/style_profile.json; data/local/processed/stats.json -->
 
-Everything else is modelled, written by Claude Opus 5.5 from seeded plans. The model supplied the attributes the export lacks (age range, categories, features, description). It added 480 further products typical of Sri Lankan toy retail. It wrote 10,410 customer reviews, 15 to 20 per product, with star ratings drawn to match the Amazon subset (67.9% five-star, 6.1% one-star) and languages that follow the profile (54% Singlish, 35% English, 7% Sinhala script, 3% mixed). The dataset has 598 products with a median price of Rs 3,875. Because attributes and reviews are modelled, quality numbers on this dataset are expectations under these assumptions, not measurements of the live store.
+Everything else is modelled, written by Claude Opus 5.5 from seeded plans. The model supplied the attributes the export lacks (age range, categories, features, description). It added 480 further products typical of Sri Lankan toy retail. It wrote 10,410 customer reviews, 15 to 20 per product, with star ratings drawn to match the Amazon subset (67.9% five-star, 6.1% one-star) and languages that follow the profile (54% Singlish, 35% English, 7% Sinhala script, 3% mixed). Because attributes and reviews are modelled, quality numbers on this dataset are expectations under these assumptions, not measurements of the live store.
 
 <!-- src: docs/data/evaluation_sets_card.md (Local-context dataset); data/local/processed/stats.json -->
 
@@ -179,7 +173,7 @@ Two checks measure the judge's consistency. On 120 judged pairs stratified by gr
 
 ### 4.6 Metrics and statistics
 
-Reading is scored by field accuracy (the mean correctness of age, budget, product type and avoid set), a soft interests F1 and `form_score5`. Ranking is scored by NDCG@10, precision at 10 (P@10) and violations@10, the share of the top 10 that breaks the gold age, budget or avoid constraint. Honesty is the claim-weighted share of unsupported claims, reported with the share of explanations that show the model's own text (coverage). Cost is reported as tokens, median (p50) and 95th-percentile (p95) latency and cloud cost at list prices.
+Reading is scored by field accuracy (the mean correctness of age, budget, product type and avoid set), a soft interests F1 and `form_score5`. Ranking is scored by NDCG@10 and violations@10, the share of the top 10 that breaks the gold age, budget or avoid constraint. Honesty is the claim-weighted share of unsupported claims, reported with the share of explanations that show the model's own text (coverage). Cost is reported as tokens, median (p50) and 95th-percentile (p95) latency and cloud cost at list prices.
 
 <!-- src: docs/report/final_report.md (Section 5.3) -->
 
@@ -214,15 +208,15 @@ Figure 1 (`results/figures/final_quality.png`): NDCG@10 with 95% CIs and the sha
 
 <!-- src: results/summary.md (Reading the request); results/round_6/stage_c/paired_tests.csv (form_score5, M_rules_final against M_slm_final) -->
 
-**RQ2, ranking.** The pipeline's NDCG@10 exceeds the keyword baseline's by 0.126 [0.082, 0.169] (p < 0.001), and its top 10 breaks fewer stated constraints (difference 0.049 [0.020, 0.080], p = 0.014). Against rules + template there is no significant difference (+0.009 [-0.018, +0.037], p = 0.211). The cloud version ranks higher by 0.060 [0.038, 0.084] (p < 0.001). Retrieval with the gold form reaches 0.792 [0.755, 0.828], with no significant difference from the cloud reader's form (-0.013 [-0.029, +0.003], p = 0.093), so the remaining gap is a reading gap.
+**RQ2, ranking.** The pipeline's NDCG@10 exceeds the keyword baseline's by 0.126 [0.082, 0.169] (p < 0.001), and its top 10 breaks fewer stated constraints (difference 0.049 [0.020, 0.080], p = 0.014). Against rules + template there is no significant difference (+0.009 [-0.018, +0.037], p = 0.211). The cloud version ranks higher by 0.060 [0.038, 0.084] (p < 0.001).
 
-<!-- src: results/summary.md (Recommendation quality; Error analysis) -->
+<!-- src: results/summary.md (Recommendation quality) -->
 
 **RQ3, honesty.** Both pipelines leave 1.0% of shown claims unsupported, with no significant per-request difference (-0.0008 [-0.0102, +0.0072], p = 0.671). Section 5.2 shows that this parity hides two different mechanisms.
 
 <!-- src: results/summary.md (Honest explanations) -->
 
-**RQ4, cost.** The fine-tuned reader needs 37 input tokens per request against 1,412 for the prompted cloud reader, and a whole request uses 1,539 local tokens against 3,612 paid cloud tokens. Median latency is 1.46 s against 4.17 s, and the cloud version costs $11.45 per 1,000 requests at list prices. Local electricity is not priced.
+**RQ4, cost.** The fine-tuned reader needs 37 input tokens per request against 1,412 for the prompted cloud reader. Median latency is 1.46 s against 4.17 s, and the cloud version costs $11.45 per 1,000 requests at list prices. Local electricity is not priced.
 
 <!-- src: results/summary.md (Tokens, time and cost per request) -->
 
@@ -232,7 +226,7 @@ The pooled rate of Table 3 mixes model text with template text. The small pipeli
 
 <!-- src: results/summary.md (Honest explanations: table, "Model-written explanations that were shown") -->
 
-To measure what the verifier contributes, we take as confidence the lowest sentence-level entailment probability it assigns to a text that passes the rule gates (G1). Sweeping the acceptance threshold gives coverage and risk, the share of unsupported claims within the model text still shown. The analysis reuses the judgments of an earlier writer study with 270 explanations per writer, so its operating points differ slightly from the final run (for the 1.5B writer, 12 of 104 claims here against 13 of 105).
+To measure what the verifier contributes, we take as confidence the lowest sentence-level entailment probability it assigns to a text that passes the rule gates (G1), and sweep the acceptance threshold. Risk is the share of unsupported claims within the model text still shown. The analysis reuses the judgments of an earlier writer study (270 explanations per writer), so its operating points differ slightly from the final run.
 
 <!-- src: scripts/evaluation/risk_coverage.py (docstring); results/analysis/risk_coverage.csv; results/summary.md -->
 
@@ -252,9 +246,9 @@ Figure 2 (`results/figures/risk_coverage.png`): unsupported claims in the model'
 
 <!-- src: results/figures/risk_coverage.png; results/analysis/risk_coverage.csv -->
 
-Table 4 and Figure 2 show that the verifier buys honesty by reducing coverage, not by selecting the supported texts. For the 1.5B writer, adding the verifier cuts coverage from 55.2% to 7.0%, while the risk within the text still shown falls only from 16.3% to 11.5%. The pooled rate falls from 9.9% to 1.0% because template text replaces model text. A stricter threshold does not help: at 0.95, coverage is 3.3% and the risk is 15.2% (7 of 46 claims). The rank correlation between verifier confidence and judged support is weak for every writer (-0.195, -0.076 and -0.030), so the confidence does not order texts by their support. The verifier is also conservative towards well-supported text: it passes only 11 of the 236 Claude texts that pass G1, although only 9 of the 1,346 claims in those 236 texts are unsupported.
+Table 4 and Figure 2 show that the verifier buys honesty by reducing coverage, not by selecting the supported texts. For the 1.5B writer, adding the verifier cuts coverage from 55.2% to 7.0%, while the risk within the text still shown falls only from 16.3% to 11.5%. The pooled rate falls from 9.9% to 1.0% because template text replaces model text. The rank correlation between verifier confidence and judged support is weak for every writer (-0.195, -0.076 and -0.030), so the confidence does not order texts by their support. It also rejects well-supported text: only 11 of the 236 Claude texts that pass G1 pass the verifier.
 
-<!-- src: results/analysis/risk_coverage_summary.csv; results/analysis/risk_coverage.csv (thresholds 0.0, 0.5, 0.95) -->
+<!-- src: results/analysis/risk_coverage_summary.csv; results/analysis/risk_coverage.csv (thresholds 0.0, 0.5) -->
 
 A pooled unsupported-claim rate should therefore be reported with its coverage: two systems with the same pooled rate can differ by an order of magnitude in the honesty of their own text.
 
@@ -262,38 +256,25 @@ A pooled unsupported-claim rate should therefore be reported with its coverage: 
 
 ### 5.3 Held-out test set
 
-At the time of writing, three systems have been run once on the 120 held-out requests: the keyword baseline, rules + template and the large-model version. Their relevance was judged on a pool of those three systems only, so the NDCG@10 values in Table 5 are preliminary and will be re-scored when further systems join the pool. <!-- src: results/round_test/pre/summary.csv; results/round_test/pre/run_meta.json -->
+Every system was run once on the 120 held-out requests and scored on one judged pool in which every top-10 product has a grade. Table 5 gives the results beside the development-set scores. <!-- src: results/round_test/final/summary.csv; results/round_test/final/run_meta.json -->
 
-Table 5: Three systems on the development requests (n = 90) and the held-out test requests (n = 120), with 95% CIs. The keyword baseline and rules + template share the rule reader. Held-out relevance is judged on a pool of these three systems only.
+Table 5: Held-out test set (120 requests, each system run once, one judged pool), with development-set scores (dev, 90 requests) for comparison. "Own text shown" is the share of held-out explanations showing the model's own text; "unsupported, own text" is the claim-weighted rate within that text.
 
-| System | Set | form_score5 | Field accuracy | NDCG@10 | P@10 | Violations@10 |
-|:--|:--|--:|--:|--:|--:|--:|
-| Keyword baseline | development | 0.797 [0.763, 0.830] | 0.900 | 0.619 [0.562, 0.676] | 0.766 | 0.070 [0.036, 0.110] |
-| Keyword baseline | held-out | 0.628 [0.588, 0.666] | 0.715 | 0.372 [0.319, 0.425] | 0.478 | 0.218 [0.166, 0.274] |
-| Rules + template | development | 0.797 [0.763, 0.830] | 0.900 | 0.735 [0.688, 0.780] | 0.898 | 0.036 [0.009, 0.069] |
-| Rules + template | held-out | 0.628 [0.588, 0.666] | 0.715 | 0.567 [0.515, 0.618] | 0.656 | 0.203 [0.148, 0.263] |
-| Large-model version | development | 0.958 [0.941, 0.973] | 0.969 | 0.805 [0.769, 0.839] | 0.944 | 0.010 [0.000, 0.030] |
-| Large-model version | held-out | 0.936 [0.919, 0.952] | 0.948 | 0.767 [0.729, 0.805] | 0.815 | 0.015 [0.000, 0.038] |
+| System | NDCG@10 [95% CI] | NDCG@10, dev | Violations@10 | form_score5 | form_score5, dev | Own text shown | Unsupported, own text | Median latency (s) |
+|:--------------------------|:----------------|------:|------:|------:|------:|------:|:-----------|------:|
+| Keyword baseline | 0.354 [0.302, 0.407] | 0.619 | 21.8% | 0.628 | 0.797 | - | - | 0.01 |
+| Rules + template | 0.536 [0.485, 0.588] | 0.735 | 20.3% | 0.628 | 0.797 | - | - | 0.02 |
+| Small-model pipeline | 0.656 [0.607, 0.704] | 0.745 | 8.7% | 0.795 | 0.840 | 1.9% | 13.2% (5/38) | 1.56 |
+| Qwen3.5-4B reader, fine-tuned (retrieval only) | 0.689 [0.643, 0.734] | 0.764 | 4.6% | 0.862 | 0.864 | - | - | 0.79 |
+| Qwen3.5-4B reader, prompted (retrieval only) | 0.692 [0.648, 0.737] | 0.783 | 0.8% | 0.856 | 0.926 | - | - | 0.64 |
+| Qwen3.5-4B fine-tuned reader + small writer | 0.689 [0.643, 0.734] | 0.764 | 4.6% | 0.862 | 0.864 | 1.7% | 14.7% (5/34) | 2.08 |
+| Large-model version | 0.719 [0.678, 0.760] | 0.805 | 1.5% | 0.936 | 0.958 | 67.2% | 2.6% (35/1,354) | 4.46 |
 
-<!-- src: results/round_test/pre/summary.csv; results/summary.md; results/round_6/stage_c/summary.csv (development form_score5) -->
+<!-- src: results/round_test/final/summary.csv; results/round_test/final/explanations_summary.csv; results/round_test/final/explanations_eval.csv; results/round_6/stage_c/summary.csv (development columns) -->
 
-The rule reader does not hold its development accuracy. Its field accuracy falls from 0.900 to 0.715, and the share of requests with all four hard fields correct falls from 0.656 to 0.292. Budget, read perfectly on the development requests, falls to 0.842. The cloud reader moves from 0.969 to 0.948, and its `form_score5` of 0.936 is at the level one annotator reaches against the other (0.93). The held-out set is harder by design (52 of 120 scenarios are hard, against 33 of 90 development requests), so the fall cannot be attributed to fitting alone. The contrast between the two readers nevertheless indicates that the hand-written patterns, which were written alongside the development requests, were fitted to their phrasing.
+Reading shows who had been fitted to the development requests. The rule reader's `form_score5` falls from 0.797 to 0.628 and its field accuracy from 0.900 to 0.715; budget, which it read perfectly on the development requests, falls to 0.842. The small reader falls from 0.840 to 0.795, and the cloud reader from 0.958 to 0.936, the level one annotator reaches against the other (0.93). The held-out set is harder by design, so some fall is expected for every reader, but the rule reader's is by far the largest. Its patterns were written alongside the development requests.
 
-<!-- src: results/round_test/pre/summary.csv; results/summary.md; results/test_set/annotation_agreement.json; docs/data/evaluation_sets_card.md; eval/queries/parent_requests.jsonl (difficulty labels); docs/report/final_report.md (Section 9.3) -->
-
-All systems were then run once on the held-out requests and scored on one judged pool in which every top-10 product has a grade (Table 6).
-
-Table 6: Held-out test set (120 requests, each system run once, one judged pool). "Own text shown" is the share of explanations showing the model's own text; "unsupported, own text" is the claim-weighted rate within that text.
-
-| System | NDCG@10 [95% CI] | Violations@10 | form_score5 | Own text shown | Unsupported, own text | Median latency (s) |
-|:--------------------------|:----------------|------:|------:|------:|:-----------|------:|
-| Keyword baseline | 0.354 [0.302, 0.407] | 21.8% | 0.628 | - | - | 0.01 |
-| Rules + template | 0.536 [0.485, 0.588] | 20.3% | 0.628 | - | - | 0.02 |
-| Small-model pipeline | 0.656 [0.607, 0.704] | 8.7% | 0.795 | 1.9% | 13.2% (5/38) | 1.56 |
-| Qwen3.5-4B reader, fine-tuned (retrieval only) | 0.689 [0.643, 0.734] | 4.6% | 0.862 | - | - | 0.79 |
-| Qwen3.5-4B reader, prompted (retrieval only) | 0.692 [0.648, 0.737] | 0.8% | 0.856 | - | - | 0.64 |
-| Qwen3.5-4B fine-tuned reader + small writer | 0.689 [0.643, 0.734] | 4.6% | 0.862 | 1.7% | 14.7% (5/34) | 2.08 |
-| Large-model version | 0.719 [0.678, 0.760] | 1.5% | 0.936 | 67.2% | 2.6% (35/1,354) | 4.46 |
+<!-- src: results/round_test/final/summary.csv; results/round_6/stage_c/summary.csv; results/summary.md; results/test_set/annotation_agreement.json; docs/data/evaluation_sets_card.md (scenario difficulty) -->
 
 <!-- src: results/round_test/final/summary.csv; results/round_test/final/explanations_summary.csv; results/round_test/final/explanations_eval.csv -->
 
@@ -301,7 +282,7 @@ The small-model pipeline is clearly better than rules + template on unseen reque
 
 <!-- src: results/round_test/final/paired_tests.csv; results/round_6/stage_c/paired_tests.csv -->
 
-The fine-tuned Qwen3.5-4B reader of Section 5.4 keeps its advantage over the small reader on the held-out requests (`form_score5` +0.068 [+0.040, +0.097], p < 0.0001). With it, the pipeline shows no significant difference from the large-model version in NDCG@10 (-0.030 [-0.062, +0.000], p = 0.43), although its reading remains less accurate. The prompted and the fine-tuned Qwen3.5-4B read the held-out requests equally well (`form_score5` 0.856 and 0.862).
+The fine-tuned Qwen3.5-4B reader of Section 5.4 keeps its advantage over the small reader on the held-out requests (`form_score5` +0.068 [+0.040, +0.097], p < 0.0001). With it, the pipeline shows no significant difference from the large-model version in NDCG@10 (-0.030 [-0.062, +0.000], p = 0.43), although its reading remains less accurate; its NDCG@10 gain over the small pipeline is not significant either (+0.033 [-0.003, +0.070], p = 0.34). The prompted and the fine-tuned Qwen3.5-4B read the held-out requests equally well (`form_score5` 0.856 and 0.862).
 
 <!-- src: results/round_test/final/paired_tests.csv; results/round_test/final/summary.csv -->
 
@@ -311,17 +292,17 @@ The abstention pattern of Section 5.2 repeats. The small pipeline shows its own 
 
 ### 5.4 Newer local models under pre-registration (RQ5)
 
-**Set-up.** RQ5 was studied with six open-weight candidates of at most 4B parameters: Qwen3.5 at 0.8B, 2B and 4B, Granite-4.2-3B, LFM3-1.7B and NuExtract-2.0-2B. Two runtimes served them on the machine of Section 3: llama.cpp with 4-bit model files in its GGUF format, which can constrain decoding to a JavaScript Object Notation (JSON) schema, and Apple's MLX with mlx-lm, which cannot but supports LoRA training. All six loaded and answered in feasibility runs, with peak GPU-wired memory at or below 5.85 GB. A planned 9B reference model was never started, because its estimated memory exceeded the pre-flight budget.
+**Set-up.** RQ5 was studied with six open-weight candidates of at most 4B parameters: Qwen3.5 at 0.8B, 2B and 4B, Granite-4.2-3B, LFM3-1.7B and NuExtract-2.0-2B. Two runtimes served them on the machine of Section 3: llama.cpp with 4-bit model files in its GGUF format, which can constrain decoding to a JavaScript Object Notation (JSON) schema, and Apple's MLX with mlx-lm, which cannot but supports LoRA training. All six ran within 5.85 GB of GPU-wired memory in feasibility runs; a planned 9B reference model exceeded the memory budget and was not run.
 
 <!-- src: docs/iterations/round_6.md (Setup; Stage A); results/round_6/stage_a/ladder.json -->
 
-The decision rules were committed before any screening run. A reader is eligible with at least 99% valid forms, a p95 latency of at most 2 s and a server of at most 5 GB; the chosen reader is the smallest eligible model within 0.02 `form_score5` of the best. Adoption on the 90 development requests requires a paired `form_score5` gain over the current reader with a Holm-corrected CI that excludes zero, and an NDCG@10 difference of at least -0.01. A writer is adopted only if its own text is shown in more than 7.0% of explanations, with a significant paired gain, and at most 2% of shown claims are unsupported.
+The decision rules were committed before any screening run. The chosen reader is the smallest eligible model (at least 99% valid forms, a p95 latency of at most 2 s) within 0.02 `form_score5` of the best. Adoption on the 90 development requests requires a paired `form_score5` gain over the current reader with a Holm-corrected CI that excludes zero and an NDCG@10 difference of at least -0.01. A writer must have its own text shown in more than 7.0% of explanations, with a significant paired gain.
 
 <!-- src: configs/local_models.yaml (decision:); docs/iterations/round_6.md (Pre-registered decisions) -->
 
-**Reader screen.** Each candidate read the 498 validation rows of the reader's training data, prompted with the label guide and four generic worked examples, with and without the JSON grammar. The best prompted model, Qwen3.5-4B, was then fine-tuned with the current reader's recipe and data (Table 7, Figure 3). <!-- src: docs/iterations/round_6.md (Stage B) -->
+**Reader screen.** Each candidate read the 498 validation rows of the reader's training data, prompted with the label guide and four generic worked examples, with and without the JSON grammar. The best prompted model, Qwen3.5-4B, was then fine-tuned with the current reader's recipe and data (Table 6, Figure 3). <!-- src: docs/iterations/round_6.md (Stage B) -->
 
-Table 7: Local readers on the 498 development rows. `form_score5` (95% CI), type, interests F1 and p95 latency are for the listed condition; "distilled rows" is `form_score5` on the 198 distilled rows; the last column is the share of valid forms without the grammar.
+Table 6: Local readers on the 498 development rows. `form_score5` (95% CI), type, interests F1 and p95 latency are for the listed condition; "distilled rows" is `form_score5` on the 198 distilled rows; the last column is the share of valid forms without the grammar.
 
 | Reader | Condition | Valid forms | form_score5 | Distilled rows | Type | Interests F1 | p95 (s) | Valid forms, free decoding |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
@@ -342,7 +323,7 @@ Figure 3 (`results/figures/round6_readers.png`): `form_score5` with 95% CIs agai
 
 <!-- src: results/figures/round6_readers.png; results/round_6/stage_b/reader_summary.csv -->
 
-No prompted model reaches the current reader on these rows, and the JSON grammar matters for validity, not for accuracy: constrained runs give 99.8% to 100% valid forms, free decoding 59.0% to 99.4%. The fine-tuned Qwen3.5-4B reader reaches 0.966 against 0.953 for the current reader and 0.904 for the same model prompted, and the pre-registered rule chooses it. Its training history deviates from the recipe. Training lost mains power twice and was resumed once, which restarts the optimizer state, and the adapter kept is the checkpoint at 800 of the 1,000 planned optimizer steps, where the validation loss had been flat at 0.069.
+No prompted model reaches the current reader on these rows, and the JSON grammar matters for validity, not for accuracy: constrained runs give 99.8% to 100% valid forms, free decoding 59.0% to 99.4%. The fine-tuned Qwen3.5-4B reader reaches 0.966 against 0.953 for the current reader and 0.904 for the same model prompted, and the pre-registered rule chooses it. Its training deviates from the recipe: it lost mains power twice and was resumed once, which restarts the optimizer state, and the adapter kept is the checkpoint at 800 of the 1,000 planned optimizer steps.
 
 <!-- src: results/round_6/stage_b/reader_summary.csv; results/round_6/stage_b/reader_decision.json; results/round_6/training/train_extractor_lora_r6_q35_4b.json; docs/iterations/round_6.md (LoRA on the new bases) -->
 
@@ -350,9 +331,9 @@ No prompted model reaches the current reader on these rows, and the JSON grammar
 
 <!-- src: results/round_6/stage_b/writer_summary.csv; results/round_6/stage_b/writer_decision.json; docs/iterations/round_6.md (Writers) -->
 
-**Adoption test.** Table 8 gives the single run on the 90 development requests. <!-- src: docs/iterations/round_6.md (Stage C) -->
+**Adoption test.** Table 7 gives the single run on the 90 development requests. <!-- src: docs/iterations/round_6.md (Stage C) -->
 
-Table 8: Round-6 systems on the 90 development requests, one judged pool with the four systems of Table 1 (NDCG@10 with 95% CIs). The prompted reader was run for retrieval only and is exploratory.
+Table 7: Round-6 systems on the 90 development requests, one judged pool with the four systems of Table 1 (NDCG@10 with 95% CIs). The prompted reader was run for retrieval only and is exploratory.
 
 | System | NDCG@10 | form_score5 | Type | Interests F1 | Own text shown | Unsupported shown | Unsupported in own text | Latency p50 / p95 (s) |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -364,50 +345,25 @@ Table 8: Round-6 systems on the 90 development requests, one judged pool with th
 
 <!-- src: results/round_6/stage_c/summary.csv; results/round_6/stage_c/explanations_summary.csv; docs/iterations/round_6.md (Stage C table) -->
 
-The reader is adopted. The fine-tuned Qwen3.5-4B reader gains 0.024 `form_score5` over the current reader (Holm-adjusted p = 0.013; CI at the corrected level [0.002, 0.047]). Its NDCG@10 difference of +0.019 [-0.001, +0.041] is not significant but clears the non-inferiority margin, it meets 11 of 13 stress-test expectations, and it reads a request in 0.85 s at p95. The writer is not adopted: Qwen3.5-2B shows its own text in 5.9% of explanations against 7.0% for the current writer (difference -0.011 [-0.056, +0.033]). Under the rules, the new reader with the current writer replaces the small pipeline, at a p95 latency of 2.21 s and 5.99 GB of models. It remains 0.041 NDCG@10 [0.019, 0.064] below the large-model version (p = 0.006).
+The reader is adopted. The fine-tuned Qwen3.5-4B reader gains 0.024 `form_score5` over the current reader (Holm-adjusted p = 0.013; CI at the corrected level [0.002, 0.047]). Its NDCG@10 difference of +0.019 [-0.001, +0.041] is not significant but clears the non-inferiority margin, and it reads a request in 0.85 s at p95. The writer is not adopted: Qwen3.5-2B shows its own text in 5.9% of explanations against 7.0% for the current writer (difference -0.011 [-0.056, +0.033]). Under the rules, the new reader with the current writer replaces the small pipeline, at a p95 latency of 2.21 s and 5.99 GB of models. On these requests it remains 0.041 NDCG@10 [0.019, 0.064] below the large-model version (p = 0.006). A system with both new models was run but not scored: with the reader and writer servers loaded together the machine came under memory pressure, and the monitor stopped the session.
 
 <!-- src: results/round_6/stage_c/adoption.csv; results/round_6/stage_c/adoption.json; results/round_6/stage_c/paired_tests.csv -->
 
-**A selection lesson (exploratory).** The development screen chose the weaker of the two Qwen3.5-4B readers. On the 90 requests the same model, prompted, reaches a `form_score5` of 0.926 against 0.864 for the fine-tuned version, and its NDCG@10 exceeds the current pipeline's by 0.038 [0.016, 0.062] (p = 0.001). The difference is the interests field: F1 0.873 prompted, 0.566 fine-tuned, 0.589 for the current reader. On the development rows the order was reversed (0.904 against 0.966). Those rows carry the teacher's labels, so they reward a model for copying the teacher's way of labelling interests, which is the current reader's weak field. A screen on teacher-labelled data therefore selects for imitation of the teacher, and model selection needs requests that were labelled independently of the training data. This comparison was not pre-registered and does not change the decision.
+**A selection lesson (exploratory).** Two selection sets ranked the two Qwen3.5-4B readers in opposite orders. The teacher-labelled development rows favoured the fine-tuned reader (0.966 against 0.904). The 90 development requests favoured the prompted one: `form_score5` 0.926 against 0.864, with an NDCG@10 gain over the current pipeline of 0.038 [0.016, 0.062] (p = 0.001), driven by interests (F1 0.873 against 0.566). The held-out requests, labelled independently of both, show the two level (Table 5). Teacher-labelled rows reward a model for copying the teacher's way of labelling, and requests used throughout development are not neutral either, so a choice between variants should rest on held-out data. This comparison was not pre-registered and does not change the decision.
 
-<!-- src: results/round_6/stage_c/summary.csv; results/round_6/stage_c/paired_tests.csv; results/round_6/stage_b/reader_summary.csv; docs/iterations/round_6.md (Failures and surprises) -->
+<!-- src: results/round_6/stage_c/summary.csv; results/round_6/stage_c/paired_tests.csv; results/round_6/stage_b/reader_summary.csv; results/round_test/final/summary.csv; docs/iterations/round_6.md (Failures and surprises) -->
 
-**Safety monitoring.** A pre-flight check precedes every model start, and a monitor samples power, temperature and memory every second. The monitor stopped the first fine-tuning probe, which raised GPU-wired memory by 17.0 GB in 11.5 s, three runs after short losses of mains power, a writer run whose swap had grown by 2.0 GB, and a session with two model servers loaded that came under memory pressure. Each stop ended the run by rule with a record of its cause, which is what the protocol was for; the author later relaxed the power and swap rules, and left the memory-pressure and wired-memory limits unchanged.
+**Safety monitoring.** A pre-flight check precedes every model start, and a monitor samples power, temperature and memory every second. The monitor stopped the first fine-tuning probe, which raised GPU-wired memory by 17.0 GB in 11.5 s, three runs after short losses of mains power, a writer run whose swap had grown by 2.0 GB, and the two-server session above. Each stop ended the run by rule with a record of its cause, which is what the protocol was for; the author later relaxed the power and swap rules, and left the limits on memory pressure, wired memory and heat unchanged.
 
 <!-- src: docs/iterations/round_6.md (Safety protocol; LoRA on the new bases; Writers; Decision; Failures and surprises); configs/local_models.yaml (safety:); results/round_6/training/probe_extractor_lora_r6_q35_4b_batch8_aborted.json -->
 
-<!-- PENDING: the local-judge study (agreement of a local Qwen3.5-4B judge with the Claude judge on relevance and claim support); results/round_6/stage_d/summary.csv -->
-
-*The local-judge study is being computed.*
+**Local judge.** A local Qwen3.5-4B was given the relevance judge's prompt and schema on the 120 blind-audit pairs. On the 109 pairs it graded before the monitor stopped the run under memory pressure, its quadratic-weighted kappa is 0.63 [0.50, 0.73] against the annotator consensus and 0.59 [0.45, 0.71] against the Claude judge, below the pre-registered threshold of 0.70; the Claude judge reaches 0.86 against the same consensus. The local model grades a pair in 0.8 s at no cloud cost, but under the pre-registered rule it is not fit to stand in for the paid judge. The claim-support part of the study was not run. <!-- src: results/round_6/stage_d/summary.csv (judge q35_4b, part D1; judge claude, part D1); docs/iterations/round_6.md (Stage D) -->
 
 ### 5.5 Local-context model study (RQ6)
 
-The pipeline runs unchanged on the local-context dataset of Section 4.4, with the 90 local-language requests. So far the rule reader and the large model have been run. Table 9 gives their reading scores. <!-- src: results/round_local/parts/cloud/summary.csv; results/round_local/parts/cloud/run_meta.json -->
+The pipeline runs unchanged on the local-context dataset of Section 4.4. All systems were run once on the 90 local-language requests against the modelled catalogue and scored on one judged pool (Table 8). <!-- src: results/round_local/final/summary.csv; results/round_local/final/run_meta.json -->
 
-Table 9: Reading the local-language requests (n = 90). `form_score5` overall with 95% CIs and by language; field scores over all 90 requests.
-
-| Reader | form_score5 | Singlish (n = 40) | Sinhala script (n = 30) | English (n = 20) | Age | Budget | Type | Avoid | Interests F1 |
-|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| Rule reader | 0.539 [0.494, 0.586] | 0.529 | 0.400 | 0.768 | 0.311 | 0.633 | 0.533 | 0.856 | 0.363 |
-| Claude Sonnet 5.5 | 0.935 [0.915, 0.954] | 0.920 | 0.963 | 0.924 | 0.989 | 1.000 | 0.733 | 1.000 | 0.954 |
-
-<!-- src: results/round_local/parts/cloud/summary.csv; results/round_local/parts/cloud/per_query.csv (mean of form_score5 by the language in column `difficulty`) -->
-
-The rule reader was written for English. It reads the child's age correctly in 19 of the 20 English requests, but in 7 of the 40 Singlish requests and 2 of the 30 Sinhala-script requests. With its forms, 54.6% [47.3%, 61.8%] of the top-10 products of rules + template break a gold constraint, against 1.1% [0.0%, 3.3%] for the large-model version. Keyword search on the message as typed returns nothing for 26 of the 90 requests. The cloud reader reads the three languages about equally well (0.920 to 0.963).
-
-<!-- src: results/round_local/parts/cloud/per_query.csv (form_age summed by language); results/round_local/parts/cloud/summary.csv; results/round_test/pre/summary.csv -->
-
-A preliminary relevance judgment exists for these three systems, on a pool of those three only. NDCG@10 is 0.289 [0.222, 0.358] for keyword search, 0.348 [0.282, 0.414] for rules + template and 0.856 [0.814, 0.894] for the large-model version. Rules + template gains 0.059 [0.011, 0.105] over keyword search (p = 0.002), and the large-model version gains 0.508 [0.431, 0.582] over rules + template (p < 0.001). Under the assumptions of the model study, the form-driven design therefore carries over to the local context when the reader understands the request, and a reader built for English does not.
-
-<!-- src: results/round_local/pre/summary.csv; results/round_local/pre/paired_tests.csv -->
-
-What adaptation takes on the small-model side is the open part of RQ6: the current reader was trained on English requests, and the 810 Sinhala and Singlish rows of Section 4.2 are the proposed adaptation.
-
-<!-- src: data/extractor_distil_v4_si/translate_report.json; scripts/training_data/translate_extractor_data.py (docstring) -->
-
-All systems were run once on the 90 local-language requests against the modelled catalogue and scored on one judged pool (Table 10).
-
-Table 10: Local-context dataset (90 requests; 598 products). Each system run once, one judged pool. The dataset is modelled, so the numbers are expectations under its assumptions.
+Table 8: Local-context dataset (90 requests; 598 products). Each system run once, one judged pool. The dataset is modelled, so the numbers are expectations under its assumptions.
 
 | System | NDCG@10 [95% CI] | Violations@10 | form_score5 | form_score5: English / Singlish / Sinhala | Own text shown | Unsupported, own text | Median latency (s) |
 |:-----------------------|:---------------|------:|------:|:----------------|------:|:-----------|------:|
@@ -421,35 +377,55 @@ Table 10: Local-context dataset (90 requests; 598 products). Each system run onc
 
 <!-- src: results/round_local/final/summary.csv; results/round_local/final/per_query.csv (form_score5 by difficulty = request language); results/round_local/final/paired_tests.csv; results/round_local/final/explanations_summary.csv; results/round_local/final/explanations_eval.csv -->
 
+The rule reader was written for English (Table 8), and keyword search on the message as typed returns nothing for 26 of the 90 requests.
+
+<!-- src: results/round_local/final/per_query.csv; results/round_local/final/summary.csv (empty_results) -->
+
 The small-model pipeline as built on the English data reads the local-language requests poorly: its `form_score5` is 0.574 overall, 0.805 on the English requests but 0.530 on Singlish and 0.480 on Sinhala script, and it reads the child's age correctly in 51% of the requests. It still ranks better than rules + template (NDCG@10 0.447 against 0.336), because dense retrieval partly bridges the languages.
+
+<!-- src: results/round_local/final/summary.csv; results/round_local/final/per_query.csv -->
 
 Retraining the reader with the 810 Sinhala and Singlish rows raises `form_score5` to 0.691 (+0.117 [+0.073, +0.160], p < 0.0001), with age read correctly in 81% of the requests and constraint violations falling from 36.8% to 17.0% of the top-10 products. The gain in NDCG@10, from 0.447 to 0.491, is not significant (+0.044 [-0.034, +0.123], p = 0.16): the interests, which drive the query, remain the weak field (F1 0.424), since the reader must turn Sinhala words into English topics. On the English requests of this set the retrained reader scores 0.757 against 0.805 for the original.
 
+<!-- src: results/round_local/final/summary.csv; results/round_local/final/paired_tests.csv; results/round_local/final/per_query.csv -->
+
 The newer 4B reader helps more. Fine-tuned (on English data only), it brings the pipeline to NDCG@10 0.556 (+0.109 [+0.029, +0.188], p = 0.005); prompted, it reaches 0.586 with the best interests among the local readers (F1 0.778), reading Sinhala script well (`form_score5` 0.822) but Singlish less well (0.684).
+
+<!-- src: results/round_local/final/summary.csv; results/round_local/final/paired_tests.csv; results/round_local/final/per_query.csv -->
 
 The large-model version is far ahead in this setting: NDCG@10 0.805, +0.358 [+0.275, +0.440], p < 0.0001 over the small pipeline as built, a much wider gap than on the English requests, at a cloud cost of $13.46 per 1,000 requests and a median latency of 5.79 s against 1.37 s.
 
+<!-- src: results/round_local/final/summary.csv (llm_usd + expl_usd); results/round_local/final/paired_tests.csv -->
+
 The claim checks transfer less well than the reader. With reviews in Singlish, English and Sinhala as evidence, the small writer's own text is shown in 18.1% of the explanations, and 54 of its 292 claims are unsupported (18.5%); over everything shown the rate is 4.1%, about four times the rate on the English data. The verifier is an English entailment model, so evidence in Singlish or Sinhala no longer constrains what passes. The large model's own text is shown in 68.1% of the explanations with 20 of 1,052 claims unsupported.
 
-<!-- src: results/round_local/final/summary.csv; results/round_local/final/per_query.csv (form_score5 by difficulty = request language); results/round_local/final/paired_tests.csv; results/round_local/final/explanations_summary.csv; results/round_local/final/explanations_eval.csv -->
+<!-- src: results/round_local/final/explanations_summary.csv; results/round_local/final/explanations_eval.csv; results/summary.md -->
 
 ## 6 Discussion
 
-**Where small models suffice.** The economic case holds on the development data. A fine-tuned 0.5B reader with conventional retrieval gains 0.126 NDCG@10 over keyword search with 37 input tokens per request and no fee, and a 4B reader on the same machine narrows the gap to the cloud version to 0.041 at a p95 latency of 2.21 s. For explanations, an evidence template behind gates gives a low unsupported rate today.
+**What to run locally.** On unseen requests the small pipeline reaches NDCG@10 0.656, against 0.354 for keyword search and 0.536 for rules + template, with no cloud fee and a median latency of 1.56 s. With the fine-tuned 4B reader it reaches 0.689 at 2.08 s and 5.99 GB of models, and its difference from the cloud version is no longer significant. Explanations should come from the evidence template: no local writer had more than 8.1% of its own text shown on either English set, and at least 12% of the claims in that text were unsupported.
 
-<!-- src: results/summary.md; results/round_6/stage_c/adoption.csv; results/round_6/stage_c/paired_tests.csv -->
+<!-- src: results/round_test/final/summary.csv; results/round_test/final/paired_tests.csv; results/round_test/final/explanations_summary.csv; results/round_test/final/explanations_eval.csv; results/round_6/stage_c/adoption.csv; results/round_6/stage_c/explanations_summary.csv; docs/iterations/round_6.md (Stage C table) -->
 
-**Where the large model still earns its price.** Three places remain. The first is reading interests and product type, where the cloud reader leads every fine-tuned reader. The second is writing: the cloud writer's own text is shown in 85.9% of explanations with 1.1% unsupported claims, while no local writer exceeds 8.1% coverage and their shown text is an order of magnitude less well supported. The third, until the retrained reader has been measured, is reading local-language requests. A business can therefore route by need: template explanations and local reading by default, and a cloud call where fluent explanations or difficult requests justify the fee.
+**What a cloud model is still worth paying for.** The cloud version costs $11.45 to $13.46 per 1,000 requests across the three sets, at median latencies of 4.17 to 5.79 s. It buys explanations in its own words (on held-out requests, shown in 67.2% of explanations with 2.6% of their claims unsupported), more accurate reading (`form_score5` 0.936 against 0.862 for the best local reader) and the local languages, where it reaches NDCG@10 0.805 against 0.447 to 0.586 for the local systems. A business can route by need: local reading and template explanations by default, and a cloud call where fluent explanations or local-language requests justify the fee.
 
-<!-- src: results/summary.md; results/round_6/stage_c/summary.csv; results/round_6/stage_c/explanations_summary.csv; results/round_local/parts/cloud/summary.csv -->
+<!-- src: results/summary.md; results/round_test/final/summary.csv (llm_usd + expl_usd); results/round_test/final/explanations_summary.csv; results/round_local/final/summary.csv (llm_usd + expl_usd) -->
 
-**What does not transfer.** Hand-written rules do not: the rule reader's field accuracy is 0.900 on the development requests, 0.715 on held-out requests and 0.583 on the local-language requests. Rules need held-out data before their scores are believed. The same holds for model selection. A screen on teacher-labelled rows preferred the fine-tuned 4B reader, while independently labelled requests preferred the prompted one; the pre-registration made this visible, because the decision could not be changed after the fact.
+**Honesty depends on the gates and on their language.** On both English sets a low pooled unsupported rate (1.0% development, 0.3% held-out) hides a writer whose own text is rarely shown and often unsupported: the verifier abstains, it does not select. With evidence in Singlish and Sinhala the English verifier lets more text through, and the pooled rate rises to 4.1%. Until a verifier reads those languages, the template alone is the safer default there.
 
-<!-- src: results/summary.md; results/round_test/pre/summary.csv; results/round_local/parts/cloud/summary.csv; docs/iterations/round_6.md -->
+<!-- src: results/summary.md; results/round_test/final/explanations_summary.csv; results/analysis/risk_coverage_summary.csv; results/round_local/final/explanations_summary.csv -->
 
-**Running models on small-business hardware.** Models of up to 4B parameters ran within 24 GB of unified memory, but fine-tuning the 4B model and loading two model servers together reached its limits, so a resource monitor with stop rules is a practical requirement for this class of machine.
+**Rules, selection and held-out data.** The development-set tie between rules + template and the small pipeline became a difference of 0.119 NDCG@10 on held-out requests, and two selection sets ranked the two 4B readers in opposite orders while held-out data shows them level. Pre-registration fixed the decision in advance; the held-out set showed what it was worth.
 
-<!-- src: docs/iterations/round_6.md; results/round_6/training/probe_extractor_lora_r6_q35_4b_batch8_aborted.json -->
+<!-- src: results/round_test/final/paired_tests.csv; results/round_test/final/summary.csv; results/round_6/stage_c/summary.csv; results/round_6/stage_b/reader_summary.csv -->
+
+**Adapting to the local context.** Under the assumptions of the model study, rewriting 810 training rows recovers reading and more than halves constraint violations, but the ranking gain is not significant, because interests must still be turned into English topics. A larger reader helps more, and neither approaches the cloud model.
+
+<!-- src: results/round_local/final/summary.csv; results/round_local/final/paired_tests.csv -->
+
+**Hardware limits.** The 4B reader with the small writer needs 5.99 GB of the machine's 24 GB, but separate servers for a new reader and a new writer together exceeded its memory headroom. A resource monitor with stop rules is a practical requirement for this class of machine.
+
+<!-- src: docs/iterations/round_6.md (LoRA on the new bases; Decision); results/round_6/stage_c/adoption.csv -->
 
 ## 7 Limitations
 
@@ -457,29 +433,33 @@ No label in this study is human-annotated. Requests, gold forms, relevance grade
 
 <!-- src: docs/data/evaluation_sets_card.md; docs/report/final_report.md (Section 9.3) -->
 
-The development-set comparison carries selection bias, and its p-values are unadjusted. The adoption test of Section 5.4 also uses the development requests. The held-out and local-context results so far cover three systems on pools of those systems only, without explanation measures. The risk-coverage analysis uses the judgments of an earlier writer study and counts template text as free of unsupported claims, so its pooled rates are slightly lower than those judged directly.
+The development-set comparison carries selection bias, and the adoption test of Section 5.4 uses the development requests. On the held-out set each system was run once, and p-values are unadjusted. The non-significant difference between the 4B-reader pipeline and the large-model version on held-out requests is not evidence of equivalence.
 
-<!-- src: docs/report/final_report.md (Section 9.3); docs/data/evaluation_sets_card.md; scripts/evaluation/risk_coverage.py; results/summary.md (Gates table) -->
+<!-- src: docs/report/final_report.md (Section 9.3); docs/data/evaluation_sets_card.md; results/round_test/final/paired_tests.csv -->
 
 The local-context dataset is a model study. Its product attributes, 480 of its products and all of its reviews are modelled, by a model of the same family as the judge, so results on it are expectations under its assumptions and say nothing about real customer demand.
 
 <!-- src: docs/data/evaluation_sets_card.md (Local-context dataset) -->
 
-In the local-model study the fine-tuned adapter deviates from the planned recipe, the second model of the fine-tuning shortlist and the 4B writer were not evaluated, the 9B reference could not be run, and the safety rules for power and swap were relaxed during the study. All timings come from one machine, and helpfulness and fluency were not measured.
+In the local-model study the fine-tuned adapter deviates from the planned recipe, the second model of the fine-tuning shortlist and the 4B writer were not evaluated, the 9B reference could not be run, and the safety rules for power and swap were relaxed during the study. Whether a local model can replace the cloud judge is not yet answered. All timings come from one machine, and helpfulness and fluency were not measured.
 
 <!-- src: docs/iterations/round_6.md; docs/report/final_report.md (Section 9.3) -->
 
 ## 8 Conclusion
 
-Small businesses can cut LLM and token costs by running small specialised models on hardware they already have. In this study a fine-tuned reader with conventional retrieval, on one machine with an Apple M5 Pro chip and 24 GB of memory, ranks better than keyword search at no cloud cost, and a newer 4B reader adopted under pre-registered rules narrows the gap to a cloud model. The trust in what the pipeline shows does not come from the small writer. It comes from evidence grounding and abstention: 1.0% of shown claims are unsupported because the template is shown 93.0% of the time, while 12.4% of the claims in the writer's own text are unsupported. A large cloud model still earns its price for fluent explanations and for the hardest reading.
+Small businesses can cut LLM and token costs by running small specialised models on hardware they already have. On one machine with an Apple M5 Pro chip and 24 GB of unified memory, a fine-tuned reader with conventional retrieval ranks toys clearly better than keyword search and hand-written rules on unseen requests, at no cloud cost and a median latency of 1.56 s. With a 4B reader adopted under pre-registered rules, its ranking shows no significant difference from a cloud model's, at 2.08 s.
 
-<!-- src: results/summary.md; results/round_6/stage_c/adoption.csv -->
+<!-- src: results/round_test/final/summary.csv; results/round_test/final/paired_tests.csv; results/round_6/stage_c/adoption.csv -->
 
-Two checks qualify these results. Hand-written rules that matched the small reader on development requests lose much of their accuracy on held-out and local-language requests, and selecting a reader on teacher-labelled data chose the weaker variant of the best model. Whether the small pipeline holds its place on the held-out set and in the modelled local context is being computed.
+The trust in what the pipeline shows does not come from the small writer. It comes from evidence grounding and abstention: on both English sets the template carries almost all explanations, and 12.4% and 13.2% of the claims in the small writer's own text are unsupported.
 
-<!-- src: results/round_test/pre/summary.csv; results/round_local/parts/cloud/summary.csv; docs/iterations/round_6.md -->
+<!-- src: results/summary.md; results/round_test/final/explanations_summary.csv; results/round_test/final/explanations_eval.csv -->
 
-Future work is the deployment itself: hosting the pipeline on a virtual machine behind an API, connecting a WhatsApp chatbot to it, and replacing the modelled local data with the store's own data.
+The practical conclusion for a small business is plain. Run reading, retrieval, filtering and template explanations locally. Pay for a cloud model, at $11.45 to $13.46 per 1,000 requests and a median latency of 4.17 to 5.79 s, where explanations in fluent and supported text matter, and for requests in Singlish and Sinhala, where the modelled local study puts the cloud model far ahead and the English verifier no longer constrains the small writer's claims.
+
+<!-- src: results/summary.md; results/round_test/final/summary.csv; results/round_local/final/summary.csv; results/round_local/final/explanations_summary.csv -->
+
+Future work is the deployment itself: hosting the pipeline on a virtual machine behind an API, connecting a WhatsApp chatbot to it, replacing the modelled local data with the store's own data, and adding a reader and a verifier for the local languages.
 
 <!-- src: docs/data/evaluation_sets_card.md (Local-context dataset) -->
 
