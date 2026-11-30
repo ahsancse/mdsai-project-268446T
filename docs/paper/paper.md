@@ -258,10 +258,10 @@ A pooled unsupported-claim rate should therefore be reported with its coverage: 
 
 Every system was run once on the 120 held-out requests and scored on one judged pool in which every top-10 product has a grade. Table 5 gives the results beside the development-set scores. <!-- src: results/round_test/final/summary.csv; results/round_test/final/run_meta.json -->
 
-Table 5: Held-out test set (120 requests, each system run once, one judged pool), with development-set scores (dev, 90 requests) for comparison. "Own text shown" is the share of held-out explanations showing the model's own text; "unsupported, own text" is the claim-weighted rate within that text.
+Table 5: Held-out test set (120 requests, each system run once, one judged pool), with development-set scores (dev, 90 requests) for comparison. "Own text shown" is the share of held-out explanations showing the model's own text; "unsupported, own text" is the claim-weighted rate within that text. "Viol." is violations@10, "reading" is `form_score5`, "own text" is the share of explanations showing the model's own text.
 
-| System | NDCG@10 [95% CI] | NDCG@10, dev | Violations@10 | form_score5 | form_score5, dev | Own text shown | Unsupported, own text | Median latency (s) |
-|:--------------------------|:----------------|------:|------:|------:|------:|------:|:-----------|------:|
+| System | NDCG@10 [95% CI] | NDCG dev | Viol. | Reading | Reading dev | Own text | Unsupported in own text | Median s |
+|:------------------------------------|:-----------------------|-------:|------:|-------:|-------:|-------:|:-----------------|------:|
 | Keyword baseline | 0.354 [0.302, 0.407] | 0.619 | 21.8% | 0.628 | 0.797 | - | - | 0.01 |
 | Rules + template | 0.536 [0.485, 0.588] | 0.735 | 20.3% | 0.628 | 0.797 | - | - | 0.02 |
 | Small-model pipeline | 0.656 [0.607, 0.704] | 0.745 | 8.7% | 0.795 | 0.840 | 1.9% | 13.2% (5/38) | 1.56 |
@@ -363,10 +363,10 @@ The reader is adopted. The fine-tuned Qwen3.5-4B reader gains 0.024 `form_score5
 
 The pipeline runs unchanged on the local-context dataset of Section 4.4. All systems were run once on the 90 local-language requests against the modelled catalogue and scored on one judged pool (Table 8). <!-- src: results/round_local/final/summary.csv; results/round_local/final/run_meta.json -->
 
-Table 8: Local-context dataset (90 requests; 598 products). Each system run once, one judged pool. The dataset is modelled, so the numbers are expectations under its assumptions.
+Table 8: Local-context dataset (90 requests; 598 products). Each system run once, one judged pool. The dataset is modelled, so the numbers are expectations under its assumptions. "Viol." is violations@10, "reading" is `form_score5`, "own text" is the share of explanations showing the model's own text.
 
-| System | NDCG@10 [95% CI] | Violations@10 | form_score5 | form_score5: English / Singlish / Sinhala | Own text shown | Unsupported, own text | Median latency (s) |
-|:-----------------------|:---------------|------:|------:|:----------------|------:|:-----------|------:|
+| System | NDCG@10 [95% CI] | Viol. | Reading | En / Singlish / Sinhala | Own text | Unsupported in own text | Median s |
+|:--------------------------------------|:------------------------|------:|-------:|:----------------------|-------:|:------------------|------:|
 | Keyword baseline | 0.282 [0.217, 0.351] | 33.7% | 0.539 | 0.768 / 0.529 / 0.400 | - | - | 0.00 |
 | Rules + template | 0.336 [0.272, 0.402] | 54.6% | 0.539 | 0.768 / 0.529 / 0.400 | - | - | 0.01 |
 | Small-model pipeline as built | 0.447 [0.372, 0.522] | 36.8% | 0.574 | 0.805 / 0.530 / 0.480 | 18.1% | 18.5% (54/292) | 1.37 |

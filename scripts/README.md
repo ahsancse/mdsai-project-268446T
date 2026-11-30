@@ -54,6 +54,17 @@ Every script runs the hardware pre-flight first and supervises each server with 
 | `round6_decide.py` | round 6: applies the pre-registered choice rules (`configs/local_models.yaml` `decision:`) to the Stage B summaries - eligibility, the chosen reader and writer, the LoRA shortlist | `results/round_6/stage_b/*_decision.{csv,json}` |
 | `judge_audit_stats.py` | agreement between the relevance judge and blind double annotation | `results/judge_audit/` |
 
+## `local_data/` and `lamaa/` - the local-context study (round 7)
+| Script | What it does | Output |
+|---|---|---|
+| `lamaa/01_parse_chats.py` | parses the store's WhatsApp exports locally and masks personal data; the messages are used only for the language profile | `data/lamaa/` (gitignored) |
+| `local_data/build_local_dataset.py` | language profile; store catalogue with modelled attributes, modelled local-market products and reviews; tables with the columns of the Amazon dataset | `data/local/` |
+| `local_data/run_local_study.sh` | the system comparison on the local-context dataset (`TOYREC_DATASET=local`, `--split lamaa`) | `results/round_local/` |
+| `local_data/english_regression.py` | checks that the reader retrained with Sinhala / Singlish rows keeps its English accuracy | `results/round_local/si_reader_english.csv` |
+| `training_data/translate_extractor_data.py` | Sinhala and Singlish versions of training rows (fact- and leakage-checked) | `data/extractor_distil_v4_si/` |
+| `evaluation/annotation_agreement.py` | agreement of the two annotators of the held-out and Lamaa-style request sets | `results/test_set/`, `results/local/` |
+| `evaluation/risk_coverage.py` | risk-coverage analysis of the explanation gates | `results/analysis/` |
+
 ## `reports/` - documents and figures (read result files only; no number is typed by hand)
 | Script | What it does | Output |
 |---|---|---|

@@ -11,6 +11,23 @@ quality, honesty, tokens, latency and cost.
 
 ![Architecture](docs/figures/architecture.png)
 
+## Final submission at a glance
+| Deliverable | Where |
+|---|---|
+| Final report (PDF, Word, source) | [`docs/report/final_report.pdf`](docs/report/final_report.pdf), `final_report.docx`, `final_report.md` (reproducibility checklist: Appendix A) |
+| Presentation | [`docs/report/final_presentation.pptx`](docs/report/final_presentation.pptx) |
+| Research paper draft | [`docs/paper/paper.pdf`](docs/paper/paper.pdf), `paper.md` |
+| Results | [`results/summary.md`](results/summary.md) (development requests), `results/round_test/final/` (held-out test), `results/round_6/` (local open-weight models), `results/round_local/final/` (local context), `results/analysis/` (risk-coverage) |
+| Round reports | [`docs/iterations/`](docs/iterations/) - rounds 1-5 (Milestone 2), [round 6](docs/iterations/round_6.md) (local open-weight models, pre-registered), [round 7](docs/iterations/round_7.md) (held-out test, local context) |
+| Data documentation | [data card](docs/data/data_card.md) (Amazon research dataset), [evaluation sets and local-context dataset](docs/data/evaluation_sets_card.md) |
+
+**In one paragraph.** A small language model fine-tuned for one job reads a parent's request; ordinary retrieval finds
+toys; explanations use only product facts and reviews. The benchmark hardware is one machine with an Apple M5 Pro chip
+and 24 GB of unified memory - the class of machine a small business owns or can rent as a small virtual machine - and
+the aim is to cut LLM and token costs for such a business. The pipeline is meant to be hosted on a virtual machine and
+exposed through an API that a WhatsApp chatbot calls; this repository is the data-science core, and the API and chatbot
+integration are the next step.
+
 ## Milestone 2 at a glance
 | Requirement (Student Guide, Milestone 2) | Where |
 |---|---|

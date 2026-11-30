@@ -37,7 +37,7 @@ adopted.
 
 <!-- R6:models -->
 | Key | Model | Params (B) | Pinned files (repo@revision) | Licence | Roles |
-| --- | --- | ---: | --- | --- | --- |
+|:--------|:---------------------------------|-----:|:---------------------------------|:---------|:--------------------|
 | q25_0p5b | Qwen2.5-0.5B-Instruct (baseline reader base) | 0.5 | MLX: `mlx-community/Qwen2.5-0.5B-Instruct-4bit@a5339a4` | apache-2.0 | reader |
 | q25_1p5b | Qwen2.5-1.5B-Instruct (baseline writer) | 1.5 | MLX: `mlx-community/Qwen2.5-1.5B-Instruct-4bit@8b40312` | apache-2.0 | writer |
 | q35_0p8b | Qwen3.5-0.8B | 0.8 | GGUF: `unsloth/Qwen3.5-0.8B-GGUF@6ab4614`; MLX: `mlx-community/Qwen3.5-0.8B-MLX-4bit@5d894f8` | apache-2.0 | reader, writer |
@@ -87,7 +87,7 @@ prompt) and one prompt near the 2,048-token context cap; climbing a runtime stop
 
 <!-- R6:ladder -->
 | Runtime | Model | Quant | Device | File GB | Estimate GB | Outcome | Load s | Reader latency s (mean of 5) | tok/s | Valid forms | Peak wired GB | Max GPU C |
-| --- | --- | --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+|:----|:---------------------------------|:-----|:----|----:|-----:|:-----|----:|---------------:|----:|-----:|------:|----:|
 | GGUF | Qwen3.5-0.8B | q4_k_m | gpu | 0.50 | 1.6 | OK | 4.4 | 0.25 | 236.0 | 5/5 | 3.22 | 45.7 |
 | GGUF | NuExtract-2.0-2B | q4_k_m | gpu | 0.92 | 2.0 | OK | 1.0 | 0.27 | 183.0 | 5/5 | 3.66 | 39.7 |
 | GGUF | LFM3-1.7B | q4_k_m | gpu | 1.02 | 2.1 | OK | 1.0 | 0.33 | 167.2 | 5/5 | 3.57 | 44.2 |
@@ -106,7 +106,7 @@ prompt) and one prompt near the 2,048-token context cap; climbing a runtime stop
 
 <!-- R6:stage_a_checks -->
 | Check | Rows | Identical raw outputs | Same form | Errors |
-| --- | --- | ---: | ---: | ---: |
+|:---------------------------------|:---------------------------------|-----------:|-----:|----:|
 | Parity: M2 reader via `mlx_lm.server` vs in-process | extractor_distil_v3/valid.jsonl lines 0-99 | 100/100 | 100.0% | 0 |
 | Determinism: Qwen3.5-2B GGUF q4_k_m, two passes (JSON grammar) | extractor_distil_v3/valid.jsonl lines 0-49 | 50/50 | 100.0% | 0 |
 | Determinism: Qwen3.5-2B MLX 4bit, two passes (free decoding) | extractor_distil_v3/valid.jsonl lines 0-49 | 50/50 | 100.0% | 0 |
@@ -117,7 +117,7 @@ prompt) and one prompt near the 2,048-token context cap; climbing a runtime stop
 ### Readers
 <!-- R6:reader_screen -->
 | Reader | Condition | Rows | JSON-valid | Thinking leaks | form_score5 [95% CI] | Age | Budget | Type | Avoid | Interests F1 | p50 s | p95 s | Decision |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+|:------------------------------|:-----------------------|----:|-----:|-------:|-------------------:|----:|----:|----:|----:|------:|----:|----:|:-----------|
 | Qwen3.5-4B | LoRA (MLX) | 498 | 99.6% | 0.0% | 0.966 [0.959, 0.973] | 0.992 | 1.000 | 0.926 | 0.974 | 0.940 | 0.76 | 0.91 | chosen |
 | M2 reader (Qwen2.5-0.5B + LoRA) | via mlx_lm.server | 498 | 98.0% | 0.0% | 0.953 [0.944, 0.962] | 0.986 | 0.996 | 0.904 | 0.958 | 0.922 | 0.24 | 0.28 | baseline |
 | M2 reader (Qwen2.5-0.5B + LoRA) | in-process (as deployed) | 498 | 98.0% | 0.0% | 0.953 [0.943, 0.962] | 0.986 | 0.996 | 0.904 | 0.956 | 0.922 | 0.21 | 0.25 | baseline |
@@ -138,7 +138,7 @@ By stratum (`form_score5`):
 
 <!-- R6:reader_strata -->
 | Reader | Condition | distilled (n = 198) | paraphrased (n = 110) | template (n = 190) | all (n = 498) |
-| --- | --- | ---: | ---: | ---: | ---: |
+|:------------------------------|:-----------------------|----------:|-----------:|---------:|------:|
 | Qwen3.5-4B | LoRA (MLX) | 0.918 | 0.998 | 0.999 | 0.966 |
 | M2 reader (Qwen2.5-0.5B + LoRA) | via mlx_lm.server | 0.887 | 0.998 | 0.995 | 0.953 |
 | M2 reader (Qwen2.5-0.5B + LoRA) | in-process (as deployed) | 0.886 | 0.998 | 0.995 | 0.953 |
@@ -213,7 +213,7 @@ the gain carries over to the evaluation requests is tested in Stage C and on the
 ### Writers
 <!-- R6:writer_screen -->
 | Writer | Requests | Explanations | Shown share [95% CI] | Rule check | Constraint rule | NLI | Citations | Words | p50 s (3 expl.) | p95 s | Decision |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+|:---------------------------------|----:|------:|----------------:|-----:|--------:|----:|----:|----:|--------:|----:|:-------|
 | Qwen3.5-2B | 60 | 180 | 3.9% [1.7%, 6.7%] | 69.4% | 92.0% | 6.1% | 1.92 | 50.6 | 1.66 | 1.89 | chosen |
 | M2 writer (Qwen2.5-1.5B, in-process) | 60 | 180 | 3.3% [1.1%, 6.1%] | 70.6% | 86.6% | 5.5% | 3.34 | 59.3 | 1.33 | 1.62 | baseline |
 | LFM3-1.7B | 60 | 180 | 1.7% [0.0%, 3.9%] | 52.2% | 78.7% | 4.1% | 2.29 | 66.8 | 2.12 | 2.30 | eligible |
@@ -241,6 +241,15 @@ pairs with the Claude judge's prompt and schema (`scripts/evaluation/local_judge
 of all cached grades, D2, was left out for time). Local grades stay in `results/round_6/local_judge/`.
 
 <!-- R6:judge -->
+**Local judge Qwen3.5-4B: not fit for screening**
+
+| Measure | Value [95% CI] | Rule | Result |
+|:---------------------------------|-------------------:|:-----|:-------|
+| Audit pairs (120): weighted kappa vs annotator consensus | 0.628 [0.501, 0.731] | >= 0.7 | **fail** |
+| Audit pairs (120): weighted kappa vs Claude | 0.589 [0.450, 0.708] | - |  |
+| D1: items with a valid local grade | 90.8% | - |  |
+| D1: seconds per item (local) | 0.81 | - |  |
+| D3: items with a valid local grade | 0.0% | - |  |
 <!-- /R6:judge -->
 
 - **Not fit for screening.** On the 109 audit pairs it graded, the local judge reaches a weighted kappa of
@@ -256,8 +265,8 @@ One run per system (`scripts/local/stage_c.sh q35_4b lora q35_2b fs_json`), fres
 four final systems of Milestone 2.
 
 <!-- R6:stage_c -->
-| System | NDCG@10 [95% CI] | form_score5 | Type | Interests F1 | Own text shown | Unsupported (shown) | Unsupported (own text) | p50 s | p95 s |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| System | NDCG@10 [95% CI] | form score5 | Type | Interests F1 | Own text shown | Unsupp. shown | Unsupp. own text | p50 s | p95 s |
+|:---------------------------------|-------------------:|-----:|----:|------:|-------:|------:|-------------:|----:|----:|
 | Keyword baseline | 0.619 [0.562, 0.676] | 0.797 | 0.722 | 0.386 | - | - | - | 0.01 | 0.01 |
 | Rules + template | 0.735 [0.688, 0.780] | 0.797 | 0.722 | 0.386 | - | - | - | 0.02 | 0.05 |
 | Small-model pipeline (M2) | 0.745 [0.702, 0.786] | 0.840 | 0.678 | 0.589 | 7.0% | 1.0% | 12.4% (13/105) | 1.46 | 1.68 |
@@ -273,7 +282,7 @@ Holm-corrected together):
 
 <!-- R6:adoption -->
 | Component | Check | Value | Rule | Result | Detail |
-| --- | --- | ---: | --- | --- | --- |
+|:-------|:-------------------------|------:|:------------------|:-------|:---------------------------------|
 | reader | form_score5 gain (Holm) | 0.0244 | CI excludes 0, gain | pass | Holm p 0.0127; CI at alpha 0.025: [0.0019, 0.0470] |
 | reader | NDCG@10 non-inferior | 0.0194 | >= -0.01 | pass | 95% CI [-0.0014, 0.0408] |
 | reader | stress expectations met | 11 | >= 11 | pass | of 13 |
