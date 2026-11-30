@@ -105,12 +105,17 @@ def local(key: str, finetuned: bool, label: str | None) -> None:
         "You label customer messages sent to a Sri Lankan toy store on WhatsApp (Sinhala, Singlish, English). Give the "
         "primary intent of the customer message, using the earlier messages only as context. Answer with JSON: "
         '{"intent": "<one of the intents>"}.\n\n' + guide())
-    test, pred, lat, invalid, tin, tout = load_split("test"), [], [], 0, 0, 0
+    test, pred, lat, invalid, tin, tout, errors = load_split("test"), [], [], 0, 0, 0, 0
     local_llm.warm("reader")
     for i, r in enumerate(test, 1):
         t0 = time.perf_counter()
-        raw, u = local_llm.chat([{"role": "system", "content": system}, {"role": "user", "content": show(r)}],
-                                role="reader", max_tokens=24, schema=None if finetuned else schema)
+        try:
+            raw, u = local_llm.chat([{"role": "system", "content": system}, {"role": "user", "content": show(r)}],
+                                    role="reader", max_tokens=24, schema=None if finetuned else schema)
+        except local_llm.LocalFailure as e:                  # counted as an invalid output, never silently dropped
+            if "monitor abort" in str(e) or "no local" in str(e):
+                raise
+            raw, u, errors = "", {"tokens_in": 0, "tokens_out": 0}, errors + 1
         lat.append(time.perf_counter() - t0)
         tin, tout = tin + u["tokens_in"], tout + u["tokens_out"]
         ans = raw.strip()
@@ -126,7 +131,7 @@ def local(key: str, finetuned: bool, label: str | None) -> None:
         if i % 50 == 0:
             print(f"{i}/{len(test)}", flush=True)
     name = label or (f"{key} fine-tuned (LoRA)" if finetuned else f"{key}, guidelines prompt")
-    save(name, test, pred, lat, {"invalid_outputs": invalid, "tokens_in": tin / len(test), "tokens_out": tout / len(test),
+    save(name, test, pred, lat, {"invalid_outputs": invalid, "request_errors": errors, "tokens_in": tin / len(test), "tokens_out": tout / len(test),
                                  "usd_per_1000": 0.0})
 
 

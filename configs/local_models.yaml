@@ -104,6 +104,7 @@ reader_conditions:
   srv: {format: mlx, quant: 4bit, prompt: finetuned, constrained: false, adapter: extractor_lora_distil_v3}  # baseline via server
   tpl: {format: gguf, quant: q4_k_m, prompt: nuextract, constrained: true}             # NuExtract template
   q8_json: {format: gguf, quant: q8_0, prompt: guide_v3_fs4, constrained: true}      # quantisation check (Q8_0 vs Q4_K_M)
+  srv_si: {format: mlx, quant: 4bit, prompt: finetuned, constrained: false, adapter: extractor_lora_distil_v4_si}   # M2 recipe + Sinhala/Singlish rows
 
 round6:
   dev: {reader_rows: data/extractor_distil_v3/valid.jsonl, writer_requests: 60, determinism_rows: 50, parity_rows: 100}

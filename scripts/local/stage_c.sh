@@ -50,38 +50,48 @@ for X in "${EXTRA[@]:-}"; do
 done
 session writer "M6w_$W" "$WSPEC"
 session r "M6_r" "$RSPEC"
+if [ "$SPLIT" = dev ]; then                       # stress test of the new reader in the M2 pipeline
+  caffeinate -i -s $PY scripts/local/serve.py --serve "$RSPEC" --out round_6/stage_c -- \
+    $PY scripts/evaluation/stress_test.py --round "$BASE/parts/r" --systems M6_r
+  sleep "$COOL"
+fi
 echo "== final: M6_final ($RSPEC $WSPEC) $(date +%H:%M:%S)"
 STRESS=""; [ "$SPLIT" = dev ] && STRESS="&& $PY scripts/evaluation/stress_test.py --round $BASE/parts/final --systems M6_final"
-caffeinate -i -s $PY scripts/local/serve.py --serve "$RSPEC" --serve "$WSPEC" --out round_6/stage_c -- bash -c "
-  $PY scripts/evaluation/run_eval.py --split $SPLIT --round $BASE/parts/final --systems M6_final --no-judge --no-extract-cache $STRESS"
+FINAL=M6_final; FPART=",$BASE/parts/final"
+if ! caffeinate -i -s $PY scripts/local/serve.py --serve "$RSPEC" --serve "$WSPEC" --out round_6/stage_c -- bash -c "
+  $PY scripts/evaluation/run_eval.py --split $SPLIT --round $BASE/parts/final --systems M6_final --no-judge --no-extract-cache $STRESS"; then
+  # e.g. the pre-flight refuses the second server (not enough free memory for both models): reported, not forced
+  echo "!! M6_final could not be run (reader and writer servers together) - continuing without it"
+  FINAL=""; FPART=""
+fi
 sleep "$COOL"
-ALL="B0_bm25,M_rules_final,M_slm_final,L_llm_final,$READERS,M6w_$W,M6_r,M6_final"
+ALL="B0_bm25,M_rules_final,M_slm_final,L_llm_final,$READERS,M6w_$W,M6_r${FINAL:+,$FINAL}"
 if [ "$SPLIT" = dev ]; then
   $PY scripts/evaluation/stress_test.py --round round_6/parts/m2 --systems M_slm_final      # the reference, in-process
-  REUSE="$PARTS,$BASE/parts/writer,$BASE/parts/r,$BASE/parts/final,round_final"
+  REUSE="$PARTS,$BASE/parts/writer,$BASE/parts/r$FPART,round_final"
 else
   $PY scripts/evaluation/run_eval.py --split test --round round_test/parts/m2 --systems M_slm_final --no-judge --no-extract-cache
-  REUSE="$PARTS,$BASE/parts/writer,$BASE/parts/r,$BASE/parts/final,round_test/parts/m2,round_test/parts/cloud"
+  REUSE="$PARTS,$BASE/parts/writer,$BASE/parts/r$FPART,round_test/parts/m2,round_test/parts/cloud"
 fi
 
 echo "== merge and relevance judging $(date +%H:%M:%S)"
 $PY scripts/evaluation/run_eval.py --split "$SPLIT" --round "$MERGED" --systems "$ALL" --ref M_slm_final \
-  --pairs "L_llm_final:M6_final,M_rules_final:M_slm_final" --reuse-from "$REUSE"
+  --pairs "M_rules_final:M_slm_final,L_llm_final:M6_r" --reuse-from "$REUSE"
 if [ "$SPLIT" = dev ]; then
   $PY -c "
-import pandas as pd
-pd.concat([pd.read_csv('results/round_6/parts/m2/stress.csv'), pd.read_csv('results/round_6/parts/final/stress.csv')]
-          ).to_csv('results/round_6/stage_c/stress.csv', index=False)"
+import pandas as pd, pathlib
+parts = [p for p in ('results/round_6/parts/m2/stress.csv', 'results/round_6/parts/r/stress.csv', 'results/round_6/parts/final/stress.csv') if pathlib.Path(p).exists()]
+pd.concat([pd.read_csv(p) for p in parts]).to_csv('results/round_6/stage_c/stress.csv', index=False)"
 fi
 
 echo "== explanation judging (three shards in parallel) $(date +%H:%M:%S)"
 $PY scripts/evaluation/eval_explanations.py --split "$SPLIT" --round "$MERGED" --systems "M_slm_final,L_llm_final" --tag ref &
 $PY scripts/evaluation/eval_explanations.py --split "$SPLIT" --round "$MERGED" --systems "M6w_$W" --tag writer &
-$PY scripts/evaluation/eval_explanations.py --split "$SPLIT" --round "$MERGED" --systems "M6_r,M6_final" --tag pipeline &
+$PY scripts/evaluation/eval_explanations.py --split "$SPLIT" --round "$MERGED" --systems "M6_r${FINAL:+,$FINAL}" --tag pipeline &
 wait
 $PY scripts/evaluation/eval_explanations.py --split "$SPLIT" --round "$MERGED" --merge
 
 if [ "$SPLIT" = dev ]; then
-  $PY scripts/evaluation/round6_decide.py final --reader "M6_${R}_${C}_ret" --writer "M6w_$W" --pipeline M6_final
+  $PY scripts/evaluation/round6_decide.py final --reader "M6_${R}_${C}_ret" --writer "M6w_$W" --pipeline "${FINAL:-M6_r}"
 fi
 echo "Stage C ($SPLIT) done $(date +%H:%M:%S)"
