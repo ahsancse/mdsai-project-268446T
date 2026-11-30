@@ -192,6 +192,16 @@ LoRA - the second slot of the pre-registered shortlist - was not run, for time. 
 (Adam moments) and the data order on resume, so this adapter is close to, but not the same as, an uninterrupted run
 of the M2 recipe; `train_meta.json` records the resume.
 
+The resumed run was stopped by the monitor as well, again because the laptop went on battery power, after about
+5,700 of its 6,400 iterations (`train_extractor_lora_r6_q35_4b_on_battery_aborted_2.json`). Its last saved checkpoint
+stands for 6,400 of the planned 8,000 iterations (800 of 1,000 optimizer steps), and the validation loss had been flat
+at 0.069 over the last three evaluations (iterations 4,000 to 5,600 of the resumed run). That checkpoint was accepted
+as the adapter (`train_extractor.py --accept-checkpoint`, adapters on 32 of 32 layers) rather than resumed a second
+time: after the first resume the validation loss rose from 0.081 to 0.118 before recovering about 2,400 iterations
+later, so a second resume for the last 1,600 iterations would probably have ended inside that disturbed phase. The
+fine-tuned Qwen3.5-4B reader is therefore "the M2 recipe, one optimizer restart, stopped at 80% of the planned steps";
+`train_meta.json` records this as `early_stop`.
+
 ### Writers
 <!-- R6:writer_screen -->
 <!-- /R6:writer_screen -->
