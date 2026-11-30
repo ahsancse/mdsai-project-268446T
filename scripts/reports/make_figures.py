@@ -15,6 +15,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
 
 from toyrec.config import RESULTS  # noqa: E402
 
@@ -166,12 +167,56 @@ def fig_grounding(expl: str, final: str):
     fig.savefig(OUT / "grounding.png", bbox_inches="tight")
 
 
+R6_NAMES = {"baseline": "M2 reader (0.5B, fine-tuned)", "q35_0p8b": "Qwen3.5-0.8B", "q35_2b": "Qwen3.5-2B",
+            "q35_4b": "Qwen3.5-4B", "gr42_3b": "Granite-4.2-3B", "lfm3_1p7b": "LFM3-1.7B", "nux2_2b": "NuExtract-2B"}
+R6_LABEL_LEFT = {"nux2_2b"}
+
+
+def fig_round6_readers(stage_b: str = "round_6/stage_b"):
+    """Round 6: reading quality against latency on the development rows - each model's best eligible run. Colour is
+    the kind of reader (M2 reader, prompted newer model, fine-tuned newer model); every point is labelled."""
+    d = RESULTS / stage_b
+    if not (d / "reader_decision.csv").exists():
+        return
+    r = pd.read_csv(d / "reader_decision.csv")
+    r = r[~((r["key"] == "q25_0p5b") & (r["condition"] == "srv"))]
+    r["kind"] = ["M2 reader" if k == "baseline" else "fine-tuned (LoRA)" if c == "lora" else "prompted (few-shot)"
+                 for k, c in zip(r["key"], r["condition"], strict=True)]
+    r = (r.sort_values(["eligible", "form_score5"], ascending=False).groupby(["key", "kind"], sort=False).head(1))
+    kinds = {"M2 reader": BLUE, "prompted (few-shot)": GRAY, "fine-tuned (LoRA)": ORANGE}
+    fig, ax = plt.subplots(figsize=(7.4, 4.2), dpi=200)
+    handles = []
+    for kind, col in kinds.items():
+        g = r[r["kind"] == kind]
+        if g.empty:
+            continue
+        ax.errorbar(g["latency_p95_s"], g["form_score5"],
+                    yerr=[g["form_score5"] - g["form_score5_lo"], g["form_score5_hi"] - g["form_score5"]],
+                    fmt="o", ms=7, color=col, ecolor=INK2, elinewidth=1, capsize=2, mec="white", mew=1.5)
+        handles.append(Line2D([], [], marker="o", ms=7, color=col, mec="white", mew=1.5, linestyle="none", label=kind))
+        for _, x in g.iterrows():
+            name = R6_NAMES.get(x["key"], x["key"]) + (" + LoRA" if x["condition"] == "lora" else "")
+            left = x["key"] in R6_LABEL_LEFT          # two models sit close together: one label goes to the left
+            ax.annotate(f"{name}  {x['form_score5']:.3f}", (x["latency_p95_s"], x["form_score5"]),
+                        xytext=(-8 if left else 8, -3), textcoords="offset points", fontsize=8, color=INK,
+                        ha="right" if left else "left")
+    style(ax, "Reading quality and latency of local readers (498 development rows)",
+          "95th-percentile latency per request (s)")
+    ax.grid(axis="y", color=GRID, linewidth=0.8)
+    ax.set_ylabel("form_score5 (mean of five fields)", color=INK2, fontsize=9)
+    ax.set_xlim(0, max(1.0, r["latency_p95_s"].max() * 1.45))
+    ax.legend(handles=handles, frameon=False, fontsize=8, loc="lower right", labelcolor=INK)
+    fig.savefig(OUT / "round6_readers.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", default="round_final")
     ap.add_argument("--expl", default="round_5")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    fig_round6_readers()
     fig_slm_iterations()
     if (RESULTS / args.final / "summary.csv").exists():
         fig_final(args.final)

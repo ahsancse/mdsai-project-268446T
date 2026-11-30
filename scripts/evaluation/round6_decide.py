@@ -4,6 +4,8 @@ Stage B screening results. Nothing is tuned here; the rules are read from the co
 
     python scripts/evaluation/round6_decide.py reader     # -> results/round_6/stage_b/reader_decision.{csv,json}
     python scripts/evaluation/round6_decide.py writer     # -> results/round_6/stage_b/writer_decision.{csv,json}
+    python scripts/evaluation/round6_decide.py final --reader M6_x_ret --writer M6w_y --pipeline M6_final
+                                                          # -> results/round_6/stage_c/adoption.{csv,json}
 
 Reader (decision.reader): a run (key x condition, development rows, stratum 'all') is eligible when JSON-valid >=
 json_valid_min, infrastructure errors <= infra_errors_max, thinking leaks <= thinking_leak_max, p95 latency <=
@@ -15,6 +17,12 @@ form_score5) that loaded on MLX in the Stage A ladder and have <= 4B parameters,
 Writer (decision.writer): eligible when explain p95 (three explanations per request) <= p95_explain_s_max and the
 server estimate <= server_gb_max; the choice is the smallest eligible writer within choose_within of the best shown
 share. The baseline writer is reported, never chosen.
+Final (decision.reader.adopt, decision.writer.adopt, decision.pipeline; Stage C, the 90 evaluation requests, reference
+M_slm_final): reads results/round_6/stage_c/{per_query.csv, explanations_eval.csv, stress.csv}. Two confirmatory tests,
+Holm-corrected together: the reader's paired form_score5 gain and the writer's paired gain in the share of explanations
+showing the model's own text (per request). A gain counts when its Holm-adjusted Wilcoxon p is below 0.05 and its
+paired bootstrap CI at the Holm level excludes 0 on the positive side. NDCG non-inferiority is the mean paired
+difference >= the margin, as the rule was written; whether the 95% CI also clears the margin is reported next to it.
 """
 from __future__ import annotations
 
@@ -165,14 +173,174 @@ def decide_writer(summary: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     return d, out
 
 
+# ----------------------------------------------------------------------------------------------- Stage C adoption
+def _paired(df: pd.DataFrame, ref: str, name: str, col: str) -> pd.DataFrame:
+    a = df[df["system"] == ref][["qid", col]]
+    b = df[df["system"] == name][["qid", col]]
+    return a.merge(b, on="qid", suffixes=("_a", "_b")).dropna()
+
+
+def shown_share_by_request(expl: pd.DataFrame) -> pd.DataFrame:
+    """Per system and request: share of the shown explanations that are the model's own text (not the template)."""
+    g = expl[expl["variant"] == "shown"].copy()
+    g["own"] = ~g["fallback"].astype(bool)
+    return g.groupby(["system", "qid"], as_index=False)["own"].mean().rename(columns={"own": "shown_share"})
+
+
+def shown_unsupported(expl: pd.DataFrame, name: str) -> dict:
+    """Claim-weighted unsupported share over everything shown (the adoption rule) and within the model's own text."""
+    g = expl[(expl["system"] == name) & (expl["variant"] == "shown") & expl["judged"].astype(bool)]
+    own = g[~g["fallback"].astype(bool)]
+
+    def rate(x):
+        return float(x["n_unsupported"].sum() / x["n_claims"].sum()) if x["n_claims"].sum() else math.nan
+    return {"shown_unsupported": rate(g), "own_text_unsupported": rate(own), "n_shown": int(len(g)),
+            "n_own_text": int(len(own)), "own_claims": int(own["n_claims"].sum()),
+            "own_unsupported_claims": int(own["n_unsupported"].sum())}
+
+
+def stress_expected(stress: pd.DataFrame | None, name: str) -> tuple[int | None, int | None]:
+    if stress is None or name not in set(stress["system"]):
+        return None, None
+    g = stress[stress["system"] == name]
+    return int(g["expected"].astype(bool).sum()), int(len(g))
+
+
+def system_gb(name: str) -> float:
+    """Memory estimate of every model a system keeps loaded: served components as checked before launch, in-process
+    M2 components as their pre-flight sizes them."""
+    from toyrec import local_serve
+    from toyrec.systems import SYSTEMS
+    sysdef, total = SYSTEMS[name], 0.0
+    for role, opts in (("reader", sysdef.extractor_opts), ("writer", sysdef.writer_opts)):
+        if role == "writer" and sysdef.explainer != "slm":
+            continue
+        if (opts or {}).get("backend") == "local":
+            fmt = opts.get("format", "gguf")
+            total += local_serve.need_gb(opts["local_model"], fmt, opts.get("quant") if fmt == "gguf" else None, role,
+                                         opts.get("adapter"))[0]
+        else:
+            total += server_gb({"server": {"runtime": "mlx_inprocess"}}, role)
+    return round(total, 2)
+
+
+def decide_final(stage_c: Path, reader: str | None, writer: str | None, pipeline: str | None, ref: str,
+                 alpha: float = 0.05) -> tuple[pd.DataFrame, dict]:
+    from toyrec.eval.stats import bootstrap_ci, holm, holm_alphas, paired_test
+    rules = cfg()["decision"]
+    pq = pd.read_csv(stage_c / "per_query.csv")
+    expl = pd.read_csv(stage_c / "explanations_eval.csv") if (stage_c / "explanations_eval.csv").exists() else None
+    stress = pd.read_csv(stage_c / "stress.csv") if (stage_c / "stress.csv").exists() else None
+    tests: dict[str, dict] = {}
+    if reader:
+        m = _paired(pq, ref, reader, "form_score5")
+        tests["reader"] = {"n": len(m), "a": m["form_score5_a"].to_numpy(), "b": m["form_score5_b"].to_numpy()}
+    if writer and expl is not None:
+        m = _paired(shown_share_by_request(expl), ref, writer, "shown_share")
+        tests["writer"] = {"n": len(m), "a": m["shown_share_a"].to_numpy(), "b": m["shown_share_b"].to_numpy()}
+    for t in tests.values():
+        t.update(paired_test(t["a"], t["b"]))
+    names = list(tests)
+    adj = holm([tests[k]["wilcoxon_p"] for k in names])
+    levels = holm_alphas([tests[k]["wilcoxon_p"] for k in names], alpha)
+    for k, p_adj, lvl in zip(names, adj, levels, strict=True):
+        t = tests[k]
+        _, lo, hi = bootstrap_ci(t["b"] - t["a"], alpha=lvl)
+        t.update(holm_p=p_adj, holm_alpha=lvl, holm_ci_lo=lo, holm_ci_hi=hi,
+                 gain=bool(p_adj < alpha and lo > 0))
+
+    rows, out = [], {"ref": ref, "stage_c": str(stage_c), "rules": {k: rules[k] for k in ("reader", "writer", "pipeline")},
+                     "n_confirmatory_tests": len(names)}
+
+    def add(component, check, value, threshold, ok, note=""):
+        rows.append({"component": component, "check": check, "value": value, "threshold": threshold,
+                     "ok": None if ok is None else bool(ok), "note": note})
+
+    def summarise(component, checks):
+        known = [r["ok"] for r in rows if r["component"] == component]
+        out[component]["adopted"] = bool(known) and all(v is True for v in known)
+        out[component]["missing_checks"] = [r["check"] for r in rows if r["component"] == component and r["ok"] is None]
+
+    if reader:
+        ad, t = rules["reader"]["adopt"], tests["reader"]
+        nd = _paired(pq, ref, reader, "ndcg@10")
+        ndt = paired_test(nd["ndcg@10_a"], nd["ndcg@10_b"])
+        p95 = float(pq[pq["system"] == reader]["extract_s"].quantile(0.95))
+        exp_n, exp_of = stress_expected(stress, pipeline or reader)
+        out["reader"] = {"system": reader, "form_score5_ref": float(t["a"].mean()), "form_score5": float(t["b"].mean()),
+                         "diff": t["diff"], "ci95": [t["ci_lo"], t["ci_hi"]], "wilcoxon_p": t["wilcoxon_p"],
+                         "holm_p": t["holm_p"], "holm_alpha": t["holm_alpha"], "holm_ci": [t["holm_ci_lo"], t["holm_ci_hi"]],
+                         "ndcg_diff": ndt["diff"], "ndcg_ci95": [ndt["ci_lo"], ndt["ci_hi"]], "ndcg_p": ndt["wilcoxon_p"],
+                         "ndcg_ci_clears_margin": bool(ndt["ci_lo"] >= ad["ndcg_noninferiority"]),
+                         "extract_p95_s": p95, "stress_expected": exp_n, "stress_cases": exp_of,
+                         "stress_system": pipeline or reader}
+        add("reader", "form_score5 gain (Holm)", round(t["diff"], 4), "CI excludes 0, gain", t["gain"],
+            f"Holm p {t['holm_p']:.4f}; CI at alpha {t['holm_alpha']:.3f}: [{t['holm_ci_lo']:.4f}, {t['holm_ci_hi']:.4f}]")
+        add("reader", "NDCG@10 non-inferior", round(ndt["diff"], 4), f">= {ad['ndcg_noninferiority']}",
+            ndt["diff"] >= ad["ndcg_noninferiority"], f"95% CI [{ndt['ci_lo']:.4f}, {ndt['ci_hi']:.4f}]")
+        add("reader", "stress expectations met", exp_n, f">= {ad['stress_expected_min']}",
+            None if exp_n is None else exp_n >= ad["stress_expected_min"], f"of {exp_of}")
+        add("reader", "reading p95 latency (s)", round(p95, 3), f"<= {ad['p95_latency_s_max']}", p95 <= ad["p95_latency_s_max"])
+        summarise("reader", rows)
+    if writer:
+        ad = rules["writer"]["adopt"]
+        out["writer"] = {"system": writer}
+        if expl is None or "writer" not in tests:
+            add("writer", "explanations judged", None, "explanations_eval.csv", None, "not judged yet")
+        else:
+            t, u = tests["writer"], shown_unsupported(expl, writer)
+            share = float(t["b"].mean())
+            out["writer"].update({"shown_share_ref": float(t["a"].mean()), "shown_share": share, "diff": t["diff"],
+                                  "ci95": [t["ci_lo"], t["ci_hi"]], "wilcoxon_p": t["wilcoxon_p"], "holm_p": t["holm_p"],
+                                  "holm_alpha": t["holm_alpha"], "holm_ci": [t["holm_ci_lo"], t["holm_ci_hi"]], **u,
+                                  "ref_unsupported": shown_unsupported(expl, ref)})
+            add("writer", "shown unsupported claims", round(u["shown_unsupported"], 4), f"<= {ad['shown_unsupported_max']}",
+                u["shown_unsupported"] <= ad["shown_unsupported_max"],
+                f"own text: {u['own_unsupported_claims']}/{u['own_claims']} claims")
+            add("writer", "shown share", round(share, 4), f"> {ad['shown_share_above']}", share > ad["shown_share_above"])
+            add("writer", "shown-share gain (Holm)", round(t["diff"], 4), "CI excludes 0, gain", t["gain"],
+                f"Holm p {t['holm_p']:.4f}; CI at alpha {t['holm_alpha']:.3f}: [{t['holm_ci_lo']:.4f}, {t['holm_ci_hi']:.4f}]")
+        summarise("writer", rows)
+    if pipeline:
+        ad = rules["pipeline"]
+        g = pq[pq["system"] == pipeline]
+        p95, gb = float(g["total_s"].quantile(0.95)), system_gb(pipeline)
+        exp_n, exp_of = stress_expected(stress, pipeline)
+        ref_n, _ = stress_expected(stress, ref)
+        any_adopted = any(out.get(c, {}).get("adopted") for c in ("reader", "writer"))
+        out["pipeline"] = {"system": pipeline, "total_p95_s": p95, "total_p50_s": float(g["total_s"].quantile(0.5)),
+                           "models_gb": gb, "stress_expected": exp_n, "stress_ref": ref_n, "stress_cases": exp_of}
+        add("pipeline", "a component is adopted", any_adopted, "reader or writer", any_adopted)
+        add("pipeline", "end-to-end p95 latency (s)", round(p95, 3), f"<= {ad['total_p95_s_max']}", p95 <= ad["total_p95_s_max"])
+        add("pipeline", "all models (GB)", gb, f"<= {ad['all_servers_gb_max']}", gb <= ad["all_servers_gb_max"])
+        add("pipeline", "no stress regression", exp_n, f">= {ref_n} ({ref})",
+            None if exp_n is None or ref_n is None else exp_n >= ref_n, f"of {exp_of}")
+        summarise("pipeline", rows)
+        out["decision"] = (f"{pipeline} replaces {ref}" if out["pipeline"]["adopted"]
+                           else f"keep {ref}" + (" (checks missing)" if out["pipeline"]["missing_checks"] else ""))
+    return pd.DataFrame(rows), out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("role", choices=["reader", "writer"])
+    ap.add_argument("role", choices=["reader", "writer", "final"])
     ap.add_argument("--stage-dir", default=None, help="Stage B folder (default results/round_6/stage_b)")
+    ap.add_argument("--stage-c", default=str(RES / "stage_c"), help="Stage C folder (final)")
+    ap.add_argument("--reader", default=None, help="final: the system that changes only the reader")
+    ap.add_argument("--writer", default=None, help="final: the system that changes only the writer")
+    ap.add_argument("--pipeline", default=None, help="final: the full candidate pipeline")
+    ap.add_argument("--ref", default="M_slm_final")
     args = ap.parse_args()
     if args.stage_dir:
         global STAGE_B
         STAGE_B = Path(args.stage_dir)
+    if args.role == "final":
+        d, out = decide_final(Path(args.stage_c), args.reader, args.writer, args.pipeline, args.ref)
+        d.to_csv(Path(args.stage_c) / "adoption.csv", index=False)
+        (Path(args.stage_c) / "adoption.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
+        print(d.to_string(index=False))
+        print({k: out[k].get("adopted") for k in ("reader", "writer", "pipeline") if k in out}, out.get("decision"))
+        return
     summary = pd.read_csv(STAGE_B / f"{args.role}_summary.csv")
     d, out = (decide_reader if args.role == "reader" else decide_writer)(summary)
     d.to_csv(STAGE_B / f"{args.role}_decision.csv", index=False)
