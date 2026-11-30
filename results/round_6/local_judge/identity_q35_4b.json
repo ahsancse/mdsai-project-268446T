@@ -1,0 +1,14 @@
+{
+ "model_key": "q35_4b",
+ "format": "gguf",
+ "quant": "q4_k_m",
+ "repo": "ggml-org/Qwen3.5-4B-GGUF",
+ "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+ "file": "Qwen3.5-4B-Q4_K_M.gguf",
+ "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+ "chat_template_kwargs": {
+  "enable_thinking": false
+ },
+ "relevance_prompt": "v1",
+ "grounding_prompt": "v1"
+}

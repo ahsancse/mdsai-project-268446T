@@ -1,0 +1,242 @@
+{
+ "kind": "train",
+ "status": "ok",
+ "adapter": "models/extractor_lora_distil_v4_si",
+ "base_key": null,
+ "base": "mlx-community/Qwen2.5-0.5B-Instruct-4bit@a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+ "base_repo": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+ "base_revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+ "base_path": "/Users/ahsanshamsudeen/.cache/huggingface/hub/models--mlx-community--Qwen2.5-0.5B-Instruct-4bit/snapshots/a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+ "data": "data/extractor_distil_v4_si",
+ "data_sha256": {
+  "train.jsonl": "fc3ee25230d7a8de25d35483478ba1c199aed63da02c064d70e517d64dd1d5e5",
+  "valid.jsonl": "52a08fbb5ee0438102c51d4243eeab5481df6ecf0ab884c870a1750bad4df857"
+ },
+ "keys": [
+  "self_attn.q_proj",
+  "self_attn.k_proj",
+  "self_attn.v_proj",
+  "self_attn.o_proj",
+  "mlp.gate_proj",
+  "mlp.up_proj",
+  "mlp.down_proj"
+ ],
+ "trainable_parameters": "Trainable parameters: 1.781% (8.798M/494.033M)",
+ "val_losses": [
+  {
+   "iter": 1,
+   "val_loss": 3.36
+  },
+  {
+   "iter": 100,
+   "val_loss": 0.244
+  },
+  {
+   "iter": 200,
+   "val_loss": 0.158
+  },
+  {
+   "iter": 300,
+   "val_loss": 0.137
+  },
+  {
+   "iter": 400,
+   "val_loss": 0.128
+  },
+  {
+   "iter": 500,
+   "val_loss": 0.115
+  },
+  {
+   "iter": 600,
+   "val_loss": 0.114
+  },
+  {
+   "iter": 700,
+   "val_loss": 0.114
+  },
+  {
+   "iter": 800,
+   "val_loss": 0.116
+  },
+  {
+   "iter": 900,
+   "val_loss": 0.114
+  },
+  {
+   "iter": 1000,
+   "val_loss": 0.114
+  }
+ ],
+ "train_losses": [
+  {
+   "iter": 50,
+   "train_loss": 0.59
+  },
+  {
+   "iter": 100,
+   "train_loss": 0.204
+  },
+  {
+   "iter": 150,
+   "train_loss": 0.197
+  },
+  {
+   "iter": 200,
+   "train_loss": 0.126
+  },
+  {
+   "iter": 250,
+   "train_loss": 0.148
+  },
+  {
+   "iter": 300,
+   "train_loss": 0.173
+  },
+  {
+   "iter": 350,
+   "train_loss": 0.126
+  },
+  {
+   "iter": 400,
+   "train_loss": 0.159
+  },
+  {
+   "iter": 450,
+   "train_loss": 0.144
+  },
+  {
+   "iter": 500,
+   "train_loss": 0.127
+  },
+  {
+   "iter": 550,
+   "train_loss": 0.149
+  },
+  {
+   "iter": 600,
+   "train_loss": 0.109
+  },
+  {
+   "iter": 650,
+   "train_loss": 0.119
+  },
+  {
+   "iter": 700,
+   "train_loss": 0.08
+  },
+  {
+   "iter": 750,
+   "train_loss": 0.087
+  },
+  {
+   "iter": 800,
+   "train_loss": 0.058
+  },
+  {
+   "iter": 850,
+   "train_loss": 0.075
+  },
+  {
+   "iter": 900,
+   "train_loss": 0.052
+  },
+  {
+   "iter": 950,
+   "train_loss": 0.067
+  },
+  {
+   "iter": 1000,
+   "train_loss": 0.086
+  }
+ ],
+ "wall_time_s": 367.2,
+ "peak_memory": {
+  "peak_rss_gb": 0.69,
+  "peak_wired_gb": 14.16,
+  "wired_before_gb": 2.18,
+  "wired_growth_gb": 11.98,
+  "peak_gb": 11.98
+ },
+ "mlx_peak_mem_gb": null,
+ "monitor": {
+  "run_id": "train_extractor_lora_distil_v4_si_20261130_143445",
+  "duration_s": 366.9,
+  "peak_wired_gb": 14.16,
+  "peak_rss_gb": 0.69,
+  "swap_delta_gb": 0.01,
+  "max_cpu_temp_c": 79.27,
+  "max_gpu_temp_c": 90.63,
+  "max_battery_temp_c": 30.77,
+  "mean_sys_w": 63.12,
+  "energy_j": 23015.6,
+  "aborted": null
+ },
+ "returncode": 0,
+ "aborted": null,
+ "versions": {
+  "mlx": "0.32.5",
+  "mlx-lm": "0.32.2"
+ },
+ "git": {
+  "commit": "c126f71884c3d857dfd2deb7d78eaeacbf03fe04",
+  "uncommitted_code_changes": false
+ },
+ "layers": {
+  "n_layers": 24,
+  "layers_with_adapters": 24,
+  "missing": [],
+  "ok": true,
+  "modules": [
+   "mlp.down_proj",
+   "mlp.gate_proj",
+   "mlp.up_proj",
+   "self_attn.k_proj",
+   "self_attn.o_proj",
+   "self_attn.q_proj",
+   "self_attn.v_proj"
+  ],
+  "modules_per_layer": {
+   "min": 7,
+   "max": 7
+  },
+  "config": "/Users/ahsanshamsudeen/.cache/huggingface/hub/models--mlx-community--Qwen2.5-0.5B-Instruct-4bit/snapshots/a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3/config.json"
+ },
+ "config": {
+  "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "train": true,
+  "data": "data/extractor_distil_v4_si",
+  "adapter_path": "models/extractor_lora_distil_v4_si",
+  "fine_tune_type": "lora",
+  "num_layers": -1,
+  "batch_size": 8,
+  "iters": 1000,
+  "learning_rate": 0.0002,
+  "max_seq_length": 512,
+  "mask_prompt": true,
+  "steps_per_report": 50,
+  "steps_per_eval": 100,
+  "val_batches": -1,
+  "save_every": 200,
+  "seed": 42,
+  "lora_parameters": {
+   "rank": 16,
+   "scale": 2.0,
+   "dropout": 0.05,
+   "keys": [
+    "self_attn.q_proj",
+    "self_attn.k_proj",
+    "self_attn.v_proj",
+    "self_attn.o_proj",
+    "mlp.gate_proj",
+    "mlp.up_proj",
+    "mlp.down_proj"
+   ]
+  }
+ },
+ "run_id": "train_extractor_lora_distil_v4_si_20261130_143445",
+ "log": "models/extractor_lora_distil_v4_si/train.log",
+ "probe": null,
+ "resumed": null,
+ "finished": "2026-11-30T14:40:52"
+}

@@ -1,0 +1,70 @@
+{
+ "part": "D4",
+ "generated": "2026-11-30T15:27:10",
+ "judges": {
+  "q35_4b": {
+   "D1": {
+    "purpose": "judge_relevance",
+    "runs": 1,
+    "items": 120,
+    "graded": 109,
+    "calls": 112,
+    "failed_calls": 1,
+    "wall_s": 97.5,
+    "wall_s_per_item": 0.812658,
+    "latency_s_per_item": 0.811167,
+    "call_latency_p50_s": 0.780025,
+    "call_latency_p95_s": 0.8301,
+    "tokens_in_per_item": 320.033333,
+    "tokens_out_per_item": 38.066667,
+    "energy_j": 7026.8,
+    "energy_j_per_item": 58.556667,
+    "mean_sys_w": 72.056153,
+    "max_cpu_temp_c": 83.265625,
+    "max_gpu_temp_c": 90.32589,
+    "usd_per_item": 0.0,
+    "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+    "load_s": 1.0
+   }
+  }
+ },
+ "claude": {
+  "judge_relevance": {
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "calls": 1091,
+   "usd_total": 13.8957,
+   "usd_per_call": 0.012737,
+   "call_latency_mean_s": 2.848927,
+   "call_latency_p50_s": 2.579,
+   "call_latency_p95_s": 5.6605,
+   "tokens_in_per_call": 2375.183318,
+   "tokens_out_per_call": 161.79835,
+   "cached_items": 8640,
+   "usd_per_item": 0.001608,
+   "latency_s_per_item": 0.359743
+  },
+  "judge_grounding": {
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "calls": 1437,
+   "usd_total": 45.9005,
+   "usd_per_call": 0.031942,
+   "call_latency_mean_s": 8.231584,
+   "call_latency_p50_s": 8.034,
+   "call_latency_p95_s": 10.802,
+   "tokens_in_per_call": 3096.234516,
+   "tokens_out_per_call": 977.846207,
+   "cached_items": 8589,
+   "usd_per_item": 0.005344,
+   "latency_s_per_item": 1.377202
+  }
+ },
+ "notes": [
+  "Local items = items a part set out to grade (resumed runs add up); latency = sum of call latencies, wall = the part's elapsed time.",
+  "Local energy is gross system energy (mean macmon system power while the part ran x its wall time, idle draw included); None when macmon was not available. Electricity is not priced (usd 0).",
+  "Claude per item = the logged spend or latency of every judge call for that purpose / the number of judgments in its official cache (approximate: a failed call is billed but leaves no judgment). Claude's relevance calls were batched like D2, its grounding calls like D3."
+ ]
+}

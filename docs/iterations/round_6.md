@@ -236,6 +236,20 @@ pre-registered rule chose Qwen3.5-2B (the smallest eligible writer within 0.02 o
   is 6 GB instead of 4 GB. The limits on critical memory pressure, wired memory and heat are unchanged.
 
 ## Stage D - local judge
+Can a local model stand in for the paid Claude judge? Qwen3.5-4B (GGUF Q4_K_M, thinking off) graded the 120 blind-audit
+pairs with the Claude judge's prompt and schema (`scripts/evaluation/local_judge_study.py --parts D1,D3`; the re-grading
+of all cached grades, D2, was left out for time). Local grades stay in `results/round_6/local_judge/`.
+
+<!-- R6:judge -->
+<!-- /R6:judge -->
+
+- **Not fit for screening.** On the 109 audit pairs it graded, the local judge reaches a weighted kappa of
+  0.63 [0.50, 0.73] against the annotator consensus and 0.59
+  [0.45, 0.71] against the Claude judge, below the pre-registered 0.70; the Claude judge itself
+  reaches 0.86 against the same consensus. It grades a pair in 0.8 s at no cloud cost.
+- **The study is incomplete.** The monitor stopped the judge server under memory pressure (swap +2.2 GB at pressure
+  level 2; the judge needs an 8,192-token context) after 91% of the audit pairs; the claim-support part
+  (D3) was not run. The decision does not depend on it: one failed check is enough under the rule.
 
 ## Stage C - final comparison on the 90 development requests
 One run per system (`scripts/local/stage_c.sh q35_4b lora q35_2b fs_json`), fresh model calls, one judged pool with the
@@ -300,5 +314,16 @@ Holm-corrected together):
 - The fine-tuned reader was trained with one optimizer restart and stopped at 80% of the planned steps (see above).
 
 ## Limits
+- Stage B screens on teacher-labelled development rows; the exploratory comparison of the prompted and the fine-tuned
+  Qwen3.5-4B shows what that can cost. The confirmation on the held-out test set is in
+  [`round_7.md`](round_7.md).
+- One machine and one memory state: with the author's other applications open, about 9 GB was available to models,
+  which ruled out the 9B reference and two servers at once, and cut short the Qwen3.5-4B writer screen and the judge study.
+- The fine-tuned reader had one optimizer restart and stopped at 80% of the planned steps; the Granite fine-tune of
+  the pre-registered shortlist and the quantisation check were not run, for time.
+- Energy was logged per run (`resources.jsonl`) but not analysed.
 
 ## Spend
+Local runs cost no API money. The Claude judge graded the new pooled pairs and the explanations of Stage C; the
+project's logged API spend over all rounds and data sets stood at $115.62 after this round
+(`results/llm_costs.jsonl`).

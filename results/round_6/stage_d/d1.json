@@ -1,0 +1,158 @@
+{
+ "part": "D1",
+ "generated": "2026-11-30T15:27:10",
+ "settings": {
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "d1_pairs_per_call": 1,
+  "d3_sample": 300,
+  "d3_rounds": [
+   "round_final",
+   "round_5"
+  ],
+  "ndcg_runs": "round_final",
+  "n_boot": 10000,
+  "alpha": 0.05,
+  "max_consecutive_failures": 5,
+  "temp_poll_s": 10,
+  "max_tokens_cap": 4096,
+  "seed": 42
+ },
+ "n_items": 120,
+ "n_requests": 62,
+ "excluded": {},
+ "pairs_per_call": 1,
+ "claude_grade_counts": {
+  "0": 40,
+  "1": 40,
+  "2": 40
+ },
+ "cards_identical_to_blind_sample": 119,
+ "reference": {
+  "claude_vs_consensus": {
+   "n": 120,
+   "kappa_w": 0.862275,
+   "kappa_w_ci_lo": 0.790693,
+   "kappa_w_ci_hi": 0.916826,
+   "exact": 0.833333,
+   "within_1": 0.991667,
+   "binary": 0.925,
+   "more_lenient_share": 0.025,
+   "stricter_share": 0.141667,
+   "confusion_rater_rows_reference_cols": {
+    "0": {
+     "0": 34,
+     "1": 6,
+     "2": 0
+    },
+    "1": {
+     "0": 2,
+     "1": 27,
+     "2": 11
+    },
+    "2": {
+     "0": 1,
+     "1": 0,
+     "2": 39
+    }
+   }
+  },
+  "inter_annotator": {
+   "n": 120,
+   "kappa_w": 0.971461,
+   "exact": 0.958333,
+   "tie_breaks": 5
+  },
+  "annotation_note": "Annotators are Claude agents (same model family as the judge), blind to the judge's grade; this measures consistency, not agreement with independent human raters."
+ },
+ "notes": [
+  "The audit sample is stratified by the Claude grade (claude_grade_counts), so these agreement values describe the sample, not the population of judged pairs.",
+  "Consensus: the annotators' grade if they agree, else the tie-breaker's grade if it matches one of them, else the median (judge_audit_stats.consensus).",
+  "Each pair is graded on its own (pairs_per_call); the Claude grades come from judge_pool batches of up to 15 candidates per request.",
+  "single_vs_batched compares the local judge's single-pair grade with its own D2 (batched) grade."
+ ],
+ "judges": {
+  "q35_4b": {
+   "identity": {
+    "model_key": "q35_4b",
+    "format": "gguf",
+    "quant": "q4_k_m",
+    "repo": "ggml-org/Qwen3.5-4B-GGUF",
+    "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "file": "Qwen3.5-4B-Q4_K_M.gguf",
+    "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "relevance_prompt": "v1",
+    "grounding_prompt": "v1"
+   },
+   "coverage": {
+    "n_items": 120,
+    "n_judged": 109,
+    "share": 0.908333
+   },
+   "vs_claude": {
+    "n": 109,
+    "kappa_w": 0.588502,
+    "kappa_w_ci_lo": 0.449685,
+    "kappa_w_ci_hi": 0.707651,
+    "exact": 0.577982,
+    "within_1": 0.926606,
+    "binary": 0.844037,
+    "more_lenient_share": 0.357798,
+    "stricter_share": 0.06422,
+    "confusion_rater_rows_reference_cols": {
+     "0": {
+      "0": 28,
+      "1": 4,
+      "2": 2
+     },
+     "1": {
+      "0": 5,
+      "1": 7,
+      "2": 1
+     },
+     "2": {
+      "0": 6,
+      "1": 28,
+      "2": 28
+     }
+    }
+   },
+   "vs_consensus": {
+    "n": 109,
+    "kappa_w": 0.627788,
+    "kappa_w_ci_lo": 0.501403,
+    "kappa_w_ci_hi": 0.73142,
+    "exact": 0.66055,
+    "within_1": 0.917431,
+    "binary": 0.880734,
+    "more_lenient_share": 0.275229,
+    "stricter_share": 0.06422,
+    "confusion_rater_rows_reference_cols": {
+     "0": {
+      "0": 29,
+      "1": 1,
+      "2": 4
+     },
+     "1": {
+      "0": 3,
+      "1": 8,
+      "2": 2
+     },
+     "2": {
+      "0": 5,
+      "1": 22,
+      "2": 35
+     }
+    }
+   },
+   "claude_vs_consensus_same_items": {
+    "n": 109,
+    "kappa_w": 0.851939,
+    "exact": 0.825688
+   }
+  }
+ }
+}

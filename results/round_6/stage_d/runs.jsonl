@@ -1,0 +1,1 @@
+{"ts": "2026-11-30T15:27:10", "judge": "q35_4b", "status": "aborted", "todo": {"D1": 120, "D3": 300}, "cooldown": {"waited_s": 1.3, "start_temps": {"cpu_temp_c": 45.131893, "gpu_temp_c": 44.463543}, "below_start_threshold": true}, "error": "monitor abort: 2026-11-30 15:26:59 judge_q35_4b_gguf_q4_k_m_20261130_152531: swap grew by 2.2 GB under memory pressure level 2"}
