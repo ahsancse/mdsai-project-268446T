@@ -136,7 +136,7 @@ round6:
   judge_study: {format: gguf, quant: q4_k_m, d1_pairs_per_call: 1, d3_sample: 300, d3_rounds: [round_final, round_5],
                 ndcg_runs: round_final, n_boot: 10000, alpha: 0.05, max_consecutive_failures: 5, temp_poll_s: 10,
                 max_tokens_cap: 4096}     # cap keeps prompt + reply inside the judge context (8192)
-  systems: []                        # Stage C systems, filled at CP5: [{name, reader, condition, writer}]
+  systems: [{name: M6_r, reader: q35_4b, condition: lora}, {name: M6_final, reader: q35_4b, condition: lora, writer: q35_2b}, {name: M_slm_si_final, reader: q25_0p5b, condition: srv_si}]   # the reader and writer chosen by the pre-registered Stage B rules; M_slm_si_final = M2 with the Sinhala/Singlish reader
 
 # Pre-registered decision rules (CP4): written before any screening run; the commit hash is recorded in round_6.md.
 # Reading scores: form_score5 = mean of age, budget, type, avoid and interests F1 (toyrec.eval.metrics.form_scores).

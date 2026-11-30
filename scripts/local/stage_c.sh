@@ -60,7 +60,11 @@ fi
 echo "== final: M6_final ($RSPEC $WSPEC) $(date +%H:%M:%S)"
 STRESS=""; [ "$SPLIT" = dev ] && STRESS="&& $PY scripts/evaluation/stress_test.py --round $BASE/parts/final --systems M6_final"
 FINAL=M6_final; FPART=",$BASE/parts/final"
-if [ -f "results/$BASE/parts/final/per_query.csv" ] && { [ "$SPLIT" != dev ] || [ -f "results/$BASE/parts/final/stress.csv" ]; }; then
+if [ "${SKIP_FINAL:-0}" = 1 ]; then
+  # reader and writer servers together put this machine under memory pressure in the development run
+  # (monitor stop, 2026-11-30), and the writer was not adopted, so the combined system is not run
+  echo "== final: skipped (SKIP_FINAL=1)"; FINAL=""; FPART=""
+elif [ -f "results/$BASE/parts/final/per_query.csv" ] && { [ "$SPLIT" != dev ] || [ -f "results/$BASE/parts/final/stress.csv" ]; }; then
   echo "== final: already run - skipped"
 elif [ -e logs/local_servers/ABORT ]; then
   echo "ABORT marker present - not starting"; exit 1

@@ -1,0 +1,12 @@
+component,check,value,threshold,ok,note
+reader,form_score5 gain (Holm),0.0244,"CI excludes 0, gain",True,"Holm p 0.0127; CI at alpha 0.025: [0.0019, 0.0470]"
+reader,NDCG@10 non-inferior,0.0194,>= -0.01,True,"95% CI [-0.0014, 0.0408]"
+reader,stress expectations met,11,>= 11,True,of 13
+reader,reading p95 latency (s),0.848,<= 2.0,True,
+writer,shown unsupported claims,0.0082,<= 0.02,True,own text: 10/69 claims
+writer,shown share,0.0593,> 0.07,False,
+writer,shown-share gain (Holm),-0.0111,"CI excludes 0, gain",False,"Holm p 0.8259; CI at alpha 0.050: [-0.0556, 0.0333]"
+pipeline,a component is adopted,True,reader or writer,True,
+pipeline,end-to-end p95 latency (s),2.209,<= 8.0,True,
+pipeline,all models (GB),5.99,<= 10.0,True,
+pipeline,no stress regression,11,>= 11 (M_slm_final),True,of 13

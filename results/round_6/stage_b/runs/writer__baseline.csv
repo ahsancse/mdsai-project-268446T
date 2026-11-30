@@ -1,0 +1,181 @@
+key,request_index,text_sha,rank,asin,source,shown_model,generated,rule_ok,constraint_ok,nli_ok,problems,words,n_citations,finish_reason,error,latency_s,explain_s,tokens_in,tokens_out
+baseline,2,317f0e81bfcf,1,B08C7SK4R5,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000; unknown citation R4",58,4,,,0.4221,1.2695,425,89
+baseline,2,317f0e81bfcf,2,B09Y5S6YF8,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This robot vehicle toy is perfect for your son, aged 11, who",47,3,,,0.3879,1.2695,465,65
+baseline,2,317f0e81bfcf,3,B0BNN1FMCZ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This robot set transforms into a dinosaur and comes with 4 p,63,3,,,0.4528,1.2695,466,87
+baseline,3,2523bb3b4855,1,179721019X,template_fallback(slm),False,True,True,0.0,,unsupported noise claim,53,3,,,0.4332,1.1855,403,89
+baseline,3,2523bb3b4855,2,1452179700,template_fallback(slm),False,True,True,0.0,,unsupported noise claim,53,3,,,0.3911,1.1855,380,83
+baseline,3,2523bb3b4855,3,B083JX5M77,template_fallback(slm),False,True,True,0.0,,unsupported noise claim,48,3,,,0.3556,1.1855,421,73
+baseline,13,c1eebc58f4c7,1,B0BJNN3C24,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This tarot deck and guide book is perfect for kids who love ,44,3,,,0.3892,1.2848,450,66
+baseline,13,c1eebc58f4c7,2,B0B8S58HH9,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This set of Monica Luve Ask Yourself Tarot Cards is perfect ,52,4,,,0.3834,1.2848,420,73
+baseline,13,c1eebc58f4c7,3,B0B7GCB2RT,template_fallback(slm),False,True,False,,,age outside 1.5-3 years: 25+ years,78,3,,,0.5051,1.2848,453,108
+baseline,18,3d86f11b5dbf,1,B07WMFJLLJ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Disney Mal Descendants 3 Classic Girls' Costume is perf,68,3,,,0.5044,1.4815,405,98
+baseline,18,3d86f11b5dbf,2,B07WGC1HPC,template_fallback(slm),False,True,False,,,unknown citation R4,78,4,,,0.5406,1.4815,386,120
+baseline,18,3d86f11b5dbf,3,B07MSVSTY6,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Disney Descendants Mal Doll is perfect for your daughte,57,3,,,0.43,1.4815,394,81
+baseline,23,64bdb7fa2ff1,1,B0B3SQYZ2B,template_fallback(slm),False,True,False,,,number not in evidence: 10,62,3,,,0.4384,1.1862,446,88
+baseline,23,64bdb7fa2ff1,2,B002PU5BMA,template_fallback(slm),False,True,True,0.0,,unsupported screens claim,58,3,,,0.3785,1.1862,391,76
+baseline,23,64bdb7fa2ff1,3,B0B31MR3B8,template_fallback(slm),False,True,False,,,number not in evidence: 10,46,4,,,0.3642,1.1862,394,74
+baseline,25,c7e92660e415,1,B07P83CX33,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The MY GENIUS DOLLS Bunny Doll Clothes are perfect for your ,43,3,,,0.3631,1.1685,439,67
+baseline,25,c7e92660e415,2,B00PRQ5NQS,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This cute bunny pajama outfit for your 7-year-old doll with ,51,3,,,0.3878,1.1685,435,71
+baseline,25,c7e92660e415,3,B07Z93MMDF,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This cute bunny ears and tutu outfit is perfect for your 7-y,54,3,,,0.4118,1.1685,405,81
+baseline,29,2597116e5277,1,B081JWCVH2,template_fallback(slm),False,True,True,0.0,,unsupported noise claim,60,3,,,0.3777,1.2125,419,78
+baseline,29,2597116e5277,2,B0BNGYFRCH,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This wooden sorting and stacking toy from SHARKWOODS is perf,54,3,,,0.4167,1.2125,398,79
+baseline,29,2597116e5277,3,B00I14W8AM,template_fallback(slm),False,True,True,0.0,,unsupported noise claim,59,3,,,0.4125,1.2125,393,87
+baseline,31,842cadb5fd54,1,B0BRP6QYP4,template_fallback(slm),False,True,False,,,unknown citation R4,59,4,,,0.4425,1.5267,405,93
+baseline,31,842cadb5fd54,2,B0C2J9KV6L,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It's also a good option to pair with Gabby's Dollhouse [R3],",63,5,,,0.5357,1.5267,411,105
+baseline,31,842cadb5fd54,3,B0C3NGGW4D,template_fallback(slm),False,True,False,,,unknown citation R4; unknown citation R5; unknown citation R6,69,6,,,0.5428,1.5267,409,120
+baseline,33,12c9ad5354e9,1,B09T9Y1J7P,template_fallback(slm),False,True,False,,,number not in evidence: 8,62,4,,,0.4289,1.1971,420,86
+baseline,33,12c9ad5354e9,2,B091K8GBMN,template_fallback(slm),False,True,True,0.0,,unsupported safety claim,35,3,,,0.291,1.1971,402,57
+baseline,33,12c9ad5354e9,3,B07X5YMS4L,template_fallback(slm),False,True,False,,,number not in evidence: 8,69,3,,,0.4712,1.1971,406,100
+baseline,37,bdc60d8dc643,1,B089CJTZ3G,slm,True,True,True,1.0,1.0,,38,3,,,0.3417,1.307,484,58
+baseline,37,bdc60d8dc643,2,B085X4JX55,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Hauck Fire Rescue Pedal Go Kart fits your request for a ,58,3,,,0.4188,1.307,395,83
+baseline,37,bdc60d8dc643,3,B07QG8FBYV,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This INFANS Kids Tricycle Rider is perfect for your 5-year-o,64,6,,,0.54,1.307,401,108
+baseline,39,55df0def7f00,1,B00OJP2NWK,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This doll playset is perfect for your daughter's kitchen pla,38,3,,,0.293,1.0736,414,53
+baseline,39,55df0def7f00,2,B0BGRJ25JB,template_fallback(slm),False,True,False,,,unknown citation R4,50,4,,,0.3532,1.0736,460,71
+baseline,39,55df0def7f00,3,B07W823CFF,slm,True,True,True,1.0,1.0,,57,3,,,0.4213,1.0736,415,78
+baseline,41,64a2e05751fd,1,B09NF6CS4Y,template_fallback(slm),False,True,False,,,number not in evidence: 11; price not in evidence: Rs 4000,74,3,,,0.5101,1.4277,460,109
+baseline,41,64a2e05751fd,2,B0BTTTR5W7,template_fallback(slm),False,True,False,,,price not in evidence: Rs 4000,52,3,,,0.3899,1.4277,428,77
+baseline,41,64a2e05751fd,3,B08X1X5MX1,template_fallback(slm),False,True,False,,,number not in evidence: 11,76,3,,,0.5218,1.4277,403,114
+baseline,50,25b9e0d4d699,1,B00KNUILV2,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Funko Legacy Action Figure of Brienne of Tarth is a coll,54,3,,,0.4181,1.4528,422,81
+baseline,50,25b9e0d4d699,2,B00GXOAD5O,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Funko POP!,68,4,,,0.5428,1.4528,417,105
+baseline,50,25b9e0d4d699,3,B00KNUIP2M,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Funko Legacy Action Figure series is a good option for y,68,3,,,0.486,1.4528,398,99
+baseline,53,c84727c449b7,1,B07M9YLTKV,template_fallback(slm),False,True,False,,,number not in evidence: 12,59,2,,,0.3921,1.3017,417,78
+baseline,53,c84727c449b7,2,B089G5J8WV,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It has hex wheel hubs and black color, but the parent wants ",84,3,,,0.5621,1.3017,417,116
+baseline,53,c84727c449b7,3,B0BPJP1BQ9,template_fallback(slm),False,True,False,,,number not in evidence: 4,40,3,,,0.3416,1.3017,396,66
+baseline,55,21729c12e11f,1,B084ZXZTJY,template_fallback(slm),False,True,False,,,unknown citation R4; unknown citation R5,75,5,,,0.5415,1.4999,399,120
+baseline,55,21729c12e11f,2,B072R675VK,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Peppa Pig Princess Peppa Royal Family 4-Figure Set is p,49,3,,,0.4166,1.4999,408,82
+baseline,55,21729c12e11f,3,B08F2FVDGX,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Peppa Pig Family 4-Figure Pack is perfect for your 3-ye,71,3,,,0.5363,1.4999,429,104
+baseline,58,d7585120473a,1,B0C1N7FHF3,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The WEWILL 18'' Light up Puppy Stuffed Animal is perfect for,59,3,,,0.4337,1.4192,428,83
+baseline,58,d7585120473a,2,B09JDFD5NQ,template_fallback(slm),False,True,False,,,unknown citation R4; unknown citation R5,80,5,,,0.5728,1.4192,405,120
+baseline,58,d7585120473a,3,B0C2Q3RNQP,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This glow-in-the-dark Husky puppy stuffed animal is perfect ,49,3,,,0.406,1.4192,411,79
+baseline,59,8ab4875750ed,1,B01A3V37G4,template_fallback(slm),False,True,False,,,price not in evidence: Rs 1500; unknown citation R4,54,4,,,0.4325,1.1908,421,87
+baseline,59,8ab4875750ed,2,B0182TZD7A,template_fallback(slm),False,True,False,,,price not in evidence: Rs 1500,38,3,,,0.3179,1.1908,404,64
+baseline,59,8ab4875750ed,3,B01N3ZU2IT,template_fallback(slm),False,True,False,,,price not in evidence: Rs 1500,61,5,,,0.4347,1.1908,399,93
+baseline,61,aaca4aef0561,1,B071JPJVJQ,template_fallback(slm),False,True,False,,,"price not in evidence: costs around 18,000,",66,3,,,0.4453,1.3166,388,91
+baseline,61,aaca4aef0561,2,B072MHV6W7,slm,True,True,True,1.0,1.0,,50,4,,,0.4022,1.3166,434,77
+baseline,61,aaca4aef0561,3,B07MQB6HDH,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 18,000",66,3,,,0.4627,1.3166,421,99
+baseline,64,57bf2906eef4,1,B079FT3748,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Rayvol TCG Card Case is perfect for your nephew's Pokem,60,3,,,0.4611,1.3266,422,90
+baseline,64,57bf2906eef4,2,B071RBDMD6,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Pokemon-themed carrying case is perfect for your nephew,49,3,,,0.3726,1.3266,404,70
+baseline,64,57bf2906eef4,3,B08NSNBJST,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Red Bolt card carrying case is perfect for your nephew',57,4,,,0.4741,1.3266,479,87
+baseline,65,b9c76fa66951,1,B09DBW1FH8,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This 500-piece puzzle by Macarena Chomik is perfect for rela,53,3,,,0.4216,1.3715,429,82
+baseline,65,b9c76fa66951,2,B09D6NGLXK,slm,True,True,True,1.0,1.0,,57,4,,,0.4657,1.3715,479,89
+baseline,65,b9c76fa66951,3,B07CRR7RFP,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This White Mountain Puzzles Retro Jigsaw Puzzle is perfect f,68,3,,,0.4781,1.3715,407,90
+baseline,66,035be313bed8,1,B0C62MLHMQ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Monster Jam playset is perfect for an 8-year-old who lo,55,3,,,0.4237,1.6615,395,83
+baseline,66,035be313bed8,2,B00Q6ZENZ6,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Guardian Dragon Figurine by Safari Ltd.,88,3,,,0.7471,1.6615,429,120
+baseline,66,035be313bed8,3,B0BHTGCF5W,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Safari Ltd Twilight Dragon Realistic Hand Painted Toy F,63,3,,,0.4844,1.6615,453,89
+baseline,71,1672ca8a6c54,1,B09FZF57ZF,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This 3-in-1 kids tricycle is perfect for your 18-month-old s,46,3,,,0.4033,1.3922,432,73
+baseline,71,1672ca8a6c54,2,B0C7BZ4HCW,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Cooghi 3-in-1 Toddler Tricycle is perfect for your 18-m,64,3,,,0.4961,1.3922,478,91
+baseline,71,1672ca8a6c54,3,B0BBNBFTMC,template_fallback(slm),False,True,True,0.0,,unsupported safety claim,70,3,,,0.4855,1.3922,419,97
+baseline,74,1895078b15d1,1,B0BDQCTMS9,slm,True,True,True,1.0,1.0,,56,3,,,0.3952,1.2788,447,74
+baseline,74,1895078b15d1,2,B0BJ8PTKLD,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Another parent says it's so much fun that their daughter lov,54,3,,,0.443,1.2788,454,80
+baseline,74,1895078b15d1,3,B0BTZ326YC,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It's also a hit with the 4-year-old, who is obsessed with ge",59,3,,,0.4348,1.2788,439,82
+baseline,76,cee2b25c22f1,1,B09P55QVMH,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Lego Millennium Falcon Vertical Display Bracket is perf,53,3,,,0.3629,1.0752,410,68
+baseline,76,cee2b25c22f1,2,B00WI0PJE2,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The LEGO Star Wars Millennium Falcon is a perfect display fo,52,4,,,0.4007,1.0752,412,71
+baseline,76,cee2b25c22f1,3,B004P95ABG,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The LEGO Star Wars Millennium Falcon is a perfect display fo,41,3,,,0.3042,1.0752,381,55
+baseline,77,fa95836f2449,1,B07HDK4K1W,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This wooden puzzle kit is perfect for a 12-year-old who love,59,3,,,0.4303,1.4349,431,83
+baseline,77,fa95836f2449,2,B0BZ79L7PR,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The ROKR 3D Wooden Puzzles Marble Run Set is perfect for you,59,3,,,0.5093,1.4349,461,91
+baseline,77,fa95836f2449,3,B086DQNK7F,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This STEM kit is perfect for a 12-year-old looking to build ,67,3,,,0.4887,1.4349,451,94
+baseline,80,d90cd0f0a667,1,B09T9P2D7H,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Jollito Baby Balance Bike is perfect for a 1-year-old b,55,3,,,0.4459,1.6295,412,85
+baseline,80,d90cd0f0a667,2,B09MKSMM4S,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It's budget-friendly at Rs 14,994, within your Rs 15,000 bud",74,3,,,0.5645,1.6295,452,111
+baseline,80,d90cd0f0a667,3,B009OG44D0,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Radio Flyer Scoot 2 Pedal Ride on Bike is perfect for a,79,2,,,0.6122,1.6295,450,119
+baseline,85,cffaeffccc72,1,B07RV74R6L,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Nickelodeon Butterbean's Café Fairy doll is perfect for,77,3,,,0.5866,1.5897,422,120
+baseline,85,cffaeffccc72,2,B07RWNYN1Z,template_fallback(slm),False,True,False,,,unknown citation R4,82,4,,,0.5975,1.5897,419,120
+baseline,85,cffaeffccc72,3,B01709317M,template_fallback(slm),False,True,False,,,unknown citation R4,56,4,,,0.3992,1.5897,418,81
+baseline,87,bbf1d04f4b95,1,B08HN1QPW1,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim; unsupported noise claim,69,3,,,0.4966,1.3491,429,100
+baseline,87,bbf1d04f4b95,2,B07MG8D2LB,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim; unsupported noise claim,64,3,,,0.4584,1.3491,436,95
+baseline,87,bbf1d04f4b95,3,B092QD82ZL,template_fallback(slm),False,True,True,0.0,,unsupported noise claim,59,2,,,0.3879,1.3491,432,77
+baseline,89,8a55d6cc7dce,1,B09R92VQZS,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 5,000",38,3,,,0.3658,1.2594,457,66
+baseline,89,8a55d6cc7dce,2,B08BHXFD6T,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This STEM building kit from LAYKEN is perfect for a 7-year-o,57,3,,,0.4816,1.2594,431,89
+baseline,89,8a55d6cc7dce,3,B07FRJBXCR,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This STEM building kit is perfect for a 7-year-old girl who ,44,3,,,0.4043,1.2594,410,72
+baseline,91,14480051e307,1,B09N3YNS3M,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Citroen 1:20 model car building kit is perfect for your,77,3,,,0.5567,1.5526,460,107
+baseline,91,14480051e307,2,B0B63SX7M4,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This remote control racing car kit is perfect for your 9-yea,58,4,,,0.4341,1.5526,463,80
+baseline,91,14480051e307,3,B09DKGS4BG,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This STEM building kit is perfect for your 9-year-old who lo,75,3,,,0.5426,1.5526,407,107
+baseline,95,37cdd849c191,1,B01LBHQL9O,template_fallback(slm),False,True,False,,,unknown citation R4; unknown citation R5,70,5,,,0.4514,1.3346,404,96
+baseline,95,37cdd849c191,2,B0151BMPGY,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This drawing stencils set is perfect for a 4-year-old's draw,48,3,,,0.3987,1.3346,415,70
+baseline,95,37cdd849c191,3,B0BGND4YHG,template_fallback(slm),False,True,False,,,unknown citation R4,62,4,,,0.4786,1.3346,486,100
+baseline,96,8c9a14f77d54,1,B081FTKFBX,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The B.,60,3,,,0.4928,1.3053,414,88
+baseline,96,8c9a14f77d54,2,B0BJDNKWC5,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This wooden hammering toy is perfect for a 2-year-old who lo,58,3,,,0.4547,1.3053,438,89
+baseline,96,8c9a14f77d54,3,B0BZHZZ9CW,template_fallback(slm),False,True,False,,,number not in evidence: 4,50,3,,,0.3517,1.3053,406,71
+baseline,98,6e3319725574,1,B00TLENHVA,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Sesame Street Elmo bath toy is perfect for your 2-year-,52,3,,,0.4774,1.2563,409,85
+baseline,98,6e3319725574,2,B00IHHLN8Q,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: They are soft, washable, and feature the beloved characters ",45,2,,,0.3643,1.2563,435,67
+baseline,98,6e3319725574,3,B00A671OBG,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Sesame Street Let's Cuddle Elmo Plush Doll is perfect f,45,3,,,0.4085,1.2563,430,74
+baseline,100,29d138768fb6,1,B07XB3HP22,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Barbie Club Chelsea Dress-Up Doll in Unicorn Costume is,60,3,,,0.457,1.2757,386,85
+baseline,100,29d138768fb6,2,B0B2CG4GKD,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Barbie doll is perfect for your 5-year-old girl who lov,63,3,,,0.4467,1.2757,389,83
+baseline,100,29d138768fb6,3,B088XZH2G5,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This Barbie doll with long, colorful brunette hair and merma",44,3,,,0.3656,1.2757,400,62
+baseline,104,188fab707032,1,B0BJ2LGFP8,template_fallback(slm),False,True,False,,,unknown citation R4,54,4,,,0.4112,1.314,455,78
+baseline,104,188fab707032,2,B007N6LR4W,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 7,500",64,4,,,0.4973,1.314,410,104
+baseline,104,188fab707032,3,B0BXY3V9QW,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This plush black cat toy is perfect for your 3-year-old who ,48,4,,,0.3963,1.314,428,72
+baseline,108,f87f3efdde61,1,B0BN7KY1KM,template_fallback(slm),False,True,False,,,"number not in evidence: 9,000",59,3,,,0.41,1.3625,451,84
+baseline,108,f87f3efdde61,2,B0C5DZD1LV,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This 5-piece dog stuffed animal set is perfect for a 4-year-,61,4,,,0.4572,1.3625,439,85
+baseline,108,f87f3efdde61,3,B00067U1S8,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This plush nursing dog with its adorable little puppies insi,68,3,,,0.489,1.3625,434,95
+baseline,110,230c65021fe5,1,B00D8VHIOE,template_fallback(slm),False,True,False,,,number not in evidence: 8; number not in evidence: 11; age outside 4-15 years: ages 3,64,3,,,0.4215,1.3788,385,88
+baseline,110,230c65021fe5,2,B084K4J39K,template_fallback(slm),False,True,False,,,number not in evidence: 8; number not in evidence: 11,65,3,,,0.4728,1.3788,398,100
+baseline,110,230c65021fe5,3,B00EDBY7X8,template_fallback(slm),False,True,False,,,number not in evidence: 11,67,3,,,0.4779,1.3788,419,102
+baseline,115,e16c067ae45e,1,B08HFHBC53,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This Barbie doll is perfect for your niece, aged 9, who love",85,3,,,0.6046,1.6812,429,120
+baseline,115,e16c067ae45e,2,B01ET6NPXO,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This BARWA Lot 5 Sets Fashion Shirt Outfit Clothes with Trou,73,3,,,0.5036,1.6812,395,103
+baseline,115,e16c067ae45e,3,B0BNVF7B76,template_fallback(slm),False,True,False,,,unknown citation R4,84,4,,,0.5673,1.6812,434,120
+baseline,118,84e1d8235acd,1,B07JKS551X,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This rechargeable robot toy is perfect for your nephew's 5th,51,3,,,0.4001,1.3662,416,77
+baseline,118,84e1d8235acd,2,B08DNZCCRR,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This TNOIE Dancing Spider-Man Robot is perfect for your neph,54,3,,,0.4389,1.3662,409,81
+baseline,118,84e1d8235acd,3,B0BBFF69N8,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Another parent notes the music is a bit annoying for parents,73,3,,,0.5216,1.3662,442,103
+baseline,119,679445f06619,1,B0C19BLY11,template_fallback(slm),False,True,False,,,number not in evidence: 8,56,3,,,0.3804,1.132,411,74
+baseline,119,679445f06619,2,B0BGYHJDVD,template_fallback(slm),False,True,False,,,number not in evidence: 8,47,3,,,0.3375,1.132,413,66
+baseline,119,679445f06619,3,B01N3L5IAU,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: Yes, there's a soft cloth book set for your 8-month-old baby",55,3,,,0.4077,1.132,425,79
+baseline,120,963ceea6517b,1,B07D4PBJQZ,template_fallback(slm),False,True,True,0.0,,unsupported safety claim,51,3,,,0.3654,1.1211,370,73
+baseline,120,963ceea6517b,2,B0B591K9X1,template_fallback(slm),False,True,True,0.0,,unsupported safety claim,52,3,,,0.3753,1.1211,414,77
+baseline,120,963ceea6517b,3,B087KVH3XW,template_fallback(slm),False,True,False,,,unknown citation R4,57,4,,,0.3741,1.1211,401,77
+baseline,121,66a6b8f796c8,1,B07TL6T256,template_fallback(slm),False,True,False,,,price not in evidence: Rs 2000,54,3,,,0.4146,1.6227,420,82
+baseline,121,66a6b8f796c8,2,B07TQSBBGP,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This dinosaur toy set is perfect for a 4-year-old who loves ,88,2,,,0.6063,1.6227,453,120
+baseline,121,66a6b8f796c8,3,B0B713W27X,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This big dinosaur toy set is perfect for a 4-year-old son wh,83,6,,,0.5956,1.6227,421,120
+baseline,126,391559b53d1f,1,B073CK134Z,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This Outdoor Explorer Kit is perfect for your nephew, aged 7",73,4,,,0.5374,1.3608,431,107
+baseline,126,391559b53d1f,2,B08D22N6P9,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Educational Insights GeoSafari Jr.,51,3,,,0.421,1.3608,431,75
+baseline,126,391559b53d1f,3,B0BSRFRJG9,template_fallback(slm),False,True,False,,,unknown citation R4,53,4,,,0.3966,1.3608,425,82
+baseline,127,563889da69c1,1,B09JGQT9XT,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Star Wars-themed remote control droid is perfect for yo,62,3,,,0.4605,1.4081,434,89
+baseline,127,563889da69c1,2,B00WHX8Z1O,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Star Wars The Force Awakens RC BB-8 Toy is perfect for y,54,3,,,0.4547,1.4081,412,82
+baseline,127,563889da69c1,3,B00SD8IOOK,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Star Wars 2nd Hero Droid Tertiary Hero Droid is perfect,62,3,,,0.4865,1.4081,419,92
+baseline,128,e6446c1306b2,1,B09MWKTG87,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim; unsupported safety claim,53,3,,,0.4574,1.2698,472,82
+baseline,128,e6446c1306b2,2,B09BX4RWN5,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This wooden block set from Oaktown Supply is perfect for you,50,3,,,0.3884,1.2698,427,71
+baseline,128,e6446c1306b2,3,B07MX8CWVT,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This colorful wooden block set is perfect for your 2.5-year-,44,3,,,0.4181,1.2698,468,75
+baseline,129,7207df0939a2,1,B08GWQ8SSV,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Spider-Man Hasbro Marvel Legends Series Into The Spider,55,3,,,0.4434,1.3418,422,84
+baseline,129,7207df0939a2,2,B08TP8NXYX,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Spider-Man action figure is perfect for your 9-year-old,50,3,,,0.3977,1.3418,403,75
+baseline,129,7207df0939a2,3,B09FM5DDRC,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This LEGO Marvel Spider-Man Miles Morales set is perfect for,65,4,,,0.4941,1.3418,416,94
+baseline,133,b0a87b5dc3c2,1,B07J24BZ3Q,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 5,000",40,3,,,0.3454,1.2301,425,70
+baseline,133,b0a87b5dc3c2,2,B000REI1FU,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 5,000",62,4,,,0.4542,1.2301,411,97
+baseline,133,b0a87b5dc3c2,3,B0024IFMUO,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 5,000",56,3,,,0.4243,1.2301,433,85
+baseline,134,09dd7b0291e7,1,B09W9JZVCY,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 12,000",68,3,,,0.4569,1.5692,440,97
+baseline,134,09dd7b0291e7,2,B0BPRTFSKV,template_fallback(slm),False,True,False,,,unknown citation R4; unknown citation R5,83,5,,,0.5793,1.5692,436,120
+baseline,134,09dd7b0291e7,3,B08RBH5192,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This CUTE STONE dollhouse is perfect for a 5-year-old who lo,65,4,,,0.5267,1.5692,428,105
+baseline,137,36fd97b2764f,1,B07LB3X2HW,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Funko Marvel Collector Corps Venom Theme Subscription Bo,58,5,,,0.4275,1.2767,420,79
+baseline,137,36fd97b2764f,2,B07D57L8NS,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Funko Pop Marvel: Venom - Venom Iron Man Collectible Fi,48,3,,,0.3695,1.2767,413,70
+baseline,137,36fd97b2764f,3,B082H42777,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Marvel Venom figure is perfect for your teenage brother who ,63,5,,,0.4738,1.2767,438,91
+baseline,139,7f462d1b50b6,1,B077VYDRNR,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Crayola My First Palm Grasp Crayons are perfect for a 1,70,3,,,0.5252,1.3196,395,102
+baseline,139,7f462d1b50b6,2,B0791689ZG,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: They are chunky, easy to hold, and come in a set of 9 crayon",48,3,,,0.389,1.3196,410,74
+baseline,139,7f462d1b50b6,3,B00FY2P7KC,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Crayola My First Egg Crayons are perfect for a 1-year-ol,45,3,,,0.3983,1.3196,417,71
+baseline,140,8efea1b73bcd,1,B0BLZRBZVF,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This bear-themed stuffed animal plush is perfect for your ni,50,4,,,0.4072,1.2383,406,76
+baseline,140,8efea1b73bcd,2,B0BKLV9JHP,template_fallback(slm),False,True,False,,,unknown citation R4,53,4,,,0.4042,1.2383,409,81
+baseline,140,8efea1b73bcd,3,B08Y57N55G,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This soft, cuddly Golden Retriever stuffed animal is perfect",48,3,,,0.4207,1.2383,420,76
+baseline,141,1346f46434f9,1,B08G656TKG,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This puzzle tray sorter is perfect for your teenage son's ji,39,3,,,0.321,1.0132,433,58
+baseline,141,1346f46434f9,2,B097NDGX7M,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 5,000",36,3,,,0.3022,1.0132,425,59
+baseline,141,1346f46434f9,3,B08SL912WR,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This puzzle board is perfect for your teenage son's jigsaw p,50,3,,,0.3836,1.0132,445,68
+baseline,143,d01fdce2051a,1,B07FD54L7N,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Unicorn Party Decorations and Supplies set is perfect fo,61,2,,,0.4737,1.3771,485,89
+baseline,143,d01fdce2051a,2,B001KW72YY,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Ya Otta Pinata Unicorn Pinata is perfect for a unicorn-t,47,3,,,0.3859,1.3771,400,75
+baseline,143,d01fdce2051a,3,B07JBNM82S,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Unicorn Birthday Decorations for Girls are perfect for a,67,4,,,0.5116,1.3771,450,96
+baseline,144,6b615a0e2f1b,1,B075M46RQH,template_fallback(slm),False,True,True,0.0,,unsupported small_parts claim; unsupported safety claim,79,3,,,0.5178,1.3256,377,114
+baseline,144,6b615a0e2f1b,2,B07FJD238X,template_fallback(slm),False,True,False,,,unknown citation R4,65,4,,,0.4539,1.3256,429,92
+baseline,144,6b615a0e2f1b,3,B08L6R8KBX,template_fallback(slm),False,True,True,0.0,,unsupported small_parts claim; unsupported safety claim,55,3,,,0.3477,1.3256,416,71
+baseline,147,0a98676549e2,1,B0773GDFLP,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This L.O.L.,53,6,,,0.4254,1.2504,373,85
+baseline,147,0a98676549e2,2,B075L2N5YZ,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",50,3,,,0.3763,1.2504,380,76
+baseline,147,0a98676549e2,3,B0B5XXFXFV,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This interactive pet shop surprise kitty toy by ZURU caters ,57,3,,,0.4431,1.2504,406,85
+baseline,154,fb3e4e9619d8,1,B07NV2SMB3,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Tickle & MainMy First Tea Party Gift Set is perfect for,74,3,,,0.5145,1.3349,409,98
+baseline,154,fb3e4e9619d8,2,B0BFWGW3SN,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This wooden tea set from Atoylink is perfect for your niece',56,4,,,0.4143,1.3349,401,80
+baseline,154,fb3e4e9619d8,3,B08FFB9TWX,template_fallback(slm),False,True,True,0.0,,unsupported safety claim,55,3,,,0.3996,1.3349,431,83
+baseline,155,5045e4e419d0,1,B007F0T6NU,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Fun Express Coconut Cups with lids are perfect for a bea,79,3,,,0.5456,1.3698,417,104
+baseline,155,5045e4e419d0,2,B0BLV9QLKZ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This MAMPO party set is perfect for a beach-themed birthday ,67,3,,,0.451,1.3698,406,90
+baseline,155,5045e4e419d0,3,B01NH58TRT,template_fallback(slm),False,True,False,,,number not in evidence: 12,52,3,,,0.3668,1.3698,423,71
+baseline,156,73fb045fcc71,1,B0BCPW8PQK,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This set of 3 Duncan Toys juggling balls is perfect for your,66,4,,,0.4758,1.4352,416,96
+baseline,156,73fb045fcc71,2,B09KM7528M,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This pindaloo Skill Game is perfect for your son, aged 9+, a",62,5,,,0.5098,1.4352,430,97
+baseline,156,73fb045fcc71,3,B0013VA8R0,template_fallback(slm),False,True,False,,,number not in evidence: 3,64,4,,,0.444,1.4352,383,95
+baseline,160,3bfd6dfcd58f,1,B0CB622JTL,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This electric train set with a Christmas tree and cargo vehi,74,3,,,0.5132,1.374,454,98
+baseline,160,3bfd6dfcd58f,2,B097BQ5MDJ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This battery-operated train adds a bell sound to your existi,65,3,,,0.4839,1.374,429,90
+baseline,160,3bfd6dfcd58f,3,B00D7JFOPC,slm,True,True,True,1.0,1.0,,57,4,,,0.3711,1.374,378,73
+baseline,162,b0421583a0fe,1,B0BYSXR6MB,template_fallback(slm),False,True,False,,,unknown citation R4,72,4,,,0.484,1.3398,498,97
+baseline,162,b0421583a0fe,2,B002FAKYC2,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 3,000,",85,3,,,0.5032,1.3398,451,107
+baseline,162,b0421583a0fe,3,B00B4EJO1C,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Melissa & Doug Shape Sorting Clock is a perfect educatio,46,3,,,0.3458,1.3398,439,62

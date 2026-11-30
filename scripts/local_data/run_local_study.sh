@@ -31,12 +31,17 @@ sleep "$COOL"
 NEW=""
 if done_part new || caffeinate -i -s $PY scripts/local/serve.py --serve "$RSPEC" --out round_local -- \
   $PY scripts/evaluation/run_eval.py --split lamaa --round round_local/parts/new --systems M6_r --no-judge --no-extract-cache; then NEW=",M6_r"; fi
+sleep "$COOL"
+PROMPTED=""                                        # exploratory: the same model prompted (few-shot + JSON grammar), reading only
+if done_part prompted || caffeinate -i -s $PY scripts/local/serve.py --serve "reader:$R:gguf:q4_k_m" --out round_local -- \
+  $PY scripts/evaluation/run_eval.py --split lamaa --round round_local/parts/prompted --systems "M6_${R}_fs_json_ret" --no-judge --no-extract-cache; then
+  PROMPTED=",M6_${R}_fs_json_ret"; fi
 [ -e logs/local_servers/ABORT ] && { echo "ABORT marker present - stopping before the merge"; exit 1; }
 
-ALL="B0_bm25,M_rules_final,M_slm_final,M_slm_si_final${NEW},L_llm_final"
+ALL="B0_bm25,M_rules_final,M_slm_final,M_slm_si_final${NEW}${PROMPTED},L_llm_final"
 $PY scripts/evaluation/run_eval.py --split lamaa --round round_local/final --systems "$ALL" --ref M_slm_final \
   --pairs "M_rules_final:L_llm_final,M_slm_si_final:L_llm_final" \
-  --reuse-from "round_local/parts/cloud,round_local/parts/m2,round_local/parts/si${NEW:+,round_local/parts/new}"
+  --reuse-from "round_local/parts/cloud,round_local/parts/m2,round_local/parts/si${NEW:+,round_local/parts/new}${PROMPTED:+,round_local/parts/prompted}"
 $PY scripts/evaluation/eval_explanations.py --split lamaa --round round_local/final --systems "M_slm_final,M_slm_si_final" --tag small &
 $PY scripts/evaluation/eval_explanations.py --split lamaa --round round_local/final --systems "L_llm_final${NEW}" --tag other &
 wait

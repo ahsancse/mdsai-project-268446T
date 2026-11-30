@@ -1,0 +1,181 @@
+key,request_index,text_sha,rank,asin,source,shown_model,generated,rule_ok,constraint_ok,nli_ok,problems,words,n_citations,finish_reason,error,latency_s,explain_s,tokens_in,tokens_out
+lfm3_1p7b,2,317f0e81bfcf,1,B08C7SK4R5,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It’s recommended for ages 8+, which fits your son's 11 years",66,1,stop,,0.6444,1.9143,431,98
+lfm3_1p7b,2,317f0e81bfcf,2,B09Y5S6YF8,template_fallback(slm),False,True,True,1.0,0.0,not entailed: I don’t see any robot that turns into a vehicle in the produ,56,3,stop,,0.6128,1.9143,469,90
+lfm3_1p7b,2,317f0e81bfcf,3,B0BNN1FMCZ,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",74,2,stop,,0.6513,1.9143,476,105
+lfm3_1p7b,3,2523bb3b4855,1,179721019X,template_fallback(slm),False,True,True,0.0,,unsupported noise claim,53,2,stop,,0.5897,1.8032,407,94
+lfm3_1p7b,3,2523bb3b4855,2,1452179700,template_fallback(slm),False,True,True,0.0,,unsupported noise claim,68,3,stop,,0.6505,1.8032,384,104
+lfm3_1p7b,3,2523bb3b4855,3,B083JX5M77,template_fallback(slm),False,True,False,,,price not in evidence: Rs 5000,48,3,stop,,0.5579,1.8032,424,88
+lfm3_1p7b,13,c1eebc58f4c7,1,B0BJNN3C24,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; number not in evidence: 3; price not in evidence: Rs 7,000",55,1,stop,,0.559,1.9521,460,89
+lfm3_1p7b,13,c1eebc58f4c7,2,B0B8S58HH9,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: However, the recommended age is 12+ years, which may not mat",74,3,stop,,0.7101,1.9521,428,108
+lfm3_1p7b,13,c1eebc58f4c7,3,B0B7GCB2RT,template_fallback(slm),False,True,False,,,age outside 1.5-3 years: 25+ years,72,3,stop,,0.677,1.9521,461,109
+lfm3_1p7b,18,3d86f11b5dbf,1,B07WMFJLLJ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This matches her interest in Descendants and allows dressing,85,3,stop,,0.7659,2.2143,415,117
+lfm3_1p7b,18,3d86f11b5dbf,2,B07WGC1HPC,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: We don’t have a purple-haired Descendants costume, but we do",80,3,stop,,0.7482,2.2143,392,118
+lfm3_1p7b,18,3d86f11b5dbf,3,B07MSVSTY6,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Disney Descendants Mal Doll (Inspired by Disney's Descen,73,3,stop,,0.6952,2.2143,403,107
+lfm3_1p7b,23,64bdb7fa2ff1,1,B0B3SQYZ2B,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000",74,3,stop,,0.7213,2.0973,458,113
+lfm3_1p7b,23,64bdb7fa2ff1,2,B002PU5BMA,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: - The product supports up to 10 players, fitting a group of ",71,2,stop,,0.6375,2.0973,394,96
+lfm3_1p7b,23,64bdb7fa2ff1,3,B0B31MR3B8,template_fallback(slm),False,True,False,,,number not in evidence: 1; number not in evidence: 10,81,3,length,,0.7332,2.0973,402,120
+lfm3_1p7b,25,c7e92660e415,1,B07P83CX33,slm,True,True,True,1.0,1.0,,67,2,stop,,0.7503,2.2751,452,117
+lfm3_1p7b,25,c7e92660e415,2,B00PRQ5NQS,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: The Cute Bunny Pajamas Doll Outfit includes rabbit shirt, pa",74,2,length,,0.7658,2.2751,454,120
+lfm3_1p7b,25,c7e92660e415,3,B07Z93MMDF,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The sweet dolly 18‑inch doll clothes include a cute tutu dre,73,3,stop,,0.754,2.2751,410,117
+lfm3_1p7b,29,2597116e5277,1,B081JWCVH2,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This Fat Brain Toys Dimpl Digits is a wooden, colorful numbe",80,3,stop,,0.7637,2.269,428,118
+lfm3_1p7b,29,2597116e5277,2,B0BNGYFRCH,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000",83,3,length,,0.7372,2.269,404,120
+lfm3_1p7b,29,2597116e5277,3,B00I14W8AM,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This KidKraft wooden activity cube is colorful and teaches n,81,2,stop,,0.7626,2.269,400,117
+lfm3_1p7b,31,842cadb5fd54,1,B0BRP6QYP4,template_fallback(slm),False,True,False,,,"number not in evidence: 4,000; price not in evidence: Rs 4,000",59,2,stop,,0.5831,1.928,403,94
+lfm3_1p7b,31,842cadb5fd54,2,B0C2J9KV6L,template_fallback(slm),False,True,False,,,"number not in evidence: 4,000",59,3,stop,,0.6087,1.928,411,98
+lfm3_1p7b,31,842cadb5fd54,3,B0C3NGGW4D,template_fallback(slm),False,True,False,,,"number not in evidence: 4,000",72,2,length,,0.731,1.928,413,120
+lfm3_1p7b,33,12c9ad5354e9,1,B09T9Y1J7P,template_fallback(slm),False,True,True,0.0,,unsupported safety claim,58,3,stop,,0.5238,2.0066,429,83
+lfm3_1p7b,33,12c9ad5354e9,2,B091K8GBMN,template_fallback(slm),False,True,True,0.0,,unsupported safety claim,76,3,length,,0.744,2.0066,408,120
+lfm3_1p7b,33,12c9ad5354e9,3,B07X5YMS4L,template_fallback(slm),False,True,False,,,number not in evidence: 8,73,3,length,,0.7328,2.0066,411,120
+lfm3_1p7b,37,bdc60d8dc643,1,B089CJTZ3G,template_fallback(slm),False,True,False,,,number not in evidence: 2,79,2,stop,,0.7152,2.075,487,114
+lfm3_1p7b,37,bdc60d8dc643,2,B085X4JX55,template_fallback(slm),False,True,True,0.0,,unsupported safety claim,63,2,stop,,0.5802,2.075,401,93
+lfm3_1p7b,37,bdc60d8dc643,3,B07QG8FBYV,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: The INFANS Kids Tricycle Rider includes an adjustable seat, ",76,1,length,,0.7737,2.075,410,120
+lfm3_1p7b,39,55df0def7f00,1,B00OJP2NWK,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 8,000",86,3,length,,0.7368,2.122,418,120
+lfm3_1p7b,39,55df0def7f00,2,B0BGRJ25JB,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: Your daughter is 4, which fits the recommended ages for the ",70,3,stop,,0.6832,2.122,468,103
+lfm3_1p7b,39,55df0def7f00,3,B07W823CFF,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 8,000,",69,3,stop,,0.6966,2.122,419,113
+lfm3_1p7b,41,64a2e05751fd,1,B09NF6CS4Y,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: The board game “Less is More” includes cards, spinner elemen",74,3,length,,0.7858,2.1044,464,120
+lfm3_1p7b,41,64a2e05751fd,2,B0BTTTR5W7,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It fits your budget of Rs 4,000 or less (price not listed bu",65,3,stop,,0.5795,2.1044,431,86
+lfm3_1p7b,41,64a2e05751fd,3,B08X1X5MX1,template_fallback(slm),False,True,False,,,no review citation,19,0,length,,0.7334,2.1044,403,120
+lfm3_1p7b,50,25b9e0d4d699,1,B00KNUILV2,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Funko Legacy Action Game of Thrones figure is a female ,41,3,stop,,0.494,1.9932,426,73
+lfm3_1p7b,50,25b9e0d4d699,2,B00GXOAD5O,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Game of Thrones Tyrion Battle Axe Vinyl Figure fits your bro,86,2,stop,,0.783,1.9932,422,120
+lfm3_1p7b,50,25b9e0d4d699,3,B00KNUIP2M,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Funko Legacy Action: Game of Thrones Series 2 - Arya St,70,3,stop,,0.711,1.9932,406,109
+lfm3_1p7b,53,c84727c449b7,1,B07M9YLTKV,slm,True,True,True,1.0,1.0,,61,2,stop,,0.6313,1.9987,424,98
+lfm3_1p7b,53,c84727c449b7,2,B089G5J8WV,template_fallback(slm),False,True,False,,,number not in evidence: 4; number not in evidence: 4,72,4,length,,0.7328,1.9987,416,120
+lfm3_1p7b,53,c84727c449b7,3,B0BPJP1BQ9,template_fallback(slm),False,True,False,,,number not in evidence: 4,65,3,stop,,0.6294,1.9987,398,102
+lfm3_1p7b,55,21729c12e11f,1,B084ZXZTJY,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000",74,3,stop,,0.7074,2.0905,403,116
+lfm3_1p7b,55,21729c12e11f,2,B072R675VK,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; number not in evidence: 6,000; price not in evidence: Rs 7,000; price not in evidence: Rs 6,000",67,3,stop,,0.6464,2.0905,411,105
+lfm3_1p7b,55,21729c12e11f,3,B08F2FVDGX,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000",82,3,length,,0.7312,2.0905,432,120
+lfm3_1p7b,58,d7585120473a,1,B0C1N7FHF3,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",83,3,length,,0.7379,2.2817,438,120
+lfm3_1p7b,58,d7585120473a,2,B09JDFD5NQ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: I’m sorry—I don’t have a product matching “Ontel Star Belly ,74,2,length,,0.7778,2.2817,414,120
+lfm3_1p7b,58,d7585120473a,3,B0C2Q3RNQP,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: I’m sorry, but none of the provided facts or review quotes m",81,1,length,,0.76,2.2817,418,120
+lfm3_1p7b,59,8ab4875750ed,1,B01A3V37G4,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 1,500",68,1,length,,0.7448,2.0925,429,120
+lfm3_1p7b,59,8ab4875750ed,2,B0182TZD7A,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 1,500",67,1,stop,,0.622,2.0925,416,100
+lfm3_1p7b,59,8ab4875750ed,3,B01N3ZU2IT,template_fallback(slm),False,True,False,,,price not in evidence: Rs 1500,84,3,stop,,0.7201,2.0925,407,118
+lfm3_1p7b,61,aaca4aef0561,1,B071JPJVJQ,template_fallback(slm),False,True,False,,,price not in evidence: Rs 18000,84,3,length,,0.7351,1.9832,397,120
+lfm3_1p7b,61,aaca4aef0561,2,B072MHV6W7,template_fallback(slm),False,True,False,,,no review citation,68,0,stop,,0.614,1.9832,438,98
+lfm3_1p7b,61,aaca4aef0561,3,B07MQB6HDH,template_fallback(slm),False,True,False,,,price not in evidence: Rs 18000,66,3,stop,,0.6285,1.9832,430,101
+lfm3_1p7b,64,57bf2906eef4,1,B079FT3748,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Rayvol TCG Card Case fits up to 400 cards and includes a,80,3,stop,,0.7059,2.0801,424,109
+lfm3_1p7b,64,57bf2906eef4,2,B071RBDMD6,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: The DACCKIT Carrying Case fits your nephew’s Pokemon cards, ",67,3,stop,,0.6354,2.0801,416,98
+lfm3_1p7b,64,57bf2906eef4,3,B08NSNBJST,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It’s listed at Rs 13,197 (above your usual budget) but the r",69,2,stop,,0.7327,2.0801,491,109
+lfm3_1p7b,65,b9c76fa66951,1,B09DBW1FH8,template_fallback(slm),False,True,False,,,"number not in evidence: 3; price not in evidence: Rs 6,000",69,2,stop,,0.6767,2.1704,431,109
+lfm3_1p7b,65,b9c76fa66951,2,B09D6NGLXK,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 6,000",75,3,length,,0.7507,2.1704,485,120
+lfm3_1p7b,65,b9c76fa66951,3,B07CRR7RFP,template_fallback(slm),False,True,False,,,no review citation,30,0,length,,0.7375,2.1704,411,120
+lfm3_1p7b,66,035be313bed8,1,B0C62MLHMQ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Monster Jam Dueling Dragon Playset includes a big exclus,75,3,stop,,0.7102,2.1003,400,111
+lfm3_1p7b,66,035be313bed8,2,B00Q6ZENZ6,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 7,000",71,3,stop,,0.64,2.1003,436,103
+lfm3_1p7b,66,035be313bed8,3,B0BHTGCF5W,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 7,000",83,2,length,,0.7444,2.1003,464,120
+lfm3_1p7b,71,1672ca8a6c54,1,B09FZF57ZF,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The 3 in 1 Kids Tricycle starts as a balance bike (for ages ,72,3,stop,,0.7086,2.1482,443,108
+lfm3_1p7b,71,1672ca8a6c54,2,B0C7BZ4HCW,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It’s recommended for ages 1.5‑4 years and costs Rs 47,997, w",69,3,stop,,0.7091,2.1482,491,106
+lfm3_1p7b,71,1672ca8a6c54,3,B0BBNBFTMC,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The sfrvkly Ride-on Toy starts as a balance bike for 18‑mont,74,2,stop,,0.7245,2.1482,428,112
+lfm3_1p7b,74,1895078b15d1,1,B0BDQCTMS9,template_fallback(slm),False,True,False,,,no review citation,24,0,length,,0.739,2.1713,455,120
+lfm3_1p7b,74,1895078b15d1,2,B0BJ8PTKLD,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: The Kaodezhu Pretend Play Purse Set is priced at Rs 8,997, w",78,3,stop,,0.7215,2.1713,459,110
+lfm3_1p7b,74,1895078b15d1,3,B0BTZ326YC,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Reviewers note the 4‑year‑old is obsessed with makeup and ge,64,3,stop,,0.7051,2.1713,448,106
+lfm3_1p7b,76,cee2b25c22f1,1,B09P55QVMH,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Yes—there’s a “Millennium Falcon Vertical Display Bracket” d,73,5,length,,0.7783,1.7107,413,120
+lfm3_1p7b,76,cee2b25c22f1,2,B00WI0PJE2,template_fallback(slm),False,True,True,1.0,0.0,not entailed: I’m not aware of any stand listed for the LEGO Star Wars Mil,43,2,stop,,0.4322,1.7107,416,62
+lfm3_1p7b,76,cee2b25c22f1,3,B004P95ABG,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The LEGO Star Wars Millennium Falcon 7965 can be displayed o,55,2,stop,,0.4935,1.7107,383,73
+lfm3_1p7b,77,fa95836f2449,1,B07HDK4K1W,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim,78,2,stop,,0.7564,2.2457,433,119
+lfm3_1p7b,77,fa95836f2449,2,B0BZ79L7PR,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim,85,2,length,,0.7528,2.2457,464,120
+lfm3_1p7b,77,fa95836f2449,3,B086DQNK7F,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim,80,3,stop,,0.7302,2.2457,450,117
+lfm3_1p7b,80,d90cd0f0a667,1,B09T9P2D7H,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Jollito Baby Balance Bike is a 4-wheel tricycle designed,67,3,stop,,0.7153,2.2789,424,106
+lfm3_1p7b,80,d90cd0f0a667,2,B09MKSMM4S,template_fallback(slm),False,True,False,,,number not in evidence: 0.833,80,3,length,,0.7578,2.2789,457,120
+lfm3_1p7b,80,d90cd0f0a667,3,B009OG44D0,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Radio Flyer Scoot 2 Pedal Ride is a bike toy for ages 1-,83,1,length,,0.7998,2.2789,452,120
+lfm3_1p7b,85,cffaeffccc72,1,B07RV74R6L,template_fallback(slm),False,True,True,1.0,0.0,not entailed: [R1] My daughter really enjoys brushing this doll’s hair wit,76,4,length,,0.8035,2.3674,429,120
+lfm3_1p7b,85,cffaeffccc72,2,B07RWNYN1Z,template_fallback(slm),False,True,False,,,no review citation; too short,3,0,length,,0.7472,2.3674,429,120
+lfm3_1p7b,85,cffaeffccc72,3,B01709317M,template_fallback(slm),False,True,True,1.0,0.0,not entailed: I don’t have a matching product for a soft doll that smells ,85,2,length,,0.8107,2.3674,427,120
+lfm3_1p7b,87,bbf1d04f4b95,1,B08HN1QPW1,template_fallback(slm),False,True,False,,,number not in evidence: 2,80,3,stop,,0.757,2.259,436,119
+lfm3_1p7b,87,bbf1d04f4b95,2,B07MG8D2LB,template_fallback(slm),False,True,False,,,no review citation; too short,4,0,length,,0.7508,2.259,444,120
+lfm3_1p7b,87,bbf1d04f4b95,3,B092QD82ZL,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim; unsupported noise claim,83,3,length,,0.741,2.259,442,120
+lfm3_1p7b,89,8a55d6cc7dce,1,B09R92VQZS,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 5,000",70,3,stop,,0.7016,2.1876,450,114
+lfm3_1p7b,89,8a55d6cc7dce,2,B08BHXFD6T,template_fallback(slm),False,True,False,,,no review citation,14,0,length,,0.7409,2.1876,438,120
+lfm3_1p7b,89,8a55d6cc7dce,3,B07FRJBXCR,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: However, the product description notes ages 8-11 with ""Ages ",70,3,stop,,0.7388,2.1876,413,110
+lfm3_1p7b,91,14480051e307,1,B09N3YNS3M,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",69,3,length,,0.7408,2.0532,464,120
+lfm3_1p7b,91,14480051e307,2,B0B63SX7M4,template_fallback(slm),False,True,True,0.0,,unsupported mess claim,63,2,stop,,0.6032,2.0532,458,96
+lfm3_1p7b,91,14480051e307,3,B09DKGS4BG,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",81,3,stop,,0.691,2.0532,408,112
+lfm3_1p7b,95,37cdd849c191,1,B01LBHQL9O,template_fallback(slm),False,True,False,,,no review citation,19,0,length,,0.7393,2.0426,411,120
+lfm3_1p7b,95,37cdd849c191,2,B0151BMPGY,template_fallback(slm),False,True,True,0.0,,unsupported mess claim,80,3,stop,,0.7215,2.0426,423,117
+lfm3_1p7b,95,37cdd849c191,3,B0BGND4YHG,template_fallback(slm),False,True,True,0.0,,unsupported mess claim,60,2,stop,,0.5763,2.0426,492,89
+lfm3_1p7b,96,8c9a14f77d54,1,B081FTKFBX,template_fallback(slm),False,True,False,,,no review citation,28,0,length,,0.7489,2.1923,421,120
+lfm3_1p7b,96,8c9a14f77d54,2,B0BJDNKWC5,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim,84,2,length,,0.7538,2.1923,442,120
+lfm3_1p7b,96,8c9a14f77d54,3,B0BZHZZ9CW,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",79,2,stop,,0.6835,2.1923,410,111
+lfm3_1p7b,98,6e3319725574,1,B00TLENHVA,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This soft washable Sesame Street Elmo bath toy is recommende,81,2,length,,0.7714,2.2829,412,120
+lfm3_1p7b,98,6e3319725574,2,B00IHHLN8Q,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Sesame Street Bath Squirters are a soft washable assortm,77,4,length,,0.7696,2.2829,439,120
+lfm3_1p7b,98,6e3319725574,3,B00A671OBG,template_fallback(slm),False,True,False,,,no review citation,18,0,length,,0.7365,2.2829,431,120
+lfm3_1p7b,100,29d138768fb6,1,B07XB3HP22,template_fallback(slm),False,True,False,,,age outside 3-6 years: ages 3-7,69,2,stop,,0.62,2.1018,401,99
+lfm3_1p7b,100,29d138768fb6,2,B0B2CG4GKD,template_fallback(slm),False,True,False,,,no review citation,18,0,length,,0.7378,2.1018,402,120
+lfm3_1p7b,100,29d138768fb6,3,B088XZH2G5,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000",76,2,length,,0.7384,2.1018,412,120
+lfm3_1p7b,104,188fab707032,1,B0BJ2LGFP8,template_fallback(slm),False,True,False,,,no review citation,14,0,length,,0.7419,2.1389,458,120
+lfm3_1p7b,104,188fab707032,2,B007N6LR4W,template_fallback(slm),False,True,False,,,no review citation,22,0,length,,0.745,2.1389,414,120
+lfm3_1p7b,104,188fab707032,3,B0BXY3V9QW,template_fallback(slm),False,True,True,1.0,0.0,not entailed: One reviewer also mentions excitement about the realistic bl,66,3,stop,,0.6467,2.1389,437,97
+lfm3_1p7b,108,f87f3efdde61,1,B0BN7KY1KM,template_fallback(slm),False,True,False,,,no review citation,15,0,length,,0.7443,2.114,459,120
+lfm3_1p7b,108,f87f3efdde61,2,B0C5DZD1LV,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: I’m sorry, but none of the listed facts or review quotes men",67,2,stop,,0.6212,2.114,451,92
+lfm3_1p7b,108,f87f3efdde61,3,B00067U1S8,template_fallback(slm),False,True,False,,,no review citation,19,0,length,,0.7427,2.114,439,120
+lfm3_1p7b,110,230c65021fe5,1,B00D8VHIOE,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 7,500; no review citation",29,0,length,,0.7357,2.0865,385,120
+lfm3_1p7b,110,230c65021fe5,2,B084K4J39K,template_fallback(slm),False,True,False,,,number not in evidence: 8; number not in evidence: 11,82,2,length,,0.7575,2.0865,398,120
+lfm3_1p7b,110,230c65021fe5,3,B00EDBY7X8,template_fallback(slm),False,True,False,,,"number not in evidence: 11; price not in evidence: Rs 7,500",59,2,stop,,0.587,2.0865,419,92
+lfm3_1p7b,115,e16c067ae45e,1,B08HFHBC53,template_fallback(slm),False,True,False,,,price not in evidence: Rs 7,80,2,length,,0.7443,2.2518,439,120
+lfm3_1p7b,115,e16c067ae45e,2,B01ET6NPXO,template_fallback(slm),False,True,False,,,number not in evidence: 7; price not in evidence: Rs 7,84,2,length,,0.7394,2.2518,404,120
+lfm3_1p7b,115,e16c067ae45e,3,B0BNVF7B76,template_fallback(slm),False,True,False,,,price not in evidence: Rs 7,74,3,length,,0.7628,2.2518,452,120
+lfm3_1p7b,118,84e1d8235acd,1,B07JKS551X,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It includes LED lights and music, and one reviewer notes the",65,3,stop,,0.6881,2.0654,419,102
+lfm3_1p7b,118,84e1d8235acd,2,B08DNZCCRR,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The TNOIE Dancing Spider-Man Robot is a spin robot interacti,60,3,stop,,0.5988,2.0654,414,87
+lfm3_1p7b,118,84e1d8235acd,3,B0BBFF69N8,slm,True,True,True,1.0,1.0,,71,4,stop,,0.773,2.0654,444,116
+lfm3_1p7b,119,679445f06619,1,B0C19BLY11,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: Yes, we have a Soft Cloth Crinkle Book that fits 0.25-4 year",63,3,stop,,0.6484,2.137,418,95
+lfm3_1p7b,119,679445f06619,2,B0BGYHJDVD,template_fallback(slm),False,True,True,0.0,,unsupported safety claim,75,6,stop,,0.7407,2.137,421,120
+lfm3_1p7b,119,679445f06619,3,B01N3L5IAU,template_fallback(slm),False,True,False,,,number not in evidence: 3,84,2,length,,0.7423,2.137,431,120
+lfm3_1p7b,120,963ceea6517b,1,B07D4PBJQZ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: I’m sorry—I don’t have any product listed that matches “stic,76,2,length,,0.7701,2.2555,378,120
+lfm3_1p7b,120,963ceea6517b,2,B0B591K9X1,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; number not in evidence: 1; number not in evidence: 2",83,1,length,,0.7398,2.2555,426,120
+lfm3_1p7b,120,963ceea6517b,3,B087KVH3XW,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",82,1,length,,0.7401,2.2555,412,120
+lfm3_1p7b,121,66a6b8f796c8,1,B07TL6T256,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 2,000",73,3,stop,,0.6748,2.1492,427,109
+lfm3_1p7b,121,66a6b8f796c8,2,B07TQSBBGP,template_fallback(slm),False,True,False,,,number not in evidence: 1,86,3,length,,0.7591,2.1492,459,120
+lfm3_1p7b,121,66a6b8f796c8,3,B0B713W27X,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 2,000",70,3,stop,,0.7098,2.1492,430,112
+lfm3_1p7b,126,391559b53d1f,1,B073CK134Z,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Adventure Kids Outdoor Explorer Kit includes children's ,76,5,length,,0.8721,2.1896,442,120
+lfm3_1p7b,126,391559b53d1f,2,B08D22N6P9,template_fallback(slm),False,True,True,0.0,,unsupported screens claim,61,2,stop,,0.5624,2.1896,436,83
+lfm3_1p7b,126,391559b53d1f,3,B0BSRFRJG9,template_fallback(slm),False,True,False,,,no review citation,8,0,length,,0.7487,2.1896,429,120
+lfm3_1p7b,127,563889da69c1,1,B09JGQT9XT,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Your son is 7 and loves Star Wars; this remote‑control droid,56,3,stop,,0.649,2.0484,442,97
+lfm3_1p7b,127,563889da69c1,2,B00WHX8Z1O,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Your son is 7 and loves Star Wars; this RC BB-8 toy rolls ar,64,3,stop,,0.6504,2.0484,415,97
+lfm3_1p7b,127,563889da69c1,3,B00SD8IOOK,template_fallback(slm),False,True,True,0.0,,unsupported small_parts claim,78,3,length,,0.7429,2.0484,425,120
+lfm3_1p7b,128,e6446c1306b2,1,B09MWKTG87,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim; unsupported screens claim,81,3,stop,,0.7975,2.2225,482,116
+lfm3_1p7b,128,e6446c1306b2,2,B09BX4RWN5,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim; unsupported screens claim,72,3,length,,0.7732,2.2225,442,120
+lfm3_1p7b,128,e6446c1306b2,3,B07MX8CWVT,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim,60,2,stop,,0.6459,2.2225,480,98
+lfm3_1p7b,129,7207df0939a2,1,B08GWQ8SSV,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Your son’s age (9) and interest in Miles Morales are covered,75,2,stop,,0.6983,1.9045,426,106
+lfm3_1p7b,129,7207df0939a2,2,B08TP8NXYX,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Your son’s age (9) fits the recommended 4+ years and he love,59,3,stop,,0.6008,1.9045,415,89
+lfm3_1p7b,129,7207df0939a2,3,B09FM5DDRC,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The LEGO Marvel Spider-Man Miles Morales trike set includes ,64,3,stop,,0.5999,1.9045,417,90
+lfm3_1p7b,133,b0a87b5dc3c2,1,B07J24BZ3Q,template_fallback(slm),False,True,False,,,"number not in evidence: 2,600; price not in evidence: Rs 5000",77,3,stop,,0.7265,2.2666,431,115
+lfm3_1p7b,133,b0a87b5dc3c2,2,B000REI1FU,template_fallback(slm),False,True,False,,,number not in evidence: 5; price not in evidence: Rs 5; no review citation,17,0,length,,0.7546,2.2666,414,120
+lfm3_1p7b,133,b0a87b5dc3c2,3,B0024IFMUO,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Crayola Twistables Colored Pencils (12ct) let your 6‑yea,76,2,stop,,0.7794,2.2666,440,117
+lfm3_1p7b,134,09dd7b0291e7,1,B09W9JZVCY,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The product is a set of 3 princess figurines with accessorie,74,2,stop,,0.719,2.0376,451,108
+lfm3_1p7b,134,09dd7b0291e7,2,B0BPRTFSKV,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This doll house is priced at Rs 11,997 and fits your budget ",78,3,stop,,0.7863,2.0376,446,119
+lfm3_1p7b,134,09dd7b0291e7,3,B08RBH5192,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The CUTE STONE Huge Dollhouse includes colorful lights (as n,50,3,stop,,0.526,2.0376,425,78
+lfm3_1p7b,137,36fd97b2764f,1,B07LB3X2HW,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This should suit your teenage brother’s big fan interest.,73,5,stop,,0.7591,2.3126,431,116
+lfm3_1p7b,137,36fd97b2764f,2,B07D57L8NS,template_fallback(slm),False,True,True,1.0,0.0,not entailed: I don’t have any information about a Funko Pop box or t-shir,81,1,stop,,0.7549,2.3126,421,114
+lfm3_1p7b,137,36fd97b2764f,3,B082H42777,template_fallback(slm),False,True,True,1.0,0.0,not entailed: I don’t see any mention of t‑shirts or boxes in the product ,78,2,length,,0.7925,2.3126,450,120
+lfm3_1p7b,139,7f462d1b50b6,1,B077VYDRNR,template_fallback(slm),False,True,True,1.0,0.0,not entailed: One parent says their 13 month old holds them well [R1]; ano,31,1,length,,0.7751,2.1087,398,120
+lfm3_1p7b,139,7f462d1b50b6,2,B0791689ZG,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: These features match your need for chunky, washable crayons ",84,3,stop,,0.768,2.1087,414,117
+lfm3_1p7b,139,7f462d1b50b6,3,B00FY2P7KC,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: The Crayola My First Egg Crayons are Easy-Grip, chunky enoug",49,2,stop,,0.5598,2.1087,420,82
+lfm3_1p7b,140,8efea1b73bcd,1,B0BLZRBZVF,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: However, this product is not specifically a puppy soft toy n",82,3,length,,0.7877,2.3742,412,120
+lfm3_1p7b,140,8efea1b73bcd,2,B0BKLV9JHP,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The B.,68,3,length,,0.8096,2.3742,418,120
+lfm3_1p7b,140,8efea1b73bcd,3,B08Y57N55G,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000,",82,2,length,,0.7708,2.3742,429,120
+lfm3_1p7b,141,1346f46434f9,1,B08G656TKG,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This sorting tray holds up to 1,500 puzzle pieces and costs ",72,2,stop,,0.6766,2.0683,445,100
+lfm3_1p7b,141,1346f46434f9,2,B097NDGX7M,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The Brentmoor Puzzle Storage Case is designed to keep 1500-p,74,3,stop,,0.6696,2.0683,433,100
+lfm3_1p7b,141,1346f46434f9,3,B08SL912WR,template_fallback(slm),False,True,False,,,price not in evidence: Rs 5000,75,2,stop,,0.7159,2.0683,453,111
+lfm3_1p7b,143,d01fdce2051a,1,B07FD54L7N,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",75,2,stop,,0.7341,2.3032,491,113
+lfm3_1p7b,143,d01fdce2051a,2,B001KW72YY,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It’s themed around unicorns, which matches your daughter’s i",84,4,length,,0.8109,2.3032,401,120
+lfm3_1p7b,143,d01fdce2051a,3,B07JBNM82S,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000",69,2,length,,0.7523,2.3032,466,120
+lfm3_1p7b,144,6b615a0e2f1b,1,B075M46RQH,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",67,2,stop,,0.6665,2.1814,383,106
+lfm3_1p7b,144,6b615a0e2f1b,2,B07FJD238X,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000",81,3,length,,0.7507,2.1814,440,120
+lfm3_1p7b,144,6b615a0e2f1b,3,B08L6R8KBX,template_fallback(slm),False,True,False,,,no review citation,22,0,length,,0.7582,2.1814,420,120
+lfm3_1p7b,147,0a98676549e2,1,B0773GDFLP,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",73,3,length,,0.755,2.2907,387,120
+lfm3_1p7b,147,0a98676549e2,2,B075L2N5YZ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: The L.O.L.,72,3,stop,,0.8038,2.2907,394,115
+lfm3_1p7b,147,0a98676549e2,3,B0B5XXFXFV,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It’s a surprise that can bring any little animal to life, ma",75,2,stop,,0.7263,2.2907,422,109
+lfm3_1p7b,154,fb3e4e9619d8,1,B07NV2SMB3,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: The tin cups are durable, but no price or age limits beyond ",87,2,length,,0.7887,2.1181,412,120
+lfm3_1p7b,154,fb3e4e9619d8,2,B0BFWGW3SN,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000",57,2,stop,,0.5631,2.1181,410,85
+lfm3_1p7b,154,fb3e4e9619d8,3,B08FFB9TWX,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",84,1,length,,0.7605,2.1181,439,120
+lfm3_1p7b,155,5045e4e419d0,1,B007F0T6NU,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",70,3,stop,,0.6768,2.0684,419,107
+lfm3_1p7b,155,5045e4e419d0,2,B0BLV9QLKZ,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: Note: The product’s recommended age is 12+, but it focuses o",89,2,length,,0.7997,2.0684,409,120
+lfm3_1p7b,155,5045e4e419d0,3,B01NH58TRT,template_fallback(slm),False,True,False,,,number not in evidence: 12,53,3,stop,,0.5855,2.0684,430,90
+lfm3_1p7b,156,73fb045fcc71,1,B0BCPW8PQK,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000",77,3,length,,0.7621,2.2881,427,120
+lfm3_1p7b,156,73fb045fcc71,2,B09KM7528M,template_fallback(slm),False,True,False,,,number not in evidence: 3,85,2,length,,0.7816,2.2881,439,120
+lfm3_1p7b,156,73fb045fcc71,3,B0013VA8R0,template_fallback(slm),False,True,False,,,number not in evidence: 3; no review citation,79,0,stop,,0.7376,2.2881,386,116
+lfm3_1p7b,160,3bfd6dfcd58f,1,B0CB622JTL,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000,",75,2,stop,,0.6716,2.1204,441,104
+lfm3_1p7b,160,3bfd6dfcd58f,2,B097BQ5MDJ,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000",75,2,stop,,0.6898,2.1204,430,108
+lfm3_1p7b,160,3bfd6dfcd58f,3,B00D7JFOPC,template_fallback(slm),False,True,True,0.0,,unsupported screens claim,85,3,length,,0.7528,2.1204,388,120
+lfm3_1p7b,162,b0421583a0fe,1,B0BYSXR6MB,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: The Learning Resources Big Time Student Clock is Rs 2,997 (u",61,2,stop,,0.6482,1.9161,493,90
+lfm3_1p7b,162,b0421583a0fe,2,B002FAKYC2,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 3,000",76,3,stop,,0.6639,1.9161,463,105
+lfm3_1p7b,162,b0421583a0fe,3,B00B4EJO1C,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 3,000",62,3,stop,,0.5978,1.9161,445,93

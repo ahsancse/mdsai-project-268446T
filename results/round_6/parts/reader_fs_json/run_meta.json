@@ -1,0 +1,99 @@
+{
+  "git_commit": "065faa3",
+  "uncommitted_code_changes": true,
+  "systems": [
+    "M6_q35_4b_fs_json_ret"
+  ],
+  "extractor": {
+    "mlx_model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+    "adapter": "extractor_lora_distil_v3",
+    "train_data": "data/extractor_distil_v3"
+  },
+  "llm": {
+    "comparison_model": "claude-sonnet-5-5",
+    "judge_model": "claude-opus-5-5",
+    "label_guide_prompt": "v3"
+  },
+  "explain": {
+    "final_small_writer": {
+      "slm_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+      "prompt": "v2",
+      "nli_mode": "reject"
+    },
+    "claim_check": {
+      "allow_request_numbers": true,
+      "require_citation": true,
+      "constraint_claims": true,
+      "nli": {
+        "model": "cross-encoder/nli-deberta-v3-small",
+        "min_entail": 0.5,
+        "mode": "off"
+      }
+    }
+  },
+  "eval_requests": {
+    "n": 90,
+    "status": [
+      "ai_reviewed"
+    ]
+  },
+  "systems_detail": {
+    "M6_q35_4b_fs_json_ret": {
+      "name": "M6_q35_4b_fs_json_ret",
+      "extractor": "slm",
+      "retriever": "hybrid",
+      "query_from_form": true,
+      "use_avoid": true,
+      "scorer": false,
+      "explainer": "none",
+      "relax": true,
+      "scorer_weights": {},
+      "writer_opts": {},
+      "demote_unpriced": false,
+      "extractor_opts": {
+        "backend": "local",
+        "local_model": "q35_4b",
+        "format": "gguf",
+        "quant": "q4_k_m",
+        "prompt": "guide_v3_fs4",
+        "constrained": true
+      }
+    }
+  },
+  "host": {
+    "platform": "macOS-26.7.1-arm64-arm-64bit",
+    "chip": "Apple M5 Pro",
+    "memory_bytes": "25769803776",
+    "macos": "26.7.1",
+    "power": "Now drawing from 'AC Power'"
+  },
+  "runtime_versions": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "sentence-transformers": "6.3.0",
+    "httpx2": "2.16.2",
+    "llama-server": "version: 1.1.0 (build 12774, commit 171527522)"
+  },
+  "served": {
+    "reader": {
+      "model_key": "q35_4b",
+      "runtime": "llama_cpp",
+      "format": "gguf",
+      "quant": "q4_k_m",
+      "adapter": null,
+      "repo": "ggml-org/Qwen3.5-4B-GGUF",
+      "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+      "file": "models/hf/q35_4b-gguf/Qwen3.5-4B-Q4_K_M.gguf",
+      "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+      "adapter_sha256": null,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+      "ctx": 2048,
+      "device": "gpu"
+    }
+  }
+}

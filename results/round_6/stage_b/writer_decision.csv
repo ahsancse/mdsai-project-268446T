@@ -1,0 +1,5 @@
+key,role,params_b,size_gb,server_gb,n_requests,n_expl,shown_share,shown_share_lo,shown_share_hi,explain_p95_s,ok_p95_explain,ok_server_gb,eligible,within,chosen
+baseline,baseline,1.5,,1.9197220014408232,60,180,0.033333,0.011111,0.061111,1.62304,True,True,True,False,False
+lfm3_1p7b,candidate,1.7,1.024,2.12,60,180,0.016667,0.0,0.038889,2.30367,True,True,True,False,False
+q35_0p8b,candidate,0.8,0.496,1.6,60,180,0.016667,0.0,0.038889,1.042515,True,True,True,False,False
+q35_2b,candidate,2.0,1.193,2.29,60,180,0.038889,0.016667,0.066667,1.886575,True,True,True,True,True
