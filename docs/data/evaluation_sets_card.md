@@ -1,4 +1,4 @@
-# Data card - evaluation request sets and the real customer-message corpus
+# Data card - evaluation request sets and the local-context dataset
 
 All numbers below come from files in `results/` and `eval/` (named per row). Splits follow one rule: **nothing used
 to choose a model or a rule is used to report its final quality.**
@@ -11,7 +11,8 @@ to choose a model or a rule is used to report its final quality.**
 | Development requests | `eval/queries/parent_requests.jsonl` | 90 | every improvement round (1-6); pre-registered round-6 adoption test | yes |
 | **Held-out test requests** | `eval/queries/test_requests.jsonl` | 120 | final, unbiased comparison; each system run once | **no** |
 | **Lamaa-style requests** | `eval/queries/lamaa_requests.jsonl` | 90 (40 Singlish, 30 Sinhala script, 20 English) | reading requests in the customers' languages; real-catalogue test | **no** |
-| Real customer messages | `data/lamaa/{train,valid,test}.jsonl` (private) | 898 / 82 / 229 labelled messages (871 / 82 / 227 usable for modelling); the split assigns 424 / 60 / 121 conversations, of which 281 / 34 / 75 contain a labelled message | intent classification on real chat traffic | validation only |
+| Local-context dataset | `data/local/processed/` | 598 products, 10,410 reviews | the same study in the Sri Lankan context (`TOYREC_DATASET=local`) | no |
+| Reader training, local languages | `data/extractor_distil_v4_si/` | 4,485 + 810 Sinhala / Singlish rows (validation 498 + 88) | retrains the reader for the customers' languages | training |
 
 ## Held-out test requests (120)
 - **Design.** A seeded grid (seed 42) of 120 scenarios stratified by sender, age band, budget phrasing, request shape,
@@ -41,27 +42,36 @@ to choose a model or a rule is used to report its final quality.**
   annotators; 5 interest lists were adjudicated (`results/lamaa/requests_annotation_agreement.json`).
 - **Freeze.** `eval/queries/lamaa_requests.sha256`, committed (`619275e`) before any system was run on the set.
 
-## Real customer messages (Lamaa World WhatsApp, 19 Sep - 21 Oct 2026)
-- **Source.** 651 exported conversations between customers and the store; 605 contain messages. 7,193 messages, of
-  which 1,918 from customers (`results/lamaa/corpus_stats.json`).
-- **Privacy.** Processing is local (`src/toyrec/lamaa.py`): conversations get salted ids; phone numbers, dates and
-  long digit runs are masked; messages carrying order details are replaced by a placeholder; messages an annotator
-  flags as still showing personal data are masked and excluded from modelling. Raw and derived message text is
-  gitignored (`data/lamaa/`); only code, guidelines and aggregate statistics are in the repository.
-- **What customers write.** 527 of the 605 conversations open with the advertisement's default message. After
-  removing those openers, media and masked order details, 1,209 content messages remain (982 distinct), with a
-  median length of 3 words; 1,051 use Latin letters (Singlish or English), 87 are in Sinhala script, 38 mix scripts,
-  4 are in Tamil script and 29 contain no letters (numbers, emoji).
-- **Labels.** One primary intent out of 15, language, child age, budget and product mention
-  ([`eval/lamaa/ANNOTATION_GUIDELINES.md`](../../eval/lamaa/ANNOTATION_GUIDELINES.md)). Training labels: one annotator
-  (Claude Opus 5.5). Validation and test labels: two independent annotators, 28 intent disagreements adjudicated.
-  Agreement on the 311 validation and test messages: intent 91.0% (kappa 0.90), language 97.4% (kappa 0.96)
-  (`results/lamaa/annotation_agreement.json`).
-- **Split.** By conversation, in order of the first message: the earliest 70% of conversations for training, the next
-  10% for validation, the latest 20% for testing, so the test messages are later in time than all training messages
-  and no conversation is shared. 195 of the 229 test messages (193 of the 227 usable ones) do not occur verbatim in training
-  (`results/lamaa/split_stats.json`, `results/lamaa/intent_subsets.csv`).
-- **Finding that shaped the study.** Of the 1,180 labelled messages usable for modelling, price (20%), availability
-  (17%), delivery (11%) and product details (9%) dominate; only 7 ask what to buy for a child and 19 state a child's
-  age (`results/lamaa/label_stats.json`). On this channel, in this period, the long preference request assumed in
-  Milestone 1 is the exception.
+## Local-context dataset (`data/local/`, a model study)
+**Question it answers:** if the store had its own product, review and request data, as the Amazon research dataset
+has, what could the same pipeline achieve in the Sri Lankan context? The dataset has the tables and columns of the
+Amazon research dataset, so every script runs on it unchanged (`TOYREC_DATASET=local`). Builder:
+`scripts/local_data/build_local_dataset.py`; numbers below from `data/local/processed/stats.json`.
+
+- **What is real.** (a) The store's catalogue export: names, categories and prices in rupees of
+  118 products. (b) The store's WhatsApp chats, used for one
+  thing only: an aggregate language profile (`data/local/style_profile.json`) - the share of Latin-letter, Sinhala-script
+  and mixed-script messages (87% / 7% /
+  3%), message length (median 3 words) and the
+  123 words and 18 word pairs that occur in at least five
+  different conversations. No customer message is part of any dataset or experiment, and no message text is in the
+  repository.
+- **What is modelled** (written by Claude Opus 5.5 from seeded plans, seed 42):
+  - *Product attributes* the export lacks: age range, Amazon-style subcategory and leaf category, features,
+    description, batteries, number of pieces. They are plausible assumptions, not the store's specifications.
+  - *480 further products* typical of Sri Lankan toy retail, planned over
+    17 subcategories, five age bands and five price bands, so that every product type of the preference form is covered.
+  - *10,410 customer reviews*, 15-20 per product (mean
+    17.4), as in the Amazon subset; star ratings drawn to match that subset's shares
+    (5 stars: 67.9%; 1 star: 6.1%); languages following the language profile:
+    Singlish 54%, English 35%, Sinhala
+    script 7%, mixed 3%. Each review is
+    written for its product record (age of the child, build, battery, delivery, value) at a fixed rating and length.
+- **Requests.** Test: the 90 Lamaa-style requests above. Reader training in the customers' languages:
+  810 Sinhala and Singlish versions of training rows (labels unchanged; each rewrite
+  fact-checked for age and budget and checked against every evaluation request; 445 of 450
+  Sinhala and 365 of 450 Singlish rewrites kept), plus 88 validation rows
+  (`scripts/training_data/translate_extractor_data.py`).
+- **What the study can and cannot show.** It shows how the method behaves with local-language requests and reviews
+  on a catalogue of this size and shape. Because the reviews and attributes are modelled, absolute quality numbers on
+  it are an expectation under these assumptions, not a measurement of the live store.

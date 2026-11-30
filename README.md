@@ -77,7 +77,7 @@ Final comparison (`round_final`, 90 requests, 95% CIs; all tables, paired tests 
 | Local open-weight candidates (round 6, RQ5) | Qwen3.5-0.8B/2B/4B, Granite-4.2-3B, LFM3-1.7B, NuExtract-2.0-2B (llama.cpp / MLX, on the laptop; pinned files) | round-6 screening on development data and one run on the 90 requests | candidate readers and writers, adopted only under rules fixed in advance ([`docs/iterations/round_6.md`](docs/iterations/round_6.md)) |
 | Local judge (study only) | Qwen3.5-4B (llama.cpp, on the laptop) | round 6, Stage D | agreement with the Claude judge measured; its grades never enter `eval/qrels/` or any reported quality number |
 | Writers and annotators of the evaluation requests | Claude (coding agent, Claude Opus 5.5 and independent Claude annotator agents) | 2026-11-28 to 2026-11-30 | requests and gold forms are LLM-written and LLM-annotated under written protocols (double annotation, adjudication, agreement statistics); Claude Sonnet 5.5, the comparison system, took no part in the held-out sets |
-| Annotators of the real customer messages (Lamaa World chat study) | Claude Opus 5.5 and independent Claude annotator agents | 2026-11-30 | intent, language and slot labels; validation and test labels double-annotated and adjudicated |
+| Writer of the local-context dataset | Claude Opus 5.5 | 2026-11-30 | modelled product attributes, local-market products and reviews; results on this dataset are expectations under those assumptions |
 | Coding agent | Claude Code | development: the 26 Sep 2026 work (data pipeline, Milestone 1 report) and all work from 2026-11-28 | from 2026-11-28 it wrote most of the code, documents and figures, and the EDA notebook, under the author's direction; the author must be able to explain every decision |
 
 The deployed small-model loop makes no cloud call. Every call made by the project code is logged with tokens and cost
@@ -105,7 +105,7 @@ Hardware used: MacBook Pro, Apple M5 Pro, 24 GB RAM. Seed 42 everywhere (`config
 | `configs/` | every threshold and hyper-parameter (data, retrieval, extractor, explain, LLM, taxonomy) |
 | `scripts/data/` | dataset build: download, product table, review streaming, research subset, EDA report, Lamaa mapping |
 | `src/toyrec/` | the pipeline package (`extract/`, `retrieval/`, `recommend/`, `explain/`, `eval/`, `pipeline.py`, `systems.py`) |
-| `scripts/` | command-line entry points by stage: `data/`, `training_data/`, `training/`, `evaluation/`, `reports/`, `local/` (local models), `lamaa/` (real-chat study) (see `scripts/README.md`) |
+| `scripts/` | command-line entry points by stage: `data/`, `training_data/`, `training/`, `evaluation/`, `reports/`, `local/` (local models), `local_data/` (local-context dataset), `lamaa/` (chat export parsing for the language profile) (see `scripts/README.md`) |
 | `eval/queries/` | request sets with gold forms: development (90), held-out test (120), Lamaa-style (90); annotation guidelines, every annotation and the review log |
 | `eval/qrels/` | cached relevance grades, grounding judgments, the blind judge-audit sample |
 | `results/` | one folder per round (`runs.json`, `per_query.csv`, `summary.csv`, `paired_tests.csv`), figures, LLM cost log |
@@ -129,10 +129,11 @@ Hardware used: MacBook Pro, Apple M5 Pro, 24 GB RAM. Seed 42 everywhere (`config
     93%, product type 86% (kappa 0.78), interests F1 0.87 (`results/test_set/annotation_agreement.json`).
   - *Lamaa-style set* (`lamaa_requests.jsonl`, 90 requests in Sinhala, Singlish and Sri Lankan English): same
     protocol, written in the register of the store's real customers.
-  - *Real customer messages*: 1,209 messages from 605 WhatsApp conversations with the store, anonymised locally and
-    labelled with intent, language and slots (chronological train / validation / test split; validation and test
-    double-annotated). They are personal data and are not in this repository; code, guidelines and aggregate
-    statistics are (`scripts/lamaa/`, `eval/lamaa/`, `results/lamaa/`).
+  - *Local-context dataset* (`data/local/`): a model of the research dataset in the Sri Lankan context - the store's
+    catalogue (names, categories, prices) with modelled attributes, further modelled local-market products and
+    modelled reviews in Singlish, English and Sinhala (598 products, 10,410 reviews; same tables as the Amazon
+    data). The store's WhatsApp chats contribute only an aggregate language profile; no customer message is in any
+    dataset, experiment or file of this repository ([data card](docs/data/evaluation_sets_card.md)).
 - **Judging.** Relevance and claim support are judged by Claude Opus 5.5; a blind double-annotation audit gives weighted
   kappa 0.86 against consensus ([`docs/judge_audit.md`](docs/judge_audit.md)). The annotators are the same model family.
 - **Selection.** All improvement rounds used the development set (80 requests up to round 3e, 90 from round 4), so
