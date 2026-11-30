@@ -212,15 +212,88 @@ the gain carries over to the evaluation requests is tested in Stage C and on the
 
 ### Writers
 <!-- R6:writer_screen -->
+| Writer | Requests | Explanations | Shown share [95% CI] | Rule check | Constraint rule | NLI | Citations | Words | p50 s (3 expl.) | p95 s | Decision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Qwen3.5-2B | 60 | 180 | 3.9% [1.7%, 6.7%] | 69.4% | 92.0% | 6.1% | 1.92 | 50.6 | 1.66 | 1.89 | chosen |
+| M2 writer (Qwen2.5-1.5B, in-process) | 60 | 180 | 3.3% [1.1%, 6.1%] | 70.6% | 86.6% | 5.5% | 3.34 | 59.3 | 1.33 | 1.62 | baseline |
+| LFM3-1.7B | 60 | 180 | 1.7% [0.0%, 3.9%] | 52.2% | 78.7% | 4.1% | 2.29 | 66.8 | 2.12 | 2.30 | eligible |
+| Qwen3.5-0.8B | 60 | 180 | 1.7% [0.0%, 3.9%] | 77.2% | 96.4% | 2.2% | 1.94 | 44.7 | 0.92 | 1.04 | eligible |
 <!-- /R6:writer_screen -->
+
+Decision file: `results/round_6/stage_b/writer_decision.{csv,json}`. On the 60 development requests no local writer
+gets much of its own text past the three checks: the M2 writer (Qwen2.5-1.5B) 3.3%,
+Qwen3.5-2B 3.9%, LFM3-1.7B 1.7%, Qwen3.5-0.8B
+1.7%. The rule check passes most texts (69% for
+Qwen3.5-2B); the NLI verifier rejects almost all of what reaches it (6% passes). The
+pre-registered rule chose Qwen3.5-2B (the smallest eligible writer within 0.02 of the best).
+- **Qwen3.5-4B as a writer was not screened.** The monitor stopped its run after 37 of 60 requests because swap had
+  grown by 2.0 GB (the rule then in force; `results/round_6/stage_b/failures.jsonl`). The partial rows are not in the
+  table (10 of 111 explanations shown, p95 4.3 s for three explanations). Granite-4.2-3B, in the same memory class,
+  was not run as a writer.
+- The two safety rules that had interrupted runs were relaxed by the author after this point (`7ba61c8`): a run may
+  continue on battery for up to 15 minutes while the battery is at or above 60% (three power drops of 10 s to 2 min had
+  stopped runs), and swap growth stops a run only under memory pressure or above 5 GB.
 
 ## Stage D - local judge
 
-## Stage C - final comparison on the 90 requests
+## Stage C - final comparison on the 90 development requests
+One run per system (`scripts/local/stage_c.sh q35_4b lora q35_2b fs_json`), fresh model calls, one judged pool with the
+four final systems of Milestone 2.
+
+<!-- R6:stage_c -->
+| System | NDCG@10 [95% CI] | form_score5 | Type | Interests F1 | Own text shown | Unsupported (shown) | Unsupported (own text) | p50 s | p95 s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Keyword baseline | 0.619 [0.562, 0.676] | 0.797 | 0.722 | 0.386 | - | - | - | 0.01 | 0.01 |
+| Rules + template | 0.735 [0.688, 0.780] | 0.797 | 0.722 | 0.386 | - | - | - | 0.02 | 0.05 |
+| Small-model pipeline (M2) | 0.745 [0.702, 0.786] | 0.840 | 0.678 | 0.589 | 7.0% | 1.0% | 12.4% (13/105) | 1.46 | 1.68 |
+| Large-model version | 0.805 [0.769, 0.839] | 0.958 | 0.878 | 0.911 | 85.9% | 1.0% | 1.1% (14/1300) | 4.17 | 10.27 |
+| Qwen3.5-4B reader (LoRA (MLX)), retrieval only | 0.764 [0.718, 0.808] | 0.864 | 0.800 | 0.566 | - | - | - | 0.71 | 0.87 |
+| Qwen3.5-4B reader (few-shot + JSON grammar), retrieval only | 0.783 [0.746, 0.819] | 0.926 | 0.800 | 0.873 | - | - | - | 0.57 | 0.65 |
+| M2 reader + Qwen3.5-2B writer | 0.745 [0.702, 0.786] | 0.840 | 0.678 | 0.589 | 5.9% | 0.8% | 14.5% (10/69) | 1.79 | 2.04 |
+| Qwen3.5-4B (LoRA (MLX)) + M2 writer | 0.764 [0.718, 0.808] | 0.864 | 0.800 | 0.566 | 8.1% | 1.2% | 12.7% (15/118) | 1.93 | 2.21 |
+<!-- /R6:stage_c -->
+
+Pre-registered adoption checks (`scripts/evaluation/round6_decide.py final`; the two confirmatory tests are
+Holm-corrected together):
+
+<!-- R6:adoption -->
+| Component | Check | Value | Rule | Result | Detail |
+| --- | --- | ---: | --- | --- | --- |
+| reader | form_score5 gain (Holm) | 0.0244 | CI excludes 0, gain | pass | Holm p 0.0127; CI at alpha 0.025: [0.0019, 0.0470] |
+| reader | NDCG@10 non-inferior | 0.0194 | >= -0.01 | pass | 95% CI [-0.0014, 0.0408] |
+| reader | stress expectations met | 11 | >= 11 | pass | of 13 |
+| reader | reading p95 latency (s) | 0.848 | <= 2.0 | pass |  |
+| writer | shown unsupported claims | 0.0082 | <= 0.02 | pass | own text: 10/69 claims |
+| writer | shown share | 0.0593 | > 0.07 | **fail** |  |
+| writer | shown-share gain (Holm) | -0.0111 | CI excludes 0, gain | **fail** | Holm p 0.8259; CI at alpha 0.050: [-0.0556, 0.0333] |
+| pipeline | a component is adopted | True | reader or writer | pass |  |
+| pipeline | end-to-end p95 latency (s) | 2.209 | <= 8.0 | pass |  |
+| pipeline | all models (GB) | 5.99 | <= 10.0 | pass |  |
+| pipeline | no stress regression | 11 | >= 11 (M_slm_final) | pass | of 13 |
+<!-- /R6:adoption -->
 
 ## Decision
+- **Reader: adopted.** The fine-tuned Qwen3.5-4B reader gains 0.024 `form_score5` over the M2 reader (Holm-adjusted
+  p = 0.013), is non-inferior on NDCG@10 (+0.019), meets 11 of 13 stress expectations and reads a request in 0.85 s
+  at p95.
+- **Writer: not adopted.** Qwen3.5-2B shows its own text in 5.9% of the explanations against 7.0% for the M2 writer.
+- **Pipeline: the new reader with the M2 writer (`M6_r`) replaces `M_slm_final` under the rules** (p95 2.2 s, 6.0 GB of
+  models, no stress regression). Its gain over M2 in ranking is small and its CI includes zero; it stays 0.041
+  NDCG@10 below the large-model version.
+- **The combined system with both new models was run but not scored.** With the reader and writer servers loaded
+  together the machine came under memory pressure and the monitor stopped the session (after the 90 requests, during
+  the stress test), so it is excluded.
 
 ## Failures and surprises
+- **The development screen chose the weaker of the two Qwen3.5-4B readers (exploratory).** On the 90 requests the
+  same model *prompted* with the label guide, four worked examples and the JSON grammar reaches `form_score5` 0.926
+  and NDCG@10 0.783 (+0.038 over M2, p = 0.001), against 0.864 and 0.764 for the fine-tuned version. The difference
+  is the interests field (F1 0.873 against 0.566): fine-tuning copies the teacher's labelling of interests, which is
+  also the M2 reader's weak field (0.589). The development rows carry the teacher's labels, so they rewarded exactly
+  that. This comparison was not pre-registered and is reported as a finding, not as the decision.
+- Three power drops and two memory stops interrupted runs; every stop was the monitor acting as designed, and each is
+  recorded under `results/round_6/training/` or `results/round_6/stage_b/failures.jsonl`.
+- The fine-tuned reader was trained with one optimizer restart and stopped at 80% of the planned steps (see above).
 
 ## Limits
 
