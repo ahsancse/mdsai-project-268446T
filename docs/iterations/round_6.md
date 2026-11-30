@@ -186,7 +186,7 @@ remaining differences from M2 are numerical: per-sequence instead of per-token a
 and random instead of length-sorted grouping of the rows.
 
 The full Qwen3.5-4B run with these settings peaked at 5.8 GB, but the monitor stopped it after 49 minutes, at about
-iteration 2,000 of 8,000, because the laptop was unplugged (runs stop on battery power;
+iteration 2,000 of 8,000, because the machine lost mains power (runs then stopped on battery power;
 `results/round_6/training/train_extractor_lora_r6_q35_4b_on_battery_aborted.json`). At about 40 tokens per second a
 full run takes about 2.8 hours, so, by the author's decision, training was resumed from the checkpoint saved after
 1,600 iterations (200 optimizer steps; `train_extractor.py --resume-from`) for the remaining 6,400, and the Granite
@@ -194,7 +194,7 @@ LoRA - the second slot of the pre-registered shortlist - was not run, for time. 
 (Adam moments) and the data order on resume, so this adapter is close to, but not the same as, an uninterrupted run
 of the M2 recipe; `train_meta.json` records the resume.
 
-The resumed run was stopped by the monitor as well, again because the laptop went on battery power, after about
+The resumed run was stopped by the monitor as well, again because the machine went on battery power, after about
 5,700 of its 6,400 iterations (`train_extractor_lora_r6_q35_4b_on_battery_aborted_2.json`). Its last saved checkpoint
 stands for 6,400 of the planned 8,000 iterations (800 of 1,000 optimizer steps), and the validation loss had been flat
 at 0.069 over the last three evaluations (iterations 4,000 to 5,600 of the resumed run). That checkpoint was accepted
