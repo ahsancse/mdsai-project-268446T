@@ -30,7 +30,7 @@ is typed by hand) and the round-by-round reports in [`docs/iterations/`](docs/it
 
 <!-- RESULTS:START -->
 
-Final comparison (`round_final`, 90 requests, 95% CIs; all tables, paired tests and the error analysis in [`results/summary.md`](results/summary.md); numbers from `results/round_final/`):
+Development requests (`round_final`, 90 requests used in every improvement round, 95% CIs; all tables, paired tests and the error analysis in [`results/summary.md`](results/summary.md); numbers from `results/round_final/`):
 
 | | Keyword baseline (store today) | Rules + template | **Small-model pipeline** | Large-model version |
 |---|---|---|---|---|
@@ -51,6 +51,20 @@ Final comparison (`round_final`, 90 requests, 95% CIs; all tables, paired tests 
 
 ![Final quality](results/figures/final_quality.png)
 ![Grounding](results/figures/grounding.png)
+
+Held-out test set (120 requests, each system run once; `results/round_test/final/`):
+
+| System | NDCG@10 | Constraint violations | Reading (form_score5) | Own text shown | Median latency |
+|---|---|---|---|---|---|
+| Keyword baseline | 0.354 [0.302, 0.407] | 21.8% | 0.628 | - | 0.01 s |
+| Rules + template | 0.536 [0.485, 0.588] | 20.3% | 0.628 | - | 0.02 s |
+| Small-model pipeline | 0.656 [0.607, 0.704] | 8.7% | 0.795 | 2% | 1.56 s |
+| Qwen3.5-4B fine-tuned reader + small writer | 0.689 [0.643, 0.734] | 4.6% | 0.862 | 2% | 2.08 s |
+| Large-model version | 0.719 [0.678, 0.760] | 1.5% | 0.936 | 67% | 4.46 s |
+
+- Small-model pipeline vs rules + template: NDCG +0.119 [+0.079, +0.160], p < 0.0001.
+
+- Large-model version vs small-model pipeline: NDCG +0.063 [+0.024, +0.103], p = 0.03.
 
 <!-- RESULTS:END -->
 
