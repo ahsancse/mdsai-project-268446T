@@ -55,7 +55,7 @@ Final comparison (`round_final`, 90 requests, 95% CIs; all tables, paired tests 
 <!-- RESULTS:END -->
 
 ## How it works
-1. **Understand** - `extract/slm.py`: Qwen2.5-0.5B-Instruct + LoRA (MLX, on a laptop) fills a preference form
+1. **Understand** - `extract/slm.py`: Qwen2.5-0.5B-Instruct + LoRA (MLX, on one small machine) fills a preference form
    {age, budget in LKR, interests, product type, things to avoid} from ~37 input tokens. Invalid output falls back
    to a rule reader (`extract/rules.py`).
 2. **Find** - BM25 + bge-small embeddings fused by reciprocal rank; the form adds interests/type words to the query and
@@ -74,8 +74,8 @@ Final comparison (`round_final`, 90 requests, 95% CIs; all tables, paired tests 
 | Comparison system | Claude Sonnet 5.5 | evaluation only | the "large-model version" |
 | Teacher for training labels | Claude Sonnet 5.5 | offline: paraphrasing (round 3b), distillation (3e), relabelling (4b, then v3) | the small model learned the LLM's labelling conventions |
 | Judge | Claude Opus 5.5 | relevance grades, claim support | all quality numbers depend on it (audited) |
-| Local open-weight candidates (round 6, RQ5) | Qwen3.5-0.8B/2B/4B, Granite-4.2-3B, LFM3-1.7B, NuExtract-2.0-2B (llama.cpp / MLX, on the laptop; pinned files) | round-6 screening on development data and one run on the 90 requests | candidate readers and writers, adopted only under rules fixed in advance ([`docs/iterations/round_6.md`](docs/iterations/round_6.md)) |
-| Local judge (study only) | Qwen3.5-4B (llama.cpp, on the laptop) | round 6, Stage D | agreement with the Claude judge measured; its grades never enter `eval/qrels/` or any reported quality number |
+| Local open-weight candidates (round 6, RQ5) | Qwen3.5-0.8B/2B/4B, Granite-4.2-3B, LFM3-1.7B, NuExtract-2.0-2B (llama.cpp / MLX, on one 24 GB machine; pinned files) | round-6 screening on development data and one run on the 90 requests | candidate readers and writers, adopted only under rules fixed in advance ([`docs/iterations/round_6.md`](docs/iterations/round_6.md)) |
+| Local judge (study only) | Qwen3.5-4B (llama.cpp, on the same machine) | round 6, Stage D | agreement with the Claude judge measured; its grades never enter `eval/qrels/` or any reported quality number |
 | Writers and annotators of the evaluation requests | Claude (coding agent, Claude Opus 5.5 and independent Claude annotator agents) | 2026-11-28 to 2026-11-30 | requests and gold forms are LLM-written and LLM-annotated under written protocols (double annotation, adjudication, agreement statistics); Claude Sonnet 5.5, the comparison system, took no part in the held-out sets |
 | Writer of the local-context dataset | Claude Opus 5.5 | 2026-11-30 | modelled product attributes, local-market products and reviews; results on this dataset are expectations under those assumptions |
 | Coding agent | Claude Code | development: the 26 Sep 2026 work (data pipeline, Milestone 1 report) and all work from 2026-11-28 | from 2026-11-28 it wrote most of the code, documents and figures, and the EDA notebook, under the author's direction; the author must be able to explain every decision |
@@ -97,7 +97,7 @@ are cached in `eval/qrels/`, extraction forms in `results/cache/`): run `./repro
 commands behind the final results (final round with its ten systems, explanation judging, rescoring, stress test,
 summary, figures and cost report); the tables of earlier rounds in `docs/iterations/` come from the stored
 `results/round_*/` files.
-Hardware used: MacBook Pro, Apple M5 Pro, 24 GB RAM. Seed 42 everywhere (`configs/*.yaml`).
+Hardware benchmark: one machine with an Apple M5 Pro chip and 24 GB of unified memory - the class of hardware a small business owns or can rent as a small virtual machine. Seed 42 everywhere (`configs/*.yaml`).
 
 ## Repository map
 | Path | Contents |

@@ -33,13 +33,13 @@ to choose a model or a rule is used to report its final quality.**
   scenario difficulty 11 easy / 57 medium / 52 hard.
 
 ## Lamaa-style requests (90)
-- **Why.** In the store's real chats, messages that state a child's age or ask what would suit are rare (see below)
-  and are personal data, so the test set takes its *style* from the real messages and its *content* from a seeded
+- **Why.** The development and held-out requests are in English with a few Sri Lankan words; the store's customers
+  write mostly in Singlish and Sinhala. This set tests reading in those languages. Its content comes from a seeded
   grid over the store's catalogue categories (`../llm-internals/eval_set/build_lamaa_requests.py`).
 - **Writing and labels.** Same protocol as the held-out test set; the writer saw a description of the register and a
-  few anonymised real messages from the training split of the chat corpus (read at run time, stored nowhere). Gold
+  few anonymised real customer messages as style examples (read at run time, stored nowhere and not part of the set). Gold
   forms annotate the meaning, with interests as English topics. All structured fields agreed between the two
-  annotators; 5 interest lists were adjudicated (`results/lamaa/requests_annotation_agreement.json`).
+  annotators; 5 interest lists were adjudicated (`results/local/requests_annotation_agreement.json`).
 - **Freeze.** `eval/queries/lamaa_requests.sha256`, committed (`619275e`) before any system was run on the set.
 
 ## Local-context dataset (`data/local/`, a model study)

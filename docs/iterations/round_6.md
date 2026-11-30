@@ -1,4 +1,4 @@
-# Round 6 - Newer open-weight models on the laptop (RQ5): reader, writer and local judge
+# Round 6 - Newer open-weight models on small-business hardware (RQ5): reader, writer and local judge
 
 **Date:** 2026-11-30 · **Results:** [`round_6`](../../results/round_6/) (`stage_a/`, `stage_b/`, `stage_c/`,
 `local_judge/`) · **Pre-registration:** decision rules frozen in `configs/local_models.yaml` (`decision:`) at commit
@@ -24,7 +24,7 @@ for the paid Claude judge - at what latency, memory and energy cost.
   (weighted kappa >= 0.70).
 
 ## Setup
-**Machine.** MacBook Pro, Apple M5 Pro (6 performance + 12 efficiency CPU cores, 20-core GPU, Metal 4), 24 GB unified
+**Machine (the hardware benchmark).** One machine of the class a small business owns or can rent as a small virtual machine: Apple M5 Pro (6 performance + 12 efficiency CPU cores, 20-core GPU, Metal 4), 24 GB unified
 memory, macOS 26.7.1, on AC power. **Runtimes.** llama.cpp 1.1.0 (Homebrew build 12774, `llama-server`, GGUF files,
 JSON-schema grammar for constrained decoding); MLX 0.32.5 with mlx-lm 0.32.2 (`mlx_lm.server`, official wheels; no
 constrained decoding, so every MLX output is validated after generation). Every server binds to 127.0.0.1 with one
@@ -230,9 +230,10 @@ pre-registered rule chose Qwen3.5-2B (the smallest eligible writer within 0.02 o
   grown by 2.0 GB (the rule then in force; `results/round_6/stage_b/failures.jsonl`). The partial rows are not in the
   table (10 of 111 explanations shown, p95 4.3 s for three explanations). Granite-4.2-3B, in the same memory class,
   was not run as a writer.
-- The two safety rules that had interrupted runs were relaxed by the author after this point (`7ba61c8`): a run may
-  continue on battery for up to 15 minutes while the battery is at or above 60% (three power drops of 10 s to 2 min had
-  stopped runs), and swap growth stops a run only under memory pressure or above 5 GB.
+- The safety rules that had interrupted runs were relaxed by the author after this point (`7ba61c8`): a run may
+  continue on battery for up to 15 minutes while the battery is at or above 60% (power drops of 10 s to 2 min had
+  stopped three runs), swap growth stops a run only under memory pressure or above 5 GB, and the pre-flight swap limit
+  is 6 GB instead of 4 GB. The limits on critical memory pressure, wired memory and heat are unchanged.
 
 ## Stage D - local judge
 
@@ -291,8 +292,11 @@ Holm-corrected together):
   is the interests field (F1 0.873 against 0.566): fine-tuning copies the teacher's labelling of interests, which is
   also the M2 reader's weak field (0.589). The development rows carry the teacher's labels, so they rewarded exactly
   that. This comparison was not pre-registered and is reported as a finding, not as the decision.
-- Three power drops and two memory stops interrupted runs; every stop was the monitor acting as designed, and each is
-  recorded under `results/round_6/training/` or `results/round_6/stage_b/failures.jsonl`.
+- The monitor stopped runs seven times, each time as designed: one memory stop in the fine-tuning probe (batch 8), two
+  stops of the Qwen3.5-4B training and one of the first Qwen3.5-0.8B writer run after losses of mains power, one
+  stop of the Qwen3.5-4B writer on swap growth, and one stop under memory pressure with two servers loaded. The
+  records are under `results/round_6/training/` and in `results/round_6/stage_b/failures.jsonl` (which shows a
+  monitor stop as the server disconnecting). The writer runs listed in the table are complete re-runs.
 - The fine-tuned reader was trained with one optimizer restart and stopped at 80% of the planned steps (see above).
 
 ## Limits
