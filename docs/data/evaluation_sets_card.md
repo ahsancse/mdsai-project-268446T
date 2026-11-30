@@ -11,7 +11,7 @@ to choose a model or a rule is used to report its final quality.**
 | Development requests | `eval/queries/parent_requests.jsonl` | 90 | every improvement round (1-6); pre-registered round-6 adoption test | yes |
 | **Held-out test requests** | `eval/queries/test_requests.jsonl` | 120 | final, unbiased comparison; each system run once | **no** |
 | **Lamaa-style requests** | `eval/queries/lamaa_requests.jsonl` | 90 (40 Singlish, 30 Sinhala script, 20 English) | reading requests in the customers' languages; real-catalogue test | **no** |
-| Real customer messages | `data/lamaa/{train,valid,test}.jsonl` (private) | 898 / 82 / 229 messages from 424 / 60 / 121 conversations | intent classification on real chat traffic | validation only |
+| Real customer messages | `data/lamaa/{train,valid,test}.jsonl` (private) | 898 / 82 / 229 labelled messages (871 / 82 / 227 usable for modelling); the split assigns 424 / 60 / 121 conversations, of which 281 / 34 / 75 contain a labelled message | intent classification on real chat traffic | validation only |
 
 ## Held-out test requests (120)
 - **Design.** A seeded grid (seed 42) of 120 scenarios stratified by sender, age band, budget phrasing, request shape,
@@ -50,7 +50,8 @@ to choose a model or a rule is used to report its final quality.**
   gitignored (`data/lamaa/`); only code, guidelines and aggregate statistics are in the repository.
 - **What customers write.** 527 of the 605 conversations open with the advertisement's default message. After
   removing those openers, media and masked order details, 1,209 content messages remain (982 distinct), with a
-  median length of 3 words; 87 are in Sinhala script, 38 mix scripts, the rest use Latin letters (Singlish or English).
+  median length of 3 words; 1,051 use Latin letters (Singlish or English), 87 are in Sinhala script, 38 mix scripts,
+  4 are in Tamil script and 29 contain no letters (numbers, emoji).
 - **Labels.** One primary intent out of 15, language, child age, budget and product mention
   ([`eval/lamaa/ANNOTATION_GUIDELINES.md`](../../eval/lamaa/ANNOTATION_GUIDELINES.md)). Training labels: one annotator
   (Claude Opus 5.5). Validation and test labels: two independent annotators, 28 intent disagreements adjudicated.
@@ -58,8 +59,8 @@ to choose a model or a rule is used to report its final quality.**
   (`results/lamaa/annotation_agreement.json`).
 - **Split.** By conversation, in order of the first message: the earliest 70% of conversations for training, the next
   10% for validation, the latest 20% for testing, so the test messages are later in time than all training messages
-  and no conversation is shared. 195 of the 229 test messages do not occur verbatim in training
-  (`results/lamaa/split_stats.json`).
+  and no conversation is shared. 195 of the 229 test messages (193 of the 227 usable ones) do not occur verbatim in training
+  (`results/lamaa/split_stats.json`, `results/lamaa/intent_subsets.csv`).
 - **Finding that shaped the study.** Of the 1,180 labelled messages usable for modelling, price (20%), availability
   (17%), delivery (11%) and product details (9%) dominate; only 7 ask what to buy for a child and 19 state a child's
   age (`results/lamaa/label_stats.json`). On this channel, in this period, the long preference request assumed in

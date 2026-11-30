@@ -163,7 +163,7 @@ Decision files: `results/round_6/stage_b/reader_decision.{csv,json}` (`scripts/e
 - **No prompted model beats the M2 reader on these rows** (H1 not supported on development data). The development rows
   come from the same teacher-labelled distribution as the M2 reader's training data, so this comparison favours it.
   The gap is in the template and paraphrased strata, which resemble that training data; on the distilled stratum, the
-  most realistic requests, Qwen3.5-4B is close (0.878 vs 0.887). Product type remains the weakest field for every
+  most realistic requests, Qwen3.5-4B is close (0.878 vs 0.886). Product type remains the weakest field for every
   prompted model (0.43-0.73 vs 0.90).
 - **The JSON grammar matters for validity, not accuracy.** Constrained runs were 99.8-100% valid; free decoding left
   0.6-41% of the outputs invalid (LFM3 ran on to the token limit on 40% of the rows), and those rows fall back to
