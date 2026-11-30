@@ -39,7 +39,7 @@ def main():
     ap.add_argument("--ablation", default="", help="systems that also get the no-evidence ablation")
     ap.add_argument("--tag", default="", help="shard name for parallel runs")
     ap.add_argument("--merge", action="store_true", help="combine shard files and write the summary")
-    ap.add_argument("--split", default=None, choices=["dev", "test"])
+    ap.add_argument("--split", default=None, choices=["dev", "test", "lamaa"])
     args = ap.parse_args()
     use_split(args.split)
     out = RESULTS / args.round

@@ -30,6 +30,12 @@ provenance `status`.
 - **Learning goals are not kinds:** "educational", "something he can learn from", "learn colours and shapes" ->
   product_type null; the goal goes into interests.
 - **Code-mixed Sinhala/English (Singlish):** annotate the meaning ("puthata avurudu 5i" = my son is 5).
+- **Sinhala and Singlish requests (Lamaa-style set, 2026-11-30):** annotate the meaning and write `interests` as
+  short lowercase English topics, translating Sinhala words ("රිමෝට් කාර්" / "remote car ekak" -> "remote control
+  car"); the kind of toy requested counts as a topic. Glossary: awurudu / aurudu / avurudu = years; masa = months;
+  putha = son; duwa = daughter; baba = baby; oni / one = want; thiyanawada = do you have; monawada honda = what is
+  good; "N ta adu" / "N athulatha" = under N; "N wage" = around N; charge karana = rechargeable; battery nathi =
+  without batteries; sadde nathi = not noisy; akuru = letters; tolo car = push car.
 - **Budget ranges:** "between 5000 and 8000" -> the maximum (8000).
 
 ## Difficulty

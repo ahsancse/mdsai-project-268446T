@@ -1,0 +1,2 @@
+system,n,accuracy,accuracy_lo,accuracy_hi,macro_f1,macro_f1_lo,macro_f1_hi,latency_p50_s,latency_p95_s,usd_per_1000,tokens_in,tokens_out
+"Claude Sonnet 5.5, guidelines prompt",227,0.9075,0.8691,0.9447,0.8699,0.7981,0.9324,1.276,2.0885,4.128,1997.5859,13.2379

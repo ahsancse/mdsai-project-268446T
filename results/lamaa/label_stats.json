@@ -1,0 +1,107 @@
+{
+ "train": {
+  "messages": 898,
+  "masked_personal": 27,
+  "usable": 871,
+  "conversations": 281,
+  "intent": {
+   "price": 174,
+   "availability": 137,
+   "delivery": 104,
+   "ack": 95,
+   "product_info": 81,
+   "media": 60,
+   "order": 52,
+   "other": 38,
+   "promotion": 34,
+   "opener": 33,
+   "store_info": 28,
+   "payment": 13,
+   "after_sale": 12,
+   "order_details": 6,
+   "recommendation": 4
+  },
+  "language": {
+   "singlish": 433,
+   "english": 298,
+   "sinhala": 60,
+   "none": 46,
+   "mixed": 30,
+   "tamil": 4
+  },
+  "label_source": {
+   "A": 898
+  },
+  "with_child_age": 14,
+  "with_budget": 2,
+  "with_product_mention": 146
+ },
+ "valid": {
+  "messages": 82,
+  "masked_personal": 0,
+  "usable": 82,
+  "conversations": 34,
+  "intent": {
+   "price": 20,
+   "availability": 20,
+   "product_info": 10,
+   "ack": 10,
+   "delivery": 8,
+   "opener": 4,
+   "payment": 4,
+   "promotion": 2,
+   "store_info": 2,
+   "media": 2
+  },
+  "language": {
+   "singlish": 46,
+   "english": 23,
+   "sinhala": 9,
+   "mixed": 2,
+   "none": 2
+  },
+  "label_source": {
+   "A=B": 78,
+   "adjudicated": 4
+  },
+  "with_child_age": 0,
+  "with_budget": 1,
+  "with_product_mention": 19
+ },
+ "test": {
+  "messages": 229,
+  "masked_personal": 2,
+  "usable": 227,
+  "conversations": 75,
+  "intent": {
+   "price": 46,
+   "availability": 38,
+   "ack": 33,
+   "delivery": 23,
+   "order": 18,
+   "store_info": 18,
+   "product_info": 16,
+   "media": 14,
+   "opener": 7,
+   "other": 5,
+   "payment": 5,
+   "recommendation": 3,
+   "promotion": 1
+  },
+  "language": {
+   "singlish": 129,
+   "english": 68,
+   "sinhala": 19,
+   "mixed": 5,
+   "none": 4,
+   "tamil": 2
+  },
+  "label_source": {
+   "A=B": 205,
+   "adjudicated": 24
+  },
+  "with_child_age": 5,
+  "with_budget": 1,
+  "with_product_mention": 34
+ }
+}

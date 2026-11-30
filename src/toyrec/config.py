@@ -22,12 +22,13 @@ def load(name: str) -> dict:
         return yaml.safe_load(f)
 
 
-REQUEST_FILES = {"dev": "parent_requests.jsonl", "test": "test_requests.jsonl"}
+REQUEST_FILES = {"dev": "parent_requests.jsonl", "test": "test_requests.jsonl", "lamaa": "lamaa_requests.jsonl"}
 
 
 def requests_path(split: str | None = None) -> Path:
     """The request file of an evaluation split. 'dev' (default): the 90 development requests used in every round;
-    'test': the held-out test requests, frozen before any system was run on them. Scripts take --split, which sets
+    'test': the held-out test requests, frozen before any system was run on them; 'lamaa': requests in Sinhala,
+    Singlish and Sri Lankan English in the style of Lamaa World's customers. Scripts take --split, which sets
     TOYREC_SPLIT for everything they call."""
     split = split or os.environ.get("TOYREC_SPLIT", "dev")
     if split not in REQUEST_FILES:

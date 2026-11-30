@@ -1,0 +1,70 @@
+{
+ "n": 90,
+ "annotator_A": "claude-opus-5-5 (API)",
+ "annotator_B": "claude-fable-5-2 (independent agent)",
+ "agree_age": {
+  "share": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ]
+ },
+ "agree_budget": {
+  "share": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ]
+ },
+ "agree_product_type": {
+  "share": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ]
+ },
+ "agree_avoid": {
+  "share": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ]
+ },
+ "agree_exact_hard_fields": {
+  "share": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ]
+ },
+ "interests_f1": {
+  "mean": 0.9783,
+  "ci": [
+   0.9508,
+   0.9968
+  ]
+ },
+ "kappa_product_type": 1.0,
+ "kappa_avoid": {
+  "small_parts": 1.0,
+  "batteries": 1.0,
+  "noise": 1.0,
+  "screens": 1.0,
+  "mess": 1.0
+ },
+ "kappa_age_stated": 1.0,
+ "disagreements": {
+  "any": 5,
+  "structured_field": 0,
+  "interests_only": 5
+ },
+ "mean_form_score5_B_vs_A": 0.9957,
+ "adjudication": {
+  "adjudicator": "claude-fable-5-2 (independent agent; saw the two forms unnamed, in random order)",
+  "n": 5,
+  "took": {
+   "A": 3,
+   "B": 2
+  }
+ }
+}

@@ -1,15 +1,17 @@
 #!/usr/bin/env python
 """Agreement between the two independent annotators of the held-out test requests, before adjudication.
 
-    python scripts/evaluation/annotation_agreement.py
-Reads eval/queries/test_annotations.jsonl (annotators A and B; ADJ = the adjudicator's rulings). Per field: share
+    python scripts/evaluation/annotation_agreement.py [--set lamaa]
+Reads eval/queries/test_annotations.jsonl (or lamaa_annotations.jsonl) (annotators A and B; ADJ = the adjudicator's rulings). Per field: share
 of requests with the same value (age within 0.05 years, budget within 1%, product type and avoid set exact), Cohen's
 kappa for product type and for each avoid code, and the soft interests F1 of B against A (toyrec.eval.metrics, as
 used to score readers). A request went to adjudication when the annotators differed on any structured field or their
-interests F1 was below 1. Writes results/test_set/annotation_agreement.json.
+interests F1 was below 1. Writes results/test_set/annotation_agreement.json (results/lamaa/requests_annotation_agreement.json
+for --set lamaa).
 """
 from __future__ import annotations
 
+import argparse
 import json
 from collections import Counter
 
@@ -32,7 +34,11 @@ def kappa(a: list, b: list) -> float:
 
 
 def main():
-    ann = [json.loads(line) for line in (Q / "test_annotations.jsonl").open()]
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--set", default="test", choices=["test", "lamaa"], help="test: held-out test requests; "
+                    "lamaa: Lamaa-style requests (Sinhala, Singlish, English)")
+    name = ap.parse_args().set
+    ann = [json.loads(line) for line in (Q / f"{name}_annotations.jsonl").open()]
     a = {r["id"]: r["form"] for r in ann if r["annotator"] == "A"}
     b = {r["id"]: r["form"] for r in ann if r["annotator"] == "B"}
     adj = [r for r in ann if r["annotator"] == "ADJ"]
@@ -55,8 +61,10 @@ def main():
     out["mean_form_score5_B_vs_A"] = round(float(np.mean([sc[i]["score5"] for i in ids])), 4)
     out["adjudication"] = {"adjudicator": "claude-fable-5-2 (independent agent; saw the two forms unnamed, in random order)",
                            "n": len(adj), "took": dict(Counter(r.get("chose", "?") for r in adj).most_common())}
-    (RESULTS / "test_set").mkdir(parents=True, exist_ok=True)
-    (RESULTS / "test_set" / "annotation_agreement.json").write_text(json.dumps(out, indent=1) + "\n")
+    folder = RESULTS / ("test_set" if name == "test" else "lamaa")
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / ("annotation_agreement.json" if name == "test" else "requests_annotation_agreement.json")).write_text(
+        json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 
