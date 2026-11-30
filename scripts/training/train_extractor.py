@@ -635,6 +635,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                          "monitor; the full run starts only if the peak memory is within configs/local_models.yaml "
                          "safety.budgets_gb.training")
     ap.add_argument("--probe-only", action="store_true", help="stop after the probe")
+    ap.add_argument("--accept-checkpoint", default=None, metavar="CHECKPOINT",
+                    help="no training: make a saved checkpoint of a stopped run the adapter (checks every layer, writes "
+                         "train_meta.json with early_stop); give the iterations it stands for with --iters-done")
+    ap.add_argument("--iters-done", type=int, default=None, help="with --accept-checkpoint: total iterations trained")
     ap.add_argument("--resume-from", default=None, metavar="CHECKPOINT",
                     help="continue a stopped run from its NNNNNNN_adapters.safetensors checkpoint (see above)")
     ap.add_argument("--check-template", action="store_true",
@@ -661,6 +665,39 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return args
 
 
+def accept_checkpoint(args, lora_cfg: dict, out_dir: Path) -> int:
+    """A run stopped before its last iteration (e.g. by the monitor): make its last saved checkpoint the adapter and
+    record that honestly. No model is loaded. The adapter folder must hold the checkpoint and adapter_config.json."""
+    adapter, ckpt = Path(args.adapter), Path(args.accept_checkpoint)
+    if not ckpt.is_file() or not (adapter / "adapter_config.json").exists():
+        raise SystemExit(f"{ckpt} or {adapter / 'adapter_config.json'} is missing")
+    if args.iters_done is None or not 0 < args.iters_done <= lora_cfg["iters"]:
+        raise SystemExit(f"--iters-done must be between 1 and {lora_cfg['iters']}")
+    final = adapter / "adapters.safetensors"
+    if ckpt.resolve() != final.resolve():
+        final.write_bytes(ckpt.read_bytes())
+    layers = adapter_layer_check(final, lora_cfg["model"])
+    if layers.get("ok") is False:
+        raise SystemExit(f"{final}: {describe_layers(layers)}")
+    ident = base_identity(args.base, lora_cfg["model"])
+    accum = int(lora_cfg.get("grad_accumulation_steps", 1))
+    log = adapter / "train.log"
+    val = parse_train_output(log.read_text().splitlines())["val_losses"] if log.exists() else []
+    meta = {"adapter": args.adapter, "base_key": args.base, "base": f"{ident['base_repo']}@{ident['base_revision'] or 'unknown'}",
+            **ident, "data": args.data, "data_sha256": data_hashes(args.data), "keys": lora_cfg["lora_parameters"].get("keys", "auto"),
+            "config": lora_cfg, "layers": layers, "adapter_sha256": file_sha256(final), "versions": versions(), "git": git_info(),
+            "early_stop": {"checkpoint": ckpt.name, "iters_done": args.iters_done, "iters_planned": lora_cfg["iters"],
+                           "optimizer_steps_done": args.iters_done // accum, "optimizer_steps_planned": lora_cfg["iters"] // accum,
+                           "val_losses_of_last_run": val,
+                           "note": "the run was stopped before its last iteration; this checkpoint is the adapter"},
+            "finished": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    (adapter / "train_meta.json").write_text(json.dumps(meta, indent=1, default=str))
+    rec = write_record(out_dir, f"train_{adapter.name}.json", {"kind": "train", "status": "accepted_checkpoint", **meta})
+    print(f"accepted {ckpt.name} as {final} ({args.iters_done} of {lora_cfg['iters']} iterations; {describe_layers(layers)})\n"
+          f"record: {rel(rec)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
@@ -668,6 +705,8 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as e:
         raise SystemExit(str(e)) from e
     out_dir = RESULTS / args.out
+    if args.accept_checkpoint:
+        return accept_checkpoint(args, lora_cfg, out_dir)
     resume = None
     if args.resume_from:
         ckpt = Path(args.resume_from)
