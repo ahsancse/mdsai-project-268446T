@@ -1,0 +1,43 @@
+{
+ "src": "data/extractor_distil_v3",
+ "teacher": "claude-sonnet-5-5",
+ "seed": 42,
+ "train_sinhala": {
+  "asked": 450,
+  "kept": 445,
+  "fact_check_failed": 3,
+  "leak": 2,
+  "missing": 0
+ },
+ "train_singlish": {
+  "asked": 450,
+  "kept": 365,
+  "fact_check_failed": 2,
+  "leak": 83,
+  "missing": 0
+ },
+ "train_rows": {
+  "source": 4485,
+  "added": 810,
+  "total": 5295
+ },
+ "valid_sinhala": {
+  "asked": 50,
+  "kept": 48,
+  "fact_check_failed": 2,
+  "leak": 0,
+  "missing": 0
+ },
+ "valid_singlish": {
+  "asked": 50,
+  "kept": 40,
+  "fact_check_failed": 0,
+  "leak": 9,
+  "missing": 1
+ },
+ "valid_rows": {
+  "source": 498,
+  "added": 88,
+  "total": 586
+ }
+}
