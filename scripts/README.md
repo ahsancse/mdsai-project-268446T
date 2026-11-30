@@ -33,6 +33,7 @@ Every script runs the hardware pre-flight first and supervises each server with 
 | `preflight.py` | the safety checks (power, swap, memory pressure, free memory for a model, wired limit, disk) | PASS / FAIL |
 | `serve.py` | runs a command while supervised servers are up (127.0.0.1 only, one slot, context cap) | `results/<out>/resources.jsonl` |
 | `ladder.py` | Stage A size ladder: loads models in order of size, detects GPU out-of-memory / hangs, CPU retry | `results/round_6/stage_a/ladder.json` |
+| `stage_c.sh` | Stage C: the chosen reader and writer on the 90 requests, run once - supervised model sessions, merge on one judged pool, explanation judging, stress test, adoption rules | `results/round_6/parts/`, `results/round_6/stage_c/` |
 | `bench.py` | Stage A speed, memory and energy (`llama-bench`, HTTP suite), server/in-process parity, determinism | `results/round_6/stage_a/` |
 
 ## `training/`
