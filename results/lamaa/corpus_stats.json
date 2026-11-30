@@ -1,0 +1,29 @@
+{
+ "conversations": 605,
+ "first_day": "2026-09-19",
+ "last_day": "2026-10-21",
+ "messages": 7193,
+ "staff_messages": 5275,
+ "customer_messages": 1918,
+ "customer_text_messages": 1784,
+ "customer_media_messages": 123,
+ "ad_default_openers": 550,
+ "conversations_opened_by_ad_default": 527,
+ "order_detail_messages_masked": 25,
+ "content_messages": 1209,
+ "distinct_content_messages": 982,
+ "script_of_content_messages": {
+  "latin": 1051,
+  "sinhala": 87,
+  "mixed": 38,
+  "none": 29,
+  "tamil": 4
+ },
+ "customer_messages_per_conversation": {
+  "median": 2,
+  "max": 23
+ },
+ "content_message_words": {
+  "median": 3
+ }
+}

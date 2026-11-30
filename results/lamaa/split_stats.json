@@ -1,0 +1,41 @@
+{
+ "train": {
+  "conversations": 424,
+  "content_messages": 898,
+  "from": "2026-09-19",
+  "to": "2026-10-18",
+  "script": {
+   "latin": 781,
+   "sinhala": 58,
+   "mixed": 32,
+   "none": 24,
+   "tamil": 3
+  }
+ },
+ "valid": {
+  "conversations": 60,
+  "content_messages": 82,
+  "from": "2026-10-18",
+  "to": "2026-10-19",
+  "script": {
+   "latin": 69,
+   "sinhala": 10,
+   "none": 2,
+   "mixed": 1
+  }
+ },
+ "test": {
+  "conversations": 121,
+  "content_messages": 229,
+  "from": "2026-10-19",
+  "to": "2026-10-21",
+  "script": {
+   "latin": 201,
+   "sinhala": 19,
+   "mixed": 5,
+   "none": 3,
+   "tamil": 1
+  }
+ },
+ "test_messages_not_seen_in_train": 195
+}

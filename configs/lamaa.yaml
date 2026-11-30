@@ -1,0 +1,31 @@
+# Lamaa World study: real customer messages (WhatsApp exports) and the store's product catalogue.
+# The raw files are personal / business data and stay outside the repository; data/lamaa/ is gitignored.
+seed: 42
+raw:
+  chats_dir: "../LW Chats"                                   # one zip per conversation (WhatsApp "export chat")
+  catalogue: "../Product (product.template) (2).xlsx"        # Odoo export: name, category, price, quantity on hand
+out_dir: data/lamaa
+staff_name: "You"                                            # the store's side in the exports
+split: {train: 0.70, valid: 0.10, test: 0.20}                # by conversation, in order of the conversation's start time
+context_turns: 3                                             # earlier messages shown to annotators and models
+annotation:
+  model: claude-opus-5-5                                     # annotator A (never the cloud system under test)
+  batch: 25
+# One primary intent per customer message.
+intents:
+  opener: "the ad's default first message or a bare greeting, no question yet"
+  price: "asks what the item costs"
+  delivery: "delivery availability, charge, time, courier, cash on delivery"
+  availability: "asks whether a product, model, colour or variant is in stock, or what other items there are"
+  product_info: "features, size, weight limit, battery, age suitability, quality, how it works"
+  media: "asks for photos, videos or a catalogue"
+  recommendation: "describes a child or a need (age, interest, budget) and asks what would suit"
+  order: "wants to buy or order; chooses colour, variant or quantity for an order"
+  order_details: "sends name, address or phone number for an order (personal data)"
+  payment: "payment method, bank details, payment slip"
+  store_info: "shop location, opening hours, visiting or collecting, contact number"
+  after_sale: "status of an order already placed, complaint, return, warranty"
+  promotion: "takes part in or asks about a store competition, giveaway, discount or loyalty points"
+  ack: "acknowledgement, thanks, yes/no or small talk with no new request"
+  other: "unclear, off-topic or a fragment that cannot be read"
+languages: [sinhala, singlish, english, tamil, mixed, none]   # sinhala = Sinhala script; singlish = Sinhala in Latin letters

@@ -210,6 +210,43 @@ def fig_round6_readers(stage_b: str = "round_6/stage_b"):
     plt.close(fig)
 
 
+def fig_risk_coverage():
+    """Selective explanation: unsupported-claim rate of the model's own shown text against the share of explanations
+    shown as model text, as the verifier's threshold is swept (results/analysis/risk_coverage.csv). Colour = writer
+    (the small pipeline's writer is blue, the large model orange, as elsewhere); markers = the two gates in use."""
+    p = RESULTS / "analysis" / "risk_coverage.csv"
+    if not p.exists():
+        return
+    d = pd.read_csv(p)
+    summ = pd.read_csv(RESULTS / "analysis" / "risk_coverage_summary.csv").set_index("system")
+    col = {"M_slm_w05_v2": AQUA, "M_slm_w15_v2": BLUE, "L_llm_final": ORANGE}
+    fig, ax = plt.subplots(figsize=(7.4, 4.2), dpi=200)
+    for system, g in d.groupby("system", sort=False):
+        g = g.dropna(subset=["risk_own_text"]).sort_values("coverage")
+        g = g[g["claims"] >= 40]                         # fewer than 40 judged claims: the rate is noise
+        ax.plot(g["coverage"] * 100, g["risk_own_text"] * 100, color=col[system], linewidth=2, label=g["writer"].iloc[0])
+        r = summ.loc[system]
+        for cov, risk, mark, name, off in ((r["coverage_g1"], r["risk_g1"], "o", "rules only", (-150, 9)),
+                                           (r["coverage_g2"], r["risk_g2"], "s", "rules + verifier", (10, -14))):
+            ax.plot(cov * 100, risk * 100, mark, ms=8, color=col[system], mec="white", mew=2)
+            if system == "M_slm_w15_v2":
+                ax.annotate(f"{name}: {risk * 100:.1f}% at {cov * 100:.0f}% shown", (cov * 100, risk * 100),
+                            xytext=off, textcoords="offset points", fontsize=8, color=INK)
+    style(ax, "Unsupported claims in the model's own text vs the share of it shown",
+          "Explanations shown as the model's own text (%)")
+    ax.grid(axis="y", color=GRID, linewidth=0.8)
+    ax.set_ylabel("Unsupported claims in own text (%)", color=INK2, fontsize=9)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, None)
+    handles, labels = ax.get_legend_handles_labels()
+    handles += [Line2D([], [], marker="o", ms=7, color=INK2, mec="white", mew=1.5, linestyle="none"),
+                Line2D([], [], marker="s", ms=7, color=INK2, mec="white", mew=1.5, linestyle="none")]
+    ax.legend(handles, labels + ["rule checks only (G1)", "rules + NLI verifier (G2)"], frameon=False, fontsize=8,
+              loc="center", bbox_to_anchor=(0.62, 0.2), labelcolor=INK)
+    fig.savefig(OUT / "risk_coverage.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", default="round_final")
@@ -217,6 +254,7 @@ def main():
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     fig_round6_readers()
+    fig_risk_coverage()
     fig_slm_iterations()
     if (RESULTS / args.final / "summary.csv").exists():
         fig_final(args.final)

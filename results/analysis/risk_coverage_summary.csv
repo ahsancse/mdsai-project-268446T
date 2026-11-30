@@ -1,0 +1,4 @@
+system,writer,n,coverage_g1,risk_g1,pooled_g1,threshold_g2,coverage_g2,risk_g2,pooled_g2,mean_risk_over_coverage,spearman_confidence_vs_unsupported
+M_slm_w05_v2,Qwen2.5-0.5B writer,270,0.7185,0.311,0.2329,0.5,0.0407,0.1864,0.0089,0.2492,-0.1946
+M_slm_w15_v2,Qwen2.5-1.5B writer,270,0.5519,0.1626,0.099,0.5,0.0704,0.1154,0.0097,0.1538,-0.076
+L_llm_final,Claude Sonnet 5.5 writer,270,0.8741,0.0067,0.006,0.5,0.0407,0.0,0.0,0.0042,-0.03

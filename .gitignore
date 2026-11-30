@@ -22,3 +22,6 @@ logs/
 
 # Models: adapters are rebuilt with scripts/training/train_extractor.py
 models/
+
+# Lamaa World: customer chats are personal data - raw and derived message files never enter the repository
+data/lamaa/
