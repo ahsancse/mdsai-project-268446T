@@ -440,8 +440,8 @@ Table R6-1: Readers on the 498 development rows (`form_score5`: mean of age, bud
 <!-- R6:reader_short -->
 | Reader | Condition (best eligible) | JSON-valid | form_score5 [95% CI] | Distilled rows | Type | Interests F1 | p95 s | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Qwen3.5-4B | LoRA (MLX) | 99.6% | 0.966 [0.959, 0.973] | 0.918 | 0.926 | 0.940 | 0.91 | chosen |
 | M2 reader (Qwen2.5-0.5B + LoRA) | in-process (as deployed) | 98.0% | 0.953 [0.943, 0.962] | 0.886 | 0.904 | 0.922 | 0.25 | M2 baseline |
-| Qwen3.5-4B | few-shot + JSON grammar | 100.0% | 0.904 [0.894, 0.913] | 0.878 | 0.735 | 0.849 | 0.73 | chosen |
 | Granite-4.2-3B | few-shot + JSON grammar | 99.8% | 0.867 [0.855, 0.879] | 0.832 | 0.618 | 0.851 | 0.64 | eligible |
 | Qwen3.5-2B | few-shot + JSON grammar | 100.0% | 0.841 [0.829, 0.853] | 0.836 | 0.622 | 0.782 | 0.33 | eligible |
 | NuExtract-2.0-2B | own template + grammar | 100.0% | 0.826 [0.812, 0.840] | 0.729 | 0.578 | 0.725 | 0.28 | eligible |

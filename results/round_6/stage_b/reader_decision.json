@@ -17,18 +17,18 @@
    "p95_latency_s_max": 2.0
   }
  },
- "n_runs": 13,
- "n_eligible_candidates": 7,
+ "n_runs": 14,
+ "n_eligible_candidates": 8,
  "best": {
   "key": "q35_4b",
-  "condition": "fs_json",
-  "form_score5": 0.903598
+  "condition": "lora",
+  "form_score5": 0.966399
  },
- "floor": 0.883598,
+ "floor": 0.946399,
  "choice": {
   "key": "q35_4b",
-  "condition": "fs_json",
-  "form_score5": 0.903598,
+  "condition": "lora",
+  "form_score5": 0.966399,
   "params_b": 4.0
  },
  "lora_ranking": [
@@ -50,7 +50,6 @@
   }
  ],
  "lora": [
-  "q35_4b",
   "gr42_3b"
  ],
  "mlx_loadable": [

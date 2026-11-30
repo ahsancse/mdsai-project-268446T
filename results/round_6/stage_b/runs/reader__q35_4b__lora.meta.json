@@ -1,0 +1,78 @@
+{
+ "role": "reader",
+ "key": "q35_4b",
+ "condition": "lora",
+ "opts": {
+  "backend": "local",
+  "local_model": "q35_4b",
+  "format": "mlx",
+  "quant": "4bit",
+  "prompt": "finetuned",
+  "constrained": false,
+  "adapter": "extractor_lora_r6_q35_4b"
+ },
+ "model_id": "local:mlx:mlx-community/Qwen3.5-4B-MLX-4bit@32f3e8ecf654:4bit+extractor_lora_r6_q35_4b:finetuned:free:18c7c1fbe6",
+ "data": {
+  "file": "data/extractor_distil_v3/valid.jsonl",
+  "rows": 498,
+  "limit": null,
+  "strata": {
+   "distilled": 198,
+   "paraphrased": 110,
+   "template": 190
+  }
+ },
+ "n_rows": 498,
+ "cooldown": {
+  "paused_s": 0,
+  "waited_s": 1.2,
+  "start_temp_c": 41.841911,
+  "below_start_c": true,
+  "macmon": true
+ },
+ "started": "2026-11-30T11:47:19",
+ "finished": "2026-11-30T11:53:47",
+ "duration_s": 388.5,
+ "server": {
+  "role": "reader",
+  "port": 8091,
+  "pid": 67721,
+  "runtime": "mlx",
+  "model_key": "q35_4b",
+  "format": "mlx",
+  "quant": "4bit",
+  "adapter": "extractor_lora_r6_q35_4b",
+  "repo": "mlx-community/Qwen3.5-4B-MLX-4bit",
+  "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+  "file": "models/hf/q35_4b-mlx",
+  "sha256": null,
+  "adapter_sha256": "cf20820677dbbc3e9dcd8b20f8d8e53a46c271f62e0cebc6927dae42182400f2",
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "runtime_version": "mlx 0.32.5, mlx-lm 0.32.2",
+  "ctx": 2048,
+  "device": "gpu",
+  "size_gb": 2.851,
+  "estimate_gb": 4.07,
+  "log": "logs/local_servers/stageb_reader__q35_4b__lora_20261130_114719.log",
+  "run_id": "stageb_reader__q35_4b__lora_20261130_114719",
+  "load_s": 2.6
+ },
+ "resources": {
+  "run_id": "stageb_reader__q35_4b__lora_20261130_114719",
+  "duration_s": 386.7,
+  "peak_wired_gb": 5.78,
+  "peak_rss_gb": 2.82,
+  "swap_delta_gb": 0.0,
+  "max_cpu_temp_c": 73.05,
+  "max_gpu_temp_c": 76.61,
+  "max_battery_temp_c": 30.9,
+  "mean_sys_w": 50.9,
+  "energy_j": 19567.4,
+  "aborted": null,
+  "energy_j_per_request": 39.29
+ },
+ "git_commit": "467e9ee",
+ "uncommitted_code_changes": false
+}

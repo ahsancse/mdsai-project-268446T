@@ -1,0 +1,16 @@
+key,request_index,text_sha,rank,asin,source,shown_model,generated,rule_ok,constraint_ok,nli_ok,problems,words,n_citations,finish_reason,error,latency_s,explain_s,tokens_in,tokens_out
+q35_0p8b,2,317f0e81bfcf,1,B08C7SK4R5,template_fallback(slm),False,True,False,,,"number not in evidence: 6,000; price not in evidence: Rs 6,000,",53,2,stop,,0.3166,0.999,433,71
+q35_0p8b,2,317f0e81bfcf,2,B09Y5S6YF8,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This toy is designed for ages 3-13 and costs Rs 5,097, withi",50,2,stop,,0.3317,0.999,474,68
+q35_0p8b,2,317f0e81bfcf,3,B0BNN1FMCZ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This 11 Shapes Dinosaur Transforming Robot Toys is designed ,50,2,stop,,0.3447,0.999,473,72
+q35_0p8b,3,2523bb3b4855,1,179721019X,template_fallback(slm),False,True,True,1.0,0.0,not entailed: One parent noted that they always put together puzzles at Ch,37,2,stop,,0.2633,0.8328,408,53
+q35_0p8b,3,2523bb3b4855,2,1452179700,template_fallback(slm),False,True,True,1.0,0.0,not entailed: One parent found it fun puzzle with just enough of a challen,47,2,stop,,0.3022,0.8328,386,65
+q35_0p8b,3,2523bb3b4855,3,B083JX5M77,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This LEGO minifigures series is priced at Rs 3,975, which fi",34,1,stop,,0.2621,0.8328,428,54
+q35_0p8b,13,c1eebc58f4c7,1,B0BJNN3C24,slm,True,True,True,1.0,1.0,,54,2,stop,,0.3443,1.015,456,72
+q35_0p8b,13,c1eebc58f4c7,2,B0B8S58HH9,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This set of alternative tarot cards is designed for ages 12+,43,2,stop,,0.3385,1.015,426,62
+q35_0p8b,13,c1eebc58f4c7,3,B0B7GCB2RT,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This vintage deck is designed for ages 1.5-3 and costs Rs 4,",45,2,stop,,0.3256,1.015,460,67
+q35_0p8b,18,3d86f11b5dbf,1,B07WMFJLLJ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Disney Mal Descendants 3 Classic Girls' Costume is desi,63,2,stop,,0.3925,1.0049,413,84
+q35_0p8b,18,3d86f11b5dbf,2,B07WGC1HPC,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This costume is designed for ages 5-12 and costs Rs 7,599, w",40,2,stop,,0.2973,1.0049,394,62
+q35_0p8b,18,3d86f11b5dbf,3,B07MSVSTY6,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Disney doll is specifically designed for ages 6+ and co,45,3,stop,,0.3101,1.0049,402,67
+q35_0p8b,23,64bdb7fa2ff1,1,B0B3SQYZ2B,template_fallback(slm),False,True,False,,,number not in evidence: 10,41,2,stop,,0.2836,10.8767,455,60
+q35_0p8b,23,64bdb7fa2ff1,2,B002PU5BMA,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This game is designed for ages 3+ and costs Rs 1,782, which ",44,2,stop,,0.3376,10.8767,400,60
+q35_0p8b,23,64bdb7fa2ff1,3,B0B31MR3B8,template_fallback(slm),False,False,False,,,generation failed,0,0,,writer server request failed (RemoteProtocolError: Server disconnected without sending a response.),10.2497,10.8767,0,0

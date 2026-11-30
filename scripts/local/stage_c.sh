@@ -6,7 +6,8 @@
 #   scripts/local/stage_c.sh <reader_key> <reader_condition> <writer_key> [extra reader conditions ...]
 #   e.g. scripts/local/stage_c.sh q35_4b lora q35_2b fs_json
 #
-# Each model session runs under scripts/local/serve.py (pre-flight, resource monitor, servers always stopped), one
+# Restartable: a session whose result file exists is skipped, so a stopped run (e.g. the monitor stopping on battery
+# power) continues where it was. Each model session runs under scripts/local/serve.py (pre-flight, resource monitor, servers always stopped), one
 # session at a time with the configured cool-down between them. Local runs go to results/round_6/parts/<name>/ without
 # judging and with fresh model calls (no extraction cache, so the latencies are real); the merge re-scores every system on one judged pool (Claude judge, cached in eval/qrels/), then the
 # explanations are judged, the stress test is run and the pre-registered adoption rules are applied.
@@ -33,6 +34,7 @@ print(':'.join(['reader', '$1', c['format'], c['quant'], (c.get('adapter') or ''
 }
 session() {       # session <part> <systems> <serve specs...>: one supervised run, then the cool-down
   local part=$1 systems=$2; shift 2
+  if [ -f "results/$BASE/parts/$part/per_query.csv" ]; then echo "== $part: already run - skipped"; return 0; fi
   local args=(); for s in "$@"; do args+=(--serve "$s"); done
   echo "== $part: $systems ($*) $(date +%H:%M:%S)"
   caffeinate -i -s $PY scripts/local/serve.py "${args[@]}" --out round_6/stage_c -- \
@@ -50,7 +52,7 @@ for X in "${EXTRA[@]:-}"; do
 done
 session writer "M6w_$W" "$WSPEC"
 session r "M6_r" "$RSPEC"
-if [ "$SPLIT" = dev ]; then                       # stress test of the new reader in the M2 pipeline
+if [ "$SPLIT" = dev ] && [ ! -f "results/$BASE/parts/r/stress.csv" ]; then   # stress test of the new reader in the M2 pipeline
   caffeinate -i -s $PY scripts/local/serve.py --serve "$RSPEC" --out round_6/stage_c -- \
     $PY scripts/evaluation/stress_test.py --round "$BASE/parts/r" --systems M6_r
   sleep "$COOL"
@@ -58,7 +60,11 @@ fi
 echo "== final: M6_final ($RSPEC $WSPEC) $(date +%H:%M:%S)"
 STRESS=""; [ "$SPLIT" = dev ] && STRESS="&& $PY scripts/evaluation/stress_test.py --round $BASE/parts/final --systems M6_final"
 FINAL=M6_final; FPART=",$BASE/parts/final"
-if ! caffeinate -i -s $PY scripts/local/serve.py --serve "$RSPEC" --serve "$WSPEC" --out round_6/stage_c -- bash -c "
+if [ -f "results/$BASE/parts/final/per_query.csv" ] && { [ "$SPLIT" != dev ] || [ -f "results/$BASE/parts/final/stress.csv" ]; }; then
+  echo "== final: already run - skipped"
+elif [ -e logs/local_servers/ABORT ]; then
+  echo "ABORT marker present - not starting"; exit 1
+elif ! caffeinate -i -s $PY scripts/local/serve.py --serve "$RSPEC" --serve "$WSPEC" --out round_6/stage_c -- bash -c "
   $PY scripts/evaluation/run_eval.py --split $SPLIT --round $BASE/parts/final --systems M6_final --no-judge --no-extract-cache $STRESS"; then
   # e.g. the pre-flight refuses the second server (not enough free memory for both models): reported, not forced
   echo "!! M6_final could not be run (reader and writer servers together) - continuing without it"
@@ -67,10 +73,10 @@ fi
 sleep "$COOL"
 ALL="B0_bm25,M_rules_final,M_slm_final,L_llm_final,$READERS,M6w_$W,M6_r${FINAL:+,$FINAL}"
 if [ "$SPLIT" = dev ]; then
-  $PY scripts/evaluation/stress_test.py --round round_6/parts/m2 --systems M_slm_final      # the reference, in-process
+  [ -f results/round_6/parts/m2/stress.csv ] || $PY scripts/evaluation/stress_test.py --round round_6/parts/m2 --systems M_slm_final   # the reference, in-process
   REUSE="$PARTS,$BASE/parts/writer,$BASE/parts/r$FPART,round_final"
 else
-  $PY scripts/evaluation/run_eval.py --split test --round round_test/parts/m2 --systems M_slm_final --no-judge --no-extract-cache
+  [ -f results/round_test/parts/m2/per_query.csv ] || $PY scripts/evaluation/run_eval.py --split test --round round_test/parts/m2 --systems M_slm_final --no-judge --no-extract-cache
   REUSE="$PARTS,$BASE/parts/writer,$BASE/parts/r$FPART,round_test/parts/m2,round_test/parts/cloud"
 fi
 

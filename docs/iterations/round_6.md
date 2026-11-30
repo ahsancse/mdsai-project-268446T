@@ -118,9 +118,10 @@ prompt) and one prompt near the 2,048-token context cap; climbing a runtime stop
 <!-- R6:reader_screen -->
 | Reader | Condition | Rows | JSON-valid | Thinking leaks | form_score5 [95% CI] | Age | Budget | Type | Avoid | Interests F1 | p50 s | p95 s | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Qwen3.5-4B | LoRA (MLX) | 498 | 99.6% | 0.0% | 0.966 [0.959, 0.973] | 0.992 | 1.000 | 0.926 | 0.974 | 0.940 | 0.76 | 0.91 | chosen |
 | M2 reader (Qwen2.5-0.5B + LoRA) | via mlx_lm.server | 498 | 98.0% | 0.0% | 0.953 [0.944, 0.962] | 0.986 | 0.996 | 0.904 | 0.958 | 0.922 | 0.24 | 0.28 | baseline |
 | M2 reader (Qwen2.5-0.5B + LoRA) | in-process (as deployed) | 498 | 98.0% | 0.0% | 0.953 [0.943, 0.962] | 0.986 | 0.996 | 0.904 | 0.956 | 0.922 | 0.21 | 0.25 | baseline |
-| Qwen3.5-4B | few-shot + JSON grammar | 498 | 100.0% | 0.0% | 0.904 [0.894, 0.913] | 0.990 | 1.000 | 0.735 | 0.944 | 0.849 | 0.62 | 0.73 | chosen |
+| Qwen3.5-4B | few-shot + JSON grammar | 498 | 100.0% | 0.0% | 0.904 [0.894, 0.913] | 0.990 | 1.000 | 0.735 | 0.944 | 0.849 | 0.62 | 0.73 | eligible |
 | Qwen3.5-4B | few-shot, free | 498 | 99.4% | 0.0% | 0.902 [0.892, 0.912] | 0.988 | 1.000 | 0.731 | 0.946 | 0.845 | 0.62 | 0.72 | eligible |
 | Granite-4.2-3B | few-shot, free | 498 | 97.0% | 0.0% | 0.868 [0.855, 0.880] | 0.972 | 0.996 | 0.627 | 0.902 | 0.843 | 0.49 | 0.64 | not eligible |
 | Granite-4.2-3B | few-shot + JSON grammar | 498 | 99.8% | 0.0% | 0.867 [0.855, 0.879] | 0.974 | 0.996 | 0.618 | 0.896 | 0.851 | 0.49 | 0.64 | eligible |
@@ -138,6 +139,7 @@ By stratum (`form_score5`):
 <!-- R6:reader_strata -->
 | Reader | Condition | distilled (n = 198) | paraphrased (n = 110) | template (n = 190) | all (n = 498) |
 | --- | --- | ---: | ---: | ---: | ---: |
+| Qwen3.5-4B | LoRA (MLX) | 0.918 | 0.998 | 0.999 | 0.966 |
 | M2 reader (Qwen2.5-0.5B + LoRA) | via mlx_lm.server | 0.887 | 0.998 | 0.995 | 0.953 |
 | M2 reader (Qwen2.5-0.5B + LoRA) | in-process (as deployed) | 0.886 | 0.998 | 0.995 | 0.953 |
 | Qwen3.5-4B | few-shot + JSON grammar | 0.878 | 0.911 | 0.926 | 0.904 |
@@ -201,6 +203,12 @@ time: after the first resume the validation loss rose from 0.081 to 0.118 before
 later, so a second resume for the last 1,600 iterations would probably have ended inside that disturbed phase. The
 fine-tuned Qwen3.5-4B reader is therefore "the M2 recipe, one optimizer restart, stopped at 80% of the planned steps";
 `train_meta.json` records this as `early_stop`.
+
+**Result on the development rows.** The fine-tuned Qwen3.5-4B reader reaches `form_score5` 0.966 [0.959, 0.973], above
+the M2 reader (0.953 [0.943, 0.962]) and well above the same model prompted (0.904); on the distilled stratum 0.918
+against 0.886. It is valid JSON on 99.6% of the rows without a grammar and its p95 latency is 0.91 s, so it is
+eligible, and the pre-registered rule now chooses it (`reader_decision.json`): H2 holds on development data. Whether
+the gain carries over to the evaluation requests is tested in Stage C and on the held-out test set.
 
 ### Writers
 <!-- R6:writer_screen -->
