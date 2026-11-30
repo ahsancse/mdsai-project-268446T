@@ -1,0 +1,22 @@
+{
+ "rule": {
+  "q4_within": 0.01
+ },
+ "models": {
+  "q35_2b": {
+   "n": 498,
+   "form_score5_q4": 0.8411,
+   "form_score5_q8": 0.8369,
+   "diff_q4_minus_q8": 0.0042,
+   "ci": [
+    -0.0057,
+    0.0139
+   ],
+   "wilcoxon_p": 0.4896,
+   "same_form_share": 0.4357,
+   "p95_s_q4": 0.331,
+   "p95_s_q8": 0.444,
+   "q4_acceptable": true
+  }
+ }
+}

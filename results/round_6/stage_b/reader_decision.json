@@ -17,8 +17,8 @@
    "p95_latency_s_max": 2.0
   }
  },
- "n_runs": 14,
- "n_eligible_candidates": 8,
+ "n_runs": 15,
+ "n_eligible_candidates": 9,
  "best": {
   "key": "q35_4b",
   "condition": "lora",

@@ -128,6 +128,7 @@ prompt) and one prompt near the 2,048-token context cap; climbing a runtime stop
 | Qwen3.5-2B | few-shot, free | 498 | 94.0% | 0.0% | 0.841 [0.829, 0.853] | 0.954 | 0.998 | 0.629 | 0.853 | 0.773 | 0.29 | 0.33 | not eligible |
 | Qwen3.5-2B | few-shot + JSON grammar | 498 | 100.0% | 0.0% | 0.841 [0.829, 0.853] | 0.954 | 1.000 | 0.622 | 0.847 | 0.782 | 0.29 | 0.33 | eligible |
 | LFM3-1.7B | few-shot, free | 498 | 59.0% | 0.0% | 0.838 [0.825, 0.851] | 0.950 | 0.974 | 0.673 | 0.912 | 0.682 | 0.31 | 1.04 | not eligible |
+| Qwen3.5-2B | few-shot + grammar, Q8_0 | 498 | 100.0% | 0.0% | 0.837 [0.824, 0.849] | 0.912 | 0.998 | 0.620 | 0.857 | 0.797 | 0.38 | 0.44 | eligible |
 | NuExtract-2.0-2B | own template + grammar | 498 | 100.0% | 0.0% | 0.826 [0.812, 0.840] | 0.960 | 0.982 | 0.578 | 0.886 | 0.725 | 0.24 | 0.28 | eligible |
 | LFM3-1.7B | few-shot + JSON grammar | 498 | 100.0% | 0.0% | 0.819 [0.805, 0.832] | 0.934 | 0.992 | 0.466 | 0.867 | 0.835 | 0.26 | 0.32 | eligible |
 | Qwen3.5-0.8B | few-shot, free | 498 | 92.4% | 0.0% | 0.745 [0.730, 0.760] | 0.938 | 0.976 | 0.458 | 0.604 | 0.749 | 0.18 | 0.20 | not eligible |
@@ -149,6 +150,7 @@ By stratum (`form_score5`):
 | Qwen3.5-2B | few-shot, free | 0.831 | 0.841 | 0.853 | 0.841 |
 | Qwen3.5-2B | few-shot + JSON grammar | 0.836 | 0.839 | 0.848 | 0.841 |
 | LFM3-1.7B | few-shot, free | 0.762 | 0.882 | 0.892 | 0.838 |
+| Qwen3.5-2B | few-shot + grammar, Q8_0 | 0.822 | 0.829 | 0.857 | 0.837 |
 | NuExtract-2.0-2B | own template + grammar | 0.729 | 0.887 | 0.891 | 0.826 |
 | LFM3-1.7B | few-shot + JSON grammar | 0.751 | 0.864 | 0.863 | 0.819 |
 | Qwen3.5-0.8B | few-shot, free | 0.688 | 0.773 | 0.788 | 0.745 |
@@ -209,6 +211,9 @@ the M2 reader (0.953 [0.943, 0.962]) and well above the same model prompted (0.9
 against 0.886. It is valid JSON on 99.6% of the rows without a grammar and its p95 latency is 0.91 s, so it is
 eligible, and the pre-registered rule now chooses it (`reader_decision.json`): H2 holds on development data. Whether
 the gain carries over to the evaluation requests is tested in Stage C and on the held-out test set.
+
+### Quantisation
+For Qwen3.5-2B the 8-bit file (Q8_0) was screened on the same 498 development rows as the 4-bit file (Q4_K_M): `form_score5` 0.837 against 0.841, a difference of +0.004 [-0.006, +0.014] for the 4-bit file (p = 0.49), so 4-bit is acceptable under the pre-registered rule; it is also faster (p95 0.33 s against 0.44 s). The two files give the same form on only 44% of the rows, so they differ row by row without differing in accuracy. The check was not run for the 3B and 4B models, whose 8-bit files do not fit the 5 GB server budget or the memory available. (`results/round_6/stage_b/quant_check.json`)
 
 ### Writers
 <!-- R6:writer_screen -->
@@ -337,7 +342,7 @@ Holm-corrected together):
 - One machine and one memory state: with the author's other applications open, about 9 GB was available to models,
   which ruled out the 9B reference and two servers at once, and cut short the Qwen3.5-4B writer screen and the judge study.
 - The fine-tuned reader had one optimizer restart and stopped at 80% of the planned steps; the Granite fine-tune of
-  the pre-registered shortlist and the quantisation check were not run, for time.
+  the pre-registered shortlist was not run, for time; the quantisation check was run for Qwen3.5-2B only (below).
 - Energy was logged per run (`resources.jsonl`) but not analysed.
 
 ## Spend

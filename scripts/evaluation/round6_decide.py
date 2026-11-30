@@ -4,6 +4,7 @@ Stage B screening results. Nothing is tuned here; the rules are read from the co
 
     python scripts/evaluation/round6_decide.py reader     # -> results/round_6/stage_b/reader_decision.{csv,json}
     python scripts/evaluation/round6_decide.py writer     # -> results/round_6/stage_b/writer_decision.{csv,json}
+    python scripts/evaluation/round6_decide.py quant      # -> results/round_6/stage_b/quant_check.json (Q4 vs Q8)
     python scripts/evaluation/round6_decide.py final --reader M6_x_ret --writer M6w_y --pipeline M6_final
                                                           # -> results/round_6/stage_c/adoption.{csv,json}
 
@@ -173,6 +174,31 @@ def decide_writer(summary: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     return d, out
 
 
+# ----------------------------------------------------------------------------------------------- quantisation check
+def decide_quant() -> dict:
+    """decision.quantization: 4-bit is acceptable when it is within q4_within of the 8-bit file on development
+    form_score5, or when the CI of the paired difference includes 0. Compares every model that has both a fs_json
+    (Q4_K_M) and a q8_json (Q8_0) run in Stage B, row by row."""
+    from toyrec.eval.stats import paired_test
+    rule = cfg()["decision"]["quantization"]
+    rows = pd.read_csv(STAGE_B / "reader_rows.csv")
+    out = {"rule": rule, "models": {}}
+    for key in sorted(set(rows.loc[rows["condition"] == "q8_json", "key"])):
+        a = rows[(rows["key"] == key) & (rows["condition"] == "fs_json")].set_index("row_index")
+        b = rows[(rows["key"] == key) & (rows["condition"] == "q8_json")].set_index("row_index")
+        m = a[["form_score5", "latency_s", "pred_form"]].join(b[["form_score5", "latency_s", "pred_form"]], lsuffix="_q4", rsuffix="_q8", how="inner")
+        t = paired_test(m["form_score5_q8"], m["form_score5_q4"])               # difference = Q4 - Q8
+        ok = abs(t["diff"]) <= rule["q4_within"] or (t["ci_lo"] <= 0 <= t["ci_hi"])
+        out["models"][key] = {"n": len(m), "form_score5_q4": round(float(m["form_score5_q4"].mean()), 4),
+                              "form_score5_q8": round(float(m["form_score5_q8"].mean()), 4),
+                              "diff_q4_minus_q8": round(t["diff"], 4), "ci": [round(t["ci_lo"], 4), round(t["ci_hi"], 4)],
+                              "wilcoxon_p": round(t["wilcoxon_p"], 4),
+                              "same_form_share": round(float((m["pred_form_q4"] == m["pred_form_q8"]).mean()), 4),
+                              "p95_s_q4": round(float(m["latency_s_q4"].quantile(.95)), 3),
+                              "p95_s_q8": round(float(m["latency_s_q8"].quantile(.95)), 3), "q4_acceptable": bool(ok)}
+    return out
+
+
 # ----------------------------------------------------------------------------------------------- Stage C adoption
 def _paired(df: pd.DataFrame, ref: str, name: str, col: str) -> pd.DataFrame:
     a = df[df["system"] == ref][["qid", col]]
@@ -323,7 +349,7 @@ def decide_final(stage_c: Path, reader: str | None, writer: str | None, pipeline
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("role", choices=["reader", "writer", "final"])
+    ap.add_argument("role", choices=["reader", "writer", "final", "quant"])
     ap.add_argument("--stage-dir", default=None, help="Stage B folder (default results/round_6/stage_b)")
     ap.add_argument("--stage-c", default=str(RES / "stage_c"), help="Stage C folder (final)")
     ap.add_argument("--reader", default=None, help="final: the system that changes only the reader")
@@ -334,6 +360,11 @@ def main():
     if args.stage_dir:
         global STAGE_B
         STAGE_B = Path(args.stage_dir)
+    if args.role == "quant":
+        out = decide_quant()
+        (STAGE_B / "quant_check.json").write_text(json.dumps(out, indent=1) + "\n")
+        print(json.dumps(out["models"], indent=1))
+        return
     if args.role == "final":
         d, out = decide_final(Path(args.stage_c), args.reader, args.writer, args.pipeline, args.ref)
         d.to_csv(Path(args.stage_c) / "adoption.csv", index=False)

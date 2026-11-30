@@ -445,6 +445,8 @@ Table 13: Readers on the 498 development rows (`form_score5` with 95% bootstrap 
 
 On the development rows the fine-tuned Qwen3.5-4B reader reached a `form_score5` of 0.966 [0.959, 0.973], above the M2 reader (0.953 [0.943, 0.962]) and the same model prompted (0.904); it produced valid JSON on 99.6% of the rows without a grammar at a p95 latency of 0.91 s, so the pre-registered rule chose it. <!-- src: results/round_6/stage_b/reader_decision.json (best, choice); docs/iterations/round_6.md (Result on the development rows) -->
 
+**Quantisation check.** For Qwen3.5-2B the 8-bit file (Q8_0) was screened on the same 498 development rows as the 4-bit file (Q4_K_M): `form_score5` 0.837 against 0.841, a difference of +0.004 [-0.006, +0.014] for the 4-bit file (p = 0.49), so 4-bit is acceptable under the pre-registered rule; it is also faster (p95 0.33 s against 0.44 s). The two files give the same form on only 44% of the rows, so they differ row by row without differing in accuracy. The check was not run for the 3B and 4B models, whose 8-bit files do not fit the 5 GB server budget or the memory available. <!-- src: results/round_6/stage_b/quant_check.json (scripts/evaluation/round6_decide.py quant); results/round_6/stage_b/reader_rows.csv -->
+
 ## 8.4 Writers (Stage B)
 
 Writers were screened on 60 distilled development requests that share no content 3-gram with an evaluation request, through all three gates. <!-- src: docs/iterations/round_6.md (Setup, Data) -->
