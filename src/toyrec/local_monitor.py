@@ -131,8 +131,11 @@ def preflight(need_gb: float | None = None, budget_gb: float | None = None, port
     def add(name: str, ok: bool, detail: str):
         checks.append({"check": name, "ok": bool(ok), "detail": detail})
     p = s["power"]
-    add("power", (p["ac"] or not sf["require_ac"]) and (p["battery_pct"] or 0) >= sf["min_battery_pct"],
-        f"AC={p['ac']}, battery {p['battery_pct']}% (need AC and >= {sf['min_battery_pct']}%)")
+    g = sf.get("battery_grace") or {}
+    on_grace = bool(g.get("max_minutes")) and (p["battery_pct"] or 0) >= g.get("min_battery_pct", 100)
+    add("power", (p["ac"] or not sf["require_ac"] or on_grace) and (p["battery_pct"] or 0) >= sf["min_battery_pct"],
+        f"AC={p['ac']}, battery {p['battery_pct']}% (need AC and >= {sf['min_battery_pct']}%"
+        + (f"; on battery a run may go on for {g['max_minutes']} min while the battery is >= {g['min_battery_pct']}%)" if g.get("max_minutes") else ")"))
     add("low power mode off", not s["lowpower"], f"lowpowermode={int(s['lowpower'])}")
     add("no thermal warning", not s["thermal_warning"], "pmset -g therm")
     add("GPU wired limit untouched", s["wired_limit_mb"] in (0, None), f"iogpu.wired_limit_mb={s['wired_limit_mb']}")
@@ -182,6 +185,33 @@ def parse_macmon(line: str) -> dict:
     return {k: v for k, v in out.items() if v is not None}
 
 
+def battery_reason(on_battery_since: float | None, battery_pct: float | None, sf: dict, now: float | None = None) -> str | None:
+    """Short power drops are tolerated (safety.battery_grace, set by the author on 2026-11-30): a run continues on
+    battery for up to max_minutes while the battery stays at or above min_battery_pct, and is stopped beyond either."""
+    if on_battery_since is None or not sf.get("require_ac", True):
+        return None
+    g = sf.get("battery_grace")
+    if not g or not g.get("max_minutes"):
+        return "running on battery"
+    minutes = ((now or time.time()) - on_battery_since) / 60
+    if battery_pct is not None and battery_pct < g["min_battery_pct"]:
+        return f"running on battery at {battery_pct:.0f}% (below {g['min_battery_pct']}%)"
+    if minutes >= g["max_minutes"]:
+        return f"running on battery for {minutes:.0f} min (limit {g['max_minutes']} min)"
+    return None
+
+
+def swap_reason(growth_gb: float, pressure: int | None, ab: dict) -> str | None:
+    """Swap growth stops a run when the machine is actually under memory stress (pressure above normal), or when it
+    is large in any case (abort.swap_growth_hard_gb). Growth while macOS reports normal pressure is tolerated."""
+    hard = ab.get("swap_growth_hard_gb", ab["swap_growth_gb"])
+    if growth_gb >= hard:
+        return f"swap grew by {growth_gb:.1f} GB"
+    if growth_gb >= ab["swap_growth_gb"] and (pressure or 1) > 1:
+        return f"swap grew by {growth_gb:.1f} GB under memory pressure level {pressure}"
+    return None
+
+
 class Monitor:
     """Context manager around a supervised process (a server, a benchmark, a training run)."""
 
@@ -194,6 +224,7 @@ class Monitor:
         self._macmon = None
         self._last_mac: dict = {}
         self._hot_since: float | None = None
+        self._on_battery_since: float | None = None
 
     def __enter__(self):
         self.start()
@@ -206,6 +237,7 @@ class Monitor:
     def start(self):
         s = snapshot()
         self.swap0, self.t0 = s["swap"]["used_gb"], time.time()
+        self._on_battery_since = None
         raw_dir = ROOT / cfg()["monitor_dir"]
         raw_dir.mkdir(parents=True, exist_ok=True)
         self._raw = (raw_dir / f"{self.run_id}.jsonl").open("a")
@@ -244,19 +276,22 @@ class Monitor:
                    "available_gb": round(mem["available_gb"], 2), "swap_gb": round(swap, 2),
                    "pressure": int(level) if level.isdigit() else None, "rss_gb": self._rss_gb(), **self._last_mac}
             if n % 10 == 0:                                      # power source and battery temperature every 10 s
-                rec["ac"] = parse_pmset_batt(sh("pmset", "-g", "batt"))["ac"]
+                power = parse_pmset_batt(sh("pmset", "-g", "batt"))
+                rec["ac"], rec["battery_pct"] = power["ac"], power["battery_pct"]
                 rec["battery_temp_c"] = parse_battery_temp_c(sh("ioreg", "-rn", "AppleSmartBattery"))
+                self._on_battery_since = None if rec["ac"] is not False else (self._on_battery_since or time.time())
             self.samples.append(rec)
             self._raw.write(json.dumps(rec) + "\n")
             reason = None
-            if rec.get("ac") is False and sf["require_ac"]:
-                reason = "running on battery"
+            reason = battery_reason(self._on_battery_since, rec.get("battery_pct"), sf)
+            if reason:
+                pass
             elif rec["pressure"] is not None and rec["pressure"] >= ab["pressure_level"]:
                 reason = f"memory pressure level {rec['pressure']}"
             elif rec["wired_gb"] >= ab["wired_gb"]:
                 reason = f"GPU-wired memory {rec['wired_gb']:.1f} GB >= {ab['wired_gb']} GB"
-            elif swap - self.swap0 >= ab["swap_growth_gb"]:
-                reason = f"swap grew by {swap - self.swap0:.1f} GB"
+            elif (why := swap_reason(swap - self.swap0, rec["pressure"], ab)):
+                reason = why
             elif (rec.get("battery_temp_c") or 0) >= ab["battery_temp_c"]:
                 reason = f"battery {rec['battery_temp_c']:.0f} C"
             hot = max(rec.get("cpu_temp_c") or 0, rec.get("gpu_temp_c") or 0) >= ab["temp_c"]

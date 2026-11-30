@@ -29,8 +29,11 @@ request: {temperature: 0.0, seed: 42, connect_timeout_s: 5, cache_prompt: true}
 
 safety:                             # see docs/iterations/round_6.md "Safety protocol"
   require_ac: true
+  # short power drops (set by the author, 2026-11-30, after three drops of 10 s to 2 min each stopped runs): a run may
+  # continue on battery for up to max_minutes while the battery is at or above min_battery_pct
+  battery_grace: {max_minutes: 15, min_battery_pct: 60}
   min_battery_pct: 30
-  max_swap_preflight_gb: 4
+  max_swap_preflight_gb: 6          # was 4; relaxed by the author on 2026-11-30 (pressure must still be normal and the memory check must pass)
   headroom_gb: 8                    # never planned for models: all model memory together <= RAM - headroom
   # available memory (free + inactive + purgeable) already excludes what macOS and open apps use, so the pre-flight
   # asks only that this much stays available after the model is loaded (approved by the author, 2026-11-30;
@@ -41,7 +44,9 @@ safety:                             # see docs/iterations/round_6.md "Safety pro
   budgets_gb: {small_server: 5.0, ceiling_server: 9.0, training: 10.0, all_servers: 10.0}
   max_servers: 2
   min_disk_free_gb: 50
-  abort: {wired_gb: 16, swap_growth_gb: 2, pressure_level: 4, temp_c: 105, temp_sustained_s: 60, battery_temp_c: 45}
+  # swap growth stops a run at swap_growth_gb only while macOS reports memory pressure above normal, and at
+  # swap_growth_hard_gb in any case (relaxed by the author on 2026-11-30: growth under normal pressure is tolerated)
+  abort: {wired_gb: 16, swap_growth_gb: 2, swap_growth_hard_gb: 5, pressure_level: 4, temp_c: 105, temp_sustained_s: 60, battery_temp_c: 45}
   # timed runs start when CPU and GPU are below start_below_c (this laptop idles at ~62-66 C under light load)
   cooldown: {between_models_s: 120, after_training_s: 600, start_below_c: 70, max_wait_s: 600, poll_s: 10}
   ladder: {load_timeout_s: 180, first_token_timeout_s: 60}

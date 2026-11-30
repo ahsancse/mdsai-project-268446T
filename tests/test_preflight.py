@@ -217,7 +217,7 @@ def test_preflight_all_pass():
 
 
 @pytest.mark.parametrize("over, check", [
-    ({"power": {"ac": False, "battery_pct": 95, "charging": False}}, "power"),               # on battery
+    ({"power": {"ac": False, "battery_pct": SF["battery_grace"]["min_battery_pct"] - 5, "charging": False}}, "power"),   # on battery, below the grace level
     ({"power": {"ac": True, "battery_pct": SF["min_battery_pct"] - 1, "charging": True}}, "power"),
     ({"power": {"ac": True, "battery_pct": None, "charging": False}}, "power"),              # level unknown
     ({"lowpower": True}, "low power mode off"),
@@ -297,12 +297,13 @@ def _vm_stat(wired_gb: float) -> str:
 
 
 @pytest.mark.parametrize("outputs, reason", [
-    ({("pmset", "-g", "batt"): PMSET_BATTERY}, "running on battery"),
+    ({("pmset", "-g", "batt"): PMSET_BATTERY.replace("64%", f"{SF['battery_grace']['min_battery_pct'] - 4}%")},
+     "running on battery at"),                                                 # below the grace level: stops at once
     ({("sysctl", "-n", "kern.memorystatus_vm_pressure_level"): f"{AB['pressure_level']}\n"},
      f"memory pressure level {AB['pressure_level']}"),
     ({("vm_stat",): _vm_stat(AB["wired_gb"])}, f"GPU-wired memory {AB['wired_gb']:.1f} GB"),
-    ({("sysctl", "vm.swapusage"): SWAP_G.replace("used = 1.25G", f"used = {1.25 + AB['swap_growth_gb']:.2f}G")},
-     f"swap grew by {AB['swap_growth_gb']:.1f} GB"),
+    ({("sysctl", "vm.swapusage"): SWAP_G.replace("used = 1.25G", f"used = {1.25 + AB['swap_growth_hard_gb']:.2f}G")},
+     f"swap grew by {AB['swap_growth_hard_gb']:.1f} GB"),
     ({("ioreg", "-rn", "AppleSmartBattery"): IOREG.format(t=int((AB["battery_temp_c"] + 1) * 100))},
      f"battery {AB['battery_temp_c'] + 1:.0f} C"),
 ], ids=["battery", "pressure", "wired", "swap_growth", "battery_temp"])
@@ -342,3 +343,22 @@ def test_monitor_summary():
     assert s["swap_delta_gb"] == 0.5 and s["max_cpu_temp_c"] == 70.0 and s["max_gpu_temp_c"] == 66.0
     assert s["max_battery_temp_c"] == 31.0 and s["mean_sys_w"] == 25.0 and s["aborted"] is None
     assert s["energy_j"] == 45.0 and s["energy_j_per_request"] == 5.0   # (10-5) + (20-5) + (30-5) J above idle
+
+
+def test_battery_grace_and_swap_rules():
+    from toyrec.local_monitor import battery_reason, swap_reason
+    sf = {"require_ac": True, "battery_grace": {"max_minutes": 15, "min_battery_pct": 60}}
+    assert battery_reason(None, 100, sf) is None                                   # on AC
+    assert battery_reason(1000.0, 95, sf, now=1000.0 + 5 * 60) is None             # 5 minutes on battery: tolerated
+    assert "limit 15 min" in battery_reason(1000.0, 95, sf, now=1000.0 + 16 * 60)
+    assert "below 60%" in battery_reason(1000.0, 55, sf, now=1000.0 + 60)
+    assert battery_reason(1000.0, 95, {"require_ac": True}, now=1001.0) == "running on battery"   # no grace configured
+    ab = {"swap_growth_gb": 2, "swap_growth_hard_gb": 5}
+    assert swap_reason(2.5, 1, ab) is None                                         # growth under normal pressure
+    assert "under memory pressure" in swap_reason(2.5, 2, ab)
+    assert swap_reason(5.2, 1, ab) == "swap grew by 5.2 GB"
+
+
+def test_preflight_allows_a_start_on_battery_within_the_grace_rule():
+    ok = {"power": {"ac": False, "battery_pct": SF["battery_grace"]["min_battery_pct"] + 20, "charging": False}}
+    assert failed(local_monitor.preflight(need_gb=3.1, budget_gb=5.0, snap=snap(**ok))) == []
