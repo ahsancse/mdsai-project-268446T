@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 from toyrec.catalog import products
-from toyrec.config import EVAL, RESULTS
+from toyrec.config import RESULTS, requests_path, use_split
 from toyrec.eval import judge, metrics
 from toyrec.eval.stats import bootstrap_ci, paired_test
 from toyrec.extract.schema import PreferenceForm
@@ -39,7 +39,7 @@ RANK_METRICS = ["ndcg@10", "recall@10", "rcap@10", "p@10", "p@10_grade2", "viola
 
 
 def load_requests() -> list[dict]:
-    return [json.loads(line) for line in open(EVAL / "queries" / "parent_requests.jsonl")]
+    return [json.loads(line) for line in open(requests_path())]
 
 
 def sha(text: str) -> str:
@@ -163,12 +163,14 @@ def main():
     ap.add_argument("--ref", default=None, help="reference system for paired tests")
     ap.add_argument("--pairs", default="", help="extra paired tests as A:B,C:D (difference = B - A)")
     ap.add_argument("--no-judge", action="store_true")
+    ap.add_argument("--split", default=None, choices=["dev", "test"], help="request set: dev (default, the 90 development requests) or test (held-out)")
     ap.add_argument("--rerun", default="", help="systems to run fresh even if --reuse-from has them")
     ap.add_argument("--reuse-from", default=None, help="earlier round(s), comma-separated, whose runs may be reused")
     ap.add_argument("--no-extract-cache", action="store_true", help="call the readers fresh (latency repeats)")
     ap.add_argument("--strict-local", action=argparse.BooleanOptionalAction, default=True,
                     help="stop on infrastructure errors instead of scoring fallbacks (default on)")
     args = ap.parse_args()
+    use_split(args.split)
     names = args.systems.split(",")
     out = RESULTS / args.round
     out.mkdir(parents=True, exist_ok=True)

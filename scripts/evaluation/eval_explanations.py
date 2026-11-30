@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from toyrec.config import EVAL, RESULTS
+from toyrec.config import RESULTS, requests_path, use_split
 from toyrec.eval import grounding
 from toyrec.eval.stats import bootstrap_ci_clustered
 from toyrec.explain import template
@@ -39,7 +39,9 @@ def main():
     ap.add_argument("--ablation", default="", help="systems that also get the no-evidence ablation")
     ap.add_argument("--tag", default="", help="shard name for parallel runs")
     ap.add_argument("--merge", action="store_true", help="combine shard files and write the summary")
+    ap.add_argument("--split", default=None, choices=["dev", "test"])
     args = ap.parse_args()
+    use_split(args.split)
     out = RESULTS / args.round
     if args.merge:
         shards = sorted(out.glob("explanations_eval_*.csv"))
@@ -54,7 +56,7 @@ def main():
         return
     only = set(filter(None, args.systems.split(",")))
     ablate = set(filter(None, args.ablation.split(",")))
-    reqs = {json.loads(line)["id"]: json.loads(line)["text"] for line in open(EVAL / "queries" / "parent_requests.jsonl")}
+    reqs = {json.loads(line)["id"]: json.loads(line)["text"] for line in open(requests_path())}
     rows = []
     for rec in (json.loads(line) for line in open(out / "explanations.jsonl")):
         expl = rec["explanations"]

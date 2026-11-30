@@ -1,0 +1,161 @@
+{
+ "seed": 42,
+ "model": "claude-opus-5-5",
+ "rewrites": [
+  {
+   "id": "t001",
+   "attempt": 1,
+   "problems": [
+    "shares a content 4-gram with a training row",
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t006",
+   "attempt": 1,
+   "problems": [
+    "shares a content 4-gram with a training row",
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t013",
+   "attempt": 1,
+   "problems": [
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t028",
+   "attempt": 1,
+   "problems": [
+    "shares a content 4-gram with a training row"
+   ]
+  },
+  {
+   "id": "t039",
+   "attempt": 1,
+   "problems": [
+    "length 112 words"
+   ]
+  },
+  {
+   "id": "t052",
+   "attempt": 1,
+   "problems": [
+    "shares a content 4-gram with a training row",
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t056",
+   "attempt": 1,
+   "problems": [
+    "shares a content 4-gram with a training row"
+   ]
+  },
+  {
+   "id": "t066",
+   "attempt": 1,
+   "problems": [
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t075",
+   "attempt": 1,
+   "problems": [
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t076",
+   "attempt": 1,
+   "problems": [
+    "shares a content 4-gram with a training row",
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t107",
+   "attempt": 1,
+   "problems": [
+    "shares a content 4-gram with a training row"
+   ]
+  },
+  {
+   "id": "t112",
+   "attempt": 1,
+   "problems": [
+    "length 111 words"
+   ]
+  },
+  {
+   "id": "t028",
+   "attempt": 2,
+   "problems": [
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t107",
+   "attempt": 2,
+   "problems": [
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t112",
+   "attempt": 2,
+   "problems": [
+    "shares a content 4-gram with a training row",
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t028",
+   "attempt": 3,
+   "problems": [
+    "length 113 words"
+   ]
+  },
+  {
+   "id": "t112",
+   "attempt": 3,
+   "problems": [
+    "length 113 words"
+   ]
+  },
+  {
+   "id": "t112",
+   "attempt": 4,
+   "problems": [
+    "shares a content 4-gram with a training row",
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t112",
+   "attempt": 5,
+   "problems": [
+    "length 126 words",
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t112",
+   "attempt": 6,
+   "problems": [
+    "shares a content 3-gram with a development request"
+   ]
+  },
+  {
+   "id": "t112",
+   "attempt": 1,
+   "problems": [
+    "length 124 words",
+    "shares a content 3-gram with a development request"
+   ]
+  }
+ ]
+}

@@ -11,7 +11,7 @@ import json
 import re
 from functools import cache
 
-from ..config import EVAL
+from ..config import EVAL, REQUEST_FILES
 
 GENERIC = {"a", "an", "the", "and", "or", "for", "of", "to", "in", "on", "with", "my", "our", "his", "her", "their",
            "he", "she", "they", "it", "is", "are", "was", "be", "who", "that", "this", "something", "some", "any",
@@ -34,8 +34,11 @@ def ngrams(text: str, n: int) -> set[tuple[str, ...]]:
 @cache
 def eval_ngrams(n: int = 3) -> frozenset:
     out = set()
-    for line in open(EVAL / "queries" / "parent_requests.jsonl"):
-        out |= ngrams(json.loads(line)["text"], n)
+    for name in REQUEST_FILES.values():                # development and held-out test requests alike
+        path = EVAL / "queries" / name
+        if path.exists():
+            for line in path.open():
+                out |= ngrams(json.loads(line)["text"], n)
     return frozenset(out)
 
 
