@@ -147,6 +147,8 @@ Table 2: Data splits and their roles.
 
 <!-- src: docs/data/evaluation_sets_card.md (Lamaa-style requests); results/local/requests_annotation_agreement.json -->
 
+**Author's check.** The author then checked 100 test items: 50 held-out test requests and 50 Lamaa-style requests, sampled with a fixed seed and stratified by difficulty and by language. With the gold labels visible, the author judged 98 of the 100 forms fully correct (98%, 95% CI [0.95, 1.00]): 48 of 50 held-out and 50 of 50 Lamaa-style forms. Both disagreements concern a labelling convention, not a misreading: whether the word "baby" alone fixes an age (the guidelines assign 0.75 years) and whether "nothing electronic" also excludes batteries (the guidelines map it to screens only). This is a verification, not a blind annotation, so it bounds the error rate of the labels from above loosely; the frozen request files were not changed. <!-- src: results/test_set/author_check.json; eval/queries/author_check.csv; eval/queries/author_check_sheet.xlsx; scripts/evaluation/author_check_stats.py -->
+
 ### 4.4 Local-context dataset
 
 The local-context dataset is a model study. It asks what the same pipeline could achieve if the store had its own product, review and request data, as the Amazon dataset has. It has the tables and columns of the development catalogue, so every script runs on it unchanged.
@@ -429,7 +431,7 @@ The claim checks transfer less well than the reader. With reviews in Singlish, E
 
 ## 7 Limitations
 
-No label in this study is human-annotated. Requests, gold forms, relevance grades and claim judgments all come from LLMs, and the judge, the annotators, the teacher and the comparison system belong to one model family, so shared biases cannot be ruled out and the agreement statistics measure consistency under written guidelines, not agreement with people.
+No label in this study was produced by a human annotator; the only human check is the author's verification of 100 test forms with the labels visible (98 of 100 judged correct, Section 4.3). Requests, gold forms, relevance grades and claim judgments all come from LLMs, and the judge, the annotators, the teacher and the comparison system belong to one model family, so shared biases cannot be ruled out and the agreement statistics measure consistency under written guidelines, not agreement with people.
 
 <!-- src: docs/data/evaluation_sets_card.md; docs/report/final_report.md (Section 9.3) -->
 

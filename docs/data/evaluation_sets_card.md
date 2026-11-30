@@ -42,6 +42,9 @@ to choose a model or a rule is used to report its final quality.**
   annotators; 5 interest lists were adjudicated (`results/local/requests_annotation_agreement.json`).
 - **Freeze.** `eval/queries/lamaa_requests.sha256`, committed (`619275e`) before any system was run on the set.
 
+## Author's check of 100 test items
+The author then checked 100 test items: 50 held-out test requests and 50 Lamaa-style requests, sampled with a fixed seed and stratified by difficulty and by language. With the gold labels visible, the author judged 98 of the 100 forms fully correct (98%, 95% CI [0.95, 1.00]): 48 of 50 held-out and 50 of 50 Lamaa-style forms. Both disagreements concern a labelling convention, not a misreading: whether the word "baby" alone fixes an age (the guidelines assign 0.75 years) and whether "nothing electronic" also excludes batteries (the guidelines map it to screens only). This is a verification, not a blind annotation, so it bounds the error rate of the labels from above loosely; the frozen request files were not changed. Per field, the author agreed on age in 99%, budget 100%, interests 100%, product type 100% and avoid 99% of the items (`results/test_set/author_check.json`; record: `eval/queries/author_check.csv` and the filled sheet `eval/queries/author_check_sheet.xlsx`; two corrections had been typed one row too low and were moved with the author's confirmation, as noted in the sheet).
+
 ## Local-context dataset (`data/local/`, a model study)
 **Question it answers:** if the store had its own product, review and request data, as the Amazon research dataset
 has, what could the same pipeline achieve in the Sri Lankan context? The dataset has the tables and columns of the

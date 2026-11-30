@@ -163,7 +163,8 @@ Hardware benchmark: one machine with an Apple M5 Pro chip and 24 GB of unified m
   all are from 26 Sep 2026; per-file times and checksums are in `docs/provenance/import_manifest.csv`. Later work was
   committed as it was done.
 - **Evaluation data.** All request sets are written and labelled with language models under written protocols
-  ([`eval/queries/ANNOTATION_GUIDELINES.md`](eval/queries/ANNOTATION_GUIDELINES.md)); none is human-annotated.
+  ([`eval/queries/ANNOTATION_GUIDELINES.md`](eval/queries/ANNOTATION_GUIDELINES.md)); none is human-annotated. The author checked 100 test
+  items, with the labels visible, and judged 98 of 100 forms fully correct (`results/test_set/author_check.json`).
   - *Development set* (`parent_requests.jsonl`, 90 requests): drafted by the coding agent, cross-checked by three
     independent review agents per batch with adjudication; every change is in `eval/queries/review_log.jsonl`. Used
     in every improvement round.

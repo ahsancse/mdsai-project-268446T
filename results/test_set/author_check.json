@@ -1,0 +1,132 @@
+{
+ "design": "verification with the gold labels visible (not blind); 50 held-out test + 50 Lamaa-style requests, seed 42",
+ "checked": 100,
+ "of": 100,
+ "all": {
+  "n": 100,
+  "all_correct": 0.98,
+  "all_correct_ci": [
+   0.95,
+   1.0
+  ],
+  "child_age_years": 0.99,
+  "budget_max_lkr": 1.0,
+  "interests": 1.0,
+  "product_type": 1.0,
+  "avoid": 0.99
+ },
+ "by_set": {
+  "Held-out test": {
+   "n": 50,
+   "all_correct": 0.96,
+   "all_correct_ci": [
+    0.9,
+    1.0
+   ],
+   "child_age_years": 0.98,
+   "budget_max_lkr": 1.0,
+   "interests": 1.0,
+   "product_type": 1.0,
+   "avoid": 0.98
+  },
+  "Lamaa-style": {
+   "n": 50,
+   "all_correct": 1.0,
+   "all_correct_ci": [
+    1.0,
+    1.0
+   ],
+   "child_age_years": 1.0,
+   "budget_max_lkr": 1.0,
+   "interests": 1.0,
+   "product_type": 1.0,
+   "avoid": 1.0
+  }
+ },
+ "by_stratum": {
+  "Held-out test / easy": {
+   "n": 4,
+   "all_correct": 1.0,
+   "all_correct_ci": [
+    1.0,
+    1.0
+   ],
+   "child_age_years": 1.0,
+   "budget_max_lkr": 1.0,
+   "interests": 1.0,
+   "product_type": 1.0,
+   "avoid": 1.0
+  },
+  "Held-out test / hard": {
+   "n": 22,
+   "all_correct": 0.9091,
+   "all_correct_ci": [
+    0.7727,
+    1.0
+   ],
+   "child_age_years": 0.9545,
+   "budget_max_lkr": 1.0,
+   "interests": 1.0,
+   "product_type": 1.0,
+   "avoid": 0.9545
+  },
+  "Held-out test / medium": {
+   "n": 24,
+   "all_correct": 1.0,
+   "all_correct_ci": [
+    1.0,
+    1.0
+   ],
+   "child_age_years": 1.0,
+   "budget_max_lkr": 1.0,
+   "interests": 1.0,
+   "product_type": 1.0,
+   "avoid": 1.0
+  },
+  "Lamaa-style / English": {
+   "n": 11,
+   "all_correct": 1.0,
+   "all_correct_ci": [
+    1.0,
+    1.0
+   ],
+   "child_age_years": 1.0,
+   "budget_max_lkr": 1.0,
+   "interests": 1.0,
+   "product_type": 1.0,
+   "avoid": 1.0
+  },
+  "Lamaa-style / Singlish": {
+   "n": 22,
+   "all_correct": 1.0,
+   "all_correct_ci": [
+    1.0,
+    1.0
+   ],
+   "child_age_years": 1.0,
+   "budget_max_lkr": 1.0,
+   "interests": 1.0,
+   "product_type": 1.0,
+   "avoid": 1.0
+  },
+  "Lamaa-style / Sinhala script": {
+   "n": 17,
+   "all_correct": 1.0,
+   "all_correct_ci": [
+    1.0,
+    1.0
+   ],
+   "child_age_years": 1.0,
+   "budget_max_lkr": 1.0,
+   "interests": 1.0,
+   "product_type": 1.0,
+   "avoid": 1.0
+  }
+ },
+ "no_without_correction": 0,
+ "items_with_corrections": [
+  "t085",
+  "t102"
+ ],
+ "unreadable_cells": []
+}
