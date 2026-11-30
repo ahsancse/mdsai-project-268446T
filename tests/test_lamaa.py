@@ -26,7 +26,7 @@ Phone Number
 [10/13/26, 5:55:00 PM] +94 70 000 0000: Test Person
 12 Example Road, Galle
 0700000000
-[10/13/26, 5:56:00 PM] +94 70 000 0000: අවුරුදු 2 babata puluwanda"""
+[10/13/26, 5:56:00 PM] +94 70 000 0000: aurudu 3 දුවට honda da"""
 
 
 def test_parse_chat():
@@ -41,7 +41,7 @@ def test_anonymise_masks_order_details_and_keeps_no_raw_text():
     assert all("text" not in x for x in a)
     assert a[0]["ad_default"] and not a[1]["ad_default"]
     assert a[5]["pii"] and a[5]["clean"] == PII_TOKEN
-    assert not a[6]["pii"] and "babata" in a[6]["clean"]
+    assert not a[6]["pii"] and "honda" in a[6]["clean"]
     assert "0700000000" not in " ".join(x["clean"] for x in a)
 
 
