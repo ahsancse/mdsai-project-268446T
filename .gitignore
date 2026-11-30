@@ -25,3 +25,7 @@ models/
 
 # Lamaa World: customer chats are personal data - raw and derived message files never enter the repository
 data/lamaa/
+
+# Local-context dataset: indexes and intermediate files are rebuilt by scripts/local_data/
+data/local/indexes/
+data/local/interim/

@@ -1,0 +1,112 @@
+key,request_index,text_sha,rank,asin,source,shown_model,generated,rule_ok,constraint_ok,nli_ok,problems,words,n_citations,finish_reason,error,latency_s,explain_s,tokens_in,tokens_out
+q35_4b,2,317f0e81bfcf,1,B08C7SK4R5,template_fallback(slm),False,True,True,1.0,0.0,not entailed: It is suitable for your 11-year-old son as the recommended a,44,2,stop,,0.9774,3.4538,433,60
+q35_4b,2,317f0e81bfcf,2,B09Y5S6YF8,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This toy is suitable for your 11-year-old son as the recomme,48,3,stop,,1.0322,3.4538,474,64
+q35_4b,2,317f0e81bfcf,3,B0BNN1FMCZ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This toy set features transforming robots that convert from ,73,2,stop,,1.4381,3.4538,473,92
+q35_4b,3,2523bb3b4855,1,179721019X,template_fallback(slm),False,True,True,1.0,0.0,not entailed: One parent noted it makes a cute addition to their existing ,46,2,stop,,1.2295,3.3332,408,78
+q35_4b,3,2523bb3b4855,2,1452179700,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This puzzle is designed for ages 9 and up, making it suitabl",47,2,stop,,1.0235,3.3332,386,64
+q35_4b,3,2523bb3b4855,3,B083JX5M77,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It is priced at Rs 3,975, which fits your budget of around 5",44,3,stop,,1.0747,3.3332,428,68
+q35_4b,13,c1eebc58f4c7,1,B0BJNN3C24,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This set includes a detailed guidebook that offers symbolic ,72,3,stop,,1.4422,3.8036,456,92
+q35_4b,13,c1eebc58f4c7,2,B0B8S58HH9,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This deck fits your daughter's interest in mystical stuff be,45,3,stop,,0.9373,3.8036,426,57
+q35_4b,13,c1eebc58f4c7,3,B0B7GCB2RT,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This vintage deck is designed for children aged 1.5-3 years ,65,3,stop,,1.4167,3.8036,460,91
+q35_4b,18,3d86f11b5dbf,1,B07WMFJLLJ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Disney Mal costume is perfect for your 9-year-old since,67,2,stop,,1.3409,3.3206,413,86
+q35_4b,18,3d86f11b5dbf,2,B07WGC1HPC,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This costume is suitable for your 9-year-old daughter, as on",55,2,stop,,1.2368,3.3206,394,80
+q35_4b,18,3d86f11b5dbf,3,B07MSVSTY6,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This doll is inspired by Disney's Descendants and features t,33,3,stop,,0.7376,3.3206,402,44
+q35_4b,23,64bdb7fa2ff1,1,B0B3SQYZ2B,template_fallback(slm),False,True,True,0.0,,unsupported screens claim,51,3,stop,,1.2323,3.2167,455,80
+q35_4b,23,64bdb7fa2ff1,2,B002PU5BMA,template_fallback(slm),False,True,True,0.0,,unsupported screens claim,43,2,stop,,0.8671,3.2167,400,54
+q35_4b,23,64bdb7fa2ff1,3,B0B31MR3B8,template_fallback(slm),False,True,True,0.0,,unsupported screens claim,53,1,stop,,1.1117,3.2167,402,72
+q35_4b,25,c7e92660e415,1,B07P83CX33,slm,True,True,True,1.0,1.0,,54,2,stop,,1.1084,3.2642,445,68
+q35_4b,25,c7e92660e415,2,B00PRQ5NQS,slm,True,True,True,1.0,1.0,,45,3,stop,,0.9877,3.2642,443,61
+q35_4b,25,c7e92660e415,3,B07Z93MMDF,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This costume is designed for 18-inch dolls and costs Rs 4,19",50,2,stop,,1.1619,3.2642,413,74
+q35_4b,29,2597116e5277,1,B081JWCVH2,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: However, reviews note that the buttons require some effort t",43,2,stop,,0.8956,2.6407,426,53
+q35_4b,29,2597116e5277,2,B0BNGYFRCH,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Parents note it is a great educational tool for learning [R2,37,3,stop,,0.8397,2.6407,403,50
+q35_4b,29,2597116e5277,3,B00I14W8AM,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Parents note it is great quality and something children use ,40,3,stop,,0.8996,2.6407,401,54
+q35_4b,31,842cadb5fd54,1,B0BRP6QYP4,template_fallback(slm),False,True,False,,,"number not in evidence: 4,000",69,3,stop,,1.6554,4.2963,412,110
+q35_4b,31,842cadb5fd54,2,B0C2J9KV6L,template_fallback(slm),False,True,False,,,"number not in evidence: 4,000",56,3,stop,,1.4153,4.2963,418,93
+q35_4b,31,842cadb5fd54,3,B0C3NGGW4D,template_fallback(slm),False,True,False,,,"number not in evidence: 4,000",45,3,stop,,1.2198,4.2963,416,78
+q35_4b,33,12c9ad5354e9,1,B09T9Y1J7P,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It is priced at Rs 3,597, which fits your budget of under Rs",53,3,stop,,1.2925,3.8292,427,82
+q35_4b,33,12c9ad5354e9,2,B091K8GBMN,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It is priced at Rs 3,897, which fits your budget under Rs 4,",61,3,stop,,1.3279,3.8292,409,84
+q35_4b,33,12c9ad5354e9,3,B07X5YMS4L,template_fallback(slm),False,True,False,,,number not in evidence: 8,53,1,stop,,1.203,3.8292,413,79
+q35_4b,37,bdc60d8dc643,1,B089CJTZ3G,template_fallback(slm),False,True,False,,,number not in evidence: 3.5,51,2,stop,,1.2598,3.6065,493,78
+q35_4b,37,bdc60d8dc643,2,B085X4JX55,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Hauck Fire Rescue Pedal Go Kart is suitable for ages 4-,66,2,stop,,1.3906,3.6065,403,89
+q35_4b,37,bdc60d8dc643,3,B07QG8FBYV,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This tricycle features an adjustable seat to grow with your ,40,2,stop,,0.9498,3.6065,410,59
+q35_4b,39,55df0def7f00,1,B00OJP2NWK,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This kitchen playset is suitable for your 4-year-old daughte,68,3,stop,,1.3366,3.7421,422,85
+q35_4b,39,55df0def7f00,2,B0BGRJ25JB,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It is priced at Rs 6,474, which fits your budget around Rs 8",42,2,stop,,1.0927,3.7421,469,68
+q35_4b,39,55df0def7f00,3,B07W823CFF,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It is priced at Rs 6,597, fitting your budget around Rs 8,00",58,3,stop,,1.3071,3.7421,423,84
+q35_4b,41,64a2e05751fd,1,B09NF6CS4Y,template_fallback(slm),False,True,True,0.0,,unsupported screens claim,54,2,stop,,1.2359,3.2777,467,78
+q35_4b,41,64a2e05751fd,2,B0BTTTR5W7,template_fallback(slm),False,True,True,0.0,,unsupported screens claim,42,2,stop,,0.889,3.2777,436,54
+q35_4b,41,64a2e05751fd,3,B08X1X5MX1,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This game is perfect for your children as it requires no rea,52,2,stop,,1.1468,3.2777,411,71
+q35_4b,50,25b9e0d4d699,1,B00KNUILV2,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This Funko Legacy figure features Brienne of Tarth, a female",68,2,stop,,1.4165,4.2731,429,90
+q35_4b,50,25b9e0d4d699,2,B00GXOAD5O,template_fallback(slm),False,True,True,1.0,0.0,not entailed: figure fits your brother's age range of 5-15 years and is pr,71,2,stop,,1.5311,4.2731,424,99
+q35_4b,50,25b9e0d4d699,3,B00KNUIP2M,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Funko Legacy figure is recommended for ages 8-15 and fi,54,3,stop,,1.3196,4.2731,405,85
+q35_4b,53,c84727c449b7,1,B07M9YLTKV,template_fallback(slm),False,True,False,,,number not in evidence: 12,54,2,stop,,1.1394,3.8897,424,73
+q35_4b,53,c84727c449b7,2,B089G5J8WV,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This MOHERO wheel hub is specifically designed for 1/10 RC c,62,3,stop,,1.4872,3.8897,425,96
+q35_4b,53,c84727c449b7,3,B0BPJP1BQ9,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This adapter extension converts from 12mm to 17mm hex hubs, ",56,3,stop,,1.2576,3.8897,403,80
+q35_4b,55,21729c12e11f,1,B084ZXZTJY,slm,True,True,True,1.0,1.0,,49,2,stop,,1.1924,3.2511,407,75
+q35_4b,55,21729c12e11f,2,B072R675VK,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This set includes Peppa, George, Mummy Pig, and Daddy Pig, m",44,3,stop,,1.084,3.2511,416,68
+q35_4b,55,21729c12e11f,3,B08F2FVDGX,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This Peppa Pig family set includes Daddy Pig, Mummy Pig, Pep",42,2,stop,,0.969,3.2511,436,60
+q35_4b,58,d7585120473a,1,B0C1N7FHF3,template_fallback(slm),False,True,True,1.0,0.0,not entailed: While it is a night light animal that parents found pleasant,45,2,stop,,1.0055,3.1688,436,61
+q35_4b,58,d7585120473a,2,B09JDFD5NQ,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: It is suitable for ages 3+ and is not too big, as another re",52,2,stop,,1.0359,3.1688,413,65
+q35_4b,58,d7585120473a,3,B0C2Q3RNQP,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",48,2,stop,,1.121,3.1688,418,73
+q35_4b,59,8ab4875750ed,1,B01A3V37G4,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This sticker assortment contains 1000 unique emojis suitable,42,1,stop,,0.9816,3.0837,428,60
+q35_4b,59,8ab4875750ed,2,B0182TZD7A,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: While the price is not listed, one parent noted they could u",45,2,stop,,0.953,3.0837,411,59
+q35_4b,59,8ab4875750ed,3,B01N3ZU2IT,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Parents note they are nice size stickers perfect for cards a,55,3,stop,,1.1436,3.0837,406,73
+q35_4b,61,aaca4aef0561,1,B071JPJVJQ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Baby Alive doll is suitable for your 4-year-old as it i,60,3,stop,,1.2266,3.4283,396,78
+q35_4b,61,aaca4aef0561,2,B072MHV6W7,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This doll fits your request for a 4-year-old to pretend feed,52,2,stop,,1.2412,3.4283,442,78
+q35_4b,61,aaca4aef0561,3,B07MQB6HDH,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This doll is designed for ages 3 and up and features interac,49,1,stop,,0.9546,3.4283,428,59
+q35_4b,64,57bf2906eef4,1,B079FT3748,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This case fits 400 cards and includes a hand strap and carab,56,3,stop,,1.2084,3.0963,430,75
+q35_4b,64,57bf2906eef4,2,B071RBDMD6,template_fallback(slm),False,True,True,1.0,0.0,not entailed: It also comes with a clip and latch to help secure the cards,51,3,stop,,1.0718,3.0963,412,66
+q35_4b,64,57bf2906eef4,3,B08NSNBJST,slm,True,True,True,1.0,1.0,,34,2,stop,,0.8098,3.0963,488,44
+q35_4b,65,b9c76fa66951,1,B09DBW1FH8,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Parents note that the pieces are thick and stay together wel,58,2,stop,,1.3661,3.7375,432,87
+q35_4b,65,b9c76fa66951,2,B09D6NGLXK,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 6,000",61,2,stop,,1.3432,3.7375,483,85
+q35_4b,65,b9c76fa66951,3,B07CRR7RFP,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This 500-piece puzzle fits your budget at Rs 5,097 and featu",41,2,stop,,1.0224,3.7375,412,62
+q35_4b,66,035be313bed8,1,B0C62MLHMQ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This playset features a dragon monster truck that fits your ,51,2,stop,,1.2689,4.1629,402,79
+q35_4b,66,035be313bed8,2,B00Q6ZENZ6,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This hand-painted dragon figurine is perfect for an 8-year-o,74,4,stop,,1.6113,4.1629,436,105
+q35_4b,66,035be313bed8,3,B0BHTGCF5W,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This realistic hand-painted dragon figurine fits your son's ,50,2,stop,,1.2762,4.1629,459,79
+q35_4b,71,1672ca8a6c54,1,B09FZF57ZF,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Parents note it is a sturdy hard plastic trike that helps to,51,2,stop,,1.0753,3.5225,439,64
+q35_4b,71,1672ca8a6c54,2,B0C7BZ4HCW,template_fallback(slm),False,True,True,1.0,0.0,not entailed: One reviewer specifically mentioned finding this product ide,58,3,stop,,1.3014,3.5225,483,79
+q35_4b,71,1672ca8a6c54,3,B0BBNBFTMC,template_fallback(slm),False,True,True,1.0,0.0,not entailed: It also features paddles that let him ride it like a tricycl,48,2,stop,,1.1391,3.5225,424,71
+q35_4b,74,1895078b15d1,1,B0BDQCTMS9,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This pretend play purse set is designed for ages 3-10, makin",48,2,stop,,1.0874,3.5481,454,66
+q35_4b,74,1895078b15d1,2,B0BJ8PTKLD,template_fallback(slm),False,True,True,1.0,0.0,not entailed: It includes all the necessary accessories for her to play wh,58,2,stop,,1.2781,3.5481,462,81
+q35_4b,74,1895078b15d1,3,B0BTZ326YC,template_fallback(slm),False,True,True,1.0,0.0,not entailed: One review notes it gives the child the feeling of putting o,49,2,stop,,1.1768,3.5481,446,74
+q35_4b,76,cee2b25c22f1,1,B09P55QVMH,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This bracket is specifically designed to display the Lego 75,37,2,stop,,0.8598,2.6868,419,51
+q35_4b,76,cee2b25c22f1,2,B00WI0PJE2,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: However, another review mentions it was basically a rehash o",48,2,stop,,1.0625,2.6868,420,66
+q35_4b,76,cee2b25c22f1,3,B004P95ABG,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Parents describe it as the best edition ever made and the to,34,3,stop,,0.7575,2.6868,389,45
+q35_4b,77,fa95836f2449,1,B07HDK4K1W,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This wooden puzzle kit is designed for ages 8+ and costs Rs ,53,2,stop,,1.1822,3.4739,439,74
+q35_4b,77,fa95836f2449,2,B0BZ79L7PR,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim,49,3,stop,,1.1185,3.4739,468,72
+q35_4b,77,fa95836f2449,3,B086DQNK7F,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim,51,1,stop,,1.1662,3.4739,458,75
+q35_4b,80,d90cd0f0a667,1,B09T9P2D7H,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This balance bike is designed for toddlers aged 1-2 years an,45,2,stop,,1.0358,3.3469,420,63
+q35_4b,80,d90cd0f0a667,2,B09MKSMM4S,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This balance bike is designed for toddlers starting to pull ,50,2,stop,,1.1608,3.3469,460,73
+q35_4b,80,d90cd0f0a667,3,B009OG44D0,template_fallback(slm),False,True,False,,,number not in evidence: 0; age outside 0.0833333-3 years: ages 0-3,50,1,stop,,1.1443,3.3469,458,74
+q35_4b,85,cffaeffccc72,1,B07RV74R6L,slm,True,True,True,1.0,1.0,,38,2,stop,,1.0095,3.4495,430,58
+q35_4b,85,cffaeffccc72,2,B07RWNYN1Z,template_fallback(slm),False,True,True,0.0,,unsupported safety claim,62,3,stop,,1.2878,3.4495,427,85
+q35_4b,85,cffaeffccc72,3,B01709317M,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",50,2,stop,,1.1462,3.4495,425,74
+q35_4b,87,bbf1d04f4b95,1,B08HN1QPW1,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim; unsupported noise claim,54,3,stop,,1.1692,3.9676,437,73
+q35_4b,87,bbf1d04f4b95,2,B07MG8D2LB,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",64,2,stop,,1.4702,3.9676,443,98
+q35_4b,87,bbf1d04f4b95,3,B092QD82ZL,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim; unsupported noise claim,63,2,stop,,1.3211,3.9676,440,86
+q35_4b,89,8a55d6cc7dce,1,B09R92VQZS,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Parents note that kids who enjoy building things like Lego T,39,1,stop,,0.8929,3.3532,465,53
+q35_4b,89,8a55d6cc7dce,2,B08BHXFD6T,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Another parent mentioned spending quality time assembling th,62,2,stop,,1.2892,3.3532,439,82
+q35_4b,89,8a55d6cc7dce,3,B07FRJBXCR,slm,True,True,True,1.0,1.0,,50,2,stop,,1.165,3.3532,418,74
+q35_4b,91,14480051e307,1,B09N3YNS3M,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",54,2,stop,,1.2518,3.3309,467,80
+q35_4b,91,14480051e307,2,B0B63SX7M4,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: Parents note that the building process is fun and engaging, ",45,2,stop,,1.0111,3.3309,471,59
+q35_4b,91,14480051e307,3,B09DKGS4BG,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This kit is designed for ages 6+ and allows children to asse,49,2,stop,,1.0619,3.3309,414,66
+q35_4b,95,37cdd849c191,1,B01LBHQL9O,template_fallback(slm),False,True,True,1.0,0.0,not entailed: A parent noted they keep this set in the car with markers an,64,3,stop,,1.2826,3.6066,412,80
+q35_4b,95,37cdd849c191,2,B0151BMPGY,template_fallback(slm),False,True,True,0.0,,unsupported mess claim,45,2,stop,,0.9343,3.6066,423,59
+q35_4b,95,37cdd849c191,3,B0BGND4YHG,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Parents have successfully used it for drawing and family gam,58,4,stop,,1.3839,3.6066,491,85
+q35_4b,96,8c9a14f77d54,1,B081FTKFBX,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This wooden toy set is recommended for ages 2-15 and feature,45,2,stop,,0.9932,3.0623,423,58
+q35_4b,96,8c9a14f77d54,2,B0BJDNKWC5,slm,True,True,True,1.0,1.0,,58,3,stop,,1.2423,3.0623,445,79
+q35_4b,96,8c9a14f77d54,3,B0BZHZZ9CW,template_fallback(slm),False,True,True,0.0,,unsupported batteries claim; unsupported safety claim,40,1,stop,,0.8206,3.0623,414,51
+q35_4b,98,6e3319725574,1,B00TLENHVA,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Parents note that children who love Elmo and bath time enjoy,49,3,stop,,1.076,3.3802,416,67
+q35_4b,98,6e3319725574,2,B00IHHLN8Q,slm,True,True,True,1.0,1.0,,53,3,stop,,1.1419,3.3802,443,71
+q35_4b,98,6e3319725574,3,B00A671OBG,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: One parent specifically noted it is a cute, soft Elmo withou",52,3,stop,,1.1566,3.3802,438,72
+q35_4b,100,29d138768fb6,1,B07XB3HP22,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This doll fits your request as it features a unicorn costume,51,3,stop,,1.0588,3.3559,394,65
+q35_4b,100,29d138768fb6,2,B0B2CG4GKD,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Parents note that the colors and small gifts included are pe,74,3,stop,,1.3886,3.3559,397,90
+q35_4b,100,29d138768fb6,3,B088XZH2G5,slm,True,True,True,1.0,1.0,,42,2,stop,,0.9024,3.3559,408,55
+q35_4b,104,188fab707032,1,B0BJ2LGFP8,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This plush toy fits your daughter's age (3+) and matches her,54,3,stop,,1.3043,3.4953,463,80
+q35_4b,104,188fab707032,2,B007N6LR4W,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This plush toy is soft and cuddly, fitting your request for ",61,3,stop,,1.3098,3.4953,418,82
+q35_4b,104,188fab707032,3,B0BXY3V9QW,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This realistic black cat plush is recommended for ages 3+ an,37,2,stop,,0.8755,3.4953,436,53
+q35_4b,108,f87f3efdde61,1,B0BN7KY1KM,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This stuffed dog comes with four baby puppies inside, which ",37,2,stop,,0.9606,3.3245,458,57
+q35_4b,108,f87f3efdde61,2,B0C5DZD1LV,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000",54,2,stop,,1.2554,3.3245,446,81
+q35_4b,108,f87f3efdde61,3,B00067U1S8,slm,True,True,True,1.0,1.0,,45,3,stop,,1.1022,3.3245,441,60
+q35_4b,110,230c65021fe5,1,B00D8VHIOE,template_fallback(slm),False,False,False,,,generation failed,0,0,,writer server request failed (RemoteProtocolError: Server disconnected without sending a response.),10.3547,10.3617,0,0
+q35_4b,110,230c65021fe5,2,B084K4J39K,template_fallback(slm),False,False,False,,,generation failed,0,0,,monitor abort: 2026-11-30 12:07:23 stageb_writer__q35_4b_20261130_120512: swap grew by 2.0 GB,0.0003,10.3617,0,0
+q35_4b,110,230c65021fe5,3,B00EDBY7X8,template_fallback(slm),False,False,False,,,generation failed,0,0,,monitor abort: 2026-11-30 12:07:23 stageb_writer__q35_4b_20261130_120512: swap grew by 2.0 GB,0.0001,10.3617,0,0

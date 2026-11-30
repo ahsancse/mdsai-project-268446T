@@ -5,8 +5,9 @@
 Reads one zip per conversation from configs/lamaa.yaml raw.chats_dir (outside the repository). Writes
 data/lamaa/messages.jsonl (gitignored): one row per message with a salted conversation id, turn index, timestamp,
 sender role, kind, script and the anonymised text - phone numbers and long digit runs masked, order details (name,
-address, phone) replaced by a placeholder; the raw text is never written. Aggregate counts only go to
-results/lamaa/corpus_stats.json.
+address, phone) replaced by a placeholder; the raw text is never written. The messages are used for one thing only:
+the aggregate language profile of scripts/local_data/build_local_dataset.py (word frequencies, script shares, message
+length) that guides the writing style of the modelled local dataset. Aggregate counts go to data/local/corpus_stats.json.
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ import json
 import secrets
 from collections import Counter
 
-from toyrec.config import RESULTS, ROOT, load
+from toyrec.config import ROOT, load
 from toyrec.lamaa import anonymise, conv_id, parse_chat, read_export, script
 
 
@@ -55,8 +56,8 @@ def main():
              "customer_messages_per_conversation": {"median": sorted(per_conv.values())[len(per_conv) // 2],
                                                     "max": max(per_conv.values())},
              "content_message_words": {"median": sorted(len(r["text"].split()) for r in content)[len(content) // 2]}}
-    (RESULTS / "lamaa").mkdir(parents=True, exist_ok=True)
-    (RESULTS / "lamaa" / "corpus_stats.json").write_text(json.dumps(stats, indent=1) + "\n")
+    (ROOT / "data" / "local").mkdir(parents=True, exist_ok=True)
+    (ROOT / "data" / "local" / "corpus_stats.json").write_text(json.dumps(stats, indent=1) + "\n")
     print(json.dumps(stats, indent=1))
     print(f"wrote {out / 'messages.jsonl'} ({len(rows)} messages) - local only")
 

@@ -1,0 +1,181 @@
+key,request_index,text_sha,rank,asin,source,shown_model,generated,rule_ok,constraint_ok,nli_ok,problems,words,n_citations,finish_reason,error,latency_s,explain_s,tokens_in,tokens_out
+q35_0p8b,2,317f0e81bfcf,1,B08C7SK4R5,template_fallback(slm),False,True,False,,,"number not in evidence: 6,000; price not in evidence: Rs 6,000,",53,2,stop,,0.3204,1.0164,433,71
+q35_0p8b,2,317f0e81bfcf,2,B09Y5S6YF8,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This toy is designed for ages 3-13 and costs Rs 5,097, withi",50,2,stop,,0.3349,1.0164,474,68
+q35_0p8b,2,317f0e81bfcf,3,B0BNN1FMCZ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This 11 Shapes Dinosaur Transforming Robot Toys is designed ,50,2,stop,,0.3545,1.0164,473,72
+q35_0p8b,3,2523bb3b4855,1,179721019X,template_fallback(slm),False,True,True,1.0,0.0,not entailed: One parent noted that they always put together puzzles at Ch,37,2,stop,,0.2641,0.8396,408,53
+q35_0p8b,3,2523bb3b4855,2,1452179700,template_fallback(slm),False,True,True,1.0,0.0,not entailed: One parent found it fun puzzle with just enough of a challen,47,2,stop,,0.3035,0.8396,386,65
+q35_0p8b,3,2523bb3b4855,3,B083JX5M77,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This LEGO minifigures series is priced at Rs 3,975, which fi",34,1,stop,,0.2667,0.8396,428,54
+q35_0p8b,13,c1eebc58f4c7,1,B0BJNN3C24,slm,True,True,True,1.0,1.0,,54,2,stop,,0.345,0.983,456,72
+q35_0p8b,13,c1eebc58f4c7,2,B0B8S58HH9,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This set of alternative tarot cards is designed for ages 12+,43,2,stop,,0.3068,0.983,426,62
+q35_0p8b,13,c1eebc58f4c7,3,B0B7GCB2RT,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This vintage deck is designed for ages 1.5-3 and costs Rs 4,",45,2,stop,,0.3245,0.983,460,67
+q35_0p8b,18,3d86f11b5dbf,1,B07WMFJLLJ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Disney Mal Descendants 3 Classic Girls' Costume is desi,63,2,stop,,0.3824,0.999,413,84
+q35_0p8b,18,3d86f11b5dbf,2,B07WGC1HPC,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This costume is designed for ages 5-12 and costs Rs 7,599, w",40,2,stop,,0.2999,0.999,394,62
+q35_0p8b,18,3d86f11b5dbf,3,B07MSVSTY6,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Disney doll is specifically designed for ages 6+ and co,45,3,stop,,0.3117,0.999,402,67
+q35_0p8b,23,64bdb7fa2ff1,1,B0B3SQYZ2B,template_fallback(slm),False,True,False,,,number not in evidence: 10,41,2,stop,,0.2829,0.8925,455,60
+q35_0p8b,23,64bdb7fa2ff1,2,B002PU5BMA,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This game is designed for ages 3+ and costs Rs 1,782, which ",44,2,stop,,0.2825,0.8925,400,60
+q35_0p8b,23,64bdb7fa2ff1,3,B0B31MR3B8,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This bulk Halloween party favors set is designed for ages 3+,47,2,stop,,0.3219,0.8925,402,63
+q35_0p8b,25,c7e92660e415,1,B07P83CX33,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000,",53,2,stop,,0.3313,0.9192,445,75
+q35_0p8b,25,c7e92660e415,2,B00PRQ5NQS,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000,",37,1,stop,,0.2583,0.9192,443,55
+q35_0p8b,25,c7e92660e415,3,B07Z93MMDF,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This doll set is specifically designed for 18-inch dolls and,45,2,stop,,0.3245,0.9192,413,69
+q35_0p8b,29,2597116e5277,1,B081JWCVH2,template_fallback(slm),False,True,True,1.0,0.0,not entailed: It is a push and pop sensory toy that helps children learn n,41,2,stop,,0.266,0.8122,426,52
+q35_0p8b,29,2597116e5277,2,B0BNGYFRCH,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This toy is designed for ages 1-3 and costs Rs 5,997, within",36,2,stop,,0.2722,0.8122,403,55
+q35_0p8b,29,2597116e5277,3,B00I14W8AM,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000,",40,2,stop,,0.2687,0.8122,401,60
+q35_0p8b,31,842cadb5fd54,1,B0BRP6QYP4,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This dollhouse is designed for ages 3 and up, priced at Rs 4",34,1,stop,,0.2433,0.8836,412,48
+q35_0p8b,31,842cadb5fd54,2,B0C2J9KV6L,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This toy is designed for ages 3 and up and costs around Rs 2,45,2,stop,,0.3038,0.8836,418,65
+q35_0p8b,31,842cadb5fd54,3,B0C3NGGW4D,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This Gabby's Dollhouse set is designed for ages 3 and up, pr",49,2,stop,,0.3308,0.8836,416,72
+q35_0p8b,33,12c9ad5354e9,1,B09T9Y1J7P,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Sakiyrmai baby toy is designed for newborns and toddler,50,2,stop,,0.3621,0.9669,427,78
+q35_0p8b,33,12c9ad5354e9,2,B091K8GBMN,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This musical toy is designed for babies aged 0.5-8 years and,48,2,stop,,0.3277,0.9669,409,70
+q35_0p8b,33,12c9ad5354e9,3,B07X5YMS4L,template_fallback(slm),False,True,True,0.0,,unsupported safety claim,39,2,stop,,0.2715,0.9669,413,62
+q35_0p8b,37,bdc60d8dc643,1,B089CJTZ3G,template_fallback(slm),False,True,False,,,number not in evidence: 3.5,49,2,stop,,0.3331,0.9267,493,73
+q35_0p8b,37,bdc60d8dc643,2,B085X4JX55,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 30000,",50,1,stop,,0.2923,0.9267,403,64
+q35_0p8b,37,bdc60d8dc643,3,B07QG8FBYV,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: Parents have noted that the pieces are big and sturdy [R2], ",38,2,stop,,0.2945,0.9267,410,63
+q35_0p8b,39,55df0def7f00,1,B00OJP2NWK,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 8,000,",43,2,stop,,0.2728,0.9058,422,62
+q35_0p8b,39,55df0def7f00,2,B0BGRJ25JB,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This toy is designed for ages 3-12 and costs Rs 6,474, withi",42,2,stop,,0.2986,0.9058,469,60
+q35_0p8b,39,55df0def7f00,3,B07W823CFF,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This play22 17 Pc Kids Play Sink with Running Water is desig,47,2,stop,,0.3286,0.9058,423,68
+q35_0p8b,41,64a2e05751fd,1,B09NF6CS4Y,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This board game is designed for ages 8 and up and costs Rs 2,46,2,stop,,0.3114,0.9372,467,63
+q35_0p8b,41,64a2e05751fd,2,B0BTTTR5W7,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 4,000,",46,2,stop,,0.2897,0.9372,436,66
+q35_0p8b,41,64a2e05751fd,3,B08X1X5MX1,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This board game is designed for ages 4 and 7, fits within yo",55,2,stop,,0.3304,0.9372,411,72
+q35_0p8b,50,25b9e0d4d699,1,B00KNUILV2,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Brienne of Tarth figure is a perfect fit for a 14-year-,35,2,stop,,0.2892,0.8855,429,59
+q35_0p8b,50,25b9e0d4d699,2,B00GXOAD5O,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: figure is designed for ages 5-15 and costs Rs 3,897, within ",43,2,stop,,0.3076,0.8855,424,63
+q35_0p8b,50,25b9e0d4d699,3,B00KNUIP2M,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Funko Legacy Action figure is specifically designed for,42,1,stop,,0.2837,0.8855,405,61
+q35_0p8b,53,c84727c449b7,1,B07M9YLTKV,slm,True,True,True,1.0,1.0,,34,2,stop,,0.2311,1.033,424,45
+q35_0p8b,53,c84727c449b7,2,B089G5J8WV,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: The product is priced at Rs 2,997, which fits your budget.",50,2,stop,,0.3701,1.033,425,80
+q35_0p8b,53,c84727c449b7,3,B0BPJP1BQ9,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This GTHELE 12mm to 17mm wheel hex hub adapter extension con,68,3,stop,,0.4269,1.033,403,97
+q35_0p8b,55,21729c12e11f,1,B084ZXZTJY,slm,True,True,True,1.0,1.0,,39,2,stop,,0.2836,0.8267,407,60
+q35_0p8b,55,21729c12e11f,2,B072R675VK,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This set includes Peppa, George, Mummy, and Daddy Pig, which",40,3,stop,,0.2847,0.8267,416,60
+q35_0p8b,55,21729c12e11f,3,B08F2FVDGX,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This family set of figures is specifically designed for ages,39,1,stop,,0.2533,0.8267,436,52
+q35_0p8b,58,d7585120473a,1,B0C1N7FHF3,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This soft plush toy is designed for ages 1.5+ and costs Rs 8,40,2,stop,,0.2823,0.8236,436,59
+q35_0p8b,58,d7585120473a,2,B09JDFD5NQ,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This soft cuddly toy glows and helps her sleep, making it pe",35,2,stop,,0.2535,0.8236,413,53
+q35_0p8b,58,d7585120473a,3,B0C2Q3RNQP,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This BSTAOFY toy is specifically designed for toddlers seeki,43,2,stop,,0.2821,0.8236,418,59
+q35_0p8b,59,8ab4875750ed,1,B01A3V37G4,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This product offers 1000 unique emojis that are large enough,47,3,stop,,0.3185,0.8048,428,68
+q35_0p8b,59,8ab4875750ed,2,B0182TZD7A,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 1500,",32,1,stop,,0.2135,0.8048,411,44
+q35_0p8b,59,8ab4875750ed,3,B01N3ZU2IT,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 1500,",43,2,stop,,0.2678,0.8048,406,61
+q35_0p8b,61,aaca4aef0561,1,B071JPJVJQ,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 18000,",43,2,stop,,0.2709,0.8464,396,60
+q35_0p8b,61,aaca4aef0561,2,B072MHV6W7,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Parents have noted that the doll can be fed like a real baby,50,2,stop,,0.3252,0.8464,442,67
+q35_0p8b,61,aaca4aef0561,3,B07MQB6HDH,template_fallback(slm),False,True,False,,,"number not in evidence: 6,000; price not in evidence: Rs 18000,; price not in evidence: Rs 6,000",39,1,stop,,0.2452,0.8464,428,55
+q35_0p8b,64,57bf2906eef4,1,B079FT3748,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This case is designed for ages 4+ and costs Rs 3,597, within",41,2,stop,,0.2967,0.8578,430,60
+q35_0p8b,64,57bf2906eef4,2,B071RBDMD6,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This case is designed to fit up to 400 cards and includes a ,39,2,stop,,0.245,0.8578,412,49
+q35_0p8b,64,57bf2906eef4,3,B08NSNBJST,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This case is designed for ages 9+ and costs Rs 13,197, withi",41,2,stop,,0.3103,0.8578,488,59
+q35_0p8b,65,b9c76fa66951,1,B09DBW1FH8,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 6,000",29,1,stop,,0.2072,0.7529,432,44
+q35_0p8b,65,b9c76fa66951,2,B09D6NGLXK,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 6,000",45,2,stop,,0.2799,0.7529,483,62
+q35_0p8b,65,b9c76fa66951,3,B07CRR7RFP,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This white mountain puzzle set includes 500 pieces that fit ,38,2,stop,,0.2601,0.7529,412,49
+q35_0p8b,66,035be313bed8,1,B0C62MLHMQ,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This Monster Jam set is priced at Rs 4,197, which fits your ",47,2,stop,,0.3129,0.9746,402,66
+q35_0p8b,66,035be313bed8,2,B00Q6ZENZ6,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Safari Ltd.,50,2,stop,,0.335,0.9746,436,70
+q35_0p8b,66,035be313bed8,3,B0BHTGCF5W,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Safari Ltd Twilight Dragon figurine is crafted for ages,46,2,stop,,0.3211,0.9746,459,67
+q35_0p8b,71,1672ca8a6c54,1,B09FZF57ZF,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This 3-in-1 tricycle is designed for ages 1.5+ years and cos,50,2,stop,,0.3558,1.0425,439,76
+q35_0p8b,71,1672ca8a6c54,2,B0C7BZ4HCW,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Cooghi 3-in-1 toddler tricycle is designed for ages 1.5,45,2,stop,,0.357,1.0425,483,74
+q35_0p8b,71,1672ca8a6c54,3,B0BBNBFTMC,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This electric motorcycle vehicle is designed for ages 1.5+ y,45,2,stop,,0.3089,1.0425,424,66
+q35_0p8b,74,1895078b15d1,1,B0BDQCTMS9,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 9,000,",54,2,stop,,0.3453,1.0027,454,79
+q35_0p8b,74,1895078b15d1,2,B0BJ8PTKLD,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Kaodezhu pretend play purse set is designed for ages 3-,52,2,stop,,0.3391,1.0027,462,72
+q35_0p8b,74,1895078b15d1,3,B0BTZ326YC,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This pretend makeup set is designed for ages 3+ and costs Rs,44,2,stop,,0.3128,1.0027,446,66
+q35_0p8b,76,cee2b25c22f1,1,B09P55QVMH,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This vertical display bracket is specifically designed for t,43,2,stop,,0.2757,0.8669,419,57
+q35_0p8b,76,cee2b25c22f1,2,B00WI0PJE2,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This LEGO Millennium Falcon is a 9+ age product priced at Rs,49,2,stop,,0.3295,0.8669,420,72
+q35_0p8b,76,cee2b25c22f1,3,B004P95ABG,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This LEGO Millennium Falcon set is a 7965 model priced at Rs,36,1,stop,,0.255,0.8669,389,54
+q35_0p8b,77,fa95836f2449,1,B07HDK4K1W,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This ROKR 3D Assembly puzzle is designed for ages 8+ and cos,38,2,stop,,0.2799,0.9297,439,59
+q35_0p8b,77,fa95836f2449,2,B0BZ79L7PR,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This ROKR 3D wooden puzzle kit is designed for ages 8+ and c,42,2,stop,,0.3229,0.9297,468,68
+q35_0p8b,77,fa95836f2449,3,B086DQNK7F,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This kit is designed for ages 8-12 and costs Rs 6,597, withi",48,2,stop,,0.3207,0.9297,458,67
+q35_0p8b,80,d90cd0f0a667,1,B09T9P2D7H,template_fallback(slm),False,True,True,0.0,,unsupported small_parts claim; unsupported safety claim,50,2,stop,,0.3048,0.9282,420,70
+q35_0p8b,80,d90cd0f0a667,2,B09MKSMM4S,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Peradix baby balance bike is designed for toddlers aged,40,2,stop,,0.3168,0.9282,460,66
+q35_0p8b,80,d90cd0f0a667,3,B009OG44D0,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This radio flyer scooter is designed for ages 1-3 and costs ,43,2,stop,,0.3011,0.9282,458,63
+q35_0p8b,85,cffaeffccc72,1,B07RV74R6L,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Fisher-Price Nickelodeon Butterbean's Café Fairy Doll i,46,2,stop,,0.3406,0.8924,430,73
+q35_0p8b,85,cffaeffccc72,2,B07RWNYN1Z,template_fallback(slm),False,True,False,,,"number not in evidence: 6,000; price not in evidence: Rs 6,000",32,2,stop,,0.2359,0.8924,427,53
+q35_0p8b,85,cffaeffccc72,3,B01709317M,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Click N' Play doll is designed for ages 3-15 and costs ,41,2,stop,,0.3103,0.8924,425,66
+q35_0p8b,87,bbf1d04f4b95,1,B08HN1QPW1,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This KLT Sensory Stress Balls set is specifically designed f,34,1,stop,,0.2608,0.8186,437,49
+q35_0p8b,87,bbf1d04f4b95,2,B07MG8D2LB,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This toy is designed for ages 3+ and costs Rs 8,697, which f",39,2,stop,,0.2884,0.8186,443,56
+q35_0p8b,87,bbf1d04f4b95,3,B092QD82ZL,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This toy is designed for ages 3+ and costs Rs 3,297, within ",37,2,stop,,0.2639,0.8186,440,53
+q35_0p8b,89,8a55d6cc7dce,1,B09R92VQZS,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 5,000,",50,2,stop,,0.2999,0.9513,465,67
+q35_0p8b,89,8a55d6cc7dce,2,B08BHXFD6T,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This LAYKEN STEM Learning Toy set is designed for ages 6-12 ,57,2,stop,,0.3702,0.9513,439,79
+q35_0p8b,89,8a55d6cc7dce,3,B07FRJBXCR,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This kit is designed for ages 6-7 and costs Rs 3,597, which ",38,2,stop,,0.2756,0.9513,418,58
+q35_0p8b,91,14480051e307,1,B09N3YNS3M,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This kit is designed for ages 6+ and costs Rs 8,961, which f",45,2,stop,,0.3082,0.9019,467,61
+q35_0p8b,91,14480051e307,2,B0B63SX7M4,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This kit is designed for ages 6-12 and costs Rs 8,997, withi",42,2,stop,,0.3082,0.9019,471,63
+q35_0p8b,91,14480051e307,3,B09DKGS4BG,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This kit is designed for ages 6+ and costs Rs 14,997, which ",40,2,stop,,0.2797,0.9019,414,57
+q35_0p8b,95,37cdd849c191,1,B01LBHQL9O,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This product is designed for ages 3-8 and costs not listed, ",40,2,stop,,0.2764,0.8686,412,56
+q35_0p8b,95,37cdd849c191,2,B0151BMPGY,template_fallback(slm),False,True,True,0.0,,unsupported mess claim,51,2,stop,,0.297,0.8686,423,67
+q35_0p8b,95,37cdd849c191,3,B0BGND4YHG,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This TEKFUN tablet is designed for ages 3+ and costs Rs 5,99",39,2,stop,,0.2895,0.8686,491,57
+q35_0p8b,96,8c9a14f77d54,1,B081FTKFBX,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This set is made of plastic and smooth, ensuring it is safe ",42,2,stop,,0.2956,0.9086,423,57
+q35_0p8b,96,8c9a14f77d54,2,B0BJDNKWC5,template_fallback(slm),False,True,True,0.0,,unsupported small_parts claim,42,1,stop,,0.2695,0.9086,445,61
+q35_0p8b,96,8c9a14f77d54,3,B0BZHZZ9CW,template_fallback(slm),False,True,False,,,number not in evidence: 4,50,2,stop,,0.3374,0.9086,414,79
+q35_0p8b,98,6e3319725574,1,B00TLENHVA,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Sesame Street bath time toy is specifically designed fo,44,2,stop,,0.2946,0.9238,416,62
+q35_0p8b,98,6e3319725574,2,B00IHHLN8Q,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000,",57,2,stop,,0.3609,0.9238,443,82
+q35_0p8b,98,6e3319725574,3,B00A671OBG,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This Sesame Street plush doll is soft and cuddly, making it ",39,2,stop,,0.2629,0.9238,438,55
+q35_0p8b,100,29d138768fb6,1,B07XB3HP22,template_fallback(slm),False,True,False,,,"number not in evidence: 6,000; price not in evidence: Rs 6,000,",41,2,stop,,0.2758,0.7656,394,62
+q35_0p8b,100,29d138768fb6,2,B0B2CG4GKD,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000,",34,1,stop,,0.2194,0.7656,397,47
+q35_0p8b,100,29d138768fb6,3,B088XZH2G5,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This doll is designed for ages 3-7 and costs Rs 4,887, withi",36,2,stop,,0.2649,0.7656,408,56
+q35_0p8b,104,188fab707032,1,B0BJ2LGFP8,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This black cat plush toy is soft and cuddly, perfect for a 3",32,2,stop,,0.2964,0.8403,463,55
+q35_0p8b,104,188fab707032,2,B007N6LR4W,template_fallback(slm),False,True,True,1.0,0.0,not entailed: It is also a Halloween-themed item that fits the budget of R,33,2,stop,,0.2563,0.8403,418,51
+q35_0p8b,104,188fab707032,3,B0BXY3V9QW,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This black cat plush toy is specifically designed for ages 3,43,2,stop,,0.2824,0.8403,436,59
+q35_0p8b,108,f87f3efdde61,1,B0BN7KY1KM,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This soft toy dog is designed for ages 3-8 and costs Rs 8,99",50,2,stop,,0.3472,0.9716,458,71
+q35_0p8b,108,f87f3efdde61,2,B0C5DZD1LV,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This 5-piece dog stuffed animal set is recommended for ages ,50,2,stop,,0.3437,0.9716,446,71
+q35_0p8b,108,f87f3efdde61,3,B00067U1S8,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This plush dog comes with little puppies inside and is recom,43,2,stop,,0.275,0.9716,441,55
+q35_0p8b,110,230c65021fe5,1,B00D8VHIOE,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 7,500,",29,1,stop,,0.2148,0.8427,392,45
+q35_0p8b,110,230c65021fe5,2,B084K4J39K,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This board game is designed for ages 3 and up, fits within y",41,2,stop,,0.2678,0.8427,407,56
+q35_0p8b,110,230c65021fe5,3,B00EDBY7X8,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Monopoly Junior board game is designed for ages 5-8 and,56,2,stop,,0.3536,0.8427,427,77
+q35_0p8b,115,e16c067ae45e,1,B08HFHBC53,template_fallback(slm),False,True,True,1.0,0.0,not entailed: One parent noted that the product was as advertised and love,48,2,stop,,0.3128,0.9084,436,67
+q35_0p8b,115,e16c067ae45e,2,B01ET6NPXO,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This BARWA doll set is designed for ages 3+ and costs Rs 2,8",44,2,stop,,0.2953,0.9084,402,62
+q35_0p8b,115,e16c067ae45e,3,B0BNVF7B76,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000; price not in evidence: Rs 8,000,",44,2,stop,,0.2951,0.9084,441,67
+q35_0p8b,118,84e1d8235acd,1,B07JKS551X,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Sopu stocking stuffer is designed for ages 3-10 and cos,50,1,stop,,0.3296,0.9211,423,70
+q35_0p8b,118,84e1d8235acd,2,B08DNZCCRR,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This toy is designed for ages 3-6 and costs Rs 5,397, within",42,2,stop,,0.282,0.9211,417,60
+q35_0p8b,118,84e1d8235acd,3,B0BBFF69N8,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This toy is designed for ages 1-6 and costs Rs 5,097, within",44,2,stop,,0.304,0.9211,449,62
+q35_0p8b,119,679445f06619,1,B0C19BLY11,template_fallback(slm),False,True,False,,,number not in evidence: 8,51,3,stop,,0.2911,0.9504,419,65
+q35_0p8b,119,679445f06619,2,B0BGYHJDVD,template_fallback(slm),False,True,False,,,number not in evidence: 8,48,2,stop,,0.3156,0.9504,421,73
+q35_0p8b,119,679445f06619,3,B01N3L5IAU,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This soft cloth book set is designed for babies aged 0.5-2 y,52,2,stop,,0.3377,0.9504,433,72
+q35_0p8b,120,963ceea6517b,1,B07D4PBJQZ,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This farm party set includes 72 pieces designed for ages 3+,",47,3,stop,,0.3339,0.8665,376,70
+q35_0p8b,120,963ceea6517b,2,B0B591K9X1,template_fallback(slm),False,True,True,0.0,,unsupported safety claim,37,2,stop,,0.2218,0.8665,421,49
+q35_0p8b,120,963ceea6517b,3,B087KVH3XW,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Melissa & Doug temporary tattoos set is designed for ag,46,2,stop,,0.3053,0.8665,408,66
+q35_0p8b,121,66a6b8f796c8,1,B07TL6T256,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 2,000,",49,2,stop,,0.3153,0.9217,426,71
+q35_0p8b,121,66a6b8f796c8,2,B07TQSBBGP,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 2,000,",58,2,stop,,0.3423,0.9217,458,78
+q35_0p8b,121,66a6b8f796c8,3,B0B713W27X,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 2000,",40,2,stop,,0.2585,0.9217,427,58
+q35_0p8b,126,391559b53d1f,1,B073CK134Z,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Adventure Kids kit is designed for ages 3-7 and costs n,43,2,stop,,0.3015,0.8785,438,62
+q35_0p8b,126,391559b53d1f,2,B08D22N6P9,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This educational binoculars set is perfect for a 7-year-old ,36,2,stop,,0.2627,0.8785,439,51
+q35_0p8b,126,391559b53d1f,3,B0BSRFRJG9,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This outdoor exploration set is designed for ages 3-10 and c,46,2,stop,,0.3084,0.8785,432,65
+q35_0p8b,127,563889da69c1,1,B09JGQT9XT,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This toy is designed for ages 3+ and costs Rs 9,597, which f",38,2,stop,,0.2746,1.0041,440,55
+q35_0p8b,127,563889da69c1,2,B00WHX8Z1O,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This toy is a remote-controlled vehicle designed for ages 5+,50,2,stop,,0.3439,1.0041,418,72
+q35_0p8b,127,563889da69c1,3,B00SD8IOOK,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This toy is a Star Wars 2nd Hero Droid Tertiary Hero Droid s,56,2,stop,,0.3799,1.0041,424,84
+q35_0p8b,128,e6446c1306b2,1,B09MWKTG87,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This TOWO set is designed for ages 2+ and costs Rs 8,997, wh",36,2,stop,,0.2968,0.9099,478,54
+q35_0p8b,128,e6446c1306b2,2,B09BX4RWN5,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Oaktown supply set is recommended for ages 1.5+ years a,45,2,stop,,0.3209,0.9099,436,67
+q35_0p8b,128,e6446c1306b2,3,B07MX8CWVT,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This Agirlgle set is designed for ages 1+ and costs Rs 8,988",39,1,stop,,0.2864,0.9099,475,56
+q35_0p8b,129,7207df0939a2,1,B08GWQ8SSV,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Hasbro Miles Morales figure is a 6-inch collectible act,61,2,stop,,0.4018,0.9481,429,86
+q35_0p8b,129,7207df0939a2,2,B08TP8NXYX,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This action figure is specifically designed for ages 4+ and ,31,1,stop,,0.2183,0.9481,412,43
+q35_0p8b,129,7207df0939a2,3,B09FM5DDRC,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This LEGO Marvel set is designed for ages 4+ and costs Rs 2,",52,2,stop,,0.3226,0.9481,425,69
+q35_0p8b,133,b0a87b5dc3c2,1,B07J24BZ3Q,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 5,000,",49,1,stop,,0.3093,0.9058,431,67
+q35_0p8b,133,b0a87b5dc3c2,2,B000REI1FU,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 5,000,",48,2,stop,,0.306,0.9058,417,68
+q35_0p8b,133,b0a87b5dc3c2,3,B0024IFMUO,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 5,000,",42,2,stop,,0.284,0.9058,438,64
+q35_0p8b,134,09dd7b0291e7,1,B09W9JZVCY,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This set is designed for ages 3-6 and costs Rs 5,379, within",39,2,stop,,0.3008,0.9278,446,59
+q35_0p8b,134,09dd7b0291e7,2,B0BPRTFSKV,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This dollhouse is designed for ages 3-12 and costs Rs 11,997",47,2,stop,,0.3363,0.9278,443,69
+q35_0p8b,134,09dd7b0291e7,3,B08RBH5192,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This CUTE STONE dollhouse is recommended for ages 3+ and cos,38,2,stop,,0.2846,0.9278,435,60
+q35_0p8b,137,36fd97b2764f,1,B07LB3X2HW,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Funko Marvel Collector Corps box is a Venom-themed coll,46,2,stop,,0.2807,0.9484,427,58
+q35_0p8b,137,36fd97b2764f,2,B07D57L8NS,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Funko Pop Marvel: Venom figure is a multicolor collecti,52,1,stop,,0.3341,0.9484,420,70
+q35_0p8b,137,36fd97b2764f,3,B082H42777,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: Marvel Venom figure is designed for ages 6+ and costs Rs 3,6",46,2,stop,,0.3281,0.9484,445,67
+q35_0p8b,139,7f462d1b50b6,1,B077VYDRNR,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This set is washable and designed for toddlers aged 1-10 yea,38,2,stop,,0.2795,0.8572,403,58
+q35_0p8b,139,7f462d1b50b6,2,B0791689ZG,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000,",46,2,stop,,0.3015,0.8572,418,67
+q35_0p8b,139,7f462d1b50b6,3,B00FY2P7KC,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This crayons are specifically recommended for 12-month+ age,",37,2,stop,,0.2703,0.8572,425,55
+q35_0p8b,140,8efea1b73bcd,1,B0BLZRBZVF,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This bearington plushie is medium size and soft, making it p",37,2,stop,,0.2409,0.9563,414,49
+q35_0p8b,140,8efea1b73bcd,2,B0BKLV9JHP,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This B.,67,2,stop,,0.4377,0.9563,416,93
+q35_0p8b,140,8efea1b73bcd,3,B08Y57N55G,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This soft, medium-sized dog stuffed animal is made of the so",37,2,stop,,0.2719,0.9563,428,53
+q35_0p8b,141,1346f46434f9,1,B08G656TKG,template_fallback(slm),False,True,True,1.0,0.0,not entailed: One parent notes that these trays provide extra space for so,46,2,stop,,0.3169,0.9527,438,67
+q35_0p8b,141,1346f46434f9,2,B097NDGX7M,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 5,000,",50,2,stop,,0.349,0.9527,430,79
+q35_0p8b,141,1346f46434f9,3,B08SL912WR,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 5,000,",47,2,stop,,0.2806,0.9527,452,63
+q35_0p8b,143,d01fdce2051a,1,B07FD54L7N,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This unicorn party set is designed for ages 0.0833333-8 year,43,2,stop,,0.3667,1.0358,492,72
+q35_0p8b,143,d01fdce2051a,2,B001KW72YY,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Ya Otta Pinata is designed for ages 5-15 and costs Rs 6,48,2,stop,,0.3398,1.0358,408,72
+q35_0p8b,143,d01fdce2051a,3,B07JBNM82S,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This unicorn party supplies set is designed for ages 1+ and ,44,2,stop,,0.324,1.0358,458,69
+q35_0p8b,144,6b615a0e2f1b,1,B075M46RQH,template_fallback(slm),False,True,False,,,"number not in evidence: 6,000; price not in evidence: Rs 6,000,",40,2,stop,,0.2815,0.9115,385,59
+q35_0p8b,144,6b615a0e2f1b,2,B07FJD238X,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This B.,46,2,stop,,0.3244,0.9115,436,67
+q35_0p8b,144,6b615a0e2f1b,3,B08L6R8KBX,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000,; age outside 0.666667-3 years: ages 3-8",45,2,stop,,0.2995,0.9115,421,69
+q35_0p8b,147,0a98676549e2,1,B0773GDFLP,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This L.O.L.,51,3,stop,,0.3767,1.0928,380,74
+q35_0p8b,147,0a98676549e2,2,B075L2N5YZ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This L.O.L.,61,3,stop,,0.4137,1.0928,388,86
+q35_0p8b,147,0a98676549e2,3,B0B5XXFXFV,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This toy is designed for ages 3+ and costs Rs 4,491, which f",43,2,stop,,0.2969,1.0928,414,63
+q35_0p8b,154,fb3e4e9619d8,1,B07NV2SMB3,template_fallback(slm),False,True,True,1.0,0.0,"not entailed: This gift set is designed for ages 3-6 and costs Rs 6,897, w",48,2,stop,,0.3171,0.9261,416,66
+q35_0p8b,154,fb3e4e9619d8,2,B0BFWGW3SN,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This Atoylink tea set is a pink gift option for a 6-year-old,34,2,stop,,0.2362,0.9261,409,47
+q35_0p8b,154,fb3e4e9619d8,3,B08FFB9TWX,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This ZURU Tea Party Surprise Teacup Dolls Playset is designe,55,2,stop,,0.367,0.9261,438,80
+q35_0p8b,155,5045e4e419d0,1,B007F0T6NU,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This set of 12 plastic cups is designed for ages 0.25-1.6666,53,2,stop,,0.3679,1.0669,425,81
+q35_0p8b,155,5045e4e419d0,2,B0BLV9QLKZ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: Parents have praised this set for its ability to create a tr,54,1,stop,,0.3576,1.0669,413,77
+q35_0p8b,155,5045e4e419d0,3,B01NH58TRT,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This product is specifically designed for tropical Hawaiian ,51,2,stop,,0.3357,1.0669,430,70
+q35_0p8b,156,73fb045fcc71,1,B0BCPW8PQK,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This set of juggling balls is designed for ages 8+ and costs,43,2,stop,,0.2981,0.8743,422,62
+q35_0p8b,156,73fb045fcc71,2,B09KM7528M,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This pindaloo Skill Game is designed for ages 9+ and costs R,42,2,stop,,0.2956,0.8743,436,62
+q35_0p8b,156,73fb045fcc71,3,B0013VA8R0,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; number not in evidence: 3; price not in evidence: Rs 7,000,",38,2,stop,,0.2751,0.8743,390,62
+q35_0p8b,160,3bfd6dfcd58f,1,B0CB622JTL,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This toy includes a remote control and an electric train tra,64,2,stop,,0.3719,1.0428,462,79
+q35_0p8b,160,3bfd6dfcd58f,2,B097BQ5MDJ,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This product is specifically designed for ages 3-4 and costs,49,2,stop,,0.3225,1.0428,438,67
+q35_0p8b,160,3bfd6dfcd58f,3,B00D7JFOPC,template_fallback(slm),False,True,False,,,"number not in evidence: 7,000; price not in evidence: Rs 7,000,",58,3,stop,,0.3427,1.0428,384,79
+q35_0p8b,162,b0421583a0fe,1,B0BYSXR6MB,template_fallback(slm),False,True,True,1.0,0.0,not entailed: This learning resource clock is designed for ages 4-9 and co,49,2,stop,,0.3597,0.9985,506,72
+q35_0p8b,162,b0421583a0fe,2,B002FAKYC2,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 3,000,",50,2,stop,,0.311,0.9985,457,70
+q35_0p8b,162,b0421583a0fe,3,B00B4EJO1C,template_fallback(slm),False,True,False,,,"price not in evidence: Rs 3,000,",52,2,stop,,0.3219,0.9985,447,73

@@ -247,70 +247,6 @@ def fig_risk_coverage():
     plt.close(fig)
 
 
-INTENT_NAMES = {"price": "Price", "availability": "Availability / other items", "ack": "Acknowledgement, thanks",
-                "delivery": "Delivery", "product_info": "Product details", "media": "Photos / videos", "order": "Ordering",
-                "other": "Unclear / other", "store_info": "Shop location, visiting", "promotion": "Competition, discount",
-                "opener": "Greeting only", "payment": "Payment", "after_sale": "After-sale", "order_details": "Order details",
-                "recommendation": "What should I buy for my child?"}
-
-
-def fig_lamaa_intents():
-    """What customers write: share of the labelled real messages by intent (results/lamaa/label_stats.json). One
-    series, so one colour; the recommendation bar - the request type this project set out to serve - is highlighted."""
-    import json
-    p = RESULTS / "lamaa" / "label_stats.json"
-    if not p.exists():
-        return
-    d = json.loads(p.read_text())
-    counts: dict[str, int] = {}
-    for part in d.values():
-        for k, v in part["intent"].items():
-            counts[k] = counts.get(k, 0) + v
-    total = sum(counts.values())
-    items = sorted(counts.items(), key=lambda kv: -kv[1])
-    names = [INTENT_NAMES.get(k, k) for k, _ in items]
-    vals = [v / total * 100 for _, v in items]
-    fig, ax = plt.subplots(figsize=(7.4, 4.6), dpi=200)
-    y = list(range(len(names)))[::-1]
-    ax.barh(y, vals, height=0.6, color=[ORANGE if k == "recommendation" else BLUE for k, _ in items], edgecolor="white", linewidth=2)
-    for yi, v, (_, n) in zip(y, vals, items, strict=True):
-        ax.text(v + 0.3, yi, f"{v:.1f}%  ({n})", va="center", fontsize=8, color=INK)
-    ax.set_yticks(y, names)
-    style(ax, f"What customers ask on WhatsApp ({total:,} labelled messages, opening ad text excluded)", "Share of messages (%)")
-    ax.set_xlim(0, max(vals) * 1.25)
-    fig.savefig(OUT / "lamaa_intents.png", bbox_inches="tight")
-    plt.close(fig)
-
-
-def fig_lamaa_models():
-    """Intent accuracy on the real test messages, every system scored once (results/lamaa/intent_*.csv). Colour is the
-    kind of system: no language model (gray), small local model (blue), cloud model (orange)."""
-    files = [RESULTS / "lamaa" / "intent_baselines.csv", RESULTS / "lamaa" / "intent_llms.csv"]
-    if not files[0].exists():
-        return
-    d = pd.concat([pd.read_csv(f) for f in files if f.exists()], ignore_index=True).sort_values("accuracy")
-    d = d[~d["system"].str.contains("with context")]
-    kind = ["cloud" if "Claude" in s_ else "none" if any(w in s_ for w in ("Majority", "Keyword", "TF-IDF")) else "local"
-            for s_ in d["system"]]
-    col = {"none": GRAY, "local": BLUE, "cloud": ORANGE}
-    fig, ax = plt.subplots(figsize=(7.4, 0.5 * len(d) + 1.4), dpi=200)
-    y = list(range(len(d)))
-    ax.barh(y, d["accuracy"] * 100, height=0.55, color=[col[k] for k in kind], edgecolor="white", linewidth=2)
-    ax.errorbar(d["accuracy"] * 100, y, xerr=[(d["accuracy"] - d["accuracy_lo"]) * 100, (d["accuracy_hi"] - d["accuracy"]) * 100],
-                fmt="none", ecolor=INK2, elinewidth=1, capsize=3)
-    for yi, (a, hi) in zip(y, zip(d["accuracy"], d["accuracy_hi"], strict=True), strict=True):
-        ax.text(hi * 100 + 1.5, yi, f"{a * 100:.1f}%", va="center", fontsize=8, color=INK)
-    ax.set_yticks(y, [s_.replace(", guidelines prompt", " (prompted)") for s_ in d["system"]])
-    style(ax, f"Intent of real customer messages: accuracy on {int(d['n'].iloc[0])} test messages (95% CI)", "Accuracy (%)")
-    ax.set_xlim(0, 108)
-    handles = [Line2D([], [], marker="s", ms=8, color=c, linestyle="none", label=lab) for lab, c in
-               (("no language model", GRAY), ("small local model", BLUE), ("cloud model", ORANGE)) if lab.split()[0] in
-               {"no": "none", "small": "local", "cloud": "cloud"} and {"no": "none", "small": "local", "cloud": "cloud"}[lab.split()[0]] in kind]
-    ax.legend(handles=handles, frameon=False, fontsize=8, loc="lower right", labelcolor=INK)
-    fig.savefig(OUT / "lamaa_intent_models.png", bbox_inches="tight")
-    plt.close(fig)
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", default="round_final")
@@ -319,8 +255,6 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     fig_round6_readers()
     fig_risk_coverage()
-    fig_lamaa_intents()
-    fig_lamaa_models()
     fig_slm_iterations()
     if (RESULTS / args.final / "summary.csv").exists():
         fig_final(args.final)

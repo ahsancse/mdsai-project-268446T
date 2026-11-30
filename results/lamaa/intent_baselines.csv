@@ -1,5 +1,0 @@
-system,n,accuracy,accuracy_lo,accuracy_hi,macro_f1,macro_f1_lo,macro_f1_hi,C,valid_macro_f1
-Majority class,227,0.2026,0.1529,0.2548,0.0259,0.0208,0.033,,
-Keyword rules,227,0.533,0.4608,0.6085,0.4444,0.3728,0.5541,,
-TF-IDF n-grams + logistic regression,227,0.6476,0.5785,0.7245,0.5688,0.485,0.6463,0.3,0.6391
-"TF-IDF n-grams + logistic regression, with context",227,0.652,0.587,0.7233,0.5288,0.4387,0.6074,30.0,0.7248

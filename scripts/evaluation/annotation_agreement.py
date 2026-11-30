@@ -6,7 +6,7 @@ Reads eval/queries/test_annotations.jsonl (or lamaa_annotations.jsonl) (annotato
 of requests with the same value (age within 0.05 years, budget within 1%, product type and avoid set exact), Cohen's
 kappa for product type and for each avoid code, and the soft interests F1 of B against A (toyrec.eval.metrics, as
 used to score readers). A request went to adjudication when the annotators differed on any structured field or their
-interests F1 was below 1. Writes results/test_set/annotation_agreement.json (results/lamaa/requests_annotation_agreement.json
+interests F1 was below 1. Writes results/test_set/annotation_agreement.json (results/local/requests_annotation_agreement.json
 for --set lamaa).
 """
 from __future__ import annotations
@@ -61,7 +61,7 @@ def main():
     out["mean_form_score5_B_vs_A"] = round(float(np.mean([sc[i]["score5"] for i in ids])), 4)
     out["adjudication"] = {"adjudicator": "claude-fable-5-2 (independent agent; saw the two forms unnamed, in random order)",
                            "n": len(adj), "took": dict(Counter(r.get("chose", "?") for r in adj).most_common())}
-    folder = RESULTS / ("test_set" if name == "test" else "lamaa")
+    folder = RESULTS / ("test_set" if name == "test" else "local")
     folder.mkdir(parents=True, exist_ok=True)
     (folder / ("annotation_agreement.json" if name == "test" else "requests_annotation_agreement.json")).write_text(
         json.dumps(out, indent=1) + "\n")
