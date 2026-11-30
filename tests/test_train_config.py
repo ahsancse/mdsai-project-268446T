@@ -73,8 +73,10 @@ def test_base_with_auto_keys_omits_keys(round6):
     assert got["lora_parameters"] == {k: v for k, v in legacy["lora_parameters"].items() if k != "keys"}
     assert got["model"] == str(ROOT / "models/hf/base-mlx")
     assert (got["batch_size"], got["grad_accumulation_steps"], got["grad_checkpoint"]) == (4, 2, True)
-    same = {k: v for k, v in legacy.items() if k not in ("model", "batch_size", "lora_parameters")}
+    counts = ("iters", "steps_per_report", "steps_per_eval", "save_every")    # mlx-lm counts micro-batches
+    same = {k: v for k, v in legacy.items() if k not in ("model", "batch_size", "lora_parameters", *counts)}
     assert {k: got[k] for k in same} == same                          # hyperparameters from configs/extractor.yaml
+    assert {k: got[k] for k in counts} == {k: legacy[k] * 2 for k in counts}  # same optimizer steps (accumulation 2)
 
 
 def test_base_explicit_keys_effective_batch_and_unknown_key(round6):

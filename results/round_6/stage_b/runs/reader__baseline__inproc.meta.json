@@ -1,0 +1,52 @@
+{
+ "role": "reader",
+ "key": "baseline",
+ "condition": "inproc",
+ "opts": {},
+ "model_id": "mlx-community/Qwen2.5-0.5B-Instruct-4bit+extractor_lora_distil_v3",
+ "data": {
+  "file": "data/extractor_distil_v3/valid.jsonl",
+  "rows": 498,
+  "limit": null,
+  "strata": {
+   "distilled": 198,
+   "paraphrased": 110,
+   "template": 190
+  }
+ },
+ "n_rows": 498,
+ "cooldown": {
+  "paused_s": 120,
+  "waited_s": 1.4,
+  "start_temp_c": 45.516369,
+  "below_start_c": true,
+  "macmon": true
+ },
+ "started": "2026-11-30T07:22:21",
+ "finished": "2026-11-30T07:24:09",
+ "duration_s": 108.2,
+ "server": {
+  "role": "reader",
+  "runtime": "mlx_inprocess",
+  "model_key": "baseline",
+  "run_id": "stageb_reader__baseline__inproc_20261130_072221",
+  "mlx_model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "adapter": "extractor_lora_distil_v3"
+ },
+ "resources": {
+  "run_id": "stageb_reader__baseline__inproc_20261130_072221",
+  "duration_s": 107.2,
+  "peak_wired_gb": 2.94,
+  "peak_rss_gb": null,
+  "swap_delta_gb": 0.0,
+  "max_cpu_temp_c": 71.99,
+  "max_gpu_temp_c": 71.68,
+  "max_battery_temp_c": 30.99,
+  "mean_sys_w": 41.41,
+  "energy_j": 4343.8,
+  "aborted": null,
+  "energy_j_per_request": 8.72
+ },
+ "git_commit": "fcb2466",
+ "uncommitted_code_changes": true
+}

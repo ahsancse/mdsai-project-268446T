@@ -1,0 +1,76 @@
+{
+ "role": "reader",
+ "key": "nux2_2b",
+ "condition": "tpl",
+ "opts": {
+  "backend": "local",
+  "local_model": "nux2_2b",
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "prompt": "nuextract",
+  "constrained": true,
+  "adapter": null
+ },
+ "model_id": "local:gguf:numind/NuExtract-2.0-2B-GGUF@d038fea37fab:q4_k_m+-:nuextract:json:e3e108ec2d",
+ "data": {
+  "file": "data/extractor_distil_v3/valid.jsonl",
+  "rows": 498,
+  "limit": null,
+  "strata": {
+   "distilled": 198,
+   "paraphrased": 110,
+   "template": 190
+  }
+ },
+ "n_rows": 498,
+ "cooldown": {
+  "paused_s": 120,
+  "waited_s": 1.4,
+  "start_temp_c": 44.579613,
+  "below_start_c": true,
+  "macmon": true
+ },
+ "started": "2026-11-30T07:14:15",
+ "finished": "2026-11-30T07:16:16",
+ "duration_s": 121.4,
+ "server": {
+  "role": "reader",
+  "port": 8091,
+  "pid": 17143,
+  "runtime": "llama_cpp",
+  "model_key": "nux2_2b",
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "adapter": null,
+  "repo": "numind/NuExtract-2.0-2B-GGUF",
+  "revision": "d038fea37fabeac3b790964dd3d2a5061dcbb110",
+  "file": "models/hf/nux2_2b-gguf/NuExtract-2.0-2B-Q4_K_M.gguf",
+  "sha256": "4725ac4d8437b8657005de6c5fb2de8dea186e654e9331a092f1c1146bc9582e",
+  "adapter_sha256": null,
+  "chat_template_kwargs": {},
+  "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+  "ctx": 2048,
+  "device": "gpu",
+  "size_gb": 0.918,
+  "estimate_gb": 2.02,
+  "log": "logs/local_servers/stageb_reader__nux2_2b__tpl_20261130_071415.log",
+  "run_id": "stageb_reader__nux2_2b__tpl_20261130_071415",
+  "load_s": 1.0
+ },
+ "resources": {
+  "run_id": "stageb_reader__nux2_2b__tpl_20261130_071415",
+  "duration_s": 120.4,
+  "peak_wired_gb": 3.68,
+  "peak_rss_gb": 1.14,
+  "swap_delta_gb": 0.0,
+  "max_cpu_temp_c": 80.16,
+  "max_gpu_temp_c": 89.3,
+  "max_battery_temp_c": 30.93,
+  "mean_sys_w": 60.94,
+  "energy_j": 7197.0,
+  "aborted": null,
+  "energy_j_per_request": 14.45
+ },
+ "git_commit": "fcb2466",
+ "uncommitted_code_changes": true
+}

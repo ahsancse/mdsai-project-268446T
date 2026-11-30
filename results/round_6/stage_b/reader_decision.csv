@@ -1,0 +1,14 @@
+key,condition,role,params_b,size_gb,server_gb,n,json_valid,thinking_leak,errors,latency_p95_s,form_score5,form_score5_lo,form_score5_hi,ok_json_valid,ok_infra_errors,ok_thinking_leak,ok_p95_latency,ok_server_gb,eligible,within,chosen
+baseline,inproc,baseline,0.5,,1.4025194564834238,498,0.97992,0.0,0,0.251265,0.952631,0.943145,0.961664,False,True,True,True,True,False,False,False
+gr42_3b,fs_free,candidate,3.0,2.09,3.19,498,0.96988,0.0,0,0.637235,0.867875,0.855449,0.879556,False,True,True,True,True,False,False,False
+gr42_3b,fs_json,candidate,3.0,2.09,3.19,498,0.997992,0.0,0,0.643005,0.86706,0.854539,0.878781,True,True,True,True,True,True,False,False
+lfm3_1p7b,fs_free,candidate,1.7,1.024,2.12,498,0.590361,0.0,0,1.043145,0.838085,0.824917,0.850652,False,True,True,True,True,False,False,False
+lfm3_1p7b,fs_json,candidate,1.7,1.024,2.12,498,1.0,0.0,0,0.3216,0.818781,0.805167,0.832071,True,True,True,True,True,True,False,False
+nux2_2b,tpl,candidate,2.0,0.918,2.02,498,1.0,0.0,0,0.280615,0.826036,0.811685,0.84018,True,True,True,True,True,True,False,False
+q25_0p5b,srv,baseline,0.5,0.27,1.4,498,0.97992,0.0,0,0.279815,0.953032,0.943737,0.961968,False,True,True,True,True,False,False,False
+q35_0p8b,fs_free,candidate,0.8,0.496,1.6,498,0.923695,0.0,0,0.201845,0.745058,0.730165,0.760018,False,True,True,True,True,False,False,False
+q35_0p8b,fs_json,candidate,0.8,0.496,1.6,498,1.0,0.0,0,0.211775,0.733527,0.719006,0.748093,True,True,True,True,True,True,False,False
+q35_2b,fs_free,candidate,2.0,1.193,2.29,498,0.939759,0.0,0,0.33496,0.841345,0.829053,0.853463,False,True,True,True,True,False,False,False
+q35_2b,fs_json,candidate,2.0,1.193,2.29,498,1.0,0.0,0,0.3305,0.841073,0.828662,0.853394,True,True,True,True,True,True,False,False
+q35_4b,fs_free,candidate,4.0,2.824,3.92,498,0.993976,0.0,0,0.7239,0.902009,0.891687,0.912129,True,True,True,True,True,True,True,False
+q35_4b,fs_json,candidate,4.0,2.824,3.92,498,1.0,0.0,0,0.727935,0.903598,0.893862,0.913319,True,True,True,True,True,True,True,True

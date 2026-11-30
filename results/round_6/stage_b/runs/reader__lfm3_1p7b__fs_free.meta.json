@@ -1,0 +1,76 @@
+{
+ "role": "reader",
+ "key": "lfm3_1p7b",
+ "condition": "fs_free",
+ "opts": {
+  "backend": "local",
+  "local_model": "lfm3_1p7b",
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "prompt": "guide_v3_fs4",
+  "constrained": false,
+  "adapter": null
+ },
+ "model_id": "local:gguf:LiquidAI/LFM3-1.7B-GGUF@cd0c74c575b5:q4_k_m+-:guide_v3_fs4:free:6e131a4660",
+ "data": {
+  "file": "data/extractor_distil_v3/valid.jsonl",
+  "rows": 498,
+  "limit": null,
+  "strata": {
+   "distilled": 198,
+   "paraphrased": 110,
+   "template": 190
+  }
+ },
+ "n_rows": 498,
+ "cooldown": {
+  "paused_s": 120,
+  "waited_s": 1.4,
+  "start_temp_c": 46.739582,
+  "below_start_c": true,
+  "macmon": true
+ },
+ "started": "2026-11-30T07:07:21",
+ "finished": "2026-11-30T07:12:13",
+ "duration_s": 292.3,
+ "server": {
+  "role": "reader",
+  "port": 8091,
+  "pid": 16037,
+  "runtime": "llama_cpp",
+  "model_key": "lfm3_1p7b",
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "adapter": null,
+  "repo": "LiquidAI/LFM3-1.7B-GGUF",
+  "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+  "file": "models/hf/lfm3_1p7b-gguf/LFM3-1.7B-Q4_K_M.gguf",
+  "sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4",
+  "adapter_sha256": null,
+  "chat_template_kwargs": {},
+  "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+  "ctx": 2048,
+  "device": "gpu",
+  "size_gb": 1.024,
+  "estimate_gb": 2.12,
+  "log": "logs/local_servers/stageb_reader__lfm3_1p7b__fs_free_20261130_070721.log",
+  "run_id": "stageb_reader__lfm3_1p7b__fs_free_20261130_070721",
+  "load_s": 1.0
+ },
+ "resources": {
+  "run_id": "stageb_reader__lfm3_1p7b__fs_free_20261130_070721",
+  "duration_s": 291.9,
+  "peak_wired_gb": 3.83,
+  "peak_rss_gb": 1.25,
+  "swap_delta_gb": 0.0,
+  "max_cpu_temp_c": 87.1,
+  "max_gpu_temp_c": 89.24,
+  "max_battery_temp_c": 30.93,
+  "mean_sys_w": 59.89,
+  "energy_j": 17350.1,
+  "aborted": null,
+  "energy_j_per_request": 34.84
+ },
+ "git_commit": "fcb2466",
+ "uncommitted_code_changes": true
+}

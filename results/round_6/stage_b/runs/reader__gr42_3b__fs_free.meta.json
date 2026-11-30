@@ -1,0 +1,78 @@
+{
+ "role": "reader",
+ "key": "gr42_3b",
+ "condition": "fs_free",
+ "opts": {
+  "backend": "local",
+  "local_model": "gr42_3b",
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "prompt": "guide_v3_fs4",
+  "constrained": false,
+  "adapter": null
+ },
+ "model_id": "local:gguf:ibm-granite/granite-4.2-3b-GGUF@c40945d71cd9:q4_k_m+-:guide_v3_fs4:free:104b4ba24f",
+ "data": {
+  "file": "data/extractor_distil_v3/valid.jsonl",
+  "rows": 498,
+  "limit": null,
+  "strata": {
+   "distilled": 198,
+   "paraphrased": 110,
+   "template": 190
+  }
+ },
+ "n_rows": 498,
+ "cooldown": {
+  "paused_s": 120,
+  "waited_s": 1.4,
+  "start_temp_c": 43.460564,
+  "below_start_c": true,
+  "macmon": true
+ },
+ "started": "2026-11-30T06:56:49",
+ "finished": "2026-11-30T07:01:03",
+ "duration_s": 254.0,
+ "server": {
+  "role": "reader",
+  "port": 8091,
+  "pid": 14531,
+  "runtime": "llama_cpp",
+  "model_key": "gr42_3b",
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "adapter": null,
+  "repo": "ibm-granite/granite-4.2-3b-GGUF",
+  "revision": "c40945d71cd90f249a56985e8155551a9188dc30",
+  "file": "models/hf/gr42_3b-gguf/granite-4.2-3b-Q4_K_M.gguf",
+  "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+  "adapter_sha256": null,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+  "ctx": 2048,
+  "device": "gpu",
+  "size_gb": 2.09,
+  "estimate_gb": 3.19,
+  "log": "logs/local_servers/stageb_reader__gr42_3b__fs_free_20261130_065649.log",
+  "run_id": "stageb_reader__gr42_3b__fs_free_20261130_065649",
+  "load_s": 1.0
+ },
+ "resources": {
+  "run_id": "stageb_reader__gr42_3b__fs_free_20261130_065649",
+  "duration_s": 253.1,
+  "peak_wired_gb": 4.93,
+  "peak_rss_gb": 2.41,
+  "swap_delta_gb": 0.0,
+  "max_cpu_temp_c": 80.67,
+  "max_gpu_temp_c": 92.16,
+  "max_battery_temp_c": 30.9,
+  "mean_sys_w": 65.18,
+  "energy_j": 16353.8,
+  "aborted": null,
+  "energy_j_per_request": 32.84
+ },
+ "git_commit": "fcb2466",
+ "uncommitted_code_changes": true
+}

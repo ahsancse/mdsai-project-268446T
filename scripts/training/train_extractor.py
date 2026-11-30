@@ -78,6 +78,7 @@ def build_config(base_key: str | None, data: str, adapter: str) -> dict:
     cfg = load("extractor")
     t = cfg["train"]
     lora = {"rank": t["lora_rank"], "scale": t["lora_alpha"] / t["lora_rank"], "dropout": t["dropout"]}
+    accum = 1
     if base_key is None:
         model, batch, keys, extra = cfg["mlx_model"], t["batch_size"], LEGACY_KEYS, {}
     else:
@@ -90,12 +91,15 @@ def build_config(base_key: str | None, data: str, adapter: str) -> dict:
         keys, extra = r6["keys"], {"grad_accumulation_steps": accum, "grad_checkpoint": bool(r6["grad_checkpoint"])}
     if keys not in ("auto", None):               # "auto": no keys, so mlx-lm adapts every linear layer of every block
         lora["keys"] = list(keys)
+    # mlx-lm counts micro-batches as iterations and steps the optimizer every `accum` of them, so with accumulation the
+    # iteration, report, evaluation and save counts are scaled: the same number of optimizer steps (train.iters) on
+    # the same number of rows as an un-accumulated run with the effective batch.
     return {
         "model": model, "train": True, "data": data, "adapter_path": adapter,
-        "fine_tune_type": "lora", "num_layers": -1, "batch_size": batch, "iters": t["iters"],
+        "fine_tune_type": "lora", "num_layers": -1, "batch_size": batch, "iters": t["iters"] * accum,
         "learning_rate": t["learning_rate"], "max_seq_length": t["max_seq_length"], "mask_prompt": True,
-        "steps_per_report": 50, "steps_per_eval": 100, "val_batches": -1, "save_every": 200, "seed": cfg["seed"],
-        "lora_parameters": lora, **extra,
+        "steps_per_report": 50 * accum, "steps_per_eval": 100 * accum, "val_batches": -1, "save_every": 200 * accum,
+        "seed": cfg["seed"], "lora_parameters": lora, **extra,
     }
 
 

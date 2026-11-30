@@ -1,0 +1,76 @@
+{
+ "role": "reader",
+ "key": "q25_0p5b",
+ "condition": "srv",
+ "opts": {
+  "backend": "local",
+  "local_model": "q25_0p5b",
+  "format": "mlx",
+  "quant": "4bit",
+  "prompt": "finetuned",
+  "constrained": false,
+  "adapter": "extractor_lora_distil_v3"
+ },
+ "model_id": "local:mlx:mlx-community/Qwen2.5-0.5B-Instruct-4bit@a5339a4131f1:4bit+extractor_lora_distil_v3:finetuned:free:df3ca18bf2",
+ "data": {
+  "file": "data/extractor_distil_v3/valid.jsonl",
+  "rows": 498,
+  "limit": null,
+  "strata": {
+   "distilled": 198,
+   "paraphrased": 110,
+   "template": 190
+  }
+ },
+ "n_rows": 498,
+ "cooldown": {
+  "paused_s": 120,
+  "waited_s": 1.4,
+  "start_temp_c": 47.019344,
+  "below_start_c": true,
+  "macmon": true
+ },
+ "started": "2026-11-30T07:18:18",
+ "finished": "2026-11-30T07:20:20",
+ "duration_s": 122.2,
+ "server": {
+  "role": "reader",
+  "port": 8091,
+  "pid": 17677,
+  "runtime": "mlx",
+  "model_key": "q25_0p5b",
+  "format": "mlx",
+  "quant": "4bit",
+  "adapter": "extractor_lora_distil_v3",
+  "repo": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+  "file": "models/hf/q25_0p5b-mlx",
+  "sha256": null,
+  "adapter_sha256": "abb00b55790c98038850bff983d992e0728820da2f15193c1112c7d5572d15f4",
+  "chat_template_kwargs": {},
+  "runtime_version": "mlx 0.32.5, mlx-lm 0.32.2",
+  "ctx": 2048,
+  "device": "gpu",
+  "size_gb": 0.27,
+  "estimate_gb": 1.4,
+  "log": "logs/local_servers/stageb_reader__q25_0p5b__srv_20261130_071818.log",
+  "run_id": "stageb_reader__q25_0p5b__srv_20261130_071818",
+  "load_s": 2.2
+ },
+ "resources": {
+  "run_id": "stageb_reader__q25_0p5b__srv_20261130_071818",
+  "duration_s": 121.7,
+  "peak_wired_gb": 2.84,
+  "peak_rss_gb": 0.72,
+  "swap_delta_gb": 0.0,
+  "max_cpu_temp_c": 71.23,
+  "max_gpu_temp_c": 70.58,
+  "max_battery_temp_c": 30.94,
+  "mean_sys_w": 38.48,
+  "energy_j": 4596.9,
+  "aborted": null,
+  "energy_j_per_request": 9.23
+ },
+ "git_commit": "fcb2466",
+ "uncommitted_code_changes": true
+}

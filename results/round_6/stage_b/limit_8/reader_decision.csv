@@ -1,0 +1,4 @@
+key,condition,role,params_b,size_gb,server_gb,n,json_valid,thinking_leak,errors,latency_p95_s,form_score5,form_score5_lo,form_score5_hi,ok_json_valid,ok_infra_errors,ok_thinking_leak,ok_p95_latency,ok_server_gb,eligible,within,chosen
+baseline,inproc,baseline,0.5,,1.4025194564834238,8,1.0,0.0,0,0.268045,0.975,0.925,1.0,True,True,True,True,True,True,False,False
+nux2_2b,tpl,candidate,2.0,0.918,2.02,8,1.0,0.0,0,0.272815,0.866667,0.8,0.941667,True,True,True,True,True,True,True,True
+q35_0p8b,fs_json,candidate,0.8,0.496,1.6,8,1.0,0.0,0,0.19969,0.77,0.695,0.85,True,True,True,True,True,True,False,False

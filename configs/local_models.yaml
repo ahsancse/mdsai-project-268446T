@@ -103,6 +103,7 @@ reader_conditions:
   lora: {format: mlx, quant: 4bit, prompt: finetuned, constrained: false, adapter: "extractor_lora_r6_{key}"}
   srv: {format: mlx, quant: 4bit, prompt: finetuned, constrained: false, adapter: extractor_lora_distil_v3}  # baseline via server
   tpl: {format: gguf, quant: q4_k_m, prompt: nuextract, constrained: true}             # NuExtract template
+  q8_json: {format: gguf, quant: q8_0, prompt: guide_v3_fs4, constrained: true}      # quantisation check (Q8_0 vs Q4_K_M)
 
 round6:
   dev: {reader_rows: data/extractor_distil_v3/valid.jsonl, writer_requests: 60, determinism_rows: 50, parity_rows: 100}
@@ -113,7 +114,10 @@ round6:
     mlx: [[q25_0p5b, 4bit], [q35_0p8b, 4bit], [q25_1p5b, 4bit], [q35_2b, 4bit], [gr42_3b, 4bit], [q35_4b, 4bit]]
   # LoRA settings for the new bases: "auto" = every linear layer (Qwen3.5 mixes attention and GatedDeltaNet layers,
   # Granite 4 has Mamba layers, so fixed Qwen2-style key names would leave most layers untrained)
-  lora: {keys: auto, batch_size: 8, grad_accumulation_steps: 1, grad_checkpoint: false}
+  # memory: batch 8 without checkpointing reached critical memory pressure in the Qwen3.5-4B probe (wired +17 GB in
+  # 11 s, stopped by the monitor; results/round_6/training/probe_extractor_lora_r6_q35_4b.json), so micro-batches
+  # of 1 with 8 accumulation steps (same effective batch, same optimizer steps) and gradient checkpointing
+  lora: {keys: auto, batch_size: 1, grad_accumulation_steps: 8, grad_checkpoint: true}
   # writer protocol for every local writer (Stage B screening and Stage C systems)
   writer_protocol: {format: gguf, quant: q4_k_m, prompt: v2, nli_mode: reject}
   ladder_probe: {short_text: "A toy for a 5 year old.", short_max_tokens: 32, reader_rows: 5, reader_prompt: guide_v3_fs4,

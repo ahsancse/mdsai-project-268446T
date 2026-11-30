@@ -1,0 +1,48 @@
+{
+ "kind": "probe",
+ "adapter_name": "extractor_lora_r6_q35_4b",
+ "base_key": "q35_4b",
+ "iters": 20,
+ "rows": {
+  "train": 160,
+  "valid": 8
+ },
+ "budget_gb": 10.0,
+ "ok": false,
+ "reason": "monitor abort: memory pressure level 4",
+ "layers": null,
+ "run_id": "probe_extractor_lora_r6_q35_4b_20261130_072458",
+ "returncode": -15,
+ "aborted": "memory pressure level 4",
+ "wall_time_s": 11.5,
+ "memory": {
+  "peak_rss_gb": 1.63,
+  "peak_wired_gb": 19.63,
+  "wired_before_gb": 2.62,
+  "wired_growth_gb": 17.01,
+  "peak_gb": 17.01
+ },
+ "monitor": {
+  "run_id": "probe_extractor_lora_r6_q35_4b_20261130_072458",
+  "duration_s": 10.9,
+  "peak_wired_gb": 19.63,
+  "peak_rss_gb": 1.63,
+  "swap_delta_gb": 6.07,
+  "max_cpu_temp_c": 62.07,
+  "max_gpu_temp_c": 59.85,
+  "max_battery_temp_c": 31.0,
+  "mean_sys_w": 27.57,
+  "energy_j": 205.7,
+  "aborted": "memory pressure level 4"
+ },
+ "log": "logs/local_monitor/probe_extractor_lora_r6_q35_4b_20261130_072458.log",
+ "trainable_parameters": "Trainable parameters: 0.772% (32.465M/4205.750M)",
+ "val_losses": [
+  {
+   "iter": 1,
+   "val_loss": 2.663
+  }
+ ],
+ "train_losses": [],
+ "mlx_peak_mem_gb": null
+}

@@ -1,0 +1,78 @@
+{
+ "role": "reader",
+ "key": "q35_2b",
+ "condition": "fs_free",
+ "opts": {
+  "backend": "local",
+  "local_model": "q35_2b",
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "prompt": "guide_v3_fs4",
+  "constrained": false,
+  "adapter": null
+ },
+ "model_id": "local:gguf:unsloth/Qwen3.5-2B-GGUF@f6d5376be1ed:q4_k_m+-:guide_v3_fs4:free:f24708b688",
+ "data": {
+  "file": "data/extractor_distil_v3/valid.jsonl",
+  "rows": 498,
+  "limit": null,
+  "strata": {
+   "distilled": 198,
+   "paraphrased": 110,
+   "template": 190
+  }
+ },
+ "n_rows": 498,
+ "cooldown": {
+  "paused_s": 120,
+  "waited_s": 1.4,
+  "start_temp_c": 46.969124,
+  "below_start_c": true,
+  "macmon": true
+ },
+ "started": "2026-11-30T06:31:39",
+ "finished": "2026-11-30T06:34:06",
+ "duration_s": 146.9,
+ "server": {
+  "role": "reader",
+  "port": 8091,
+  "pid": 10292,
+  "runtime": "llama_cpp",
+  "model_key": "q35_2b",
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "adapter": null,
+  "repo": "unsloth/Qwen3.5-2B-GGUF",
+  "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+  "file": "models/hf/q35_2b-gguf/Qwen3.5-2B-Q4_K_M.gguf",
+  "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+  "adapter_sha256": null,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+  "ctx": 2048,
+  "device": "gpu",
+  "size_gb": 1.193,
+  "estimate_gb": 2.29,
+  "log": "logs/local_servers/stageb_reader__q35_2b__fs_free_20261130_063139.log",
+  "run_id": "stageb_reader__q35_2b__fs_free_20261130_063139",
+  "load_s": 1.0
+ },
+ "resources": {
+  "run_id": "stageb_reader__q35_2b__fs_free_20261130_063139",
+  "duration_s": 145.6,
+  "peak_wired_gb": 3.97,
+  "peak_rss_gb": 1.53,
+  "swap_delta_gb": 0.0,
+  "max_cpu_temp_c": 80.91,
+  "max_gpu_temp_c": 91.64,
+  "max_battery_temp_c": 30.71,
+  "mean_sys_w": 64.52,
+  "energy_j": 9246.8,
+  "aborted": null,
+  "energy_j_per_request": 18.57
+ },
+ "git_commit": "fcb2466",
+ "uncommitted_code_changes": true
+}

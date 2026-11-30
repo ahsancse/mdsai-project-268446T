@@ -1,0 +1,200 @@
+# Round 6 - Newer open-weight models on the laptop (RQ5): reader, writer and local judge
+
+**Date:** 2026-11-30 · **Results:** [`round_6`](../../results/round_6/) (`stage_a/`, `stage_b/`, `stage_c/`,
+`local_judge/`) · **Pre-registration:** decision rules frozen in `configs/local_models.yaml` (`decision:`) at commit
+`9465d3a`, before any screening run · **Tables:** generated from the result files (no hand-typed numbers)
+
+## Why this round
+The Milestone 2 small pipeline (`M_slm_final`) trails the large-model version as a reader (field accuracy 0.903 vs
+0.969, product type 0.678 vs 0.878, interests F1 0.589 vs 0.911; interests explain roughly 55-60% of the NDCG gap),
+and its 1.5B writer shows its own text in only 7% of explanations (`results/summary.md`). Round 3d found that a
+larger reader did not help, but that reader was trained before distillation, so a bigger or newer reader had never
+been tried on the distilled data. Newer open models (Qwen3.5, Granite 4.2, LFM3, NuExtract 2.0) and faster Apple
+silicon runtimes (llama.cpp with Metal 4, MLX) now exist. Research question 5 asks whether a newer model of at most
+4B parameters, quantised and run locally, closes the gap as reader and writer, and whether a local model can stand in
+for the paid Claude judge - at what latency, memory and energy cost.
+
+## Hypotheses
+- **H1 (reader, prompted).** A newer <= 4B model with the label guide and four generic worked examples reads
+  development requests at least as well as the M2 reader (Qwen2.5-0.5B + LoRA).
+- **H2 (reader, fine-tuned).** The same LoRA recipe and distilled data on a newer base beats the M2 reader.
+- **H3 (writer).** A newer <= 4B writer has more of its own text shown (after every gate) than the M2 1.5B writer,
+  without more unsupported claims.
+- **H4 (judge).** A local 4B judge agrees with the Claude relevance judge well enough to screen systems
+  (weighted kappa >= 0.70).
+
+## Setup
+**Machine.** MacBook Pro, Apple M5 Pro (6 performance + 12 efficiency CPU cores, 20-core GPU, Metal 4), 24 GB unified
+memory, macOS 26.7.1, on AC power. **Runtimes.** llama.cpp 1.1.0 (Homebrew build 12774, `llama-server`, GGUF files,
+JSON-schema grammar for constrained decoding); MLX 0.32.5 with mlx-lm 0.32.2 (`mlx_lm.server`, official wheels; no
+constrained decoding, so every MLX output is validated after generation). Every server binds to 127.0.0.1 with one
+slot, temperature 0 and seed 42, and thinking switched off in the chat template.
+
+**Models.** Every file is pinned to a repository revision and checked by sha256 before use
+(`configs/local_model_pins.yaml`, written by `scripts/local/fetch_models.py`; GGUF and safetensors only, no remote
+code). Gemma 4 was not used (gated licence not accepted). Qwen3.5-9B is a reference ceiling only and could never be
+adopted.
+
+<!-- R6:models -->
+| Key | Model | Params (B) | Pinned files (repo@revision) | Licence | Roles |
+| --- | --- | ---: | --- | --- | --- |
+| q25_0p5b | Qwen2.5-0.5B-Instruct (baseline reader base) | 0.5 | MLX: `mlx-community/Qwen2.5-0.5B-Instruct-4bit@a5339a4` | apache-2.0 | reader |
+| q25_1p5b | Qwen2.5-1.5B-Instruct (baseline writer) | 1.5 | MLX: `mlx-community/Qwen2.5-1.5B-Instruct-4bit@8b40312` | apache-2.0 | writer |
+| q35_0p8b | Qwen3.5-0.8B | 0.8 | GGUF: `unsloth/Qwen3.5-0.8B-GGUF@6ab4614`; MLX: `mlx-community/Qwen3.5-0.8B-MLX-4bit@5d894f8` | apache-2.0 | reader, writer |
+| q35_2b | Qwen3.5-2B | 2.0 | GGUF: `unsloth/Qwen3.5-2B-GGUF@f6d5376`; MLX: `mlx-community/Qwen3.5-2B-MLX-4bit@93760be` | apache-2.0 | reader, writer |
+| q35_4b | Qwen3.5-4B | 4.0 | GGUF: `ggml-org/Qwen3.5-4B-GGUF@8d43d97`; MLX: `mlx-community/Qwen3.5-4B-MLX-4bit@32f3e8e` | apache-2.0 | reader, writer, judge |
+| gr42_3b | Granite-4.2-3B | 3.0 | GGUF: `ibm-granite/granite-4.2-3b-GGUF@c40945d`; MLX: `ibm-granite/granite-4.2-3b-q4-mlx@0c6f39b` | apache-2.0 | reader, writer |
+| lfm3_1p7b | LFM3-1.7B | 1.7 | GGUF: `LiquidAI/LFM3-1.7B-GGUF@cd0c74c` | other | reader, writer |
+| nux2_2b | NuExtract-2.0-2B | 2.0 | GGUF: `numind/NuExtract-2.0-2B-GGUF@d038fea` | mit | reader |
+| q35_9b | Qwen3.5-9B (ceiling) | 9.0 | GGUF: `unsloth/Qwen3.5-9B-GGUF@3885219` | apache-2.0 | reader, writer, judge |
+<!-- /R6:models -->
+
+**Safety protocol.** Inference cannot damage the hardware (macOS throttles heat and power); the risks are freezes from
+exhausted GPU-wired memory, heavy swapping, battery heat on long runs, and untrusted downloads. Before every model
+start `scripts/local/preflight.py` requires AC power and >= 30% battery, Low Power Mode off, no thermal warning, the
+GPU wired limit untouched (`iogpu.wired_limit_mb` = 0), swap <= 4 GB, normal memory pressure, available memory >= the
+model's estimate (file + KV-cache allowance + 0.6 GB) plus 3 GB, the estimate within its budget (5 GB per small
+server, 9 GB for the ceiling, 10 GB for all servers together), >= 50 GB free disk and a free port. A monitor samples
+power, temperatures and memory every second (`macmon`, `vm_stat`, no `sudo`) and stops the run on battery power,
+critical memory pressure, >= 16 GB wired memory, swap growth >= 2 GB, CPU/GPU >= 105 C for 60 s or battery >= 45 C.
+Models run one at a time with a 120 s cool-down and start below 70 C. No `sudo`, no `--mlock`, no change to the
+wired-memory limit. The memory check was corrected once after the pre-registration commit (`fcb2466`, approved by the
+author): the first version added an 8 GB reserve on top of *available* memory, which already excludes what macOS and
+open apps use, so it counted that memory twice; the decision rules were not changed.
+
+**Data.** Stage A and B use development data only: the 498 validation rows of `data/extractor_distil_v3/valid.jsonl`
+(teacher labels, strata distilled / paraphrased / template) for readers and 60 distilled development requests that
+share no content 3-gram with an evaluation request for writers. The 90 evaluation requests are used once, in Stage C.
+
+## Pre-registered decisions (frozen at `9465d3a`)
+- **Reader eligibility (development rows):** JSON-valid >= 0.99, no infrastructure error, thinking leaks <= 0.01, p95
+  latency <= 2 s, server <= 5 GB. **Choice:** the smallest eligible model (parameters, then file size) within 0.02
+  `form_score5` (mean of age, budget, type, avoid and interests F1) of the best eligible model. LoRA for the two best
+  MLX-loadable eligible readers <= 4B, with the M2 data and hyperparameters.
+- **Reader adoption (90 requests):** paired `form_score5` gain over `M_slm_final` with a CI excluding 0 (Holm over
+  the two confirmatory tests), NDCG@10 non-inferior (difference >= -0.01), stress test >= 11/13, p95 <= 2 s.
+- **Writer choice (development requests):** p95 for three explanations <= 5 s and <= 5 GB; the smallest eligible
+  writer within 0.02 of the best shown share. **Adoption:** shown unsupported claims <= 0.02 (Claude-judged) and shown
+  share above 0.070 with a paired CI excluding 0 (Holm).
+- **Pipeline:** replaces `M_slm_final` only if a component is adopted, end-to-end p95 <= 8 s, all servers <= 10 GB and
+  no stress regression; otherwise M2 stays and the result is reported as negative or partial.
+- **Local judge fit for screening:** weighted kappa >= 0.70 against Claude (lower CI bound >= 0.60) and against the
+  audit consensus, Kendall tau = 1 on the four final systems, grounding agreement >= 0.85 with kappa >= 0.6.
+
+## Stage A - feasibility, memory and determinism
+Size ladder (`scripts/local/ladder.py`): each model is loaded, sent one short request, five reader requests (few-shot
+prompt) and one prompt near the 2,048-token context cap; climbing a runtime stops at its first failure.
+
+<!-- R6:ladder -->
+| Runtime | Model | Quant | Device | File GB | Estimate GB | Outcome | Load s | Reader latency s (mean of 5) | tok/s | Valid forms | Peak wired GB | Max GPU C |
+| --- | --- | --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GGUF | Qwen3.5-0.8B | q4_k_m | gpu | 0.50 | 1.6 | OK | 4.4 | 0.25 | 236.0 | 5/5 | 3.22 | 45.7 |
+| GGUF | NuExtract-2.0-2B | q4_k_m | gpu | 0.92 | 2.0 | OK | 1.0 | 0.27 | 183.0 | 5/5 | 3.66 | 39.7 |
+| GGUF | LFM3-1.7B | q4_k_m | gpu | 1.02 | 2.1 | OK | 1.0 | 0.33 | 167.2 | 5/5 | 3.57 | 44.2 |
+| GGUF | Qwen3.5-2B | q4_k_m | gpu | 1.19 | 2.3 | OK | 1.0 | 0.31 | 148.7 | 5/5 | 3.74 | 42.9 |
+| GGUF | Granite-4.2-3B | q4_k_m | gpu | 2.09 | 3.2 | OK | 1.0 | 0.53 | 100.9 | 5/5 | 4.72 | 50.7 |
+| GGUF | Qwen3.5-4B | q4_k_m | gpu | 2.82 | 3.9 | OK | 1.0 | 0.68 | 71.6 | 5/5 | 5.43 | 53.3 |
+| GGUF | Qwen3.5-9B (ceiling) | q4_k_m | gpu | 5.29 | 6.4 | BUDGET | - | - | - | - | - | - |
+| GGUF | Qwen3.5-9B (ceiling) | q4_k_m | cpu | 5.29 | 6.4 | BUDGET | - | - | - | - | - | - |
+| MLX | Qwen2.5-0.5B-Instruct (baseline reader base) | 4bit | gpu | 0.27 | 1.4 | OK | 14.1 | 0.11 | - | 1/5 | 2.76 | 38.4 |
+| MLX | Qwen3.5-0.8B | 4bit | gpu | 0.61 | 1.7 | OK | 2.3 | 0.24 | - | 5/5 | 3.02 | 38.5 |
+| MLX | Qwen2.5-1.5B-Instruct (baseline writer) | 4bit | gpu | 0.82 | 1.9 | OK | 2.1 | 0.20 | - | 5/5 | 3.43 | 40.4 |
+| MLX | Qwen3.5-2B | 4bit | gpu | 1.63 | 2.7 | OK | 2.3 | 0.33 | - | 4/5 | 4.51 | 41.2 |
+| MLX | Granite-4.2-3B | 4bit | gpu | 1.92 | 3.0 | OK | 2.1 | 0.45 | - | 5/5 | 5.34 | 46.5 |
+| MLX | Qwen3.5-4B | 4bit | gpu | 2.85 | 4.0 | OK | 2.2 | 0.69 | - | 5/5 | 5.85 | 50.5 |
+<!-- /R6:ladder -->
+
+<!-- R6:stage_a_checks -->
+| Check | Rows | Identical raw outputs | Same form | Errors |
+| --- | --- | ---: | ---: | ---: |
+| Parity: M2 reader via `mlx_lm.server` vs in-process | extractor_distil_v3/valid.jsonl lines 0-99 | 100/100 | 100.0% | 0 |
+| Determinism: Qwen3.5-2B GGUF q4_k_m, two passes (JSON grammar) | extractor_distil_v3/valid.jsonl lines 0-49 | 50/50 | 100.0% | 0 |
+| Determinism: Qwen3.5-2B MLX 4bit, two passes (free decoding) | extractor_distil_v3/valid.jsonl lines 0-49 | 50/50 | 100.0% | 0 |
+<!-- /R6:stage_a_checks -->
+
+## Stage B - screening on development data
+
+### Readers
+<!-- R6:reader_screen -->
+| Reader | Condition | Rows | JSON-valid | Thinking leaks | form_score5 [95% CI] | Age | Budget | Type | Avoid | Interests F1 | p50 s | p95 s | Decision |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| M2 reader (Qwen2.5-0.5B + LoRA) | via mlx_lm.server | 498 | 98.0% | 0.0% | 0.953 [0.944, 0.962] | 0.986 | 0.996 | 0.904 | 0.958 | 0.922 | 0.24 | 0.28 | baseline |
+| M2 reader (Qwen2.5-0.5B + LoRA) | in-process (as deployed) | 498 | 98.0% | 0.0% | 0.953 [0.943, 0.962] | 0.986 | 0.996 | 0.904 | 0.956 | 0.922 | 0.21 | 0.25 | baseline |
+| Qwen3.5-4B | few-shot + JSON grammar | 498 | 100.0% | 0.0% | 0.904 [0.894, 0.913] | 0.990 | 1.000 | 0.735 | 0.944 | 0.849 | 0.62 | 0.73 | chosen |
+| Qwen3.5-4B | few-shot, free | 498 | 99.4% | 0.0% | 0.902 [0.892, 0.912] | 0.988 | 1.000 | 0.731 | 0.946 | 0.845 | 0.62 | 0.72 | eligible |
+| Granite-4.2-3B | few-shot, free | 498 | 97.0% | 0.0% | 0.868 [0.855, 0.880] | 0.972 | 0.996 | 0.627 | 0.902 | 0.843 | 0.49 | 0.64 | not eligible |
+| Granite-4.2-3B | few-shot + JSON grammar | 498 | 99.8% | 0.0% | 0.867 [0.855, 0.879] | 0.974 | 0.996 | 0.618 | 0.896 | 0.851 | 0.49 | 0.64 | eligible |
+| Qwen3.5-2B | few-shot, free | 498 | 94.0% | 0.0% | 0.841 [0.829, 0.853] | 0.954 | 0.998 | 0.629 | 0.853 | 0.773 | 0.29 | 0.33 | not eligible |
+| Qwen3.5-2B | few-shot + JSON grammar | 498 | 100.0% | 0.0% | 0.841 [0.829, 0.853] | 0.954 | 1.000 | 0.622 | 0.847 | 0.782 | 0.29 | 0.33 | eligible |
+| LFM3-1.7B | few-shot, free | 498 | 59.0% | 0.0% | 0.838 [0.825, 0.851] | 0.950 | 0.974 | 0.673 | 0.912 | 0.682 | 0.31 | 1.04 | not eligible |
+| NuExtract-2.0-2B | own template + grammar | 498 | 100.0% | 0.0% | 0.826 [0.812, 0.840] | 0.960 | 0.982 | 0.578 | 0.886 | 0.725 | 0.24 | 0.28 | eligible |
+| LFM3-1.7B | few-shot + JSON grammar | 498 | 100.0% | 0.0% | 0.819 [0.805, 0.832] | 0.934 | 0.992 | 0.466 | 0.867 | 0.835 | 0.26 | 0.32 | eligible |
+| Qwen3.5-0.8B | few-shot, free | 498 | 92.4% | 0.0% | 0.745 [0.730, 0.760] | 0.938 | 0.976 | 0.458 | 0.604 | 0.749 | 0.18 | 0.20 | not eligible |
+| Qwen3.5-0.8B | few-shot + JSON grammar | 498 | 100.0% | 0.0% | 0.734 [0.719, 0.748] | 0.936 | 0.978 | 0.428 | 0.570 | 0.756 | 0.18 | 0.21 | eligible |
+<!-- /R6:reader_screen -->
+
+By stratum (`form_score5`):
+
+<!-- R6:reader_strata -->
+| Reader | Condition | distilled (n = 198) | paraphrased (n = 110) | template (n = 190) | all (n = 498) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| M2 reader (Qwen2.5-0.5B + LoRA) | via mlx_lm.server | 0.887 | 0.998 | 0.995 | 0.953 |
+| M2 reader (Qwen2.5-0.5B + LoRA) | in-process (as deployed) | 0.886 | 0.998 | 0.995 | 0.953 |
+| Qwen3.5-4B | few-shot + JSON grammar | 0.878 | 0.911 | 0.926 | 0.904 |
+| Qwen3.5-4B | few-shot, free | 0.874 | 0.911 | 0.926 | 0.902 |
+| Granite-4.2-3B | few-shot, free | 0.831 | 0.881 | 0.898 | 0.868 |
+| Granite-4.2-3B | few-shot + JSON grammar | 0.832 | 0.878 | 0.897 | 0.867 |
+| Qwen3.5-2B | few-shot, free | 0.831 | 0.841 | 0.853 | 0.841 |
+| Qwen3.5-2B | few-shot + JSON grammar | 0.836 | 0.839 | 0.848 | 0.841 |
+| LFM3-1.7B | few-shot, free | 0.762 | 0.882 | 0.892 | 0.838 |
+| NuExtract-2.0-2B | own template + grammar | 0.729 | 0.887 | 0.891 | 0.826 |
+| LFM3-1.7B | few-shot + JSON grammar | 0.751 | 0.864 | 0.863 | 0.819 |
+| Qwen3.5-0.8B | few-shot, free | 0.688 | 0.773 | 0.788 | 0.745 |
+| Qwen3.5-0.8B | few-shot + JSON grammar | 0.684 | 0.758 | 0.771 | 0.734 |
+<!-- /R6:reader_strata -->
+
+Decision files: `results/round_6/stage_b/reader_decision.{csv,json}` (`scripts/evaluation/round6_decide.py reader`).
+
+- **Choice (pre-registered rule): Qwen3.5-4B, few-shot + JSON grammar.** It is the best eligible candidate, and no
+  smaller eligible model is within 0.02 `form_score5` of it, so the smallest-within-margin rule selects it. LoRA
+  shortlist: Qwen3.5-4B and Granite-4.2-3B (the two best MLX-loadable eligible readers).
+- **No prompted model beats the M2 reader on these rows** (H1 not supported on development data). The development rows
+  come from the same teacher-labelled distribution as the M2 reader's training data, so this comparison favours it.
+  The gap is in the template and paraphrased strata, which resemble that training data; on the distilled stratum, the
+  most realistic requests, Qwen3.5-4B is close (0.878 vs 0.887). Product type remains the weakest field for every
+  prompted model (0.43-0.73 vs 0.90).
+- **The JSON grammar matters for validity, not accuracy.** Constrained runs were 99.8-100% valid; free decoding left
+  0.6-41% of the outputs invalid (LFM3 ran on to the token limit on 40% of the rows), and those rows fall back to
+  the rule reader, so overall `form_score5` differs by at most 0.02 between the two conditions of a model.
+- **The M2 reader itself is below the JSON-valid threshold** (98.0%; its invalid rows fall back to rules). It is a
+  baseline and is not subject to the eligibility rule, but a new reader would have to beat this validity.
+- No thinking leaks in any run; NuExtract (an extraction specialist) is eligible but below the general Qwen3.5 models
+  of similar size.
+
+### LoRA on the new bases
+The first Qwen3.5-4B training probe (20 iterations on the longest rows, batch 8 as in M2, no gradient checkpointing)
+raised GPU-wired memory by 17.0 GB in 11.5 s and reached critical memory pressure; the monitor stopped it after 11 s,
+before the full run (`results/round_6/training/probe_extractor_lora_r6_q35_4b_batch8_aborted.json`). Swap grew by
+6.1 GB. A likely cause is Qwen3.5's large vocabulary (the logits of eight 512-token rows alone take several GB).
+The training settings were changed to micro-batches of 1 with 8 accumulation steps and gradient checkpointing: the
+same effective batch, learning rate, rank and number of optimizer steps. Writing that change exposed a bug: mlx-lm
+counts micro-batches as iterations, so the training script now multiplies the iteration, evaluation, report and save
+counts by the accumulation steps (otherwise the run would have made 125 instead of 1,000 optimizer steps). The two
+remaining differences from M2 are numerical: per-sequence instead of per-token averaging across the micro-batches,
+and random instead of length-sorted grouping of the rows.
+
+### Writers
+<!-- R6:writer_screen -->
+<!-- /R6:writer_screen -->
+
+## Stage D - local judge
+
+## Stage C - final comparison on the 90 requests
+
+## Decision
+
+## Failures and surprises
+
+## Limits
+
+## Spend

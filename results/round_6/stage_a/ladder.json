@@ -1,0 +1,2825 @@
+{
+ "stage": "A",
+ "what": "size ladder (scripts/local/ladder.py)",
+ "updated": "2026-11-30T06:12:17",
+ "settings": {
+  "role": "reader",
+  "port": 8091,
+  "ctx": 2048,
+  "request_timeout_s": 30,
+  "load_timeout_s": 180,
+  "request": {
+   "temperature": 0.0,
+   "seed": 42,
+   "connect_timeout_s": 5,
+   "cache_prompt": true
+  },
+  "probe": {
+   "short_text": "A toy for a 5 year old.",
+   "short_max_tokens": 32,
+   "reader_rows": 5,
+   "reader_prompt": "guide_v3_fs4",
+   "reader_max_tokens": 160,
+   "filler": "The weather was calm and the streets were quiet that morning.",
+   "calibration_reps": 64,
+   "long_fill": 0.9,
+   "long_max_tokens": 16,
+   "exit_grace_s": 5,
+   "temp_poll_s": 10,
+   "log_tail_lines": 20
+  },
+  "reader_rows_file": "data/extractor_distil_v3/train.jsonl",
+  "cooldown": {
+   "between_models_s": 120,
+   "after_training_s": 600,
+   "start_below_c": 70,
+   "max_wait_s": 600,
+   "poll_s": 10
+  },
+  "runtimes": {
+   "llama_cpp": {
+    "bin": "llama-server",
+    "args": [
+     "--host",
+     "127.0.0.1",
+     "-np",
+     "1",
+     "-ngl",
+     "99",
+     "-fa",
+     "on",
+     "--temp",
+     "0",
+     "--seed",
+     "42",
+     "--jinja",
+     "--no-webui",
+     "--reasoning",
+     "off"
+    ],
+    "cpu_args": [
+     "--host",
+     "127.0.0.1",
+     "-np",
+     "1",
+     "-ngl",
+     "0",
+     "--temp",
+     "0",
+     "--seed",
+     "42",
+     "--jinja",
+     "--no-webui",
+     "--reasoning",
+     "off"
+    ]
+   },
+   "mlx": {
+    "module": "mlx_lm.server",
+    "args": [
+     "--host",
+     "127.0.0.1",
+     "--temp",
+     "0",
+     "--decode-concurrency",
+     "1",
+     "--prompt-concurrency",
+     "1",
+     "--prompt-cache-size",
+     "4",
+     "--prompt-cache-bytes",
+     "1GB",
+     "--allowed-origins",
+     "http://127.0.0.1",
+     "--log-level",
+     "WARNING"
+    ],
+    "max_tokens": 512
+   }
+  },
+  "ladder": {
+   "gguf": [
+    [
+     "q35_0p8b",
+     "q4_k_m"
+    ],
+    [
+     "nux2_2b",
+     "q4_k_m"
+    ],
+    [
+     "lfm3_1p7b",
+     "q4_k_m"
+    ],
+    [
+     "q35_2b",
+     "q4_k_m"
+    ],
+    [
+     "gr42_3b",
+     "q4_k_m"
+    ],
+    [
+     "q35_4b",
+     "q4_k_m"
+    ],
+    [
+     "q35_9b",
+     "q4_k_m"
+    ]
+   ],
+   "mlx": [
+    [
+     "q25_0p5b",
+     "4bit"
+    ],
+    [
+     "q35_0p8b",
+     "4bit"
+    ],
+    [
+     "q25_1p5b",
+     "4bit"
+    ],
+    [
+     "q35_2b",
+     "4bit"
+    ],
+    [
+     "gr42_3b",
+     "4bit"
+    ],
+    [
+     "q35_4b",
+     "4bit"
+    ]
+   ]
+  }
+ },
+ "largest_safe": {
+  "gguf": {
+   "largest_safe_gb": 2.824,
+   "largest_safe": {
+    "key": "q35_4b",
+    "quant": "q4_k_m",
+    "size_gb": 2.824,
+    "outcome": "OK"
+   },
+   "first_failure": {
+    "key": "q35_9b",
+    "quant": "q4_k_m",
+    "size_gb": 5.29,
+    "outcome": "BUDGET"
+   },
+   "ok_above_failure": [],
+   "cpu_retries": [
+    {
+     "key": "q35_9b",
+     "quant": "q4_k_m",
+     "size_gb": 5.29,
+     "outcome": "BUDGET"
+    }
+   ],
+   "rungs_tested": 7
+  },
+  "mlx": {
+   "largest_safe_gb": 2.851,
+   "largest_safe": {
+    "key": "q35_4b",
+    "quant": "4bit",
+    "size_gb": 2.851,
+    "outcome": "OK"
+   },
+   "first_failure": null,
+   "ok_above_failure": [],
+   "cpu_retries": [],
+   "rungs_tested": 6
+  }
+ },
+ "rungs": [
+  {
+   "runtime": "gguf",
+   "key": "q35_0p8b",
+   "quant": "q4_k_m",
+   "device": "gpu",
+   "label": "Qwen3.5-0.8B",
+   "params_b": 0.8,
+   "size_gb": 0.496,
+   "estimate_gb": 1.6,
+   "budget_gb": 5.0,
+   "run_id": "ladder_gguf_q35_0p8b_q4_k_m_gpu_20261130_054844",
+   "started": "2026-11-30T05:48:44",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 68% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": true,
+     "detail": "9.1 GB available, need 1.6 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 1.6 GB, budget 5.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.53,
+   "available_before_gb": 9.14,
+   "swap_before_gb": 0.0,
+   "outcome": "OK",
+   "reason": null,
+   "error": null,
+   "load_s": 4.4,
+   "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+   "server_started": true,
+   "server_log": "logs/local_servers/ladder_gguf_q35_0p8b_q4_k_m_gpu_20261130_054844.log",
+   "requests": [
+    {
+     "probe": "short",
+     "tokens_in": 21,
+     "tokens_out": 32,
+     "latency_s": 0.549,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 395.0,
+     "predicted_per_second": 204.95,
+     "output_head": "Here are a few creative ideas for a 5-year-old's toy, ranging from simple to slightly more complex, designed to encourag"
+    },
+    {
+     "probe": "reader_1",
+     "tokens_in": 962,
+     "tokens_out": 36,
+     "latency_s": 0.577,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 389.34,
+     "predicted_per_second": 191.22,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":11.0,\"budget_max_lkr\":null,\"interests\":[\"family board game\",\"property buying\"],\"product_type\":null,\"a"
+    },
+    {
+     "probe": "reader_2",
+     "tokens_in": 960,
+     "tokens_out": 45,
+     "latency_s": 0.198,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 21.05,
+     "predicted_per_second": 252.95,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":5.0,\"budget_max_lkr\":7500.0,\"interests\":[\"rc_car\",\"plane\",\"lipo_battery\"],\"product_type\":null,\"avoid\""
+    },
+    {
+     "probe": "reader_3",
+     "tokens_in": 968,
+     "tokens_out": 44,
+     "latency_s": 0.193,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 21.5,
+     "predicted_per_second": 255.15,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":8000.0,\"interests\":[\"lighting\",\"spinning\",\"party\"],\"product_type\":\"outdoor\",\"avo"
+    },
+    {
+     "probe": "reader_4",
+     "tokens_in": 948,
+     "tokens_out": 30,
+     "latency_s": 0.138,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 20.07,
+     "predicted_per_second": 252.54,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"cars\"],\"product_type\":null,\"avoid\":[]}"
+    },
+    {
+     "probe": "reader_5",
+     "tokens_in": 950,
+     "tokens_out": 36,
+     "latency_s": 0.164,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 20.64,
+     "predicted_per_second": 249.66,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":7.0,\"budget_max_lkr\":null,\"interests\":[\"doll\",\"brother\",\"son\"],\"product_type\":\"dolls\",\"avoid\":[]}"
+    },
+    {
+     "probe": "calibrate",
+     "tokens_in": 783,
+     "tokens_out": 1,
+     "latency_s": 0.101,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 97.17,
+     "predicted_per_second": 0.0,
+     "reps": 64,
+     "output_head": "It"
+    },
+    {
+     "probe": "long",
+     "tokens_in": 1812,
+     "tokens_out": 16,
+     "latency_s": 0.265,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 199.27,
+     "predicted_per_second": 245.68,
+     "reps": 150,
+     "output_head": "It appears you have pasted a very long, repetitive text that consists of the",
+     "fill": 0.885
+    }
+   ],
+   "latency_s": {
+    "short": 0.549,
+    "reader_mean": 0.254,
+    "reader_max": 0.577,
+    "long": 0.265
+   },
+   "predicted_per_second_mean": 236.0,
+   "reader_valid_forms": 5,
+   "reader_requests": 5,
+   "thinking_leaks": 0,
+   "long_prompt": {
+    "reps": 150,
+    "tokens_in": 1812,
+    "fill": 0.885
+   },
+   "kv_cache_mib": null,
+   "kv_cache_lines": [],
+   "recurrent_state_mib": null,
+   "peak_wired_gb": 3.22,
+   "wired_delta_gb": 0.69,
+   "monitor": {
+    "run_id": "ladder_gguf_q35_0p8b_q4_k_m_gpu_20261130_054844",
+    "duration_s": 6.5,
+    "peak_wired_gb": 3.22,
+    "peak_rss_gb": 0.84,
+    "swap_delta_gb": 0.0,
+    "max_cpu_temp_c": 58.21,
+    "max_gpu_temp_c": 45.68,
+    "max_battery_temp_c": 30.53,
+    "mean_sys_w": 60.58,
+    "energy_j": 237.4,
+    "aborted": null
+   },
+   "cooldown": null
+  },
+  {
+   "runtime": "gguf",
+   "key": "nux2_2b",
+   "quant": "q4_k_m",
+   "device": "gpu",
+   "label": "NuExtract-2.0-2B",
+   "params_b": 2.0,
+   "size_gb": 0.918,
+   "estimate_gb": 2.02,
+   "budget_gb": 5.0,
+   "run_id": "ladder_gguf_nux2_2b_q4_k_m_gpu_20261130_055054",
+   "started": "2026-11-30T05:50:54",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 69% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": true,
+     "detail": "9.5 GB available, need 2.0 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 2.0 GB, budget 5.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.4,
+   "available_before_gb": 9.53,
+   "swap_before_gb": 0.0,
+   "outcome": "OK",
+   "reason": null,
+   "error": null,
+   "load_s": 1.0,
+   "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+   "server_started": true,
+   "server_log": "logs/local_servers/ladder_gguf_nux2_2b_q4_k_m_gpu_20261130_055054.log",
+   "requests": [
+    {
+     "probe": "short",
+     "tokens_in": 28,
+     "tokens_out": 32,
+     "latency_s": 0.258,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 87.16,
+     "predicted_per_second": 183.94,
+     "output_head": "{\n    \"Product\": {\n        \"Name\": \"verbatim-string\",\n        \"Age Group\": \"verbatim-string\",\n        \"Features\": [\n    "
+    },
+    {
+     "probe": "reader_1",
+     "tokens_in": 945,
+     "tokens_out": 38,
+     "latency_s": 0.501,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 270.57,
+     "predicted_per_second": 163.48,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":11.0,\"budget_max_lkr\":null,\"interests\":[\"family\",\"board games\",\"property\",\"themes\"],\"product_type\":nu"
+    },
+    {
+     "probe": "reader_2",
+     "tokens_in": 943,
+     "tokens_out": 41,
+     "latency_s": 0.24,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 27.3,
+     "predicted_per_second": 190.5,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"rc cars\",\"planes\",\"batteries\",\"fireproof bag\"],\"product_type"
+    },
+    {
+     "probe": "reader_3",
+     "tokens_in": 951,
+     "tokens_out": 38,
+     "latency_s": 0.225,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 28.03,
+     "predicted_per_second": 191.62,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"lighting\",\"spinning\",\"goodie bag\"],\"product_type\":null,\"avoid"
+    },
+    {
+     "probe": "reader_4",
+     "tokens_in": 931,
+     "tokens_out": 30,
+     "latency_s": 0.18,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 26.48,
+     "predicted_per_second": 192.08,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"cars\"],\"product_type\":null,\"avoid\":[]}"
+    },
+    {
+     "probe": "reader_5",
+     "tokens_in": 933,
+     "tokens_out": 31,
+     "latency_s": 0.184,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 26.38,
+     "predicted_per_second": 193.32,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":7.0,\"budget_max_lkr\":null,\"interests\":[\"dolls\"],\"product_type\":null,\"avoid\":[]}"
+    },
+    {
+     "probe": "calibrate",
+     "tokens_in": 790,
+     "tokens_out": 1,
+     "latency_s": 0.138,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 134.69,
+     "predicted_per_second": 0.0,
+     "reps": 64,
+     "output_head": "{}"
+    },
+    {
+     "probe": "long",
+     "tokens_in": 1807,
+     "tokens_out": 2,
+     "latency_s": 0.321,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 310.47,
+     "predicted_per_second": 166.39,
+     "reps": 149,
+     "output_head": "{}",
+     "fill": 0.882
+    }
+   ],
+   "latency_s": {
+    "short": 0.258,
+    "reader_mean": 0.266,
+    "reader_max": 0.501,
+    "long": 0.321
+   },
+   "predicted_per_second_mean": 183.0,
+   "reader_valid_forms": 5,
+   "reader_requests": 5,
+   "thinking_leaks": 0,
+   "long_prompt": {
+    "reps": 149,
+    "tokens_in": 1807,
+    "fill": 0.882
+   },
+   "kv_cache_mib": null,
+   "kv_cache_lines": [],
+   "recurrent_state_mib": null,
+   "peak_wired_gb": 3.66,
+   "wired_delta_gb": 1.26,
+   "monitor": {
+    "run_id": "ladder_gguf_nux2_2b_q4_k_m_gpu_20261130_055054",
+    "duration_s": 2.2,
+    "peak_wired_gb": 3.66,
+    "peak_rss_gb": 1.13,
+    "swap_delta_gb": 0.0,
+    "max_cpu_temp_c": 39.0,
+    "max_gpu_temp_c": 39.71,
+    "max_battery_temp_c": 30.69,
+    "mean_sys_w": 25.15,
+    "energy_j": null,
+    "aborted": null
+   },
+   "cooldown": {
+    "waited_s": 121.4,
+    "cpu_temp_c": 37.091911,
+    "gpu_temp_c": 37.980282,
+    "start_below_c": 70,
+    "reached": true
+   }
+  },
+  {
+   "runtime": "gguf",
+   "key": "lfm3_1p7b",
+   "quant": "q4_k_m",
+   "device": "gpu",
+   "label": "LFM3-1.7B",
+   "params_b": 1.7,
+   "size_gb": 1.024,
+   "estimate_gb": 2.12,
+   "budget_gb": 5.0,
+   "run_id": "ladder_gguf_lfm3_1p7b_q4_k_m_gpu_20261130_055258",
+   "started": "2026-11-30T05:52:58",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 71% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": true,
+     "detail": "9.3 GB available, need 2.1 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 2.1 GB, budget 5.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.33,
+   "available_before_gb": 9.31,
+   "swap_before_gb": 0.0,
+   "outcome": "OK",
+   "reason": null,
+   "error": null,
+   "load_s": 1.0,
+   "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+   "server_started": true,
+   "server_log": "logs/local_servers/ladder_gguf_lfm3_1p7b_q4_k_m_gpu_20261130_055258.log",
+   "requests": [
+    {
+     "probe": "short",
+     "tokens_in": 20,
+     "tokens_out": 32,
+     "latency_s": 0.455,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 276.66,
+     "predicted_per_second": 176.63,
+     "output_head": "Here are some fun and age-appropriate toy ideas for a 5-year-old:\n\n1. **Building Blocks or LEGO Duplo** \u2013 Great for"
+    },
+    {
+     "probe": "reader_1",
+     "tokens_in": 980,
+     "tokens_out": 48,
+     "latency_s": 0.636,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 315.86,
+     "predicted_per_second": 148.21,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":11.0,\"budget_max_lkr\":null,\"interests\":[\"family\",\"board games\",\"property buying\",\"dinosaurs? (not men"
+    },
+    {
+     "probe": "reader_2",
+     "tokens_in": 978,
+     "tokens_out": 44,
+     "latency_s": 0.286,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 32.14,
+     "predicted_per_second": 171.52,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"rc_cars\",\"planes\",\"lipo_batteries\"],\"product_type\":\"electron"
+    },
+    {
+     "probe": "reader_3",
+     "tokens_in": 988,
+     "tokens_out": 42,
+     "latency_s": 0.301,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 32.8,
+     "predicted_per_second": 154.24,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"birthday party\",\"goodie bags\",\"lights\",\"spinning\"],\"product_"
+    },
+    {
+     "probe": "reader_4",
+     "tokens_in": 968,
+     "tokens_out": 33,
+     "latency_s": 0.221,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 37.16,
+     "predicted_per_second": 176.27,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"cars\"],\"product_type\":\"vehicles\",\"avoid\":[]}"
+    },
+    {
+     "probe": "reader_5",
+     "tokens_in": 969,
+     "tokens_out": 33,
+     "latency_s": 0.221,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 31.45,
+     "predicted_per_second": 171.59,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":7.0,\"budget_max_lkr\":null,\"interests\":[\"dolls\"],\"product_type\":\"figures\",\"avoid\":[]}"
+    },
+    {
+     "probe": "calibrate",
+     "tokens_in": 782,
+     "tokens_out": 1,
+     "latency_s": 0.155,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 151.93,
+     "predicted_per_second": 0.0,
+     "reps": 64,
+     "output_head": "It"
+    },
+    {
+     "probe": "long",
+     "tokens_in": 1811,
+     "tokens_out": 16,
+     "latency_s": 0.413,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 323.24,
+     "predicted_per_second": 171.9,
+     "reps": 150,
+     "output_head": "The user has provided a very long paragraph repeated many times: \"The weather was",
+     "fill": 0.884
+    }
+   ],
+   "latency_s": {
+    "short": 0.455,
+    "reader_mean": 0.333,
+    "reader_max": 0.636,
+    "long": 0.413
+   },
+   "predicted_per_second_mean": 167.2,
+   "reader_valid_forms": 5,
+   "reader_requests": 5,
+   "thinking_leaks": 0,
+   "long_prompt": {
+    "reps": 150,
+    "tokens_in": 1811,
+    "fill": 0.884
+   },
+   "kv_cache_mib": null,
+   "kv_cache_lines": [],
+   "recurrent_state_mib": null,
+   "peak_wired_gb": 3.57,
+   "wired_delta_gb": 1.24,
+   "monitor": {
+    "run_id": "ladder_gguf_lfm3_1p7b_q4_k_m_gpu_20261130_055258",
+    "duration_s": 3.3,
+    "peak_wired_gb": 3.57,
+    "peak_rss_gb": 1.27,
+    "swap_delta_gb": 0.0,
+    "max_cpu_temp_c": 42.01,
+    "max_gpu_temp_c": 44.24,
+    "max_battery_temp_c": 30.68,
+    "mean_sys_w": 27.23,
+    "energy_j": 19.9,
+    "aborted": null
+   },
+   "cooldown": {
+    "waited_s": 121.4,
+    "cpu_temp_c": 36.214153,
+    "gpu_temp_c": 37.154762,
+    "start_below_c": 70,
+    "reached": true
+   }
+  },
+  {
+   "runtime": "gguf",
+   "key": "q35_2b",
+   "quant": "q4_k_m",
+   "device": "gpu",
+   "label": "Qwen3.5-2B",
+   "params_b": 2.0,
+   "size_gb": 1.193,
+   "estimate_gb": 2.29,
+   "budget_gb": 5.0,
+   "run_id": "ladder_gguf_q35_2b_q4_k_m_gpu_20261130_055504",
+   "started": "2026-11-30T05:55:04",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 74% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": true,
+     "detail": "9.3 GB available, need 2.3 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 2.3 GB, budget 5.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.33,
+   "available_before_gb": 9.26,
+   "swap_before_gb": 0.0,
+   "outcome": "OK",
+   "reason": null,
+   "error": null,
+   "load_s": 1.0,
+   "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+   "server_started": true,
+   "server_log": "logs/local_servers/ladder_gguf_q35_2b_q4_k_m_gpu_20261130_055504.log",
+   "requests": [
+    {
+     "probe": "short",
+     "tokens_in": 21,
+     "tokens_out": 32,
+     "latency_s": 0.32,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 104.66,
+     "predicted_per_second": 145.82,
+     "output_head": "That's a great idea! For a 5-year-old, the right toy should be **safe, engaging, and encourage creativity or problem-sol"
+    },
+    {
+     "probe": "reader_1",
+     "tokens_in": 962,
+     "tokens_out": 40,
+     "latency_s": 0.529,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 232.42,
+     "predicted_per_second": 134.16,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":11.0,\"budget_max_lkr\":null,\"interests\":[\"board game\",\"property\",\"themed\",\"game\"], \"product_type\":null"
+    },
+    {
+     "probe": "reader_2",
+     "tokens_in": 960,
+     "tokens_out": 39,
+     "latency_s": 0.288,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 35.69,
+     "predicted_per_second": 152.67,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"rc cars\",\"planes\",\"lipo batteries\",\"fireproof bag\"],\"product"
+    },
+    {
+     "probe": "reader_3",
+     "tokens_in": 968,
+     "tokens_out": 37,
+     "latency_s": 0.277,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 36.56,
+     "predicted_per_second": 151.74,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"party\",\"goodie_bag\",\"lights\",\"spinning\"],\"product_type\":null"
+    },
+    {
+     "probe": "reader_4",
+     "tokens_in": 948,
+     "tokens_out": 30,
+     "latency_s": 0.228,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 34.98,
+     "predicted_per_second": 152.77,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"cars\"],\"product_type\":null,\"avoid\":[]}"
+    },
+    {
+     "probe": "reader_5",
+     "tokens_in": 950,
+     "tokens_out": 30,
+     "latency_s": 0.227,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 34.8,
+     "predicted_per_second": 152.75,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":7.0,\"budget_max_lkr\":null,\"interests\":[\"doll\"],\"product_type\":null,\"avoid\":[]}"
+    },
+    {
+     "probe": "calibrate",
+     "tokens_in": 783,
+     "tokens_out": 1,
+     "latency_s": 0.175,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 171.15,
+     "predicted_per_second": 0.0,
+     "reps": 64,
+     "output_head": "It"
+    },
+    {
+     "probe": "long",
+     "tokens_in": 1812,
+     "tokens_out": 16,
+     "latency_s": 0.463,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 358.79,
+     "predicted_per_second": 151.01,
+     "reps": 150,
+     "output_head": "It looks like you've pasted a massive block of the same sentence (\"The",
+     "fill": 0.885
+    }
+   ],
+   "latency_s": {
+    "short": 0.32,
+    "reader_mean": 0.31,
+    "reader_max": 0.529,
+    "long": 0.463
+   },
+   "predicted_per_second_mean": 148.7,
+   "reader_valid_forms": 5,
+   "reader_requests": 5,
+   "thinking_leaks": 0,
+   "long_prompt": {
+    "reps": 150,
+    "tokens_in": 1812,
+    "fill": 0.885
+   },
+   "kv_cache_mib": null,
+   "kv_cache_lines": [],
+   "recurrent_state_mib": null,
+   "peak_wired_gb": 3.74,
+   "wired_delta_gb": 1.41,
+   "monitor": {
+    "run_id": "ladder_gguf_q35_2b_q4_k_m_gpu_20261130_055504",
+    "duration_s": 3.3,
+    "peak_wired_gb": 3.74,
+    "peak_rss_gb": 1.66,
+    "swap_delta_gb": 0.0,
+    "max_cpu_temp_c": 42.12,
+    "max_gpu_temp_c": 42.87,
+    "max_battery_temp_c": 30.66,
+    "mean_sys_w": 33.63,
+    "energy_j": 32.8,
+    "aborted": null
+   },
+   "cooldown": {
+    "waited_s": 121.4,
+    "cpu_temp_c": 36.003677,
+    "gpu_temp_c": 36.939362,
+    "start_below_c": 70,
+    "reached": true
+   }
+  },
+  {
+   "runtime": "gguf",
+   "key": "gr42_3b",
+   "quant": "q4_k_m",
+   "device": "gpu",
+   "label": "Granite-4.2-3B",
+   "params_b": 3.0,
+   "size_gb": 2.09,
+   "estimate_gb": 3.19,
+   "budget_gb": 5.0,
+   "run_id": "ladder_gguf_gr42_3b_q4_k_m_gpu_20261130_055710",
+   "started": "2026-11-30T05:57:10",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 76% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": true,
+     "detail": "9.1 GB available, need 3.2 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 3.2 GB, budget 5.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.4,
+   "available_before_gb": 9.15,
+   "swap_before_gb": 0.0,
+   "outcome": "OK",
+   "reason": null,
+   "error": null,
+   "load_s": 1.0,
+   "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+   "server_started": true,
+   "server_log": "logs/local_servers/ladder_gguf_gr42_3b_q4_k_m_gpu_20261130_055710.log",
+   "requests": [
+    {
+     "probe": "short",
+     "tokens_in": 24,
+     "tokens_out": 32,
+     "latency_s": 0.423,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 110.53,
+     "predicted_per_second": 101.74,
+     "output_head": "Here are several simple, safe, and engaging toy ideas for a 5-year-old that encourage learning, creativity, and fine mot"
+    },
+    {
+     "probe": "reader_1",
+     "tokens_in": 989,
+     "tokens_out": 42,
+     "latency_s": 0.849,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 437.96,
+     "predicted_per_second": 100.76,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":11.0,\"budget_max_lkr\":null,\"interests\":[\"board games\",\"property buying\",\"family games\"],\"product_type"
+    },
+    {
+     "probe": "reader_2",
+     "tokens_in": 988,
+     "tokens_out": 41,
+     "latency_s": 0.448,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 52.12,
+     "predicted_per_second": 101.81,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"rc cars\",\"rc planes\",\"lipo batteries\"],\"product_type\":null,\""
+    },
+    {
+     "probe": "reader_3",
+     "tokens_in": 996,
+     "tokens_out": 46,
+     "latency_s": 0.499,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 52.86,
+     "predicted_per_second": 101.5,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"lights\",\"spinning\",\"birthday party goodie bag fillers\"],\"prod"
+    },
+    {
+     "probe": "reader_4",
+     "tokens_in": 976,
+     "tokens_out": 35,
+     "latency_s": 0.421,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 82.17,
+     "predicted_per_second": 101.68,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"cars\"],\"product_type\":\"vehicles\",\"avoid\":[]}"
+    },
+    {
+     "probe": "reader_5",
+     "tokens_in": 978,
+     "tokens_out": 37,
+     "latency_s": 0.408,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 50.84,
+     "predicted_per_second": 101.74,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":7.0,\"budget_max_lkr\":null,\"interests\":[\"dolls\"],\"product_type\":\"dolls\",\"avoid\":[]}"
+    },
+    {
+     "probe": "calibrate",
+     "tokens_in": 786,
+     "tokens_out": 1,
+     "latency_s": 0.313,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 304.68,
+     "predicted_per_second": 0.0,
+     "reps": 64,
+     "output_head": "It"
+    },
+    {
+     "probe": "long",
+     "tokens_in": 1815,
+     "tokens_out": 16,
+     "latency_s": 0.854,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 688.99,
+     "predicted_per_second": 97.24,
+     "reps": 150,
+     "output_head": "It looks like you've repeated the same sentence many times:\n\n> \"",
+     "fill": 0.886
+    }
+   ],
+   "latency_s": {
+    "short": 0.423,
+    "reader_mean": 0.525,
+    "reader_max": 0.849,
+    "long": 0.854
+   },
+   "predicted_per_second_mean": 100.9,
+   "reader_valid_forms": 5,
+   "reader_requests": 5,
+   "thinking_leaks": 0,
+   "long_prompt": {
+    "reps": 150,
+    "tokens_in": 1815,
+    "fill": 0.886
+   },
+   "kv_cache_mib": null,
+   "kv_cache_lines": [],
+   "recurrent_state_mib": null,
+   "peak_wired_gb": 4.72,
+   "wired_delta_gb": 2.32,
+   "monitor": {
+    "run_id": "ladder_gguf_gr42_3b_q4_k_m_gpu_20261130_055710",
+    "duration_s": 4.4,
+    "peak_wired_gb": 4.72,
+    "peak_rss_gb": 2.49,
+    "swap_delta_gb": 0.0,
+    "max_cpu_temp_c": 42.44,
+    "max_gpu_temp_c": 50.72,
+    "max_battery_temp_c": 30.64,
+    "mean_sys_w": 38.65,
+    "energy_j": 74.3,
+    "aborted": null
+   },
+   "cooldown": {
+    "waited_s": 121.4,
+    "cpu_temp_c": 36.335018,
+    "gpu_temp_c": 37.274555,
+    "start_below_c": 70,
+    "reached": true
+   }
+  },
+  {
+   "runtime": "gguf",
+   "key": "q35_4b",
+   "quant": "q4_k_m",
+   "device": "gpu",
+   "label": "Qwen3.5-4B",
+   "params_b": 4.0,
+   "size_gb": 2.824,
+   "estimate_gb": 3.92,
+   "budget_gb": 5.0,
+   "run_id": "ladder_gguf_q35_4b_q4_k_m_gpu_20261130_055917",
+   "started": "2026-11-30T05:59:17",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 78% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": true,
+     "detail": "9.1 GB available, need 3.9 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 3.9 GB, budget 5.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.34,
+   "available_before_gb": 9.13,
+   "swap_before_gb": 0.0,
+   "outcome": "OK",
+   "reason": null,
+   "error": null,
+   "load_s": 1.0,
+   "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+   "server_started": true,
+   "server_log": "logs/local_servers/ladder_gguf_q35_4b_q4_k_m_gpu_20261130_055917.log",
+   "requests": [
+    {
+     "probe": "short",
+     "tokens_in": 21,
+     "tokens_out": 32,
+     "latency_s": 0.53,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 99.81,
+     "predicted_per_second": 72.36,
+     "output_head": "Here are a few great toy ideas for a **5-year-old**, categorized by the type of play they encourage. At this age, childr"
+    },
+    {
+     "probe": "reader_1",
+     "tokens_in": 962,
+     "tokens_out": 38,
+     "latency_s": 1.178,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 621.94,
+     "predicted_per_second": 67.37,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":11.0,\"budget_max_lkr\":null,\"interests\":[\"property buying\",\"board games\",\"Ohio State\"],\"product_type\":"
+    },
+    {
+     "probe": "reader_2",
+     "tokens_in": 960,
+     "tokens_out": 38,
+     "latency_s": 0.59,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 78.54,
+     "predicted_per_second": 72.74,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"rc cars\",\"rc planes\",\"lipo batteries\"],\"product_type\":null,\""
+    },
+    {
+     "probe": "reader_3",
+     "tokens_in": 968,
+     "tokens_out": 37,
+     "latency_s": 0.577,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 79.39,
+     "predicted_per_second": 72.77,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"lights\",\"spinning\",\"goodie bags\"],\"product_type\":null,\"avoid\""
+    },
+    {
+     "probe": "reader_4",
+     "tokens_in": 948,
+     "tokens_out": 30,
+     "latency_s": 0.534,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 131.65,
+     "predicted_per_second": 72.55,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"cars\"],\"product_type\":\"vehicles\",\"avoid\":[]}"
+    },
+    {
+     "probe": "reader_5",
+     "tokens_in": 950,
+     "tokens_out": 32,
+     "latency_s": 0.508,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "prompt_ms": 77.07,
+     "predicted_per_second": 72.36,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":7.0,\"budget_max_lkr\":null,\"interests\":[\"dolls\"],\"product_type\":\"dolls\",\"avoid\":[]}"
+    },
+    {
+     "probe": "calibrate",
+     "tokens_in": 783,
+     "tokens_out": 1,
+     "latency_s": 0.412,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 402.61,
+     "predicted_per_second": 0.0,
+     "reps": 64,
+     "output_head": "It"
+    },
+    {
+     "probe": "long",
+     "tokens_in": 1812,
+     "tokens_out": 16,
+     "latency_s": 1.069,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "prompt_ms": 850.7,
+     "predicted_per_second": 71.25,
+     "reps": 150,
+     "output_head": "It seems you've repeated the same sentence many times. How can I help you",
+     "fill": 0.885
+    }
+   ],
+   "latency_s": {
+    "short": 0.53,
+    "reader_mean": 0.677,
+    "reader_max": 1.178,
+    "long": 1.069
+   },
+   "predicted_per_second_mean": 71.6,
+   "reader_valid_forms": 5,
+   "reader_requests": 5,
+   "thinking_leaks": 0,
+   "long_prompt": {
+    "reps": 150,
+    "tokens_in": 1812,
+    "fill": 0.885
+   },
+   "kv_cache_mib": null,
+   "kv_cache_lines": [],
+   "recurrent_state_mib": null,
+   "peak_wired_gb": 5.43,
+   "wired_delta_gb": 3.09,
+   "monitor": {
+    "run_id": "ladder_gguf_q35_4b_q4_k_m_gpu_20261130_055917",
+    "duration_s": 6.5,
+    "peak_wired_gb": 5.43,
+    "peak_rss_gb": 3.65,
+    "swap_delta_gb": 0.0,
+    "max_cpu_temp_c": 45.18,
+    "max_gpu_temp_c": 53.26,
+    "max_battery_temp_c": 30.57,
+    "mean_sys_w": 51.93,
+    "energy_j": 208.9,
+    "aborted": null
+   },
+   "cooldown": {
+    "waited_s": 121.4,
+    "cpu_temp_c": 36.314339,
+    "gpu_temp_c": 37.244793,
+    "start_below_c": 70,
+    "reached": true
+   }
+  },
+  {
+   "runtime": "gguf",
+   "key": "q35_9b",
+   "quant": "q4_k_m",
+   "device": "gpu",
+   "label": "Qwen3.5-9B (ceiling)",
+   "params_b": 9.0,
+   "size_gb": 5.29,
+   "estimate_gb": 6.39,
+   "budget_gb": 9.0,
+   "run_id": "ladder_gguf_q35_9b_q4_k_m_gpu_20261130_060125",
+   "started": "2026-11-30T06:01:25",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 80% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": false,
+     "detail": "9.0 GB available, need 6.4 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 6.4 GB, budget 9.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.32,
+   "available_before_gb": 8.98,
+   "swap_before_gb": 0.0,
+   "outcome": "BUDGET",
+   "reason": "pre-flight: memory available (9.0 GB available, need 6.4 + 3 GB left free after loading)",
+   "server_started": false,
+   "cooldown": {
+    "waited_s": 121.4,
+    "cpu_temp_c": 37.071232,
+    "gpu_temp_c": 37.283855,
+    "start_below_c": 70,
+    "reached": true
+   }
+  },
+  {
+   "runtime": "gguf",
+   "key": "q35_9b",
+   "quant": "q4_k_m",
+   "device": "cpu",
+   "label": "Qwen3.5-9B (ceiling)",
+   "params_b": 9.0,
+   "size_gb": 5.29,
+   "estimate_gb": 6.39,
+   "budget_gb": 9.0,
+   "run_id": "ladder_gguf_q35_9b_q4_k_m_cpu_20261130_060125",
+   "started": "2026-11-30T06:01:25",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 80% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": false,
+     "detail": "9.0 GB available, need 6.4 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 6.4 GB, budget 9.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.32,
+   "available_before_gb": 8.98,
+   "swap_before_gb": 0.0,
+   "outcome": "BUDGET",
+   "reason": "pre-flight: memory available (9.0 GB available, need 6.4 + 3 GB left free after loading)",
+   "server_started": false,
+   "cooldown": null
+  },
+  {
+   "runtime": "mlx",
+   "key": "q25_0p5b",
+   "quant": "4bit",
+   "device": "gpu",
+   "label": "Qwen2.5-0.5B-Instruct (baseline reader base)",
+   "params_b": 0.5,
+   "size_gb": 0.27,
+   "estimate_gb": 1.37,
+   "budget_gb": 5.0,
+   "run_id": "ladder_mlx_q25_0p5b_4bit_gpu_20261130_060125",
+   "started": "2026-11-30T06:01:25",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 80% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": true,
+     "detail": "9.0 GB available, need 1.4 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 1.4 GB, budget 5.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.34,
+   "available_before_gb": 8.98,
+   "swap_before_gb": 0.0,
+   "outcome": "OK",
+   "reason": null,
+   "error": null,
+   "load_s": 14.1,
+   "runtime_version": "mlx 0.32.5, mlx-lm 0.32.2",
+   "server_started": true,
+   "server_log": "logs/local_servers/ladder_mlx_q25_0p5b_4bit_gpu_20261130_060125.log",
+   "requests": [
+    {
+     "probe": "short",
+     "tokens_in": 38,
+     "tokens_out": 32,
+     "latency_s": 0.26,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "output_head": "Sure, I can help you with that! Here's a simple toy for a 5 year old that you can create:\n\n### Toy: \"My Big Adventure"
+    },
+    {
+     "probe": "reader_1",
+     "tokens_in": 945,
+     "tokens_out": 33,
+     "latency_s": 0.143,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": false,
+     "output_head": "{\"child_age_years\":11.0,\"budget_max_lkr\":null,\"interests\":\"property\",\"product_type\":\"board_games\",\"avoid\":[\"study\"]}"
+    },
+    {
+     "probe": "reader_2",
+     "tokens_in": 943,
+     "tokens_out": 32,
+     "latency_s": 0.109,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": false,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"rc\",\"planes\"],\"product_type\":\"bag\",\"avoid\":[\"fireproof\"]}"
+    },
+    {
+     "probe": "reader_3",
+     "tokens_in": 951,
+     "tokens_out": 33,
+     "latency_s": 0.107,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": false,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"small toys\"],\"product_type\":\"gift\",\"avoid\":[\"lights\",\"spinni"
+    },
+    {
+     "probe": "reader_4",
+     "tokens_in": 931,
+     "tokens_out": 30,
+     "latency_s": 0.097,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"cars\"],\"product_type\":\"electronics\",\"avoid\":[\"small_parts\"]}"
+    },
+    {
+     "probe": "reader_5",
+     "tokens_in": 933,
+     "tokens_out": 33,
+     "latency_s": 0.106,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": false,
+     "output_head": "{\"child_age_years\":7.0,\"budget_max_lkr\":null,\"interests\":[\"dolls\"],\"product_type\":\"doll\",\"avoid\":[\"small_parts\"]}"
+    },
+    {
+     "probe": "calibrate",
+     "tokens_in": 800,
+     "tokens_out": 1,
+     "latency_s": 0.038,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "reps": 64,
+     "output_head": "As"
+    },
+    {
+     "probe": "long",
+     "tokens_in": 1817,
+     "tokens_out": 16,
+     "latency_s": 0.228,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "reps": 149,
+     "output_head": "Good morning! It's a beautiful day, isn't it? The weather is",
+     "fill": 0.887
+    }
+   ],
+   "latency_s": {
+    "short": 0.26,
+    "reader_mean": 0.112,
+    "reader_max": 0.143,
+    "long": 0.228
+   },
+   "predicted_per_second_mean": null,
+   "reader_valid_forms": 1,
+   "reader_requests": 5,
+   "thinking_leaks": 0,
+   "long_prompt": {
+    "reps": 149,
+    "tokens_in": 1817,
+    "fill": 0.887
+   },
+   "kv_cache_mib": null,
+   "peak_wired_gb": 2.76,
+   "wired_delta_gb": 0.42,
+   "monitor": {
+    "run_id": "ladder_mlx_q25_0p5b_4bit_gpu_20261130_060125",
+    "duration_s": 14.3,
+    "peak_wired_gb": 2.76,
+    "peak_rss_gb": 0.7,
+    "swap_delta_gb": 0.0,
+    "max_cpu_temp_c": 39.59,
+    "max_gpu_temp_c": 38.42,
+    "max_battery_temp_c": 30.51,
+    "mean_sys_w": 8.28,
+    "energy_j": 103.5,
+    "aborted": null
+   },
+   "cooldown": null
+  },
+  {
+   "runtime": "mlx",
+   "key": "q35_0p8b",
+   "quant": "4bit",
+   "device": "gpu",
+   "label": "Qwen3.5-0.8B",
+   "params_b": 0.8,
+   "size_gb": 0.607,
+   "estimate_gb": 1.71,
+   "budget_gb": 5.0,
+   "run_id": "ladder_mlx_q35_0p8b_4bit_gpu_20261130_060342",
+   "started": "2026-11-30T06:03:42",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 82% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": true,
+     "detail": "9.3 GB available, need 1.7 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 1.7 GB, budget 5.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.4,
+   "available_before_gb": 9.33,
+   "swap_before_gb": 0.0,
+   "outcome": "OK",
+   "reason": null,
+   "error": null,
+   "load_s": 2.3,
+   "runtime_version": "mlx 0.32.5, mlx-lm 0.32.2",
+   "server_started": true,
+   "server_log": "logs/local_servers/ladder_mlx_q35_0p8b_4bit_gpu_20261130_060342.log",
+   "requests": [
+    {
+     "probe": "short",
+     "tokens_in": 21,
+     "tokens_out": 32,
+     "latency_s": 1.297,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "output_head": "Here are a few options for a 5-year-old toy, categorized by what they might be for (e.g., imaginative play, sensory expl"
+    },
+    {
+     "probe": "reader_1",
+     "tokens_in": 962,
+     "tokens_out": 36,
+     "latency_s": 0.369,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":11.0,\"budget_max_lkr\":null,\"interests\":[\"family\",\"property\",\"buying\"],\"product_type\":\"games\",\"avoid\":"
+    },
+    {
+     "probe": "reader_2",
+     "tokens_in": 960,
+     "tokens_out": 38,
+     "latency_s": 0.201,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"rc cars\",\"planes\",\"lipo batteries\"],\"product_type\":\"electron"
+    },
+    {
+     "probe": "reader_3",
+     "tokens_in": 968,
+     "tokens_out": 44,
+     "latency_s": 0.225,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"goodie_bags\",\"children\",\"lights\",\"spinning\"],\"product_type\":\""
+    },
+    {
+     "probe": "reader_4",
+     "tokens_in": 948,
+     "tokens_out": 34,
+     "latency_s": 0.186,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"cars\",\"present\"],\"product_type\":\"vehicles\",\"avoid\":[\"small_pa"
+    },
+    {
+     "probe": "reader_5",
+     "tokens_in": 950,
+     "tokens_out": 37,
+     "latency_s": 0.199,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":7.0,\"budget_max_lkr\":null,\"interests\":[\"dolls\",\"brother\",\"son\"],\"product_type\":\"dolls\",\"avoid\":[]}"
+    },
+    {
+     "probe": "calibrate",
+     "tokens_in": 783,
+     "tokens_out": 1,
+     "latency_s": 0.061,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "reps": 64,
+     "output_head": "The"
+    },
+    {
+     "probe": "long",
+     "tokens_in": 1812,
+     "tokens_out": 13,
+     "latency_s": 0.189,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "reps": 150,
+     "output_head": "The weather was calm and the streets were quiet that morning.",
+     "fill": 0.885
+    }
+   ],
+   "latency_s": {
+    "short": 1.297,
+    "reader_mean": 0.236,
+    "reader_max": 0.369,
+    "long": 0.189
+   },
+   "predicted_per_second_mean": null,
+   "reader_valid_forms": 5,
+   "reader_requests": 5,
+   "thinking_leaks": 0,
+   "long_prompt": {
+    "reps": 150,
+    "tokens_in": 1812,
+    "fill": 0.885
+   },
+   "kv_cache_mib": null,
+   "peak_wired_gb": 3.02,
+   "wired_delta_gb": 0.62,
+   "monitor": {
+    "run_id": "ladder_mlx_q35_0p8b_4bit_gpu_20261130_060342",
+    "duration_s": 4.3,
+    "peak_wired_gb": 3.02,
+    "peak_rss_gb": 1.14,
+    "swap_delta_gb": 0.0,
+    "max_cpu_temp_c": 40.66,
+    "max_gpu_temp_c": 38.47,
+    "max_battery_temp_c": 30.43,
+    "mean_sys_w": 16.09,
+    "energy_j": 28.7,
+    "aborted": null
+   },
+   "cooldown": {
+    "waited_s": 121.4,
+    "cpu_temp_c": 35.643841,
+    "gpu_temp_c": 36.695686,
+    "start_below_c": 70,
+    "reached": true
+   }
+  },
+  {
+   "runtime": "mlx",
+   "key": "q25_1p5b",
+   "quant": "4bit",
+   "device": "gpu",
+   "label": "Qwen2.5-1.5B-Instruct (baseline writer)",
+   "params_b": 1.5,
+   "size_gb": 0.82,
+   "estimate_gb": 1.92,
+   "budget_gb": 5.0,
+   "run_id": "ladder_mlx_q25_1p5b_4bit_gpu_20261130_060549",
+   "started": "2026-11-30T06:05:49",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 83% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": true,
+     "detail": "10.0 GB available, need 1.9 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 1.9 GB, budget 5.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.04,
+   "available_before_gb": 10.03,
+   "swap_before_gb": 0.0,
+   "outcome": "OK",
+   "reason": null,
+   "error": null,
+   "load_s": 2.1,
+   "runtime_version": "mlx 0.32.5, mlx-lm 0.32.2",
+   "server_started": true,
+   "server_log": "logs/local_servers/ladder_mlx_q25_1p5b_4bit_gpu_20261130_060549.log",
+   "requests": [
+    {
+     "probe": "short",
+     "tokens_in": 38,
+     "tokens_out": 32,
+     "latency_s": 0.199,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "output_head": "A toy for a 5-year-old child can be designed to be engaging, educational, and safe. Here are some ideas:\n\n1. **Education"
+    },
+    {
+     "probe": "reader_1",
+     "tokens_in": 945,
+     "tokens_out": 35,
+     "latency_s": 0.281,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"property buying\",\"family board game\"],\"product_type\":\"games\""
+    },
+    {
+     "probe": "reader_2",
+     "tokens_in": 943,
+     "tokens_out": 29,
+     "latency_s": 0.164,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[],\"product_type\":\"electronics\",\"avoid\":[\"small_parts\"]}"
+    },
+    {
+     "probe": "reader_3",
+     "tokens_in": 951,
+     "tokens_out": 40,
+     "latency_s": 0.218,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"small toys\",\"lights\",\"spin\",\"boys\",\"girls\"],\"product_type\":\"e"
+    },
+    {
+     "probe": "reader_4",
+     "tokens_in": 931,
+     "tokens_out": 32,
+     "latency_s": 0.177,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"cars\"],\"product_type\":\"vehicles\",\"avoid\":[\"small_parts\"]}"
+    },
+    {
+     "probe": "reader_5",
+     "tokens_in": 933,
+     "tokens_out": 32,
+     "latency_s": 0.179,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":7.0,\"budget_max_lkr\":null,\"interests\":[\"dolls\"],\"product_type\":\"dolls\",\"avoid\":[]}"
+    },
+    {
+     "probe": "calibrate",
+     "tokens_in": 800,
+     "tokens_out": 1,
+     "latency_s": 0.098,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "reps": 64,
+     "output_head": "The"
+    },
+    {
+     "probe": "long",
+     "tokens_in": 1817,
+     "tokens_out": 13,
+     "latency_s": 0.433,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "reps": 149,
+     "output_head": "The weather was calm and the streets were quiet that morning.",
+     "fill": 0.887
+    }
+   ],
+   "latency_s": {
+    "short": 0.199,
+    "reader_mean": 0.204,
+    "reader_max": 0.281,
+    "long": 0.433
+   },
+   "predicted_per_second_mean": null,
+   "reader_valid_forms": 5,
+   "reader_requests": 5,
+   "thinking_leaks": 0,
+   "long_prompt": {
+    "reps": 149,
+    "tokens_in": 1817,
+    "fill": 0.887
+   },
+   "kv_cache_mib": null,
+   "peak_wired_gb": 3.43,
+   "wired_delta_gb": 1.39,
+   "monitor": {
+    "run_id": "ladder_mlx_q25_1p5b_4bit_gpu_20261130_060549",
+    "duration_s": 3.3,
+    "peak_wired_gb": 3.43,
+    "peak_rss_gb": 1.22,
+    "swap_delta_gb": 0.0,
+    "max_cpu_temp_c": 39.31,
+    "max_gpu_temp_c": 40.39,
+    "max_battery_temp_c": 30.41,
+    "mean_sys_w": 14.74,
+    "energy_j": 11.3,
+    "aborted": null
+   },
+   "cooldown": {
+    "waited_s": 121.4,
+    "cpu_temp_c": 35.58226,
+    "gpu_temp_c": 36.523064,
+    "start_below_c": 70,
+    "reached": true
+   }
+  },
+  {
+   "runtime": "mlx",
+   "key": "q35_2b",
+   "quant": "4bit",
+   "device": "gpu",
+   "label": "Qwen3.5-2B",
+   "params_b": 2.0,
+   "size_gb": 1.629,
+   "estimate_gb": 2.73,
+   "budget_gb": 5.0,
+   "run_id": "ladder_mlx_q35_2b_4bit_gpu_20261130_060755",
+   "started": "2026-11-30T06:07:55",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 85% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": true,
+     "detail": "9.7 GB available, need 2.7 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 2.7 GB, budget 5.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.07,
+   "available_before_gb": 9.72,
+   "swap_before_gb": 0.0,
+   "outcome": "OK",
+   "reason": null,
+   "error": null,
+   "load_s": 2.3,
+   "runtime_version": "mlx 0.32.5, mlx-lm 0.32.2",
+   "server_started": true,
+   "server_log": "logs/local_servers/ladder_mlx_q35_2b_4bit_gpu_20261130_060755.log",
+   "requests": [
+    {
+     "probe": "short",
+     "tokens_in": 21,
+     "tokens_out": 32,
+     "latency_s": 0.224,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "output_head": "Since you didn't specify a particular toy, here are a few **top recommendations** for a 5-year-old, categorized by what "
+    },
+    {
+     "probe": "reader_1",
+     "tokens_in": 962,
+     "tokens_out": 40,
+     "latency_s": 0.352,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":11.0,\"budget_max_lkr\":null,\"interests\":[\"family board game\",\"property buying\",\"themed gift\"],\"product"
+    },
+    {
+     "probe": "reader_2",
+     "tokens_in": 960,
+     "tokens_out": 41,
+     "latency_s": 0.352,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"rc\",\"cars\",\"planes\",\"lipo_batteries\"],\"product_type\":null,\"a"
+    },
+    {
+     "probe": "reader_3",
+     "tokens_in": 968,
+     "tokens_out": 41,
+     "latency_s": 0.357,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":8000.0,\"interests\":[\"lighting\",\"spinning\",\"goodie_bag\"],\"product_type\":null,\"av"
+    },
+    {
+     "probe": "reader_4",
+     "tokens_in": 948,
+     "tokens_out": 30,
+     "latency_s": 0.289,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"cars\"],\"product_type\":null,\"avoid\":[]}"
+    },
+    {
+     "probe": "reader_5",
+     "tokens_in": 950,
+     "tokens_out": 30,
+     "latency_s": 0.29,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": false,
+     "output_head": "{\"child_age_years\":7.0,\"budget_max_lkr\":null,\"interests\":[\"doll\"],\"product_type\":\"doll\",\"avoid\":[]}"
+    },
+    {
+     "probe": "calibrate",
+     "tokens_in": 783,
+     "tokens_out": 1,
+     "latency_s": 0.108,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "reps": 64,
+     "output_head": "It"
+    },
+    {
+     "probe": "long",
+     "tokens_in": 1812,
+     "tokens_out": 16,
+     "latency_s": 0.312,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "reps": 150,
+     "output_head": "The repetition in your text is overwhelming, but I can see the pattern clearly now",
+     "fill": 0.885
+    }
+   ],
+   "latency_s": {
+    "short": 0.224,
+    "reader_mean": 0.328,
+    "reader_max": 0.357,
+    "long": 0.312
+   },
+   "predicted_per_second_mean": null,
+   "reader_valid_forms": 4,
+   "reader_requests": 5,
+   "thinking_leaks": 0,
+   "long_prompt": {
+    "reps": 150,
+    "tokens_in": 1812,
+    "fill": 0.885
+   },
+   "kv_cache_mib": null,
+   "peak_wired_gb": 4.51,
+   "wired_delta_gb": 2.44,
+   "monitor": {
+    "run_id": "ladder_mlx_q35_2b_4bit_gpu_20261130_060755",
+    "duration_s": 4.4,
+    "peak_wired_gb": 4.51,
+    "peak_rss_gb": 1.73,
+    "swap_delta_gb": 0.0,
+    "max_cpu_temp_c": 39.46,
+    "max_gpu_temp_c": 41.18,
+    "max_battery_temp_c": 30.37,
+    "mean_sys_w": 24.37,
+    "energy_j": 37.7,
+    "aborted": null
+   },
+   "cooldown": {
+    "waited_s": 121.4,
+    "cpu_temp_c": 35.49173,
+    "gpu_temp_c": 36.259674,
+    "start_below_c": 70,
+    "reached": true
+   }
+  },
+  {
+   "runtime": "mlx",
+   "key": "gr42_3b",
+   "quant": "4bit",
+   "device": "gpu",
+   "label": "Granite-4.2-3B",
+   "params_b": 3.0,
+   "size_gb": 1.924,
+   "estimate_gb": 3.02,
+   "budget_gb": 5.0,
+   "run_id": "ladder_mlx_gr42_3b_4bit_gpu_20261130_061001",
+   "started": "2026-11-30T06:10:01",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 86% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": true,
+     "detail": "10.0 GB available, need 3.0 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 3.0 GB, budget 5.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.17,
+   "available_before_gb": 9.99,
+   "swap_before_gb": 0.0,
+   "outcome": "OK",
+   "reason": null,
+   "error": null,
+   "load_s": 2.1,
+   "runtime_version": "mlx 0.32.5, mlx-lm 0.32.2",
+   "server_started": true,
+   "server_log": "logs/local_servers/ladder_mlx_gr42_3b_4bit_gpu_20261130_061001.log",
+   "requests": [
+    {
+     "probe": "short",
+     "tokens_in": 24,
+     "tokens_out": 32,
+     "latency_s": 0.513,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "output_head": "Sure! Here's a simple, safe, and engaging toy idea for a 5-year-old:\n\n**\"Colorful Building Blocks with Animal"
+    },
+    {
+     "probe": "reader_1",
+     "tokens_in": 989,
+     "tokens_out": 39,
+     "latency_s": 0.652,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":11.0,\"budget_max_lkr\":null,\"interests\":[\"board games\",\"property buying\"],\"product_type\":\"games\",\"avoi"
+    },
+    {
+     "probe": "reader_2",
+     "tokens_in": 988,
+     "tokens_out": 36,
+     "latency_s": 0.388,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[],\"product_type\":null,\"avoid\":[\"batteries\"]}"
+    },
+    {
+     "probe": "reader_3",
+     "tokens_in": 996,
+     "tokens_out": 39,
+     "latency_s": 0.42,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"party\",\"goodie bags\"],\"product_type\":null,\"avoid\":[]}"
+    },
+    {
+     "probe": "reader_4",
+     "tokens_in": 976,
+     "tokens_out": 35,
+     "latency_s": 0.378,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"cars\"],\"product_type\":\"vehicles\",\"avoid\":[]}"
+    },
+    {
+     "probe": "reader_5",
+     "tokens_in": 978,
+     "tokens_out": 37,
+     "latency_s": 0.401,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":7.0,\"budget_max_lkr\":null,\"interests\":[\"dolls\"],\"product_type\":\"dolls\",\"avoid\":[]}"
+    },
+    {
+     "probe": "calibrate",
+     "tokens_in": 786,
+     "tokens_out": 1,
+     "latency_s": 0.207,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "reps": 64,
+     "output_head": "It"
+    },
+    {
+     "probe": "long",
+     "tokens_in": 1815,
+     "tokens_out": 16,
+     "latency_s": 0.595,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "reps": 150,
+     "output_head": "It looks like your message has been repeated many times with the same sentence:  ",
+     "fill": 0.886
+    }
+   ],
+   "latency_s": {
+    "short": 0.513,
+    "reader_mean": 0.448,
+    "reader_max": 0.652,
+    "long": 0.595
+   },
+   "predicted_per_second_mean": null,
+   "reader_valid_forms": 5,
+   "reader_requests": 5,
+   "thinking_leaks": 0,
+   "long_prompt": {
+    "reps": 150,
+    "tokens_in": 1815,
+    "fill": 0.886
+   },
+   "kv_cache_mib": null,
+   "peak_wired_gb": 5.34,
+   "wired_delta_gb": 3.17,
+   "monitor": {
+    "run_id": "ladder_mlx_gr42_3b_4bit_gpu_20261130_061001",
+    "duration_s": 5.4,
+    "peak_wired_gb": 5.34,
+    "peak_rss_gb": 2.28,
+    "swap_delta_gb": 0.0,
+    "max_cpu_temp_c": 41.43,
+    "max_gpu_temp_c": 46.54,
+    "max_battery_temp_c": 30.33,
+    "mean_sys_w": 27.56,
+    "energy_j": 72.3,
+    "aborted": null
+   },
+   "cooldown": {
+    "waited_s": 121.4,
+    "cpu_temp_c": 35.382355,
+    "gpu_temp_c": 36.154018,
+    "start_below_c": 70,
+    "reached": true
+   }
+  },
+  {
+   "runtime": "mlx",
+   "key": "q35_4b",
+   "quant": "4bit",
+   "device": "gpu",
+   "label": "Qwen3.5-4B",
+   "params_b": 4.0,
+   "size_gb": 2.851,
+   "estimate_gb": 3.95,
+   "budget_gb": 5.0,
+   "run_id": "ladder_mlx_q35_4b_4bit_gpu_20261130_061209",
+   "started": "2026-11-30T06:12:09",
+   "preflight": [
+    {
+     "check": "power",
+     "ok": true,
+     "detail": "AC=True, battery 88% (need AC and >= 30%)"
+    },
+    {
+     "check": "low power mode off",
+     "ok": true,
+     "detail": "lowpowermode=0"
+    },
+    {
+     "check": "no thermal warning",
+     "ok": true,
+     "detail": "pmset -g therm"
+    },
+    {
+     "check": "GPU wired limit untouched",
+     "ok": true,
+     "detail": "iogpu.wired_limit_mb=0"
+    },
+    {
+     "check": "swap",
+     "ok": true,
+     "detail": "0.0 GB used (max 4 GB; restart the Mac if higher)"
+    },
+    {
+     "check": "memory pressure normal",
+     "ok": true,
+     "detail": "level 1 (1 = normal)"
+    },
+    {
+     "check": "memory available",
+     "ok": true,
+     "detail": "10.1 GB available, need 4.0 + 3 GB left free after loading"
+    },
+    {
+     "check": "within budget",
+     "ok": true,
+     "detail": "estimate 4.0 GB, budget 5.0 GB"
+    },
+    {
+     "check": "disk",
+     "ok": true,
+     "detail": "594 GB free"
+    },
+    {
+     "check": "port free",
+     "ok": true,
+     "detail": "127.0.0.1:8091"
+    }
+   ],
+   "wired_before_gb": 2.09,
+   "available_before_gb": 10.11,
+   "swap_before_gb": 0.0,
+   "outcome": "OK",
+   "reason": null,
+   "error": null,
+   "load_s": 2.2,
+   "runtime_version": "mlx 0.32.5, mlx-lm 0.32.2",
+   "server_started": true,
+   "server_log": "logs/local_servers/ladder_mlx_q35_4b_4bit_gpu_20261130_061209.log",
+   "requests": [
+    {
+     "probe": "short",
+     "tokens_in": 21,
+     "tokens_out": 32,
+     "latency_s": 0.5,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "output_head": "That's a wonderful age to choose! At 5 years old, children are developing fine motor skills, imagination, and a love for"
+    },
+    {
+     "probe": "reader_1",
+     "tokens_in": 962,
+     "tokens_out": 42,
+     "latency_s": 0.782,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":11.0,\"budget_max_lkr\":null,\"interests\":[\"property buying\",\"family board game\",\"Ohio State\",\"themed\"],"
+    },
+    {
+     "probe": "reader_2",
+     "tokens_in": 960,
+     "tokens_out": 39,
+     "latency_s": 0.714,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":null,\"budget_max_lkr\":null,\"interests\":[\"rc cars\",\"rc planes\",\"batteries\"],\"product_type\":null,\"avoid"
+    },
+    {
+     "probe": "reader_3",
+     "tokens_in": 968,
+     "tokens_out": 37,
+     "latency_s": 0.701,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"lights\",\"spinning\",\"party favors\"],\"product_type\":\"plush\",\"av"
+    },
+    {
+     "probe": "reader_4",
+     "tokens_in": 948,
+     "tokens_out": 30,
+     "latency_s": 0.616,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":6.0,\"budget_max_lkr\":null,\"interests\":[\"cars\"],\"product_type\":\"vehicles\",\"avoid\":[]}"
+    },
+    {
+     "probe": "reader_5",
+     "tokens_in": 950,
+     "tokens_out": 32,
+     "latency_s": 0.635,
+     "finish_reason": "stop",
+     "thinking_leak": false,
+     "valid_form": true,
+     "output_head": "{\"child_age_years\":7.0,\"budget_max_lkr\":null,\"interests\":[\"dolls\"],\"product_type\":\"dolls\",\"avoid\":[]}"
+    },
+    {
+     "probe": "calibrate",
+     "tokens_in": 783,
+     "tokens_out": 1,
+     "latency_s": 0.25,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "reps": 64,
+     "output_head": "It"
+    },
+    {
+     "probe": "long",
+     "tokens_in": 1812,
+     "tokens_out": 16,
+     "latency_s": 0.718,
+     "finish_reason": "length",
+     "thinking_leak": false,
+     "reps": 150,
+     "output_head": "It seems like you've repeated the same sentence many times:\n\n> \"The",
+     "fill": 0.885
+    }
+   ],
+   "latency_s": {
+    "short": 0.5,
+    "reader_mean": 0.69,
+    "reader_max": 0.782,
+    "long": 0.718
+   },
+   "predicted_per_second_mean": null,
+   "reader_valid_forms": 5,
+   "reader_requests": 5,
+   "thinking_leaks": 0,
+   "long_prompt": {
+    "reps": 150,
+    "tokens_in": 1812,
+    "fill": 0.885
+   },
+   "kv_cache_mib": null,
+   "peak_wired_gb": 5.85,
+   "wired_delta_gb": 3.76,
+   "monitor": {
+    "run_id": "ladder_mlx_q35_4b_4bit_gpu_20261130_061209",
+    "duration_s": 6.5,
+    "peak_wired_gb": 5.85,
+    "peak_rss_gb": 2.68,
+    "swap_delta_gb": 0.0,
+    "max_cpu_temp_c": 40.4,
+    "max_gpu_temp_c": 50.48,
+    "max_battery_temp_c": 30.3,
+    "mean_sys_w": 42.02,
+    "energy_j": 151.7,
+    "aborted": null
+   },
+   "cooldown": {
+    "waited_s": 121.4,
+    "cpu_temp_c": 34.159466,
+    "gpu_temp_c": 34.927826,
+    "start_below_c": 70,
+    "reached": true
+   }
+  }
+ ],
+ "runs": [
+  {
+   "started": "2026-11-30T05:48:44",
+   "runtimes": [
+    "gguf",
+    "mlx"
+   ],
+   "keys": "all",
+   "git_commit": "fcb2466",
+   "uncommitted_changes": false,
+   "host": {
+    "platform": "macOS-26.7.1-arm64-arm-64bit",
+    "chip": "Apple M5 Pro",
+    "memory_gb": 24,
+    "python": "3.11.18"
+   },
+   "attempts": [
+    "gguf/q35_0p8b/q4_k_m/gpu: OK",
+    "gguf/nux2_2b/q4_k_m/gpu: OK",
+    "gguf/lfm3_1p7b/q4_k_m/gpu: OK",
+    "gguf/q35_2b/q4_k_m/gpu: OK",
+    "gguf/gr42_3b/q4_k_m/gpu: OK",
+    "gguf/q35_4b/q4_k_m/gpu: OK",
+    "gguf/q35_9b/q4_k_m/gpu: BUDGET",
+    "gguf/q35_9b/q4_k_m/cpu: BUDGET",
+    "mlx/q25_0p5b/4bit/gpu: OK",
+    "mlx/q35_0p8b/4bit/gpu: OK",
+    "mlx/q25_1p5b/4bit/gpu: OK",
+    "mlx/q35_2b/4bit/gpu: OK",
+    "mlx/gr42_3b/4bit/gpu: OK",
+    "mlx/q35_4b/4bit/gpu: OK"
+   ],
+   "missing": [],
+   "not_reached": [],
+   "stopped": null,
+   "finished": "2026-11-30T06:12:17"
+  }
+ ]
+}

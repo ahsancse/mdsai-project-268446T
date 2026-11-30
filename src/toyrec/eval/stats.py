@@ -45,3 +45,27 @@ def mcnemar(a, b) -> dict:
     n = a_only + b_only
     p = 1.0 if n == 0 else float(min(1.0, 2 * stats.binom.cdf(min(a_only, b_only), n, 0.5)))
     return {"a_only": a_only, "b_only": b_only, "p": p}
+
+
+def holm(pvals) -> list[float]:
+    """Holm-Bonferroni adjusted p-values (step-down, monotone, capped at 1), in the input order."""
+    p = np.asarray(pvals, float)
+    m = len(p)
+    order = np.argsort(p, kind="stable")
+    adj = np.empty(m)
+    running = 0.0
+    for rank, i in enumerate(order):
+        running = max(running, min(1.0, (m - rank) * p[i]))
+        adj[i] = running
+    return [float(v) for v in adj]
+
+
+def holm_alphas(pvals, alpha: float = 0.05) -> list[float]:
+    """Per-test significance levels of Holm's step-down procedure, in the input order: the test with the k-th smallest
+    p-value (k = 0, 1, ...) is judged at alpha / (m - k); a CI at that level matches the corrected test."""
+    p = np.asarray(pvals, float)
+    m = len(p)
+    out = np.empty(m)
+    for rank, i in enumerate(np.argsort(p, kind="stable")):
+        out[i] = alpha / (m - rank)
+    return [float(v) for v in out]

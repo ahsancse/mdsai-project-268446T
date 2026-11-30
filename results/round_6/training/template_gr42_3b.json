@@ -1,0 +1,103 @@
+{
+ "kind": "template_check",
+ "base_key": "gr42_3b",
+ "tokenizer": "/Users/ahsanshamsudeen/Documents/MDSAI-2026/Semester-3/Capstone Project/mdsai-project-268446T/models/hf/gr42_3b-mlx",
+ "data": "/Users/ahsanshamsudeen/Documents/MDSAI-2026/Semester-3/Capstone Project/mdsai-project-268446T/data/extractor_distil_v3",
+ "rows": [
+  204,
+  912,
+  1828,
+  2006,
+  2253
+ ],
+ "serving_kwargs": {
+  "enable_thinking": false
+ },
+ "ok": true,
+ "variants": {
+  "plain": {
+   "required": false,
+   "template_args": "no template arguments",
+   "rows": 5,
+   "failures": [
+    {
+     "row": 204,
+     "detail": "differs at character 200: serving '\\n<|im_start|>assistant\\n<think>\\n' vs training '\\n<|im_start|>assistant\\n<think></think>{\"child_age_years\": 11'"
+    },
+    {
+     "row": 912,
+     "detail": "differs at character 208: serving '\\n<|im_start|>assistant\\n<think>\\n' vs training '\\n<|im_start|>assistant\\n<think></think>{\"child_age_years\": nu'"
+    },
+    {
+     "row": 1828,
+     "detail": "differs at character 226: serving '\\n<|im_start|>assistant\\n<think>\\n' vs training '\\n<|im_start|>assistant\\n<think></think>{\"child_age_years\": 6.'"
+    },
+    {
+     "row": 2006,
+     "detail": "differs at character 236: serving '\\n<|im_start|>assistant\\n<think>\\n' vs training '\\n<|im_start|>assistant\\n<think></think>{\"child_age_years\": 3.'"
+    },
+    {
+     "row": 2253,
+     "detail": "differs at character 242: serving '\\n<|im_start|>assistant\\n<think>\\n' vs training '\\n<|im_start|>assistant\\n<think></think>{\"child_age_years\":9.0'"
+    }
+   ],
+   "ok": false,
+   "notes": []
+  },
+  "mlx_lm_training": {
+   "required": false,
+   "template_args": {
+    "enable_thinking": true
+   },
+   "rows": 5,
+   "failures": [
+    {
+     "row": 204,
+     "detail": "differs at character 200: serving '\\n<|im_start|>assistant\\n<think>\\n' vs training '\\n<|im_start|>assistant\\n<think></think>{\"child_age_years\": 11'"
+    },
+    {
+     "row": 912,
+     "detail": "differs at character 208: serving '\\n<|im_start|>assistant\\n<think>\\n' vs training '\\n<|im_start|>assistant\\n<think></think>{\"child_age_years\": nu'"
+    },
+    {
+     "row": 1828,
+     "detail": "differs at character 226: serving '\\n<|im_start|>assistant\\n<think>\\n' vs training '\\n<|im_start|>assistant\\n<think></think>{\"child_age_years\": 6.'"
+    },
+    {
+     "row": 2006,
+     "detail": "differs at character 236: serving '\\n<|im_start|>assistant\\n<think>\\n' vs training '\\n<|im_start|>assistant\\n<think></think>{\"child_age_years\": 3.'"
+    },
+    {
+     "row": 2253,
+     "detail": "differs at character 242: serving '\\n<|im_start|>assistant\\n<think>\\n' vs training '\\n<|im_start|>assistant\\n<think></think>{\"child_age_years\":9.0'"
+    }
+   ],
+   "ok": false,
+   "notes": []
+  },
+  "serving": {
+   "required": true,
+   "template_args": {
+    "enable_thinking": false
+   },
+   "rows": 5,
+   "failures": [],
+   "ok": true,
+   "notes": []
+  },
+  "loss_mask": {
+   "required": true,
+   "template_args": "token level",
+   "rows": 5,
+   "failures": [],
+   "ok": true,
+   "notes": [
+    "exact"
+   ]
+  }
+ },
+ "example": {
+  "row": 204,
+  "trained_completion": "{\"child_age_years\": 11.0, \"budget_max_lkr\": null, \"interests\": [\"superheroes\"], \"product_type\": \"figures\", \"avoid\": []}<|im_end|>\n"
+ }
+}

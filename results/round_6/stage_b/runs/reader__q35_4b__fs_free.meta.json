@@ -1,0 +1,78 @@
+{
+ "role": "reader",
+ "key": "q35_4b",
+ "condition": "fs_free",
+ "opts": {
+  "backend": "local",
+  "local_model": "q35_4b",
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "prompt": "guide_v3_fs4",
+  "constrained": false,
+  "adapter": null
+ },
+ "model_id": "local:gguf:ggml-org/Qwen3.5-4B-GGUF@8d43d974efc4:q4_k_m+-:guide_v3_fs4:free:d474d277d6",
+ "data": {
+  "file": "data/extractor_distil_v3/valid.jsonl",
+  "rows": 498,
+  "limit": null,
+  "strata": {
+   "distilled": 198,
+   "paraphrased": 110,
+   "template": 190
+  }
+ },
+ "n_rows": 498,
+ "cooldown": {
+  "paused_s": 120,
+  "waited_s": 1.3,
+  "start_temp_c": 43.879837,
+  "below_start_c": true,
+  "macmon": true
+ },
+ "started": "2026-11-30T06:43:20",
+ "finished": "2026-11-30T06:48:31",
+ "duration_s": 311.2,
+ "server": {
+  "role": "reader",
+  "port": 8091,
+  "pid": 12386,
+  "runtime": "llama_cpp",
+  "model_key": "q35_4b",
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "adapter": null,
+  "repo": "ggml-org/Qwen3.5-4B-GGUF",
+  "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+  "file": "models/hf/q35_4b-gguf/Qwen3.5-4B-Q4_K_M.gguf",
+  "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+  "adapter_sha256": null,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+  "ctx": 2048,
+  "device": "gpu",
+  "size_gb": 2.824,
+  "estimate_gb": 3.92,
+  "log": "logs/local_servers/stageb_reader__q35_4b__fs_free_20261130_064320.log",
+  "run_id": "stageb_reader__q35_4b__fs_free_20261130_064320",
+  "load_s": 1.0
+ },
+ "resources": {
+  "run_id": "stageb_reader__q35_4b__fs_free_20261130_064320",
+  "duration_s": 309.7,
+  "peak_wired_gb": 6.07,
+  "peak_rss_gb": 3.43,
+  "swap_delta_gb": 0.0,
+  "max_cpu_temp_c": 80.93,
+  "max_gpu_temp_c": 91.56,
+  "max_battery_temp_c": 30.89,
+  "mean_sys_w": 62.68,
+  "energy_j": 19270.7,
+  "aborted": null,
+  "energy_j_per_request": 38.7
+ },
+ "git_commit": "fcb2466",
+ "uncommitted_code_changes": true
+}

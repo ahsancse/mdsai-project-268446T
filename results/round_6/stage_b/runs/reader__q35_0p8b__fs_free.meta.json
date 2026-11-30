@@ -1,0 +1,78 @@
+{
+ "role": "reader",
+ "key": "q35_0p8b",
+ "condition": "fs_free",
+ "opts": {
+  "backend": "local",
+  "local_model": "q35_0p8b",
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "prompt": "guide_v3_fs4",
+  "constrained": false,
+  "adapter": null
+ },
+ "model_id": "local:gguf:unsloth/Qwen3.5-0.8B-GGUF@6ab461498e20:q4_k_m+-:guide_v3_fs4:free:c8dee8b7e1",
+ "data": {
+  "file": "data/extractor_distil_v3/valid.jsonl",
+  "rows": 498,
+  "limit": null,
+  "strata": {
+   "distilled": 198,
+   "paraphrased": 110,
+   "template": 190
+  }
+ },
+ "n_rows": 498,
+ "cooldown": {
+  "paused_s": 120,
+  "waited_s": 1.4,
+  "start_temp_c": 42.645832,
+  "below_start_c": true,
+  "macmon": true
+ },
+ "started": "2026-11-30T06:23:42",
+ "finished": "2026-11-30T06:25:11",
+ "duration_s": 89.1,
+ "server": {
+  "role": "reader",
+  "port": 8091,
+  "pid": 9269,
+  "runtime": "llama_cpp",
+  "model_key": "q35_0p8b",
+  "format": "gguf",
+  "quant": "q4_k_m",
+  "adapter": null,
+  "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+  "revision": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+  "file": "models/hf/q35_0p8b-gguf/Qwen3.5-0.8B-Q4_K_M.gguf",
+  "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+  "adapter_sha256": null,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "runtime_version": "version: 1.1.0 (build 12774, commit 171527522)",
+  "ctx": 2048,
+  "device": "gpu",
+  "size_gb": 0.496,
+  "estimate_gb": 1.6,
+  "log": "logs/local_servers/stageb_reader__q35_0p8b__fs_free_20261130_062342.log",
+  "run_id": "stageb_reader__q35_0p8b__fs_free_20261130_062342",
+  "load_s": 1.0
+ },
+ "resources": {
+  "run_id": "stageb_reader__q35_0p8b__fs_free_20261130_062342",
+  "duration_s": 88.5,
+  "peak_wired_gb": 3.23,
+  "peak_rss_gb": 0.84,
+  "swap_delta_gb": 0.0,
+  "max_cpu_temp_c": 68.65,
+  "max_gpu_temp_c": 77.26,
+  "max_battery_temp_c": 30.44,
+  "mean_sys_w": 53.51,
+  "energy_j": 4613.9,
+  "aborted": null,
+  "energy_j_per_request": 9.26
+ },
+ "git_commit": "fcb2466",
+ "uncommitted_code_changes": true
+}

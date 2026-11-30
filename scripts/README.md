@@ -50,6 +50,7 @@ Every script runs the hardware pre-flight first and supervises each server with 
 | `stress_test.py` | adversarial inputs; reports "no exception" and "behaved as expected" separately | `stress.csv` |
 | `local_screen.py` | round 6 Stage B: screens local readers and writers on development data only (never the 90 requests) | `results/round_6/stage_b/` |
 | `local_judge_study.py` | round 6 Stage D: agreement of local judges with the Claude judge (audit pairs, cached grades, claim support) | `results/round_6/stage_d/` |
+| `round6_decide.py` | round 6: applies the pre-registered choice rules (`configs/local_models.yaml` `decision:`) to the Stage B summaries - eligibility, the chosen reader and writer, the LoRA shortlist | `results/round_6/stage_b/*_decision.{csv,json}` |
 | `judge_audit_stats.py` | agreement between the relevance judge and blind double annotation | `results/judge_audit/` |
 
 ## `reports/` - documents and figures (read result files only; no number is typed by hand)
