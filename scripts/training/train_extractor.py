@@ -23,6 +23,11 @@ configs/local_models.yaml safety.budgets_gb.training. Records go to results/roun
 --check-template loads only the tokenizer and renders 5 training rows. It passes when the prompt the server builds
 (with the model's chat_template_kwargs) is a prefix of the rendering mlx-lm trains on, and mlx-lm's loss mask ends no
 later than that prompt. The plain check (no template arguments) is reported as information.
+--resume-from <dir>/NNNNNNN_adapters.safetensors continues a stopped run from its checkpoint saved after NNNNNNN
+iterations: the checkpoint is copied into the adapter folder as resumed_from_NNNNNNN.safetensors, the stopped run's
+files are replaced, and mlx-lm trains the remaining iterations from those weights. mlx-lm restarts the optimizer
+state (Adam moments) and the data order, so a resumed run is close to, but not the same as, an uninterrupted run;
+train_meta.json records the resume (file, sha256, iterations done).
 """
 from __future__ import annotations
 
@@ -129,6 +134,28 @@ def clear_adapter_artefacts(adapter: Path) -> list[str]:
             p.unlink()
             removed.append(p.name)
     return removed
+
+
+RESUMED = re.compile(r"(\d+)_adapters\.safetensors")
+
+
+def resume_config(lora_cfg: dict, checkpoint: Path, adapter: Path) -> tuple[dict, dict]:
+    """(config for the remaining iterations, resume record). The checkpoint's iteration count comes from its name
+    (mlx-lm writes NNNNNNN_adapters.safetensors after NNNNNNN micro-batch iterations); it must lie inside the run and
+    on an optimizer step (a multiple of the accumulation steps)."""
+    m = RESUMED.fullmatch(checkpoint.name)
+    if not m:
+        raise ValueError(f"{checkpoint.name}: expected a checkpoint named NNNNNNN_adapters.safetensors")
+    done, accum = int(m.group(1)), int(lora_cfg.get("grad_accumulation_steps", 1))
+    if not 0 < done < lora_cfg["iters"]:
+        raise ValueError(f"checkpoint after {done} iterations is outside the run of {lora_cfg['iters']} iterations")
+    if done % accum:
+        raise ValueError(f"checkpoint after {done} iterations is not on an optimizer step (accumulation {accum})")
+    kept = adapter / f"resumed_from_{done:07d}.safetensors"
+    cfg = {**lora_cfg, "iters": lora_cfg["iters"] - done, "resume_adapter_file": str(kept)}
+    return cfg, {"checkpoint": str(checkpoint), "kept_as": str(kept), "iters_done": done,
+                 "iters_total": lora_cfg["iters"], "iters_remaining": lora_cfg["iters"] - done,
+                 "note": "optimizer state and data order restart in the resumed run (mlx-lm --resume-adapter-file)"}
 
 
 def check_base_files(key: str) -> list[str]:
@@ -575,7 +602,8 @@ def print_plan(args, lora_cfg: dict) -> None:
     print(f"# command: {sys.executable} -m mlx_lm lora -c {adapter / 'lora_config.yaml'}")
     if adapter.is_dir() and any(adapter.iterdir()):
         print(f"# {adapter} exists: a real run " + ("replaces its training files (--force)" if args.force
-                                                     else "refuses without --force"))
+                                                     else "keeps the checkpoint and replaces the stopped run's files"
+                                                     if getattr(args, "resume_from", None) else "refuses without --force"))
     if args.base:
         problems = check_base_files(args.base)
         print(f"# base files ({pinned_mlx(args.base)['local_dir']}): " + ("complete" if not problems else "; ".join(problems)))
@@ -607,6 +635,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                          "monitor; the full run starts only if the peak memory is within configs/local_models.yaml "
                          "safety.budgets_gb.training")
     ap.add_argument("--probe-only", action="store_true", help="stop after the probe")
+    ap.add_argument("--resume-from", default=None, metavar="CHECKPOINT",
+                    help="continue a stopped run from its NNNNNNN_adapters.safetensors checkpoint (see above)")
     ap.add_argument("--check-template", action="store_true",
                     help=f"only check on {TEMPLATE_ROWS} training rows that the served prompt is a prefix of the "
                          "trained rendering and the loss mask covers the whole completion (loads the tokenizer only)")
@@ -617,6 +647,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         ap.error("--probe N needs N >= 1")
     if args.probe_only and args.probe is None:
         ap.error("--probe-only needs --probe N")
+    if args.resume_from and (args.probe_only or args.check_template):
+        ap.error("--resume-from trains; it cannot be combined with --probe-only or --check-template")
     if args.data is None or args.adapter is None:
         data, adapter = default_paths(args.base)
         args.data = args.data if args.data is not None else data
@@ -636,13 +668,26 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as e:
         raise SystemExit(str(e)) from e
     out_dir = RESULTS / args.out
+    resume = None
+    if args.resume_from:
+        ckpt = Path(args.resume_from)
+        if not ckpt.is_file():
+            raise SystemExit(f"{ckpt}: no such checkpoint")
+        try:
+            lora_cfg, resume = resume_config(lora_cfg, ckpt, Path(args.adapter))
+        except ValueError as e:
+            raise SystemExit(str(e)) from e
+        resume["checkpoint_sha256"] = file_sha256(ckpt)
     if args.dry_run:
         print_plan(args, lora_cfg)
+        if resume:
+            print(f"# resume: {resume['iters_done']} of {resume['iters_total']} iterations done; "
+                  f"{resume['iters_remaining']} to go from {resume['checkpoint']} (kept as {resume['kept_as']})")
         return 0
     if args.check_template:
         return 0 if run_template_check(args.base, args.data, out_dir) else 1
     adapter, name = Path(args.adapter), Path(args.adapter).name
-    if not args.probe_only:
+    if resume is None and not args.probe_only:
         check_adapter_dir(adapter, args.force)
     if args.base and (problems := check_base_files(args.base)):
         raise SystemExit(f"{args.base}: pinned MLX files not ready: {'; '.join(problems[:4])}")
@@ -659,9 +704,15 @@ def main(argv: list[str] | None = None) -> int:
         if args.probe_only:
             return 0
         guard_machine(need_gb=probe["memory"]["peak_gb"])
-    if args.force and (removed := clear_adapter_artefacts(adapter)):
-        print(f"--force: removed {len(removed)} files of the earlier run from {adapter}")
     adapter.mkdir(parents=True, exist_ok=True)
+    if resume:                                   # keep the checkpoint under a name the clean-up never removes
+        kept = Path(resume["kept_as"])
+        if Path(resume["checkpoint"]).resolve() != kept.resolve():
+            kept.write_bytes(Path(resume["checkpoint"]).read_bytes())
+        if file_sha256(kept) != resume["checkpoint_sha256"]:
+            raise SystemExit(f"copy of the checkpoint {kept} does not match its source")
+    if (args.force or resume) and (removed := clear_adapter_artefacts(adapter)):
+        print(f"{'--resume-from' if resume else '--force'}: removed {len(removed)} files of the earlier run from {adapter}")
     cfg_path = adapter / "lora_config.yaml"
     cfg_path.write_text(yaml.safe_dump(lora_cfg))
     run = run_training(cfg_path, f"train_{name}_{time.strftime('%Y%m%d_%H%M%S')}", adapter / "train.log", out_dir,
@@ -677,7 +728,7 @@ def main(argv: list[str] | None = None) -> int:
             "returncode": run["returncode"], "aborted": run["aborted"], "versions": versions(), "git": git_info(),
             "layers": layers, "config": lora_cfg, "run_id": run["run_id"], "log": run["log"],
             "probe": {k: probe[k] for k in ("run_id", "iters", "rows", "ok", "reason", "memory", "wall_time_s")} if probe else None,
-            "finished": time.strftime("%Y-%m-%dT%H:%M:%S")}
+            "resumed": resume, "finished": time.strftime("%Y-%m-%dT%H:%M:%S")}
     status = ("aborted" if run["aborted"] else "failed" if run["returncode"] != 0
               else "layers_missing" if layers and layers.get("ok") is False else "ok")
     if trained:

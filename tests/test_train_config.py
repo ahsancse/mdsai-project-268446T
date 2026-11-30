@@ -364,3 +364,15 @@ def test_probe_only_stops_after_the_probe(flow):
     (flow["adapter"] / "adapters.safetensors").write_bytes(b"keep")    # untouched: the probe uses a temporary folder
     assert te.main([*flow["argv"], "--probe", "2", "--probe-only"]) == 0
     assert len(flow["calls"]) == 1 and [p.name for p in flow["adapter"].iterdir()] == ["adapters.safetensors"]
+
+
+def test_resume_config(tmp_path):
+    cfg = {"iters": 8000, "grad_accumulation_steps": 8, "batch_size": 1}
+    got, rec = te.resume_config(cfg, tmp_path / "0001600_adapters.safetensors", tmp_path / "a")
+    assert got["iters"] == 6400 and got["resume_adapter_file"] == str(tmp_path / "a" / "resumed_from_0001600.safetensors")
+    assert (rec["iters_done"], rec["iters_total"], rec["iters_remaining"]) == (1600, 8000, 6400)
+    assert cfg["iters"] == 8000                                          # the input config is not changed
+    for bad in ("adapters.safetensors", "0008000_adapters.safetensors", "0001604_adapters.safetensors"):
+        with pytest.raises(ValueError):                                  # no count, end of run, not on an optimizer step
+            te.resume_config(cfg, tmp_path / bad, tmp_path / "a")
+    assert not te.CHECKPOINT.fullmatch("resumed_from_0001600.safetensors")   # the kept copy survives the clean-up
