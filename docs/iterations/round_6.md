@@ -244,21 +244,28 @@ of all cached grades, D2, was left out for time). Local grades stay in `results/
 **Local judge Qwen3.5-4B: not fit for screening**
 
 | Measure | Value [95% CI] | Rule | Result |
-|:---------------------------------|-------------------:|:-----|:-------|
-| Audit pairs (120): weighted kappa vs annotator consensus | 0.628 [0.501, 0.731] | >= 0.7 | **fail** |
-| Audit pairs (120): weighted kappa vs Claude | 0.589 [0.450, 0.708] | - |  |
-| D1: items with a valid local grade | 90.8% | - |  |
+|:---------------------------------|-------------------:|:------|:-------|
+| Audit pairs (120): weighted kappa vs annotator consensus | 0.623 [0.492, 0.726] | >= 0.7 | **fail** |
+| Audit pairs (120): weighted kappa vs Claude | 0.585 [0.442, 0.701] | - |  |
+| Explanations (300): agreement on 'any unsupported claim' | 0.685 [0.556, 0.811] | >= 0.85 | **fail** |
+| Explanations (300): Cohen's kappa | 0.365 [0.105, 0.611] | >= 0.6 | **fail** |
+| Order of the writers by unsupported rate (Kendall tau) | 0.552 | - |  |
+| D1: items with a valid local grade | 98.3% | - |  |
 | D1: seconds per item (local) | 0.81 | - |  |
-| D3: items with a valid local grade | 0.0% | - |  |
+| D3: items with a valid local grade | 18.0% | - |  |
+| D3: seconds per item (local) | 1.06 | - |  |
 <!-- /R6:judge -->
 
-- **Not fit for screening.** On the 109 audit pairs it graded, the local judge reaches a weighted kappa of
-  0.63 [0.50, 0.73] against the annotator consensus and 0.59
-  [0.45, 0.71] against the Claude judge, below the pre-registered 0.70; the Claude judge itself
-  reaches 0.86 against the same consensus. It grades a pair in 0.8 s at no cloud cost.
-- **The study is incomplete.** The monitor stopped the judge server under memory pressure (swap +2.2 GB at pressure
-  level 2; the judge needs an 8,192-token context) after 91% of the audit pairs; the claim-support part
-  (D3) was not run. The decision does not depend on it: one failed check is enough under the rule.
+- **Not fit for screening.** Relevance (118 of the 120 audit pairs graded): weighted kappa 0.62 [0.49, 0.73] against
+  the annotator consensus and 0.58 [0.44, 0.70] against the Claude judge, below the pre-registered 0.70; the Claude judge
+  reaches 0.86 against the same consensus. Claim support (54 of 300 sampled explanations judged): agreement with the
+  Claude judge on "any unsupported claim" 69% [0.56, 0.81] and kappa 0.37, against required 0.85 and 0.60
+  (the Claude judge's test-retest agreement is 93%). A relevance pair takes 0.8 s at no cloud cost.
+- **The study is incomplete.** The monitor stopped the judge server twice under memory pressure (swap +2 GB at pressure
+  level 2; the judge needs an 8,192-token context): once after 98% of the audit pairs in the two runs
+  together, and again after 18% of the explanation sample. The re-grading of all cached grades (D2) was
+  left out. The decision does not depend on the missing parts: every check that was reached fails, and one failed
+  check is enough under the rule.
 
 ## Stage C - final comparison on the 90 development requests
 One run per system (`scripts/local/stage_c.sh q35_4b lora q35_2b fs_json`), fresh model calls, one judged pool with the
@@ -315,9 +322,9 @@ Holm-corrected together):
   is the interests field (F1 0.873 against 0.566): fine-tuning copies the teacher's labelling of interests, which is
   also the M2 reader's weak field (0.589). The development rows carry the teacher's labels, so they rewarded exactly
   that. This comparison was not pre-registered and is reported as a finding, not as the decision.
-- The monitor stopped runs seven times, each time as designed: one memory stop in the fine-tuning probe (batch 8), two
+- The monitor stopped runs eight times, each time as designed: one memory stop in the fine-tuning probe (batch 8), two
   stops of the Qwen3.5-4B training and one of the first Qwen3.5-0.8B writer run after losses of mains power, one
-  stop of the Qwen3.5-4B writer on swap growth, one stop under memory pressure with two servers loaded, and one stop
+  stop of the Qwen3.5-4B writer on swap growth, one stop under memory pressure with two servers loaded, and two stops
   of the judge server under memory pressure. The records are under `results/round_6/training/` and in
   `results/round_6/stage_b/failures.jsonl` (which shows a monitor stop as the server disconnecting). The writer runs
   listed in the table are complete re-runs.

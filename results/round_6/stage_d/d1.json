@@ -1,6 +1,6 @@
 {
  "part": "D1",
- "generated": "2026-11-30T15:27:10",
+ "generated": "2026-11-30T21:06:57",
  "settings": {
   "format": "gguf",
   "quant": "q4_k_m",
@@ -89,69 +89,69 @@
    },
    "coverage": {
     "n_items": 120,
-    "n_judged": 109,
-    "share": 0.908333
+    "n_judged": 118,
+    "share": 0.983333
    },
    "vs_claude": {
-    "n": 109,
-    "kappa_w": 0.588502,
-    "kappa_w_ci_lo": 0.449685,
-    "kappa_w_ci_hi": 0.707651,
-    "exact": 0.577982,
-    "within_1": 0.926606,
-    "binary": 0.844037,
-    "more_lenient_share": 0.357798,
-    "stricter_share": 0.06422,
+    "n": 118,
+    "kappa_w": 0.584892,
+    "kappa_w_ci_lo": 0.441995,
+    "kappa_w_ci_hi": 0.701387,
+    "exact": 0.584746,
+    "within_1": 0.923729,
+    "binary": 0.830508,
+    "more_lenient_share": 0.338983,
+    "stricter_share": 0.076271,
     "confusion_rater_rows_reference_cols": {
      "0": {
       "0": 28,
-      "1": 4,
-      "2": 2
+      "1": 5,
+      "2": 3
      },
      "1": {
-      "0": 5,
+      "0": 6,
       "1": 7,
       "2": 1
      },
      "2": {
       "0": 6,
       "1": 28,
-      "2": 28
+      "2": 34
      }
     }
    },
    "vs_consensus": {
-    "n": 109,
-    "kappa_w": 0.627788,
-    "kappa_w_ci_lo": 0.501403,
-    "kappa_w_ci_hi": 0.73142,
-    "exact": 0.66055,
-    "within_1": 0.917431,
-    "binary": 0.880734,
-    "more_lenient_share": 0.275229,
-    "stricter_share": 0.06422,
+    "n": 118,
+    "kappa_w": 0.623021,
+    "kappa_w_ci_lo": 0.491908,
+    "kappa_w_ci_hi": 0.726106,
+    "exact": 0.669492,
+    "within_1": 0.915254,
+    "binary": 0.872881,
+    "more_lenient_share": 0.254237,
+    "stricter_share": 0.076271,
     "confusion_rater_rows_reference_cols": {
      "0": {
       "0": 29,
-      "1": 1,
-      "2": 4
+      "1": 2,
+      "2": 5
      },
      "1": {
       "0": 3,
-      "1": 8,
+      "1": 9,
       "2": 2
      },
      "2": {
       "0": 5,
       "1": 22,
-      "2": 35
+      "2": 41
      }
     }
    },
    "claude_vs_consensus_same_items": {
-    "n": 109,
-    "kappa_w": 0.851939,
-    "exact": 0.825688
+    "n": 118,
+    "kappa_w": 0.859218,
+    "exact": 0.830508
    }
   }
  }

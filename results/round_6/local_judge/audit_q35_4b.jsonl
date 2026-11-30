@@ -107,3 +107,12 @@
 {"qid": "q071", "asin": "B0B46BN89X", "grade": 2, "judge": "q35_4b", "prompt": "v1", "text_sha": "9f7371ea63ba"}
 {"qid": "q076", "asin": "B09G2RZNQX", "grade": 2, "judge": "q35_4b", "prompt": "v1", "text_sha": "40418d1603db"}
 {"qid": "q076", "asin": "B0BF8WQDST", "grade": 2, "judge": "q35_4b", "prompt": "v1", "text_sha": "40418d1603db"}
+{"qid": "q042", "asin": "B0BHYPB2FS", "grade": 1, "judge": "q35_4b", "prompt": "v1", "text_sha": "e334e6ff5f6b"}
+{"qid": "q079", "asin": "B08YYLZJMQ", "grade": 2, "judge": "q35_4b", "prompt": "v1", "text_sha": "e40b2e3f6713"}
+{"qid": "q079", "asin": "B01IWX5FYW", "grade": 2, "judge": "q35_4b", "prompt": "v1", "text_sha": "e40b2e3f6713"}
+{"qid": "q022", "asin": "B089MRWF45", "grade": 2, "judge": "q35_4b", "prompt": "v1", "text_sha": "5d3f9129342b"}
+{"qid": "q022", "asin": "B08V6PM6J6", "grade": 2, "judge": "q35_4b", "prompt": "v1", "text_sha": "5d3f9129342b"}
+{"qid": "q028", "asin": "B07ZHWGPJY", "grade": 0, "judge": "q35_4b", "prompt": "v1", "text_sha": "fe88f652a51b"}
+{"qid": "q015", "asin": "B0033PRGK6", "grade": 2, "judge": "q35_4b", "prompt": "v1", "text_sha": "8adb13a9370d"}
+{"qid": "q054", "asin": "B0C76TH5K4", "grade": 0, "judge": "q35_4b", "prompt": "v1", "text_sha": "7ae8e66476af"}
+{"qid": "q080", "asin": "B07XNZWPWJ", "grade": 2, "judge": "q35_4b", "prompt": "v1", "text_sha": "677fc2f6c718"}
