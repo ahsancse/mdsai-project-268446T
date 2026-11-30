@@ -608,17 +608,39 @@ The rule reader, written for English, collapses with the language. Its `form_sco
 
 **Adapting the reader.** To adapt the small reader, Claude Sonnet 5.5 rewrote 450 training rows in Sinhala script and 450 in Singlish, with the labels unchanged. Each rewrite was fact-checked for age and budget and checked for shared wording with every evaluation request; 445 Sinhala and 365 Singlish rewrites were kept, 83 Singlish rewrites being dropped by the wording check. With 88 validation rows built the same way, the training set grows from 4,485 to 5,295 rows and the validation set from 498 to 586, and the reader is retrained on it with the M2 recipe. <!-- src: data/extractor_distil_v4_si/translate_report.json (train_sinhala, train_singlish, train_rows, valid_rows); docs/data/evaluation_sets_card.md (Requests) -->
 
-<!-- PENDING: local-context results of the small-model pipeline (M_slm_final), the reader retrained with Sinhala and Singlish rows (M_slm_si_final), and the fine-tuned and the prompted Qwen3.5-4B readers (rows to add to the reading table by language), and relevance and explanation judging for all systems (a table of NDCG@10, violations@10, coverage and unsupported-claim rates with paired tests); results/round_local/final/ (summary.csv, per_query.csv, paired_tests.csv, explanations_summary.csv) -->
+**Results on the local-context dataset.** All systems were run once on the 90 Lamaa-style requests against the modelled catalogue and scored on one judged pool (Table 21).
 
-*The local-context results of the small-model pipelines, the retrained reader and the Qwen3.5-4B readers, and the relevance and explanation measures on this dataset, are not yet available and will be reported here.*
+Table 21: Local-context dataset (90 requests in Sinhala script, Singlish and Sri Lankan English; 598 products). Each system run once; one judged pool. The dataset is modelled, so the numbers are expectations under its assumptions.
+
+| System | NDCG@10 [95% CI] | Violations@10 | form_score5 | form_score5: English / Singlish / Sinhala | Own text shown | Unsupported, own text | Median latency (s) |
+|:-----------------------|:---------------|------:|------:|:----------------|------:|:-----------|------:|
+| Keyword baseline | 0.282 [0.217, 0.351] | 33.7% | 0.539 | 0.768 / 0.529 / 0.400 | - | - | 0.00 |
+| Rules + template | 0.336 [0.272, 0.402] | 54.6% | 0.539 | 0.768 / 0.529 / 0.400 | - | - | 0.01 |
+| Small-model pipeline as built | 0.447 [0.372, 0.522] | 36.8% | 0.574 | 0.805 / 0.530 / 0.480 | 18.1% | 18.5% (54/292) | 1.37 |
+| Small-model pipeline, reader retrained with Sinhala and Singlish rows | 0.491 [0.417, 0.568] | 17.0% | 0.691 | 0.757 / 0.682 / 0.660 | 18.1% | 15.6% (46/294) | 1.42 |
+| Qwen3.5-4B fine-tuned reader + small writer | 0.556 [0.480, 0.628] | 13.8% | 0.665 | 0.819 / 0.607 / 0.640 | 14.8% | 20.0% (47/235) | 1.89 |
+| Qwen3.5-4B reader, prompted (retrieval only) | 0.586 [0.515, 0.654] | 24.0% | 0.771 | 0.869 / 0.684 / 0.822 | - | - | 0.55 |
+| Large-model version | 0.805 [0.761, 0.846] | 1.1% | 0.935 | 0.924 / 0.920 / 0.963 | 68.1% | 1.9% (20/1,052) | 5.79 |
+
+<!-- src: results/round_local/final/summary.csv; results/round_local/final/per_query.csv (form_score5 by difficulty = request language); results/round_local/final/paired_tests.csv; results/round_local/final/explanations_summary.csv; results/round_local/final/explanations_eval.csv -->
+
+The small-model pipeline as built on the English data reads the local-language requests poorly: its `form_score5` is 0.574 overall, 0.805 on the English requests but 0.530 on Singlish and 0.480 on Sinhala script, and it reads the child's age correctly in 51% of the requests. It still ranks better than rules + template (NDCG@10 0.447 against 0.336), because dense retrieval partly bridges the languages.
+
+Retraining the reader with the 810 Sinhala and Singlish rows raises `form_score5` to 0.691 (+0.117 [+0.073, +0.160], p < 0.0001), with age read correctly in 81% of the requests and constraint violations falling from 36.8% to 17.0% of the top-10 products. The gain in NDCG@10, from 0.447 to 0.491, is not significant (+0.044 [-0.034, +0.123], p = 0.16): the interests, which drive the query, remain the weak field (F1 0.424), since the reader must turn Sinhala words into English topics. On the English requests of this set the retrained reader scores 0.757 against 0.805 for the original.
+
+The newer 4B reader helps more. Fine-tuned (on English data only), it brings the pipeline to NDCG@10 0.556 (+0.109 [+0.029, +0.188], p = 0.005); prompted, it reaches 0.586 with the best interests among the local readers (F1 0.778), reading Sinhala script well (`form_score5` 0.822) but Singlish less well (0.684).
+
+The large-model version is far ahead in this setting: NDCG@10 0.805, +0.358 [+0.275, +0.440], p < 0.0001 over the small pipeline as built, a much wider gap than on the English requests, at a cloud cost of $13.46 per 1,000 requests and a median latency of 5.79 s against 1.37 s.
+
+The claim checks transfer less well than the reader. With reviews in Singlish, English and Sinhala as evidence, the small writer's own text is shown in 18.1% of the explanations, and 54 of its 292 claims are unsupported (18.5%); over everything shown the rate is 4.1%, about four times the rate on the English data. The verifier is an English entailment model, so evidence in Singlish or Sinhala no longer constrains what passes. The large model's own text is shown in 68.1% of the explanations with 20 of 1,052 claims unsupported. <!-- src: results/round_local/final/summary.csv; results/round_local/final/per_query.csv (form_score5 by difficulty = request language); results/round_local/final/paired_tests.csv; results/round_local/final/explanations_summary.csv; results/round_local/final/explanations_eval.csv -->
 
 # 9 Discussion
 
 ## 9.1 Answers to the research questions
 
-Table 21 summarises the answers; the paragraphs below interpret them.
+Table 22 summarises the answers; the paragraphs below interpret them.
 
-Table 21: Short answers to the research questions. <!-- src: results/summary.md:11-14, 24, 36-38, 63, 65, 70, 72, 118, 122-125; results/analysis/risk_coverage_summary.csv; results/round_test/pre/summary.csv; results/round_6/stage_c/adoption.json; results/round_6/stage_c/summary.csv; results/round_local/parts/cloud/summary.csv and per_query.csv -->
+Table 22: Short answers to the research questions. <!-- src: results/summary.md:11-14, 24, 36-38, 63, 65, 70, 72, 118, 122-125; results/analysis/risk_coverage_summary.csv; results/round_test/pre/summary.csv; results/round_6/stage_c/adoption.json; results/round_6/stage_c/summary.csv; results/round_local/parts/cloud/summary.csv and per_query.csv -->
 
 | RQ | Short answer | Main evidence |
 |:---------------|:-------------------------------------|:---------------------------------------------|
@@ -796,9 +818,9 @@ Known gaps: the development file has no checksum of its own; <!-- src: eval/quer
 
 # Appendix B Configuration and hyperparameters
 
-Table 22 lists the values behind the results. Most are read from `configs/*.yaml`; the statistics defaults and the evidence-selection weights are set in code. <!-- src: configs/data.yaml:2; configs/retrieval.yaml:1; src/toyrec/eval/stats.py:8; src/toyrec/explain/evidence.py:36,49,52 -->
+Table 23 lists the values behind the results. Most are read from `configs/*.yaml`; the statistics defaults and the evidence-selection weights are set in code. <!-- src: configs/data.yaml:2; configs/retrieval.yaml:1; src/toyrec/eval/stats.py:8; src/toyrec/explain/evidence.py:36,49,52 -->
 
-Table 22: Configuration of the systems and their evaluation (files in `configs/` unless a code path is given).
+Table 23: Configuration of the systems and their evaluation (files in `configs/` unless a code path is given).
 
 | Component | Setting | Value | File |
 |:---------|:------------|:------------------------------------------------|:-------------------|
@@ -824,9 +846,9 @@ Table 22: Configuration of the systems and their evaluation (files in `configs/`
 
 # Appendix C Prompts and labelling conventions (summary)
 
-Table 23 summarises the prompts. They are versioned in the code, and the label-guide version is part of the extraction-cache key, so forms made under an older guide are never reused. <!-- src: docs/iterations/round_4.md:91-92 -->
+Table 24 summarises the prompts. They are versioned in the code, and the label-guide version is part of the extraction-cache key, so forms made under an older guide are never reused. <!-- src: docs/iterations/round_4.md:91-92 -->
 
-Table 23: Prompts of the systems and the evaluation (code paths under `src/toyrec/`).
+Table 24: Prompts of the systems and the evaluation (code paths under `src/toyrec/`).
 
 | Prompt | Used by | Summary | Code |
 |:-----------|:-------------|:-----------------------------------------------|:---------------|
@@ -842,9 +864,9 @@ Table 23: Prompts of the systems and the evaluation (code paths under `src/toyre
 
 <!-- src (by row): 1 src/toyrec/extract/slm.py:15 | 2 src/toyrec/extract/llm.py:41-60; docs/iterations/round_4.md:96-102 | 3 configs/local_models.yaml (reader_conditions: fs_json, fs_free); docs/iterations/round_6.md (Hypotheses, H1; Setup, Runtimes) | 4 src/toyrec/explain/writer.py:22-24 | 5 src/toyrec/explain/writer.py:170-175,299 | 6 src/toyrec/explain/writer.py:163-167; src/toyrec/explain/evidence.py:36-64 | 7 src/toyrec/explain/template.py:5-11 | 8 src/toyrec/eval/judge.py:21-27 | 9 src/toyrec/eval/grounding.py:21-27 -->
 
-The gold forms follow written annotation guidelines (Table 24). Each request carries a status: the 90 development requests are `ai_reviewed`, and the held-out and Lamaa-style requests are `ai_annotated`. <!-- src: eval/queries/ANNOTATION_GUIDELINES.md:40-44; eval/queries/parent_requests.jsonl, test_requests.jsonl, lamaa_requests.jsonl (field status) -->
+The gold forms follow written annotation guidelines (Table 25). Each request carries a status: the 90 development requests are `ai_reviewed`, and the held-out and Lamaa-style requests are `ai_annotated`. <!-- src: eval/queries/ANNOTATION_GUIDELINES.md:40-44; eval/queries/parent_requests.jsonl, test_requests.jsonl, lamaa_requests.jsonl (field status) -->
 
-Table 24: Labelling conventions for the gold forms (summary). <!-- src: eval/queries/ANNOTATION_GUIDELINES.md:16-20,22-33; src/toyrec/extract/schema.py:9-22 -->
+Table 25: Labelling conventions for the gold forms (summary). <!-- src: eval/queries/ANNOTATION_GUIDELINES.md:16-20,22-33; src/toyrec/extract/schema.py:9-22 -->
 
 | Field | Convention |
 |:---------------------|:-----------------------------------------------------------------------------|
@@ -857,9 +879,9 @@ Table 24: Labelling conventions for the gold forms (summary). <!-- src: eval/que
 
 # Appendix D Failure modes and handling
 
-Table 25 condenses the project's failure-mode catalogue; most failures were seen during the rounds, the reviews, the stress test or the exploratory analysis, and F16-F23 were added for the locally served models of round 6. <!-- src: docs/failure_modes.md:3-5; docs/failure_modes.md (Round 6 - local open-weight models) -->
+Table 26 condenses the project's failure-mode catalogue; most failures were seen during the rounds, the reviews, the stress test or the exploratory analysis, and F16-F23 were added for the locally served models of round 6. <!-- src: docs/failure_modes.md:3-5; docs/failure_modes.md (Round 6 - local open-weight models) -->
 
-Table 25: Failure modes, their handling in code and how they are measured. <!-- src: docs/failure_modes.md:9-25; docs/failure_modes.md (Round 6 table, F16-F23); configs/llm.yaml:7-10; docs/iterations/round_5.md:51-55 -->
+Table 26: Failure modes, their handling in code and how they are measured. <!-- src: docs/failure_modes.md:9-25; docs/failure_modes.md (Round 6 table, F16-F23); configs/llm.yaml:7-10; docs/iterations/round_5.md:51-55 -->
 
 | ID | Failure | Handling | Measured as |
 |:------|:----------------------------|:-------------------------------------------|:-------------------|
@@ -887,9 +909,9 @@ The stress test (Section 7.6) ran 13 cases through three systems; all 39 runs co
 
 # Appendix E Changes since Milestone 1
 
-Table 26 compares the delivered project with the approved Milestone 1 scope. <!-- src: docs/milestones/m2_checkpoint.md:34-44 -->
+Table 27 compares the delivered project with the approved Milestone 1 scope. <!-- src: docs/milestones/m2_checkpoint.md:34-44 -->
 
-Table 26: Changes since Milestone 1. <!-- src: rows 1-3, 5, 7: docs/milestones/m2_checkpoint.md:36-44; row 4: docs/data/evaluation_sets_card.md, the course's permission as relayed by the author; row 6: docs/judge_audit.md:5-10, results/test_set/annotation_agreement.json; row 8: docs/milestones/m1_project_definition.pdf (pdftotext line 94, 130-131), docs/data/evaluation_sets_card.md (Local-context dataset); row 9: docs/milestones/m1_project_definition.pdf (pdftotext line 72, 75, 91), src/toyrec/systems.py:30-31; row 10: docs/milestones/m1_project_definition.pdf (pdftotext line 43-44), data/README.md:25-33; row 11: docs/milestones/m1_project_definition.pdf (pdftotext line 105-106), configs/llm.yaml:9-10, results/llm_costs.jsonl (sum of usd); row 12: docs/milestones/m1_project_definition.pdf (pdftotext line 78-79), results/summary.md:7-9, docs/iterations/round_4.md:21-22; row 13: docs/iterations/round_6.md (Pre-registered decisions; Decision); row 14: docs/data/evaluation_sets_card.md (Roles of the splits), results/round_local/parts/cloud/summary.csv; row 15: docs/data/evaluation_sets_card.md (Held-out test requests) -->
+Table 27: Changes since Milestone 1. <!-- src: rows 1-3, 5, 7: docs/milestones/m2_checkpoint.md:36-44; row 4: docs/data/evaluation_sets_card.md, the course's permission as relayed by the author; row 6: docs/judge_audit.md:5-10, results/test_set/annotation_agreement.json; row 8: docs/milestones/m1_project_definition.pdf (pdftotext line 94, 130-131), docs/data/evaluation_sets_card.md (Local-context dataset); row 9: docs/milestones/m1_project_definition.pdf (pdftotext line 72, 75, 91), src/toyrec/systems.py:30-31; row 10: docs/milestones/m1_project_definition.pdf (pdftotext line 43-44), data/README.md:25-33; row 11: docs/milestones/m1_project_definition.pdf (pdftotext line 105-106), configs/llm.yaml:9-10, results/llm_costs.jsonl (sum of usd); row 12: docs/milestones/m1_project_definition.pdf (pdftotext line 78-79), results/summary.md:7-9, docs/iterations/round_4.md:21-22; row 13: docs/iterations/round_6.md (Pre-registered decisions; Decision); row 14: docs/data/evaluation_sets_card.md (Roles of the splits), results/round_local/parts/cloud/summary.csv; row 15: docs/data/evaluation_sets_card.md (Held-out test requests) -->
 
 | Milestone 1 commitment | What exists now | Why (evidence) |
 |:-------------------|:----------------------------|:------------------------------------|

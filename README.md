@@ -66,6 +66,19 @@ Held-out test set (120 requests, each system run once; `results/round_test/final
 
 - Large-model version vs small-model pipeline: NDCG +0.063 [+0.024, +0.103], p = 0.03.
 
+Local-context dataset (90 requests in Sinhala, Singlish and English; modelled Sri Lankan catalogue and reviews; `results/round_local/final/`):
+
+| System | NDCG@10 | Constraint violations | Reading (form_score5) | Own text shown | Median latency |
+|---|---|---|---|---|---|
+| Keyword baseline | 0.282 [0.217, 0.351] | 33.7% | 0.539 | - | 0.00 s |
+| Rules + template | 0.336 [0.272, 0.402] | 54.6% | 0.539 | - | 0.01 s |
+| Small-model pipeline | 0.447 [0.372, 0.522] | 36.8% | 0.574 | 18% | 1.37 s |
+| Small-model pipeline, reader retrained with Sinhala / Singlish rows | 0.491 [0.417, 0.568] | 17.0% | 0.691 | 18% | 1.42 s |
+| Qwen3.5-4B fine-tuned reader + small writer | 0.556 [0.480, 0.628] | 13.8% | 0.665 | 15% | 1.89 s |
+| Large-model version | 0.805 [0.761, 0.846] | 1.1% | 0.935 | 68% | 5.79 s |
+
+- Large-model version vs small-model pipeline: NDCG +0.358 [+0.275, +0.440], p < 0.0001.
+
 <!-- RESULTS:END -->
 
 ## How it works
