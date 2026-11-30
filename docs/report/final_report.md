@@ -441,11 +441,26 @@ Table 13: Reading scores and constraint violations on the development requests (
 
 The rule reader does not hold its development accuracy. Its field accuracy falls from 0.900 to 0.715, the share of requests with all four hard fields correct from 0.656 to 0.292, and budget, read perfectly on the development requests, to 0.842. The large model moves from 0.969 to 0.948, and its `form_score5` of 0.936 is at the level one annotator reaches against the other (0.93, Section 3.4). <!-- src: results/round_test/pre/summary.csv; results/round_6/stage_c/summary.csv; results/test_set/annotation_agreement.json (mean_form_score5_B_vs_A) --> The held-out requests are harder by design and longer (median 36 words against 11), so some fall is expected for any reader; the size of the rule reader's fall indicates that its patterns had been fitted to the development phrasing. <!-- src: docs/data/evaluation_sets_card.md (Composition); eval/queries/test_requests.jsonl and eval/queries/parent_requests.jsonl (median words of the text field) -->
 
-The reading errors reach the ranked lists. With the rule reader's forms, 0.203 [0.148, 0.263] of top-10 products break a gold constraint, against 0.015 [0.000, 0.038] with the large model's forms (paired difference -0.188 [-0.250, -0.130], p < 0.0001). On a judged pool that so far holds only these three systems, NDCG@10 is 0.372 [0.319, 0.425] for the keyword baseline, 0.567 [0.515, 0.618] for rules + template and 0.767 [0.729, 0.805] for the large-model version; the gap between the last two is +0.201 [+0.147, +0.255], against about 0.07 on the development requests. These NDCG values are provisional, because pooled measures change when further systems join the pool. <!-- src: results/round_test/pre/summary.csv (violation@10, ndcg@10 with _lo/_hi); results/round_test/pre/paired_tests.csv (ref M_rules_final, system L_llm_final: violation@10, ndcg@10); results/summary.md:12,14 --> The development finding that the small-model pipeline shows no significant difference from rules + template therefore has to be re-tested on held-out data.
+All eight systems of the round-6 comparison were then run once on the held-out requests and scored on one judged pool in which every top-10 product has a grade (Table 14). <!-- src: results/round_test/final/summary.csv (unjudged@10 = 0 for every system); scripts/local/stage_c.sh (SPLIT=test) -->
 
-<!-- PENDING: held-out test results of the small-model pipeline (M_slm_final) and the round-6 systems, and every relevance and explanation number on one judged pool with all systems (a table of form scores, NDCG@10, violations@10, coverage and unsupported-claim rates, with the paired tests against M_slm_final); results/round_test/final/ (summary.csv, paired_tests.csv, explanations_summary.csv) -->
+Table 14: Held-out test set (120 requests, each system run once; one judged pool). "Own text shown" is the share of explanations showing the model's own text; "unsupported, shown" is the claim-weighted rate over everything shown, "unsupported, own text" the rate within the model's own shown text.
 
-*The held-out results of the small-model pipeline and the round-6 systems, and the relevance and explanation measures on a pool of all systems, are not yet available and will be reported here.*
+| System | NDCG@10 [95% CI] | Violations@10 | form_score5 | Interests F1 | Own text shown | Unsupported, shown | Unsupported, own text | Median latency (s) |
+|:--------------------------|:----------------|------:|------:|------:|------:|------:|:-----------|------:|
+| Keyword baseline | 0.354 [0.302, 0.407] | 21.8% | 0.628 | 0.281 | - | - | - | 0.01 |
+| Rules + template | 0.536 [0.485, 0.588] | 20.3% | 0.628 | 0.281 | - | - | - | 0.02 |
+| Small-model pipeline | 0.656 [0.607, 0.704] | 8.7% | 0.795 | 0.631 | 1.9% | 0.3% | 13.2% (5/38) | 1.56 |
+| Qwen3.5-4B reader, fine-tuned (retrieval only) | 0.689 [0.643, 0.734] | 4.6% | 0.862 | 0.744 | - | - | - | 0.79 |
+| Qwen3.5-4B reader, prompted (retrieval only) | 0.692 [0.648, 0.737] | 0.8% | 0.856 | 0.779 | - | - | - | 0.64 |
+| Qwen3.5-4B fine-tuned reader + small writer | 0.689 [0.643, 0.734] | 4.6% | 0.862 | 0.744 | 1.7% | 0.4% | 14.7% (5/34) | 2.08 |
+| Small reader + Qwen3.5-2B writer | 0.656 [0.607, 0.704] | 8.7% | 0.795 | 0.631 | 5.8% | 1.0% | 17.2% (16/93) | 1.96 |
+| Large-model version | 0.719 [0.678, 0.760] | 1.5% | 0.936 | 0.887 | 67.2% | 1.9% | 2.6% (35/1,354) | 4.46 |
+
+<!-- src: results/round_test/final/summary.csv; results/round_test/final/explanations_summary.csv (variant shown); results/round_test/final/explanations_eval.csv (variant shown, fallback false: n_unsupported / n_claims) -->
+
+Three results stand out. First, the small-model pipeline is clearly better than rules + template on unseen requests: NDCG@10 0.656 against 0.536, a paired difference of +0.119 [+0.079, +0.160], p < 0.0001. On the development requests the same comparison showed no significant difference (+0.009 [-0.018, +0.037], p = 0.21), because the rule reader had been fitted to those requests; the fine-tuned reader generalises and the rules do not. <!-- src: results/round_test/final/paired_tests.csv (ref M_rules_final, system M_slm_final); results/round_6/stage_c/paired_tests.csv (same pair) --> Second, the large-model version stays ahead of the small-model pipeline by about the same margin as on the development requests (+0.063 [+0.024, +0.103], p = 0.03; development +0.060 [+0.038, +0.084], p < 0.0001), so that gap is not an artefact of selection. <!-- src: results/round_test/final/paired_tests.csv; results/round_6/stage_c/paired_tests.csv (ref M_slm_final, system L_llm_final) --> Third, all systems score lower than on the development requests, the keyword baseline most (0.354 against 0.619), as expected for longer and harder requests. <!-- src: results/round_test/final/summary.csv; results/round_6/stage_c/summary.csv -->
+
+The honesty pattern of Section 7.4 repeats and sharpens. The small-model pipeline shows its own text in only 1.9% of the 360 explanations (7 texts), and 5 of the 38 claims in them are unsupported; the large-model version shows its own text in 67.2% with 35 of 1,354 claims unsupported. Pooled over everything shown, the small pipeline therefore looks more honest (0.3% against 1.9%), but only because the template carries almost all of its explanations. <!-- src: results/round_test/final/explanations_summary.csv; results/round_test/final/explanations_eval.csv --> The round-6 rows of Table 14 are discussed in Section 8.5.
 
 # 8 Local open-weight models (RQ5) and the local context (RQ6)
 
@@ -463,9 +478,9 @@ All six candidates of at most 4B parameters loaded and answered on the GPU with 
 
 ## 8.3 Readers: screening and fine-tuning (Stage B)
 
-Each candidate read all 498 validation rows of the reader's training data (teacher labels; 198 distilled, 110 paraphrased and 190 template rows), with label guide v3 and four generic worked examples, with and without the JSON grammar; NuExtract used its own extraction template. <!-- src: scripts/evaluation/local_screen.py:1-20; configs/local_models.yaml (reader_conditions:); docs/iterations/round_6.md (Stage B, Readers, table by stratum) --> Table 14 gives each model's best eligible run.
+Each candidate read all 498 validation rows of the reader's training data (teacher labels; 198 distilled, 110 paraphrased and 190 template rows), with label guide v3 and four generic worked examples, with and without the JSON grammar; NuExtract used its own extraction template. <!-- src: scripts/evaluation/local_screen.py:1-20; configs/local_models.yaml (reader_conditions:); docs/iterations/round_6.md (Stage B, Readers, table by stratum) --> Table 15 gives each model's best eligible run.
 
-Table 14: Readers on the 498 development rows (`form_score5` with 95% bootstrap CIs; p95 latency per request).
+Table 15: Readers on the 498 development rows (`form_score5` with 95% bootstrap CIs; p95 latency per request).
 
 <!-- R6:reader_short -->
 | Reader | Condition (best eligible) | JSON-valid | form_score5 [95% CI] | Distilled rows | Type | Interests F1 | p95 s | Decision |
@@ -491,7 +506,7 @@ On the development rows the fine-tuned Qwen3.5-4B reader reached a `form_score5`
 
 Writers were screened on 60 distilled development requests that share no content 3-gram with an evaluation request, through all three gates. <!-- src: docs/iterations/round_6.md (Setup, Data) -->
 
-Table 15: Writers on the 60 development requests (share of explanations shown as the model's own text after every gate, pass rates of the gates, latency for three explanations).
+Table 16: Writers on the 60 development requests (share of explanations shown as the model's own text after every gate, pass rates of the gates, latency for three explanations).
 
 <!-- R6:writer_screen -->
 | Writer | Requests | Explanations | Shown share [95% CI] | Rule check | Constraint rule | NLI | Citations | Words | p50 s (3 expl.) | p95 s | Decision |
@@ -504,13 +519,13 @@ Table 15: Writers on the 60 development requests (share of explanations shown as
 
 <!-- src: results/round_6/stage_b/writer_summary.csv; results/round_6/stage_b/writer_decision.csv (generated by ../llm-internals/generators/round6_tables.py) -->
 
-No local writer got much of its own text past the checks: 3.9% of explanations for Qwen3.5-2B, 3.3% for the M2 writer and 1.7% each for LFM3-1.7B and Qwen3.5-0.8B (Table 15). The rule check passed most texts, and the NLI verifier rejected almost all of what reached it. The pre-registered rule chose Qwen3.5-2B, the smallest eligible writer within 0.02 of the best. <!-- src: docs/iterations/round_6.md (Stage B, Writers); results/round_6/stage_b/writer_decision.json (best, choice) --> Qwen3.5-4B was not screened as a writer: the monitor stopped its run after 37 of 60 requests because swap had grown by 2.0 GB, and Granite-4.2-3B, in the same memory class, was not run. After this point the author relaxed the two rules that had interrupted runs: a run may continue on battery for up to 15 minutes while the battery is at or above 60%, and swap growth stops a run only under memory pressure or above 5 GB. <!-- src: docs/iterations/round_6.md (Stage B, Writers, bullets); configs/local_models.yaml (safety: battery_grace, abort) -->
+No local writer got much of its own text past the checks: 3.9% of explanations for Qwen3.5-2B, 3.3% for the M2 writer and 1.7% each for LFM3-1.7B and Qwen3.5-0.8B (Table 16). The rule check passed most texts, and the NLI verifier rejected almost all of what reached it. The pre-registered rule chose Qwen3.5-2B, the smallest eligible writer within 0.02 of the best. <!-- src: docs/iterations/round_6.md (Stage B, Writers); results/round_6/stage_b/writer_decision.json (best, choice) --> Qwen3.5-4B was not screened as a writer: the monitor stopped its run after 37 of 60 requests because swap had grown by 2.0 GB, and Granite-4.2-3B, in the same memory class, was not run. After this point the author relaxed the two rules that had interrupted runs: a run may continue on battery for up to 15 minutes while the battery is at or above 60%, and swap growth stops a run only under memory pressure or above 5 GB. <!-- src: docs/iterations/round_6.md (Stage B, Writers, bullets); configs/local_models.yaml (safety: battery_grace, abort) -->
 
 ## 8.5 Final run and decision (Stage C)
 
-Each system was run once on the 90 development requests, with fresh model calls and one judged pool shared with the four systems of Milestone 2 (Table 16). <!-- src: docs/iterations/round_6.md (Stage C); scripts/local/stage_c.sh (header) -->
+Each system was run once on the 90 development requests, with fresh model calls and one judged pool shared with the four systems of Milestone 2 (Table 17). <!-- src: docs/iterations/round_6.md (Stage C); scripts/local/stage_c.sh (header) -->
 
-Table 16: Stage C on the 90 development requests: the four Milestone 2 systems, the two Qwen3.5-4B readers (retrieval only) and the two pipelines with one new component.
+Table 17: Stage C on the 90 development requests: the four Milestone 2 systems, the two Qwen3.5-4B readers (retrieval only) and the two pipelines with one new component.
 
 <!-- R6:stage_c -->
 | System | NDCG@10 [95% CI] | form_score5 | Type | Interests F1 | Own text shown | Unsupported (shown) | Unsupported (own text) | p50 s | p95 s |
@@ -527,7 +542,7 @@ Table 16: Stage C on the 90 development requests: the four Milestone 2 systems, 
 
 <!-- src: results/round_6/stage_c/summary.csv; results/round_6/stage_c/explanations_summary.csv (generated by ../llm-internals/generators/round6_tables.py) -->
 
-Table 17: Pre-registered adoption checks; the two confirmatory tests are Holm-corrected together.
+Table 18: Pre-registered adoption checks; the two confirmatory tests are Holm-corrected together.
 
 <!-- R6:adoption -->
 | Component | Check | Value | Rule | Result | Detail |
@@ -547,7 +562,7 @@ Table 17: Pre-registered adoption checks; the two confirmatory tests are Holm-co
 
 <!-- src: results/round_6/stage_c/adoption.csv; results/round_6/stage_c/adoption.json (generated by ../llm-internals/generators/round6_tables.py) -->
 
-**Reader: adopted.** The fine-tuned Qwen3.5-4B reader raised `form_score5` from 0.840 to 0.864, a paired gain of 0.024 (Holm-adjusted p = 0.013; interval at the Holm level [0.002, 0.047]; Table 17). Product type improved from 0.678 to 0.800, while interests F1 did not (0.566 against 0.589). NDCG@10 was 0.764 against 0.745, a difference of +0.019 [-0.001, +0.041]: no significant difference, and within the non-inferiority margin. The reader met 11 of 13 stress expectations and read a request in 0.85 s at p95. <!-- src: results/round_6/stage_c/adoption.json (reader); results/round_6/stage_c/summary.csv (M_slm_final, M6_q35_4b_lora_ret: form_score5, form_product_type, form_interests_f1, ndcg@10) -->
+**Reader: adopted.** The fine-tuned Qwen3.5-4B reader raised `form_score5` from 0.840 to 0.864, a paired gain of 0.024 (Holm-adjusted p = 0.013; interval at the Holm level [0.002, 0.047]; Table 18). Product type improved from 0.678 to 0.800, while interests F1 did not (0.566 against 0.589). NDCG@10 was 0.764 against 0.745, a difference of +0.019 [-0.001, +0.041]: no significant difference, and within the non-inferiority margin. The reader met 11 of 13 stress expectations and read a request in 0.85 s at p95. <!-- src: results/round_6/stage_c/adoption.json (reader); results/round_6/stage_c/summary.csv (M_slm_final, M6_q35_4b_lora_ret: form_score5, form_product_type, form_interests_f1, ndcg@10) -->
 
 **Writer: not adopted.** Qwen3.5-2B showed its own text in 5.9% of explanations against 7.0% for the M2 writer (difference -0.011 [-0.056, +0.033], no significant difference), and 10 of the 69 claims in that text were unsupported (14.5%). <!-- src: results/round_6/stage_c/adoption.json (writer) -->
 
@@ -555,11 +570,13 @@ Table 17: Pre-registered adoption checks; the two confirmatory tests are Holm-co
 
 **An exploratory finding.** The development screen chose the weaker of the two Qwen3.5-4B readers. On the 90 requests the same model, prompted with the label guide, four worked examples and the JSON grammar, reached a `form_score5` of 0.926 and NDCG@10 of 0.783, a gain of +0.038 [+0.016, +0.062] over the M2 pipeline (p = 0.001), against 0.864 and 0.764 for the fine-tuned version. The difference lies in the interests field (F1 0.873 against 0.566). Fine-tuning copies the teacher's labelling of interests, which is also the M2 reader's weak field, and the development rows carry the teacher's labels, so the screen rewarded exactly that. This comparison was not pre-registered and is reported as a finding, not as the decision. <!-- src: docs/iterations/round_6.md (Failures and surprises, first bullet); results/round_6/stage_c/paired_tests.csv (ref M_slm_final, system M6_q35_4b_fs_json_ret); results/round_6/stage_c/summary.csv (M6_q35_4b_fs_json_ret, M6_q35_4b_lora_ret) -->
 
+**Held-out confirmation.** The adopted reader keeps its advantage on the 120 held-out requests (Table 14): its `form_score5` is 0.862 against 0.795 for the small reader (+0.068 [+0.040, +0.097], p < 0.0001), and with it the pipeline's NDCG@10 rises from 0.656 to 0.689 (+0.033 [-0.003, +0.070], p = 0.34, no significant difference). Against the large-model version the pipeline with the new reader shows no significant difference in NDCG@10 (-0.030 [-0.062, +0.000], p = 0.43), although its reading is still less accurate (-0.074 [-0.098, -0.049], p < 0.0001). The exploratory lead of the prompted reader does not repeat: on the held-out requests the prompted and the fine-tuned Qwen3.5-4B read equally well (`form_score5` 0.856 and 0.862; interests F1 0.779 and 0.744; product type 0.650 and 0.742). <!-- src: results/round_test/final/summary.csv; results/round_test/final/paired_tests.csv (refs M_slm_final and L_llm_final) -->
+
 ## 8.6 Local judge (Stage D)
 
 Stage D tests whether a local 4B model is fit to screen systems in place of the Claude judge. The pre-registered rule asks for a weighted kappa of at least 0.70 against the Claude relevance grades and against the audit consensus, the same ranking of the four final systems, and a claim-support agreement of at least 0.85. Local grades are kept apart from the official judgments. <!-- src: configs/local_models.yaml (decision: judge_fit_for_screening); docs/iterations/round_6.md (Hypotheses, H4; Pre-registered decisions); docs/failure_modes.md (F22) -->
 
-Table 18: Agreement of the local judge with the Claude judge and with the audit consensus.
+Table 19: Agreement of the local judge with the Claude judge and with the audit consensus.
 
 <!-- R6:judge -->
 <!-- /R6:judge -->
@@ -570,9 +587,9 @@ Table 18: Agreement of the local judge with the Claude judge and with the audit 
 
 ## 8.7 The local context (RQ6)
 
-RQ6 asks whether the approach carries over to requests and reviews in Sinhala, Singlish and Sri Lankan English on a local catalogue, and what it takes to adapt the reader. The study runs the systems unchanged on the local-context dataset of Section 3.5 with the 90 Lamaa-style requests. <!-- src: scripts/local_data/run_local_study.sh (header); docs/data/evaluation_sets_card.md (Local-context dataset) --> So far the keyword baseline, rules + template and the large-model version have been run; Table 19 gives the reading scores of their two readers by language.
+RQ6 asks whether the approach carries over to requests and reviews in Sinhala, Singlish and Sri Lankan English on a local catalogue, and what it takes to adapt the reader. The study runs the systems unchanged on the local-context dataset of Section 3.5 with the 90 Lamaa-style requests. <!-- src: scripts/local_data/run_local_study.sh (header); docs/data/evaluation_sets_card.md (Local-context dataset) --> So far the keyword baseline, rules + template and the large-model version have been run; Table 20 gives the reading scores of their two readers by language.
 
-Table 19: Reading scores on the 90 Lamaa-style requests by request language (CIs for the full set only).
+Table 20: Reading scores on the 90 Lamaa-style requests by request language (CIs for the full set only).
 
 | Reader | Language (n) | form_score5 | Field accuracy | All 4 hard fields exact | Age | Budget | Type | Avoid | Interests F1 |
 |:-----------|:----------------|:----------------|:----------------|------:|------:|------:|------:|------:|------:|
@@ -599,9 +616,9 @@ The rule reader, written for English, collapses with the language. Its `form_sco
 
 ## 9.1 Answers to the research questions
 
-Table 20 summarises the answers; the paragraphs below interpret them.
+Table 21 summarises the answers; the paragraphs below interpret them.
 
-Table 20: Short answers to the research questions. <!-- src: results/summary.md:11-14, 24, 36-38, 63, 65, 70, 72, 118, 122-125; results/analysis/risk_coverage_summary.csv; results/round_test/pre/summary.csv; results/round_6/stage_c/adoption.json; results/round_6/stage_c/summary.csv; results/round_local/parts/cloud/summary.csv and per_query.csv -->
+Table 21: Short answers to the research questions. <!-- src: results/summary.md:11-14, 24, 36-38, 63, 65, 70, 72, 118, 122-125; results/analysis/risk_coverage_summary.csv; results/round_test/pre/summary.csv; results/round_6/stage_c/adoption.json; results/round_6/stage_c/summary.csv; results/round_local/parts/cloud/summary.csv and per_query.csv -->
 
 | RQ | Short answer | Main evidence |
 |:---------------|:-------------------------------------|:---------------------------------------------|
@@ -779,9 +796,9 @@ Known gaps: the development file has no checksum of its own; <!-- src: eval/quer
 
 # Appendix B Configuration and hyperparameters
 
-Table 21 lists the values behind the results. Most are read from `configs/*.yaml`; the statistics defaults and the evidence-selection weights are set in code. <!-- src: configs/data.yaml:2; configs/retrieval.yaml:1; src/toyrec/eval/stats.py:8; src/toyrec/explain/evidence.py:36,49,52 -->
+Table 22 lists the values behind the results. Most are read from `configs/*.yaml`; the statistics defaults and the evidence-selection weights are set in code. <!-- src: configs/data.yaml:2; configs/retrieval.yaml:1; src/toyrec/eval/stats.py:8; src/toyrec/explain/evidence.py:36,49,52 -->
 
-Table 21: Configuration of the systems and their evaluation (files in `configs/` unless a code path is given).
+Table 22: Configuration of the systems and their evaluation (files in `configs/` unless a code path is given).
 
 | Component | Setting | Value | File |
 |:---------|:------------|:------------------------------------------------|:-------------------|
@@ -807,9 +824,9 @@ Table 21: Configuration of the systems and their evaluation (files in `configs/`
 
 # Appendix C Prompts and labelling conventions (summary)
 
-Table 22 summarises the prompts. They are versioned in the code, and the label-guide version is part of the extraction-cache key, so forms made under an older guide are never reused. <!-- src: docs/iterations/round_4.md:91-92 -->
+Table 23 summarises the prompts. They are versioned in the code, and the label-guide version is part of the extraction-cache key, so forms made under an older guide are never reused. <!-- src: docs/iterations/round_4.md:91-92 -->
 
-Table 22: Prompts of the systems and the evaluation (code paths under `src/toyrec/`).
+Table 23: Prompts of the systems and the evaluation (code paths under `src/toyrec/`).
 
 | Prompt | Used by | Summary | Code |
 |:-----------|:-------------|:-----------------------------------------------|:---------------|
@@ -825,9 +842,9 @@ Table 22: Prompts of the systems and the evaluation (code paths under `src/toyre
 
 <!-- src (by row): 1 src/toyrec/extract/slm.py:15 | 2 src/toyrec/extract/llm.py:41-60; docs/iterations/round_4.md:96-102 | 3 configs/local_models.yaml (reader_conditions: fs_json, fs_free); docs/iterations/round_6.md (Hypotheses, H1; Setup, Runtimes) | 4 src/toyrec/explain/writer.py:22-24 | 5 src/toyrec/explain/writer.py:170-175,299 | 6 src/toyrec/explain/writer.py:163-167; src/toyrec/explain/evidence.py:36-64 | 7 src/toyrec/explain/template.py:5-11 | 8 src/toyrec/eval/judge.py:21-27 | 9 src/toyrec/eval/grounding.py:21-27 -->
 
-The gold forms follow written annotation guidelines (Table 23). Each request carries a status: the 90 development requests are `ai_reviewed`, and the held-out and Lamaa-style requests are `ai_annotated`. <!-- src: eval/queries/ANNOTATION_GUIDELINES.md:40-44; eval/queries/parent_requests.jsonl, test_requests.jsonl, lamaa_requests.jsonl (field status) -->
+The gold forms follow written annotation guidelines (Table 24). Each request carries a status: the 90 development requests are `ai_reviewed`, and the held-out and Lamaa-style requests are `ai_annotated`. <!-- src: eval/queries/ANNOTATION_GUIDELINES.md:40-44; eval/queries/parent_requests.jsonl, test_requests.jsonl, lamaa_requests.jsonl (field status) -->
 
-Table 23: Labelling conventions for the gold forms (summary). <!-- src: eval/queries/ANNOTATION_GUIDELINES.md:16-20,22-33; src/toyrec/extract/schema.py:9-22 -->
+Table 24: Labelling conventions for the gold forms (summary). <!-- src: eval/queries/ANNOTATION_GUIDELINES.md:16-20,22-33; src/toyrec/extract/schema.py:9-22 -->
 
 | Field | Convention |
 |:---------------------|:-----------------------------------------------------------------------------|
@@ -840,9 +857,9 @@ Table 23: Labelling conventions for the gold forms (summary). <!-- src: eval/que
 
 # Appendix D Failure modes and handling
 
-Table 24 condenses the project's failure-mode catalogue; most failures were seen during the rounds, the reviews, the stress test or the exploratory analysis, and F16-F23 were added for the locally served models of round 6. <!-- src: docs/failure_modes.md:3-5; docs/failure_modes.md (Round 6 - local open-weight models) -->
+Table 25 condenses the project's failure-mode catalogue; most failures were seen during the rounds, the reviews, the stress test or the exploratory analysis, and F16-F23 were added for the locally served models of round 6. <!-- src: docs/failure_modes.md:3-5; docs/failure_modes.md (Round 6 - local open-weight models) -->
 
-Table 24: Failure modes, their handling in code and how they are measured. <!-- src: docs/failure_modes.md:9-25; docs/failure_modes.md (Round 6 table, F16-F23); configs/llm.yaml:7-10; docs/iterations/round_5.md:51-55 -->
+Table 25: Failure modes, their handling in code and how they are measured. <!-- src: docs/failure_modes.md:9-25; docs/failure_modes.md (Round 6 table, F16-F23); configs/llm.yaml:7-10; docs/iterations/round_5.md:51-55 -->
 
 | ID | Failure | Handling | Measured as |
 |:------|:----------------------------|:-------------------------------------------|:-------------------|
@@ -870,9 +887,9 @@ The stress test (Section 7.6) ran 13 cases through three systems; all 39 runs co
 
 # Appendix E Changes since Milestone 1
 
-Table 25 compares the delivered project with the approved Milestone 1 scope. <!-- src: docs/milestones/m2_checkpoint.md:34-44 -->
+Table 26 compares the delivered project with the approved Milestone 1 scope. <!-- src: docs/milestones/m2_checkpoint.md:34-44 -->
 
-Table 25: Changes since Milestone 1. <!-- src: rows 1-3, 5, 7: docs/milestones/m2_checkpoint.md:36-44; row 4: docs/data/evaluation_sets_card.md, the course's permission as relayed by the author; row 6: docs/judge_audit.md:5-10, results/test_set/annotation_agreement.json; row 8: docs/milestones/m1_project_definition.pdf (pdftotext line 94, 130-131), docs/data/evaluation_sets_card.md (Local-context dataset); row 9: docs/milestones/m1_project_definition.pdf (pdftotext line 72, 75, 91), src/toyrec/systems.py:30-31; row 10: docs/milestones/m1_project_definition.pdf (pdftotext line 43-44), data/README.md:25-33; row 11: docs/milestones/m1_project_definition.pdf (pdftotext line 105-106), configs/llm.yaml:9-10, results/llm_costs.jsonl (sum of usd); row 12: docs/milestones/m1_project_definition.pdf (pdftotext line 78-79), results/summary.md:7-9, docs/iterations/round_4.md:21-22; row 13: docs/iterations/round_6.md (Pre-registered decisions; Decision); row 14: docs/data/evaluation_sets_card.md (Roles of the splits), results/round_local/parts/cloud/summary.csv; row 15: docs/data/evaluation_sets_card.md (Held-out test requests) -->
+Table 26: Changes since Milestone 1. <!-- src: rows 1-3, 5, 7: docs/milestones/m2_checkpoint.md:36-44; row 4: docs/data/evaluation_sets_card.md, the course's permission as relayed by the author; row 6: docs/judge_audit.md:5-10, results/test_set/annotation_agreement.json; row 8: docs/milestones/m1_project_definition.pdf (pdftotext line 94, 130-131), docs/data/evaluation_sets_card.md (Local-context dataset); row 9: docs/milestones/m1_project_definition.pdf (pdftotext line 72, 75, 91), src/toyrec/systems.py:30-31; row 10: docs/milestones/m1_project_definition.pdf (pdftotext line 43-44), data/README.md:25-33; row 11: docs/milestones/m1_project_definition.pdf (pdftotext line 105-106), configs/llm.yaml:9-10, results/llm_costs.jsonl (sum of usd); row 12: docs/milestones/m1_project_definition.pdf (pdftotext line 78-79), results/summary.md:7-9, docs/iterations/round_4.md:21-22; row 13: docs/iterations/round_6.md (Pre-registered decisions; Decision); row 14: docs/data/evaluation_sets_card.md (Roles of the splits), results/round_local/parts/cloud/summary.csv; row 15: docs/data/evaluation_sets_card.md (Held-out test requests) -->
 
 | Milestone 1 commitment | What exists now | Why (evidence) |
 |:-------------------|:----------------------------|:------------------------------------|

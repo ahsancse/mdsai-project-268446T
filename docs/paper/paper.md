@@ -281,17 +281,33 @@ The rule reader does not hold its development accuracy. Its field accuracy falls
 
 <!-- src: results/round_test/pre/summary.csv; results/summary.md; results/test_set/annotation_agreement.json; docs/data/evaluation_sets_card.md; eval/queries/parent_requests.jsonl (difficulty labels); docs/report/final_report.md (Section 9.3) -->
 
-The reading errors reach the ranked lists. With the rule reader's forms, 20.3% of top-10 products break a gold constraint on the held-out requests, against 1.5% with the cloud reader's forms. The order of the three systems is the same on both sets, but the distance between rules + template and the large-model version grows: on the held-out requests the large-model version is higher by 0.201 NDCG@10 [0.147, 0.255] (p < 0.001), where the development scores were 0.735 and 0.805. Rules + template still ranks above keyword search (+0.195 [0.147, 0.245], p < 0.001). The development-set result that the small pipeline and rules + template do not differ significantly therefore has to be re-tested here.
+All systems were then run once on the held-out requests and scored on one judged pool in which every top-10 product has a grade (Table 6).
 
-<!-- src: results/round_test/pre/summary.csv; results/round_test/pre/paired_tests.csv; results/summary.md -->
+Table 6: Held-out test set (120 requests, each system run once, one judged pool). "Own text shown" is the share of explanations showing the model's own text; "unsupported, own text" is the claim-weighted rate within that text.
 
-<!-- PENDING: the small-model pipeline (M_slm_final) and the round-6 systems on the 120 held-out requests, with reading, relevance on a common pool and paired tests; results/round_test/final/ -->
+| System | NDCG@10 [95% CI] | Violations@10 | form_score5 | Own text shown | Unsupported, own text | Median latency (s) |
+|:--------------------------|:----------------|------:|------:|------:|:-----------|------:|
+| Keyword baseline | 0.354 [0.302, 0.407] | 21.8% | 0.628 | - | - | 0.01 |
+| Rules + template | 0.536 [0.485, 0.588] | 20.3% | 0.628 | - | - | 0.02 |
+| Small-model pipeline | 0.656 [0.607, 0.704] | 8.7% | 0.795 | 1.9% | 13.2% (5/38) | 1.56 |
+| Qwen3.5-4B reader, fine-tuned (retrieval only) | 0.689 [0.643, 0.734] | 4.6% | 0.862 | - | - | 0.79 |
+| Qwen3.5-4B reader, prompted (retrieval only) | 0.692 [0.648, 0.737] | 0.8% | 0.856 | - | - | 0.64 |
+| Qwen3.5-4B fine-tuned reader + small writer | 0.689 [0.643, 0.734] | 4.6% | 0.862 | 1.7% | 14.7% (5/34) | 2.08 |
+| Large-model version | 0.719 [0.678, 0.760] | 1.5% | 0.936 | 67.2% | 2.6% (35/1,354) | 4.46 |
 
-*Held-out results for the small-model pipeline and the newer local models are being computed.*
+<!-- src: results/round_test/final/summary.csv; results/round_test/final/explanations_summary.csv; results/round_test/final/explanations_eval.csv -->
 
-<!-- PENDING: explanation numbers (unsupported-claim rates, coverage) on the held-out set; results/round_test/final/ -->
+The small-model pipeline is clearly better than rules + template on unseen requests: NDCG@10 0.656 against 0.536 (+0.119 [+0.079, +0.160], p < 0.0001). On the development requests the same comparison showed no significant difference (+0.009 [-0.018, +0.037], p = 0.21). The hand-written rules had been fitted to the development requests; the fine-tuned reader generalises and the rules do not. The large-model version stays ahead of the small pipeline by about the same margin on both sets (+0.063 [+0.024, +0.103], p = 0.03 held-out; +0.060 [+0.038, +0.084], p < 0.0001 development), so that gap is not an artefact of selection.
 
-*Explanation results on the held-out set are being computed.*
+<!-- src: results/round_test/final/paired_tests.csv; results/round_6/stage_c/paired_tests.csv -->
+
+The fine-tuned Qwen3.5-4B reader of Section 5.4 keeps its advantage over the small reader on the held-out requests (`form_score5` +0.068 [+0.040, +0.097], p < 0.0001). With it, the pipeline shows no significant difference from the large-model version in NDCG@10 (-0.030 [-0.062, +0.000], p = 0.43), although its reading remains less accurate. The prompted and the fine-tuned Qwen3.5-4B read the held-out requests equally well (`form_score5` 0.856 and 0.862).
+
+<!-- src: results/round_test/final/paired_tests.csv; results/round_test/final/summary.csv -->
+
+The abstention pattern of Section 5.2 repeats. The small pipeline shows its own text in 1.9% of the 360 explanations, and 5 of the 38 claims in that text are unsupported; the large-model version shows its own text in 67.2% with 35 of 1,354 claims unsupported. Pooled over everything shown, the small pipeline looks more honest (0.3% against 1.9%) only because the template carries almost all of its explanations.
+
+<!-- src: results/round_test/final/explanations_summary.csv; results/round_test/final/explanations_eval.csv -->
 
 ### 5.4 Newer local models under pre-registration (RQ5)
 
@@ -303,9 +319,9 @@ The decision rules were committed before any screening run. A reader is eligible
 
 <!-- src: configs/local_models.yaml (decision:); docs/iterations/round_6.md (Pre-registered decisions) -->
 
-**Reader screen.** Each candidate read the 498 validation rows of the reader's training data, prompted with the label guide and four generic worked examples, with and without the JSON grammar. The best prompted model, Qwen3.5-4B, was then fine-tuned with the current reader's recipe and data (Table 6, Figure 3). <!-- src: docs/iterations/round_6.md (Stage B) -->
+**Reader screen.** Each candidate read the 498 validation rows of the reader's training data, prompted with the label guide and four generic worked examples, with and without the JSON grammar. The best prompted model, Qwen3.5-4B, was then fine-tuned with the current reader's recipe and data (Table 7, Figure 3). <!-- src: docs/iterations/round_6.md (Stage B) -->
 
-Table 6: Local readers on the 498 development rows. `form_score5` (95% CI), type, interests F1 and p95 latency are for the listed condition; "distilled rows" is `form_score5` on the 198 distilled rows; the last column is the share of valid forms without the grammar.
+Table 7: Local readers on the 498 development rows. `form_score5` (95% CI), type, interests F1 and p95 latency are for the listed condition; "distilled rows" is `form_score5` on the 198 distilled rows; the last column is the share of valid forms without the grammar.
 
 | Reader | Condition | Valid forms | form_score5 | Distilled rows | Type | Interests F1 | p95 (s) | Valid forms, free decoding |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
@@ -334,9 +350,9 @@ No prompted model reaches the current reader on these rows, and the JSON grammar
 
 <!-- src: results/round_6/stage_b/writer_summary.csv; results/round_6/stage_b/writer_decision.json; docs/iterations/round_6.md (Writers) -->
 
-**Adoption test.** Table 7 gives the single run on the 90 development requests. <!-- src: docs/iterations/round_6.md (Stage C) -->
+**Adoption test.** Table 8 gives the single run on the 90 development requests. <!-- src: docs/iterations/round_6.md (Stage C) -->
 
-Table 7: Round-6 systems on the 90 development requests, one judged pool with the four systems of Table 1 (NDCG@10 with 95% CIs). The prompted reader was run for retrieval only and is exploratory.
+Table 8: Round-6 systems on the 90 development requests, one judged pool with the four systems of Table 1 (NDCG@10 with 95% CIs). The prompted reader was run for retrieval only and is exploratory.
 
 | System | NDCG@10 | form_score5 | Type | Interests F1 | Own text shown | Unsupported shown | Unsupported in own text | Latency p50 / p95 (s) |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -366,9 +382,9 @@ The reader is adopted. The fine-tuned Qwen3.5-4B reader gains 0.024 `form_score5
 
 ### 5.5 Local-context model study (RQ6)
 
-The pipeline runs unchanged on the local-context dataset of Section 4.4, with the 90 local-language requests. So far the rule reader and the large model have been run. Table 8 gives their reading scores. <!-- src: results/round_local/parts/cloud/summary.csv; results/round_local/parts/cloud/run_meta.json -->
+The pipeline runs unchanged on the local-context dataset of Section 4.4, with the 90 local-language requests. So far the rule reader and the large model have been run. Table 9 gives their reading scores. <!-- src: results/round_local/parts/cloud/summary.csv; results/round_local/parts/cloud/run_meta.json -->
 
-Table 8: Reading the local-language requests (n = 90). `form_score5` overall with 95% CIs and by language; field scores over all 90 requests.
+Table 9: Reading the local-language requests (n = 90). `form_score5` overall with 95% CIs and by language; field scores over all 90 requests.
 
 | Reader | form_score5 | Singlish (n = 40) | Sinhala script (n = 30) | English (n = 20) | Age | Budget | Type | Avoid | Interests F1 |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|
