@@ -1,0 +1,83 @@
+{
+ "products": 598,
+ "by_source": {
+  "modelled local-market product": 480,
+  "store catalogue, attributes modelled": 118
+ },
+ "subcategories": {
+  "Tricycles, Scooters & Wagons": 61,
+  "Preschool": 50,
+  "Baby & Toddler Toys": 48,
+  "Sports & Outdoor Play": 40,
+  "Dolls & Accessories": 39,
+  "Remote & App Controlled Vehicles & Parts": 38,
+  "Games & Accessories": 37,
+  "Learning & Education": 36,
+  "Building Toys": 36,
+  "Dress Up & Pretend Play": 34,
+  "Arts & Crafts": 34,
+  "Toy Figures & Playsets": 31,
+  "Stuffed Animals & Plush Toys": 30,
+  "Puzzles": 28,
+  "STEM Toys": 22,
+  "Vehicles": 21,
+  "Kids' Electronics": 13
+ },
+ "price_lkr": {
+  "count": 598.0,
+  "mean": 10815.0,
+  "std": 17383.0,
+  "min": 30.0,
+  "25%": 2200.0,
+  "50%": 3875.0,
+  "75%": 8900.0,
+  "max": 119000.0
+ },
+ "age_min_years": {
+  "count": 598.0,
+  "mean": 3.74,
+  "std": 2.55,
+  "min": 0.0,
+  "25%": 1.5,
+  "50%": 3.0,
+  "75%": 5.0,
+  "max": 14.0
+ },
+ "in_stock": 492,
+ "reviews": 10410,
+ "reviews_per_product": {
+  "count": 598.0,
+  "mean": 17.4,
+  "std": 1.8,
+  "min": 15.0,
+  "25%": 16.0,
+  "50%": 17.0,
+  "75%": 19.0,
+  "max": 20.0
+ },
+ "rating_share": {
+  "1": 0.0608,
+  "2": 0.042,
+  "3": 0.0763,
+  "4": 0.1417,
+  "5": 0.6793
+ },
+ "review_language_share": {
+  "singlish": 0.5438,
+  "english": 0.3544,
+  "sinhala": 0.0705,
+  "mixed": 0.0313
+ },
+ "review_chars": {
+  "count": 10410.0,
+  "mean": 111.0,
+  "std": 86.0,
+  "min": 16.0,
+  "25%": 34.0,
+  "50%": 98.0,
+  "75%": 120.0,
+  "max": 366.0
+ },
+ "generator": "claude-opus-5-5",
+ "seed": 42
+}
