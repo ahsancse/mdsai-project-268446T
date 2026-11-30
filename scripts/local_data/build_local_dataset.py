@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Build the Sri Lankan local-context dataset (data/local/): a model of what the research dataset would look like if
 the store had its own product, review and request data. Same tables and columns as the Amazon research dataset
-(data/processed/), so the whole pipeline runs on it with TOYREC_DATASET=local.
+(data/amazon/processed/), so the whole pipeline runs on it with TOYREC_DATASET=local.
 
     python scripts/local_data/build_local_dataset.py profile      # language profile of real customer messages
     python scripts/local_data/build_local_dataset.py catalogue    # enrich the real catalogue, add local-market products
@@ -57,7 +57,7 @@ PLAN = {"Preschool": 50, "Toy Figures & Playsets": 30, "Games & Accessories": 36
 AGE_BANDS = [("0-1", .10), ("1-3", .22), ("3-5", .28), ("5-8", .24), ("8-12", .16)]
 PRICE_BANDS = [("under Rs 1,500", .22), ("Rs 1,500-4,000", .34), ("Rs 4,000-10,000", .27), ("Rs 10,000-30,000", .13),
                ("over Rs 30,000", .04)]
-RATING_SHARE = {1: .064, 2: .042, 3: .079, 4: .141, 5: .674}      # Amazon research subset (data/processed/reviews.parquet)
+RATING_SHARE = {1: .064, 2: .042, 3: .079, 4: .141, 5: .674}      # Amazon research subset (data/amazon/processed/reviews.parquet)
 
 
 class Product(BaseModel):

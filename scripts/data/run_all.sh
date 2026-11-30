@@ -11,4 +11,4 @@ python scripts/data/03_stream_reviews.py --source hf 2>&1 | tee logs/03_stream_r
 python scripts/data/04_build_research_subset.py      2>&1 | tee logs/04_build_research_subset.log
 python scripts/data/05_eda_report.py                 2>&1 | tee logs/05_eda_report.log
 python scripts/data/06_map_lamaa_categories.py       2>&1 | tee logs/06_map_lamaa_categories.log
-echo "done -> data/processed/  docs/data/data_card.md"
+echo "done -> data/amazon/processed/  docs/data/data_card.md"

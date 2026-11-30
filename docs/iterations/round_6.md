@@ -62,7 +62,7 @@ wired-memory limit. The memory check was corrected once after the pre-registrati
 author): the first version added an 8 GB reserve on top of *available* memory, which already excludes what macOS and
 open apps use, so it counted that memory twice; the decision rules were not changed.
 
-**Data.** Stage A and B use development data only: the 498 validation rows of `data/extractor_distil_v3/valid.jsonl`
+**Data.** Stage A and B use development data only: the 498 validation rows of `data/training/extractor_distil_v3/valid.jsonl`
 (teacher labels, strata distilled / paraphrased / template) for readers and 60 distilled development requests that
 share no content 3-gram with an evaluation request for writers. The 90 evaluation requests are used once, in Stage C.
 

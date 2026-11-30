@@ -10,13 +10,13 @@ __pycache__/
 .env
 
 # Data: large files are rebuilt with scripts/data/run_all.sh (see data/README.md)
-data/raw
-data/interim
-data/processed/*
-!data/processed/stats.json
-!data/processed/lamaa_category_counts.json
-!data/processed/samples/
-data/indexes/
+data/amazon/raw
+data/amazon/interim
+data/amazon/processed/*
+!data/amazon/processed/stats.json
+!data/amazon/processed/lamaa_category_counts.json
+!data/amazon/processed/samples/
+data/amazon/indexes/
 *.state.json
 logs/
 

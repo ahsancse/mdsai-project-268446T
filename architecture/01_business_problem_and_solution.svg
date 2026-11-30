@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs><marker id="a-navy" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#1F3A5F"/></marker><marker id="a-teal" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#0E9F8E"/></marker><marker id="a-amber" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#F2994A"/></marker><marker id="a-muted" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#5B6778"/></marker><filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F3A5F" flood-opacity=".13"/></filter></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<rect x="40" y="30" width="8" height="62" rx="4" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
+<text x="64" y="62" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="31" fill="#1F3A5F" text-anchor="start" font-weight="700">The business problem and the solution</text>
+<text x="64" y="91" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="17" fill="#5B6778" text-anchor="start">A small toy store answers parents on WhatsApp - with a recommender it owns, on hardware it can afford</text>
+<text x="40" y="876" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12" fill="#5B6778" text-anchor="start">Small language models for cost-effective toy recommendation on small-business hardware  ·  Milestone 2 technical checkpoint</text>
+<rect x="1010" y="864" width="26" height="16" rx="4" fill="#E7F6F3" stroke="#0E9F8E" stroke-width="2"/>
+<text x="1044" y="877" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.5" fill="#1B2430" text-anchor="start">Implemented and evaluated in this project</text>
+<rect x="1310" y="864" width="26" height="16" rx="4" fill="#FFF6EC" stroke="#F2994A" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="1344" y="877" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.5" fill="#1B2430" text-anchor="start">Target deployment - future work</text>
+<rect x="40" y="128" width="470" height="712" rx="16" fill="#F5F7FA" stroke="none" stroke-width="2"/>
+<g transform="translate(58,147) scale(1.0)" fill="none" stroke="#1F3A5F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9h18"/></g>
+<text x="92" y="165" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="18" fill="#1F3A5F" text-anchor="start" font-weight="700">The problem today</text>
+<text x="60" y="196" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#5B6778" text-anchor="start">Lamaa World, Sri Lanka: parents ask on WhatsApp in three languages</text>
+<rect x="60" y="212" width="297.1840000000001" height="36" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="73" y="231.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#1B2430" text-anchor="start">5 year putha ta remote car ekak, 5000 ta adu</text>
+<rect x="365.1840000000001" y="219" width="60.96050000000002" height="22" rx="11.0" fill="#E8EEF5" stroke="none" stroke-width="1.4"/>
+<text x="395.6642500000001" y="233.96" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="11" fill="#1F3A5F" text-anchor="middle" font-weight="700">Singlish</text>
+<rect x="60" y="260" width="341.05760000000015" height="36" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="73" y="279.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#1B2430" text-anchor="start">අවුරුදු 2 බබාට හොඳ සෙල්ලම් බඩුවක් තියෙනවද?</text>
+<rect x="409.05760000000015" y="267" width="57.66490000000001" height="22" rx="11.0" fill="#E8EEF5" stroke="none" stroke-width="1.4"/>
+<text x="437.89005000000014" y="281.96" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="11" fill="#1F3A5F" text-anchor="middle" font-weight="700">Sinhala</text>
+<rect x="60" y="308" width="298.0" height="36" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="73" y="327.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#1B2430" text-anchor="start">Gift for 7 year girl, likes drawing, under 4000</text>
+<rect x="366.0" y="315" width="57.66490000000001" height="22" rx="11.0" fill="#E8EEF5" stroke="none" stroke-width="1.4"/>
+<text x="394.83245" y="329.96" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="11" fill="#1F3A5F" text-anchor="middle" font-weight="700">English</text>
+<text x="60" y="384" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#5B6778" text-anchor="start">How a small store can answer today</text>
+<rect x="60" y="398" width="430" height="132" rx="12" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>
+<g transform="translate(73,407) scale(0.875)" fill="none" stroke="#1F3A5F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"/><path d="M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.300c2.100.8 3.500 2.800 3.500 5.700"/></g>
+<text x="104" y="424" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.5" fill="#1F3A5F" text-anchor="start" font-weight="700">Manual replies by staff</text>
+<circle cx="78" cy="442.976" r="2.6" fill="#0E9F8E"/>
+<text x="88" y="447.2" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">Slow at busy hours and after closing</text>
+<circle cx="78" cy="466.664" r="2.6" fill="#0E9F8E"/>
+<text x="88" y="470.888" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">Answers depend on who replies</text>
+<circle cx="78" cy="490.352" r="2.6" fill="#0E9F8E"/>
+<text x="88" y="494.57599999999996" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">Staff time spent on every message</text>
+<rect x="60" y="546" width="430" height="132" rx="12" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>
+<g transform="translate(73,555) scale(0.875)" fill="none" stroke="#1F3A5F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.500a4.500 4.500 0 0 1-.4-9 6 6 0 0 1 11.600 1.300A3.900 3.900 0 0 1 17.500 18.500z"/></g>
+<text x="104" y="572" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.5" fill="#1F3A5F" text-anchor="start" font-weight="700">A paid large-model API</text>
+<circle cx="78" cy="590.976" r="2.6" fill="#0E9F8E"/>
+<text x="88" y="595.2" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">A fee per token on every message</text>
+<circle cx="78" cy="614.664" r="2.6" fill="#0E9F8E"/>
+<text x="88" y="618.888" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">Customer messages leave the business</text>
+<circle cx="78" cy="638.352" r="2.6" fill="#0E9F8E"/>
+<text x="88" y="642.576" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">Tied to one vendor's prices and availability</text>
+<rect x="60" y="698" width="430" height="122" rx="12" fill="#1F3A5F" stroke="none" stroke-width="1.5"/>
+<text x="80" y="728" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="11.5" fill="#9FD9D2" text-anchor="start" font-weight="700" letter-spacing=".8">WHAT THE STORE NEEDS</text>
+<text x="80" y="754" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="16" fill="#FFFFFF" text-anchor="start" font-weight="700">Fast, consistent and low-cost answers, in the</text>
+<text x="80" y="775.12" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="16" fill="#FFFFFF" text-anchor="start" font-weight="700">customer's language, that stay inside the</text>
+<text x="80" y="796.24" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="16" fill="#FFFFFF" text-anchor="start" font-weight="700">business.</text>
+<rect x="560" y="128" width="560" height="712" rx="16" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<path d="M560,212 V144 Q560,128 576,128 H1104 Q1120,128 1120,144 V212 Z" fill="#1F3A5F"/>
+<text x="584" y="158" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="11.5" fill="#9FD9D2" text-anchor="start" font-weight="700" letter-spacing=".8">THE SOLUTION</text>
+<text x="584" y="184" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="19" fill="#FFFFFF" text-anchor="start" font-weight="700">A small-language-model recommender</text>
+<text x="584" y="203" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.5" fill="#DCE6F2" text-anchor="start">that runs on the store's own hardware</text>
+<rect x="585" y="232" width="510" height="104" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<path d="M585,268 V244 Q585,232 597,232 H1083 Q1095,232 1095,244 V268 Z" fill="#0E9F8E"/>
+<circle cx="610" cy="251" r="11.5" fill="#FFFFFF"/>
+<text x="610" y="256" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14" fill="#0E9F8E" text-anchor="middle" font-weight="700">1</text>
+<text x="629" y="256" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.5" fill="#FFFFFF" text-anchor="start" font-weight="700">Read the request</text>
+<text x="599" y="291.2" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">A fine-tuned small model turns the message into a preference form: age, budget,</text>
+<text x="599" y="308.888" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">interests, toy type and things to avoid.</text>
+<rect x="585" y="358" width="510" height="104" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<path d="M585,394 V370 Q585,358 597,358 H1083 Q1095,358 1095,370 V394 Z" fill="#0E9F8E"/>
+<circle cx="610" cy="377" r="11.5" fill="#FFFFFF"/>
+<text x="610" y="382" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14" fill="#0E9F8E" text-anchor="middle" font-weight="700">2</text>
+<text x="629" y="382" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.5" fill="#FFFFFF" text-anchor="start" font-weight="700">Retrieve from the catalogue</text>
+<text x="599" y="417.2" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">Keyword and semantic search over products and reviews, filtered by age, budget</text>
+<text x="599" y="434.888" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">and things to avoid.</text>
+<path d="M840,336 L840,356" fill="none" stroke="#0E9F8E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="585" y="484" width="510" height="104" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<path d="M585,520 V496 Q585,484 597,484 H1083 Q1095,484 1095,496 V520 Z" fill="#0E9F8E"/>
+<circle cx="610" cy="503" r="11.5" fill="#FFFFFF"/>
+<text x="610" y="508" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14" fill="#0E9F8E" text-anchor="middle" font-weight="700">3</text>
+<text x="629" y="508" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.5" fill="#FFFFFF" text-anchor="start" font-weight="700">Explain with review evidence</text>
+<text x="599" y="543.2" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">A small writer model gives a short reason for each toy; every claim is checked</text>
+<text x="599" y="560.888" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">against the reviews.</text>
+<path d="M840,462 L840,482" fill="none" stroke="#0E9F8E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="585" y="610" width="510" height="104" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<path d="M585,646 V622 Q585,610 597,610 H1083 Q1095,610 1095,622 V646 Z" fill="#0E9F8E"/>
+<circle cx="610" cy="629" r="11.5" fill="#FFFFFF"/>
+<text x="610" y="634" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14" fill="#0E9F8E" text-anchor="middle" font-weight="700">4</text>
+<text x="629" y="634" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.5" fill="#FFFFFF" text-anchor="start" font-weight="700">Fall back safely</text>
+<text x="599" y="669.2" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">If a check fails, the parent gets a plain reply built directly from the evidence.</text>
+<path d="M840,588 L840,608" fill="none" stroke="#0E9F8E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="585" y="746" width="510" height="74" rx="12" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>
+<g transform="translate(603,768) scale(1.25)" fill="none" stroke="#1F3A5F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.500h.01M7 16.500h.01"/></g>
+<text x="648" y="778" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15" fill="#1F3A5F" text-anchor="start" font-weight="700">Runs on small-business hardware</text>
+<text x="648" y="800" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13" fill="#334155" text-anchor="start">One workstation-class machine or a small cloud VM - no GPU cluster</text>
+<rect x="1170" y="128" width="390" height="176" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<g transform="translate(1183,137) scale(0.875)" fill="none" stroke="#0A7D70" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></g>
+<text x="1214" y="154" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.5" fill="#0A7D70" text-anchor="start" font-weight="700">What the parent receives</text>
+<g transform="translate(1186,172) scale(0.8333333333333334)" fill="none" stroke="#0E9F8E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7"/></g>
+<text x="1214" y="188" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.8" fill="#1B2430" text-anchor="start">Three toys that fit the age and the budget</text>
+<g transform="translate(1186,210) scale(0.8333333333333334)" fill="none" stroke="#0E9F8E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7"/></g>
+<text x="1214" y="226" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.8" fill="#1B2430" text-anchor="start">A short reason for each toy</text>
+<g transform="translate(1186,248) scale(0.8333333333333334)" fill="none" stroke="#0E9F8E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7"/></g>
+<text x="1214" y="264" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.8" fill="#1B2430" text-anchor="start">The review sentences behind each reason</text>
+<rect x="1170" y="326" width="390" height="96" rx="12" fill="#FFF6EC" stroke="#F2994A" stroke-width="2" stroke-dasharray="8 5" filter="url(#sh)"/>
+<rect x="1451.5351" y="336" width="98.46489999999999" height="19" rx="9.5" fill="#F2994A" stroke="none" stroke-width="1.5"/>
+<text x="1500.76755" y="349.4" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="10.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing=".4">FUTURE WORK</text>
+<g transform="translate(1183,335) scale(0.875)" fill="none" stroke="#A9590A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="6" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M7.600 12h4c2 0 2-6 4.800-6M11.600 12c2 0 2 6 4.800 6"/></g>
+<text x="1214" y="352" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.5" fill="#A9590A" text-anchor="start" font-weight="700">WhatsApp connection</text>
+<text x="1184" y="375.2" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">Webhook through n8n to the WhatsApp Business API</text>
+<text x="1170" y="462" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="18" fill="#1F3A5F" text-anchor="start" font-weight="700">Value for the business</text>
+<rect x="1170" y="480" width="190" height="166" rx="14" fill="#E7F6F3" stroke="none" stroke-width="1.5"/>
+<circle cx="1204" cy="516" r="20" fill="#FFFFFF"/>
+<g transform="translate(1192,504) scale(1.0)" fill="none" stroke="#0A7D70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9c-.5-1-1.600-1.500-3-1.500-1.700 0-3 .8-3 2.200 0 3 6 1.300 6 4.300 0 1.400-1.300 2.200-3 2.200-1.500 0-2.600-.6-3-1.600M12 5.500v2M12 16.500v2"/></g>
+<text x="1234" y="523" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="18" fill="#1F3A5F" text-anchor="start" font-weight="700">Cost</text>
+<text x="1186" y="564" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.5" fill="#334155" text-anchor="start">No per-token fee on each</text>
+<text x="1186" y="582.09" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.5" fill="#334155" text-anchor="start">customer message</text>
+<rect x="1370" y="480" width="190" height="166" rx="14" fill="#E7F6F3" stroke="none" stroke-width="1.5"/>
+<circle cx="1404" cy="516" r="20" fill="#FFFFFF"/>
+<g transform="translate(1392,504) scale(1.0)" fill="none" stroke="#0A7D70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></g>
+<text x="1434" y="523" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="18" fill="#1F3A5F" text-anchor="start" font-weight="700">Privacy</text>
+<text x="1386" y="564" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.5" fill="#334155" text-anchor="start">Customer messages stay</text>
+<text x="1386" y="582.09" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.5" fill="#334155" text-anchor="start">inside the business</text>
+<rect x="1170" y="662" width="190" height="166" rx="14" fill="#E7F6F3" stroke="none" stroke-width="1.5"/>
+<circle cx="1204" cy="698" r="20" fill="#FFFFFF"/>
+<g transform="translate(1192,686) scale(1.0)" fill="none" stroke="#0A7D70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></g>
+<text x="1234" y="705" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="18" fill="#1F3A5F" text-anchor="start" font-weight="700">Speed</text>
+<text x="1186" y="746" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.5" fill="#334155" text-anchor="start">Replies in seconds, day</text>
+<text x="1186" y="764.09" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.5" fill="#334155" text-anchor="start">and night</text>
+<rect x="1370" y="662" width="190" height="166" rx="14" fill="#E7F6F3" stroke="none" stroke-width="1.5"/>
+<circle cx="1404" cy="698" r="20" fill="#FFFFFF"/>
+<g transform="translate(1392,686) scale(1.0)" fill="none" stroke="#0A7D70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z"/><path d="M8.5 12l2.500 2.500 4.500-5"/></g>
+<text x="1434" y="705" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="18" fill="#1F3A5F" text-anchor="start" font-weight="700">Trust</text>
+<text x="1386" y="746" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.5" fill="#334155" text-anchor="start">Reasons backed by</text>
+<text x="1386" y="764.09" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.5" fill="#334155" text-anchor="start">reviews, with a safe</text>
+<text x="1386" y="782.1800000000001" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.5" fill="#334155" text-anchor="start">fallback</text>
+<path d="M514,484 L556,484" fill="none" stroke="#1F3A5F" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a-navy)"/>
+<path d="M1124,216 L1166,216" fill="none" stroke="#0E9F8E" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<path d="M1365,322 L1365,306" fill="none" stroke="#F2994A" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-amber)" stroke-dasharray="7 5"/>
+</svg>

@@ -10,11 +10,11 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 # Dataset switch: TOYREC_DATASET=local selects the Sri Lankan local-context dataset (data/local/, built by
 # scripts/local_data/ with the same tables and columns as the Amazon research dataset), so the whole pipeline runs
-# on it unchanged. Default: the Amazon Reviews'23 research dataset.
+# on it unchanged. Default: the Amazon Reviews'23 research dataset (data/amazon/).
 DATASET = os.environ.get("TOYREC_DATASET", "amazon")
 if DATASET not in ("amazon", "local"):
     raise ValueError(f"unknown TOYREC_DATASET {DATASET!r} (amazon or local)")
-_BASE = ROOT / "data" / ("local" if DATASET == "local" else "")
+_BASE = ROOT / "data" / DATASET                # data/amazon/ or data/local/
 DATA = _BASE / "processed"
 INDEXES = _BASE / "indexes"
 MODELS = ROOT / "models"

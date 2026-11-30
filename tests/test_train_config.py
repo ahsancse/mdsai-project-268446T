@@ -53,8 +53,8 @@ def round6(monkeypatch):
 
 
 # ----------------------------------------------------------------------------------------------- config
-@pytest.mark.parametrize("data,adapter", [("data/extractor_distil_v3", "models/extractor_lora_distil_v3"),
-                                          (str(ROOT / "data" / "extractor"), str(MODELS / "extractor_lora"))])
+@pytest.mark.parametrize("data,adapter", [("data/training/extractor_distil_v3", "models/extractor_lora_distil_v3"),
+                                          (str(ROOT / "data" / "training" / "extractor"), str(MODELS / "extractor_lora"))])
 def test_default_config_is_unchanged(data, adapter):
     got = te.build_config(None, data, adapter)
     assert got == legacy_config(data, adapter)
@@ -63,7 +63,7 @@ def test_default_config_is_unchanged(data, adapter):
 
 def test_default_paths_are_unchanged():
     args = te.parse_args([])
-    assert (args.data, args.adapter) == (str(ROOT / "data" / "extractor"), str(MODELS / "extractor_lora"))
+    assert (args.data, args.adapter) == (str(ROOT / "data" / "training" / "extractor"), str(MODELS / "extractor_lora"))
 
 
 def test_base_with_auto_keys_omits_keys(round6):
@@ -152,9 +152,9 @@ def test_force_replaces_only_training_files(tmp_path):
 
 def test_dry_run_writes_nothing(tmp_path, capsys):
     adapter = tmp_path / "adapter"
-    assert te.main(["--dry-run", "--data", "data/extractor_distil_v3", "--adapter", str(adapter)]) == 0
+    assert te.main(["--dry-run", "--data", "data/training/extractor_distil_v3", "--adapter", str(adapter)]) == 0
     printed = yaml.safe_load(capsys.readouterr().out)                  # the plan lines are YAML comments
-    assert printed == te.build_config(None, "data/extractor_distil_v3", str(adapter))
+    assert printed == te.build_config(None, "data/training/extractor_distil_v3", str(adapter))
     assert not adapter.exists()
 
 

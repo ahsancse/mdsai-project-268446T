@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs><marker id="a-navy" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#1F3A5F"/></marker><marker id="a-teal" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#0E9F8E"/></marker><marker id="a-amber" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#F2994A"/></marker><marker id="a-muted" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#5B6778"/></marker><filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F3A5F" flood-opacity=".13"/></filter></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<rect x="40" y="30" width="8" height="62" rx="4" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
+<text x="64" y="62" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="31" fill="#1F3A5F" text-anchor="start" font-weight="700">Model training and fine-tuning pipeline</text>
+<text x="64" y="91" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="17" fill="#5B6778" text-anchor="start">From training data to selected, validated small models - every stage was run in this project</text>
+<text x="40" y="876" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12" fill="#5B6778" text-anchor="start">Small language models for cost-effective toy recommendation on small-business hardware  ·  Milestone 2 technical checkpoint</text>
+<rect x="1010" y="864" width="26" height="16" rx="4" fill="#E7F6F3" stroke="#0E9F8E" stroke-width="2"/>
+<text x="1044" y="877" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.5" fill="#1B2430" text-anchor="start">Implemented and evaluated in this project</text>
+<rect x="1310" y="864" width="26" height="16" rx="4" fill="#FFF6EC" stroke="#F2994A" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="1344" y="877" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.5" fill="#1B2430" text-anchor="start">Target deployment - future work</text>
+<rect x="40" y="128" width="280" height="712" rx="16" fill="#F5F7FA" stroke="none" stroke-width="2"/>
+<circle cx="71" cy="159" r="14" fill="#1F3A5F"/>
+<text x="71" y="164" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<text x="94" y="165" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="18" fill="#1F3A5F" text-anchor="start" font-weight="700">Training data</text>
+<rect x="54" y="192" width="252" height="92" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="66" y="218" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Template requests</text>
+<text x="66" y="240.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">Seeded request-to-form pairs from the</text>
+<text x="66" y="257.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">catalogue vocabulary</text>
+<rect x="54" y="303" width="252" height="92" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="66" y="329" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Paraphrasing</text>
+<text x="66" y="351.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">Natural wording for a share of the rows</text>
+<path d="M180.0,285 L180.0,301" fill="none" stroke="#0E9F8E" stroke-width="2" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="54" y="414" width="252" height="92" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="66" y="440" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Teacher distillation</text>
+<text x="66" y="462.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">A large model writes and labels</text>
+<text x="66" y="479.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">realistic parent requests, offline</text>
+<path d="M180.0,396 L180.0,412" fill="none" stroke="#0E9F8E" stroke-width="2" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="54" y="525" width="252" height="92" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="66" y="551" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Relabelling</text>
+<text x="66" y="573.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">One consistent rule set: label guide v3</text>
+<path d="M180.0,507 L180.0,523" fill="none" stroke="#0E9F8E" stroke-width="2" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="54" y="636" width="252" height="92" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="66" y="662" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Sinhala and Singlish rows</text>
+<text x="66" y="684.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">810 translated rows for the</text>
+<text x="66" y="701.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">local-context reader</text>
+<path d="M180.0,618 L180.0,634" fill="none" stroke="#0E9F8E" stroke-width="2" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="54" y="742" width="252" height="84" rx="10" fill="#E7F6F3" stroke="none" stroke-width="1.5"/>
+<text x="66" y="764" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">4,485 training and 498 validation</text>
+<text x="66" y="781.136" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">rows · leakage check against every</text>
+<text x="66" y="798.2719999999999" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">evaluation request</text>
+<path d="M324,484 L346,484" fill="none" stroke="#0E9F8E" stroke-width="3" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="350" y="128" width="280" height="712" rx="16" fill="#F5F7FA" stroke="none" stroke-width="2"/>
+<circle cx="381" cy="159" r="14" fill="#1F3A5F"/>
+<text x="381" y="164" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
+<text x="404" y="165" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="18" fill="#1F3A5F" text-anchor="start" font-weight="700">LoRA fine-tuning</text>
+<rect x="364" y="192" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="376" y="218" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Request reader: Qwen2.5-0.5B</text>
+<text x="376" y="240.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">LoRA adapter on a 4-bit base model -</text>
+<text x="376" y="257.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">the Milestone 2 pipeline</text>
+<rect x="364" y="334" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="376" y="360" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Request reader: Qwen3.5-4B</text>
+<text x="376" y="382.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">LoRA adapter trained in round 6 with</text>
+<text x="376" y="399.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">the same data</text>
+<rect x="364" y="476" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="376" y="502" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Training setup</text>
+<text x="376" y="524.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">MLX · rank 16, alpha 32 · learning rate</text>
+<text x="376" y="541.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">2e-4 · seed 42</text>
+<rect x="364" y="618" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="376" y="644" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Hardware safety monitor</text>
+<text x="376" y="666.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">Memory, heat and power checked</text>
+<text x="376" y="683.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">during every run</text>
+<rect x="364" y="750" width="252" height="76" rx="10" fill="#E7F6F3" stroke="none" stroke-width="1.5"/>
+<text x="376" y="772" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">Resumable training with saved</text>
+<text x="376" y="789.136" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">checkpoints</text>
+<path d="M634,484 L656,484" fill="none" stroke="#0E9F8E" stroke-width="3" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="660" y="128" width="280" height="712" rx="16" fill="#F5F7FA" stroke="none" stroke-width="2"/>
+<circle cx="691" cy="159" r="14" fill="#1F3A5F"/>
+<text x="691" y="164" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+<text x="714" y="165" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="18" fill="#1F3A5F" text-anchor="start" font-weight="700">Model selection</text>
+<rect x="674" y="192" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="686" y="218" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Screening on development rows</text>
+<text x="686" y="240.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">Readers and writers compared on form</text>
+<text x="686" y="257.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">accuracy, valid JSON, speed and</text>
+<text x="686" y="275.104" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">memory</text>
+<rect x="674" y="334" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="686" y="360" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Pre-registered decision rules</text>
+<text x="686" y="382.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">Adoption thresholds fixed and</text>
+<text x="686" y="399.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">committed before the final runs</text>
+<rect x="674" y="476" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="686" y="502" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Quantisation check</text>
+<text x="686" y="524.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">4-bit (Q4) against 8-bit (Q8) weights</text>
+<rect x="674" y="618" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="686" y="644" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Two runtimes</text>
+<text x="686" y="666.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">llama.cpp (GGUF) and MLX on the</text>
+<text x="686" y="683.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">same machine</text>
+<rect x="674" y="750" width="252" height="76" rx="10" fill="#E7F6F3" stroke="none" stroke-width="1.5"/>
+<text x="686" y="772" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">Smallest model within the margin of</text>
+<text x="686" y="789.136" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">the best wins</text>
+<path d="M944,484 L966,484" fill="none" stroke="#0E9F8E" stroke-width="3" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="970" y="128" width="280" height="712" rx="16" fill="#F5F7FA" stroke="none" stroke-width="2"/>
+<circle cx="1001" cy="159" r="14" fill="#1F3A5F"/>
+<text x="1001" y="164" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">4</text>
+<text x="1024" y="165" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="18" fill="#1F3A5F" text-anchor="start" font-weight="700">Validation</text>
+<rect x="984" y="192" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="996" y="218" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Development set</text>
+<text x="996" y="240.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">90 requests used in every improvement</text>
+<text x="996" y="257.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">round</text>
+<rect x="984" y="334" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="996" y="360" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Held-out test set</text>
+<text x="996" y="382.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">120 requests, frozen before any system</text>
+<text x="996" y="399.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">ran</text>
+<rect x="984" y="476" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="996" y="502" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Local-context set</text>
+<text x="996" y="524.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">90 requests in Sinhala, Singlish and</text>
+<text x="996" y="541.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">English</text>
+<rect x="984" y="618" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<text x="996" y="644" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Judge audit</text>
+<text x="996" y="666.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">The large-model judge checked against</text>
+<text x="996" y="683.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">human annotations</text>
+<rect x="984" y="750" width="252" height="76" rx="10" fill="#E7F6F3" stroke="none" stroke-width="1.5"/>
+<text x="996" y="772" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">Confidence intervals and paired tests</text>
+<text x="996" y="789.136" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">on every comparison</text>
+<path d="M1254,484 L1276,484" fill="none" stroke="#0E9F8E" stroke-width="3" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="1280" y="128" width="280" height="712" rx="16" fill="#1F3A5F" stroke="none" stroke-width="1.5"/>
+<circle cx="1311" cy="159" r="14" fill="#FFFFFF"/>
+<text x="1311" y="164" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14" fill="#1F3A5F" text-anchor="middle" font-weight="700">5</text>
+<text x="1334" y="165" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="18" fill="#FFFFFF" text-anchor="start" font-weight="700">Selected models</text>
+<rect x="1294" y="192" width="252" height="102" rx="12" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
+<circle cx="1324" cy="243" r="19" fill="#FFFFFF" opacity=".18"/>
+<g transform="translate(1313,232) scale(0.9166666666666666)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M9 11h6M9 15h6"/></g>
+<text x="1354" y="238" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.2" fill="#FFFFFF" text-anchor="start" font-weight="700">Request reader</text>
+<text x="1354" y="259" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">Fine-tuned LoRA adapter</text>
+<rect x="1294" y="314" width="252" height="102" rx="12" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
+<circle cx="1324" cy="365" r="19" fill="#FFFFFF" opacity=".18"/>
+<g transform="translate(1313,354) scale(0.9166666666666666)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></g>
+<text x="1354" y="360" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.2" fill="#FFFFFF" text-anchor="start" font-weight="700">Explanation writer</text>
+<text x="1354" y="381" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">Qwen2.5-1.5B behind the</text>
+<text x="1354" y="397.38" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">checks</text>
+<rect x="1294" y="436" width="252" height="102" rx="12" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
+<circle cx="1324" cy="487" r="19" fill="#FFFFFF" opacity=".18"/>
+<g transform="translate(1313,476) scale(0.9166666666666666)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z"/><path d="M8.5 12l2.500 2.500 4.500-5"/></g>
+<text x="1354" y="482" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.2" fill="#FFFFFF" text-anchor="start" font-weight="700">Claim verifier</text>
+<text x="1354" y="503" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">NLI model</text>
+<text x="1354" y="519.38" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">(DeBERTa-v3-small)</text>
+<rect x="1294" y="558" width="252" height="102" rx="12" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
+<circle cx="1324" cy="609" r="19" fill="#FFFFFF" opacity=".18"/>
+<g transform="translate(1313,598) scale(0.9166666666666666)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21"/></g>
+<text x="1354" y="604" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.2" fill="#FFFFFF" text-anchor="start" font-weight="700">Retrieval</text>
+<text x="1354" y="625" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">BM25 + bge-small indexes</text>
+<path d="M1420.0,680 L1420.0,712" fill="none" stroke="#0E9F8E" stroke-width="3" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="1294" y="716" width="252" height="110" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<g transform="translate(1310,734) scale(1.0833333333333333)" fill="none" stroke="#0A7D70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g>
+<text x="1346" y="754" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.5" fill="#1F3A5F" text-anchor="start" font-weight="700">Packaged for serving</text>
+<text x="1310" y="782" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">Pinned model files, adapter and</text>
+<text x="1310" y="799.152" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">configuration, ready for an API</text>
+</svg>

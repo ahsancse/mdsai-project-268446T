@@ -246,6 +246,80 @@ def fig_risk_coverage():
     fig.savefig(OUT / "risk_coverage.png", bbox_inches="tight")
     plt.close(fig)
 
+NAVY = "#1f3a5f"
+SETS = (("Development requests (90)", "round_6/stage_c"), ("Held-out test requests (120)", "round_test/final"),
+        ("Local-context requests (90)", "round_local/final"))
+SET_SYSTEMS = {"B0_bm25": ("Keyword baseline", GRAY), "M_rules_final": ("Rules + template", AQUA),
+               "M_slm_final": ("Small-model pipeline (0.5B reader)", BLUE),
+               "M6_r": ("Small-model pipeline (4B reader)", NAVY), "L_llm_final": ("Large-model reference", ORANGE)}
+
+
+def fig_three_sets():
+    """Milestone 2 headline: NDCG@10 (95% CI) of the baseline, the improved systems and the large-model reference on
+    the three request sets. One panel per set; each system keeps its colour in every panel."""
+    have = [(t, r) for t, r in SETS if (RESULTS / r / "summary.csv").exists()]
+    if not have:
+        return
+    fig, axes = plt.subplots(1, len(have), figsize=(4.6 * len(have), 3.3), dpi=200)
+    for i, (ax, (title, rnd)) in enumerate(zip(axes, have, strict=True)):
+        s = pd.read_csv(RESULTS / rnd / "summary.csv").set_index("system")
+        order = [k for k in SET_SYSTEMS if k in s.index]
+        hbar(ax, [SET_SYSTEMS[k][0] for k in order], [s.loc[k, "ndcg@10"] for k in order],
+             [s.loc[k, "ndcg@10_lo"] for k in order], [s.loc[k, "ndcg@10_hi"] for k in order],
+             colors=[SET_SYSTEMS[k][1] for k in order])
+        ax.set_xlim(0, 1.05)
+        if i:
+            ax.set_yticks([])
+        style(ax, title, "NDCG@10 (95% CI)")
+    fig.tight_layout()
+    fig.savefig(OUT / "three_sets_ndcg.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_local_languages(rnd: str = "round_local/final"):
+    """Local-context requests: reading score (form_score5) by request language, one panel per language."""
+    path = RESULTS / rnd / "per_query.csv"
+    if not path.exists():
+        return
+    pq = pd.read_csv(path)
+    systems = {"M_rules_final": ("Rule reader", AQUA), "M_slm_final": ("Small reader, English training", BLUE),
+               "M_slm_si_final": ("Small reader, + Sinhala / Singlish rows", NAVY),
+               "M6_q35_4b_fs_json_ret": ("Qwen3.5-4B reader, prompted", GRAY), "L_llm_final": ("Large-model reader", ORANGE)}
+    langs = (("english", "English"), ("singlish", "Singlish"), ("sinhala", "Sinhala script"))
+    fig, axes = plt.subplots(1, 3, figsize=(13.2, 3.3), dpi=200)
+    for i, (ax, (key, title)) in enumerate(zip(axes, langs, strict=True)):
+        g = pq[pq["difficulty"] == key].groupby("system")["form_score5"].mean()
+        order = [k for k in systems if k in g.index]
+        hbar(ax, [systems[k][0] for k in order], [g[k] for k in order], colors=[systems[k][1] for k in order])
+        ax.set_xlim(0, 1.12)
+        if i:
+            ax.set_yticks([])
+        style(ax, f"{title} ({int((pq[pq.system == order[0]]['difficulty'] == key).sum())} requests)",
+              "Reading score (mean of five form fields)")
+    fig.tight_layout()
+    fig.savefig(OUT / "local_reading_by_language.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_cost_sets(rnd: str = "round_test/final"):
+    """Held-out requests: cloud fee per 1,000 requests and median latency of the five systems."""
+    if not (RESULTS / rnd / "summary.csv").exists():
+        return
+    s = pd.read_csv(RESULTS / rnd / "summary.csv").set_index("system")
+    pq = pd.read_csv(RESULTS / rnd / "per_query.csv")
+    order = [k for k in SET_SYSTEMS if k in s.index]
+    names, cols = [SET_SYSTEMS[k][0] for k in order], [SET_SYSTEMS[k][1] for k in order]
+    usd = [pq[pq.system == k][["llm_usd", "expl_usd"]].fillna(0).sum(axis=1).mean() * 1000 for k in order]
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 3.3), dpi=200)
+    hbar(axes[0], names, usd, fmt="${:.2f}", colors=cols)
+    style(axes[0], "Cloud API fee per 1,000 requests (USD)")
+    hbar(axes[1], names, [s.loc[k, "latency_p50_s"] for k in order], fmt="{:.2f} s", colors=cols)
+    axes[1].set_yticks([])
+    style(axes[1], "Median time per request, incl. 3 explanations (s)")
+    fig.tight_layout()
+    fig.savefig(OUT / "cost_latency_heldout.png", bbox_inches="tight")
+    plt.close(fig)
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -256,6 +330,9 @@ def main():
     fig_round6_readers()
     fig_risk_coverage()
     fig_slm_iterations()
+    fig_three_sets()
+    fig_local_languages()
+    fig_cost_sets()
     if (RESULTS / args.final / "summary.csv").exists():
         fig_final(args.final)
         fig_cost(args.final)

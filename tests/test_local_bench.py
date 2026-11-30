@@ -162,7 +162,7 @@ def test_outputs_and_data_never_touch_eval():
 def test_bench_texts_are_training_rows_100_to_139():
     texts = bench.bench_texts()
     assert [r for r, _ in texts] == list(range(100, 140))
-    lines = (ROOT / "data" / "extractor_distil_v3" / "train.jsonl").read_text().splitlines()
+    lines = (ROOT / "data" / "training" / "extractor_distil_v3" / "train.jsonl").read_text().splitlines()
     assert texts[0][1] == json.loads(lines[100])["messages"][1]["content"]
     fewshot = set(bench.cfg()["reader_prompts"]["guide_v3_fs4"]["fewshot_rows"])
     assert not fewshot & {r for r, _ in texts}               # benchmark texts are not the few-shot examples

@@ -10,7 +10,7 @@ the author's direction; every AI role is listed in the README ("Where AI models 
 | Required | Status | Evidence |
 |---|---|---|
 | Data preprocessing completed | Done | `scripts/data/01-06`, `configs/data.yaml`; 33,952 children's products and 648,752 reviews from Amazon Reviews'23 Toys & Games; an age-parsing bug affecting 11.5% of products found and fixed; [data card](../data/data_card.md) |
-| Exploratory Data Analysis | Done | [`notebooks/01_eda.ipynb`](../../notebooks/01_eda.ipynb) (executed, 15 figures): funnel, price (27% missing), age ranges, 5-star skew (67%), Lamaa World coverage (41%), implications for the design |
+| Exploratory Data Analysis | Done | [`notebooks/02_amazon_eda.ipynb`](../../notebooks/02_amazon_eda.ipynb) (executed, 15 figures): funnel, price (27% missing), age ranges, 5-star skew (67%), Lamaa World coverage (41%), implications for the design |
 | Baseline + improved method | Done | keyword baseline (BM25 + filters) -> hybrid retrieval (+0.10 NDCG) -> small-model pipeline; five evaluate-analyse-improve rounds with 3b-3e, 4b and 5b sub-rounds in [`docs/iterations/`](../iterations/) |
 | System architecture diagram | Done | [`docs/architecture.md`](../architecture.md), `docs/figures/architecture.png` |
 | Code or system link | Done | this repository; demo `streamlit run app/streamlit_app.py` |

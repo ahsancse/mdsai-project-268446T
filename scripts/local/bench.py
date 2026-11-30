@@ -21,7 +21,7 @@ parity        The baseline reader in-process (extract.slm.generate_raw: configs/
               round6.dev.parity_rows dev rows -> parity.json (share of identical raw outputs; every difference).
 determinism   Two passes of a served model over the first round6.dev.determinism_rows dev rows -> determinism.json.
 
-Data: development rows only (data/extractor_distil_v3), never the evaluation requests. Safety: a model starts only
+Data: development rows only (data/training/extractor_distil_v3), never the evaluation requests. Safety: a model starts only
 after its pre-flight passes and runs under the resource monitor; before each timed run the script cools down
 (configs/local_models.yaml safety.cooldown). Outputs go to results/round_6/stage_a/ (--out; re-running a condition
 replaces its rows); raw monitor samples go to logs/local_monitor/, process logs to logs/local_servers/.

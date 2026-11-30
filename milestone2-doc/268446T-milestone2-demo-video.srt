@@ -1,0 +1,99 @@
+1
+00:00:00,350 --> 00:00:15,198
+This is the Milestone 2 technical checkpoint of the capstone project: an evaluation of small language models for cost-effective toy recommendation on small-business hardware. The case study is Lamaa World, an online toy store in Sri Lanka.
+
+2
+00:00:15,748 --> 00:00:46,389
+The problem is real. Parents message the store on WhatsApp, in Sinhala, Singlish and English, and staff answer by hand. A chatbot on a large cloud model would help, but every message costs a fee, customer messages leave the business, and nothing checks what the model claims. The proposed solution is a recommender built on small language models that runs on the store's own modest hardware. It reads the request, retrieves from the catalogue, explains with review evidence, and falls back safely.
+
+3
+00:00:46,939 --> 00:01:05,909
+The project has five objectives and six research questions: how well a small model reads a request, how well the pipeline ranks toys, whether its explanations can be trusted, what it saves in tokens, time and cost, whether newer open models help, and whether it works in the customers' own languages.
+
+4
+00:01:06,459 --> 00:01:24,988
+Two datasets were engineered with the same stages. The Amazon Reviews Toys and Games data was cleaned and filtered down to about thirty-four thousand children's products with six hundred and fifty thousand reviews. The Lamaa World local dataset is modelled on the store's catalogue and on the language of its WhatsApp conversations.
+
+5
+00:01:25,538 --> 00:01:37,751
+The exploratory analysis of the Amazon data shaped the design. Age became a hard filter, missing prices are tracked, and ranking uses the request and the product content rather than star ratings.
+
+6
+00:01:38,301 --> 00:01:48,392
+The local dataset has about six hundred products and ten thousand reviews, more than half of them in Singlish. Here the challenge is language, not data quality.
+
+7
+00:01:48,942 --> 00:02:06,716
+This is the inference pipeline. A fine-tuned small model fills a preference form. Hybrid search and hard filters find the toys. Review sentences are selected as evidence, a small writer drafts the reasons, and three checks decide whether its text is shown, or a safe template.
+
+8
+00:02:07,266 --> 00:02:25,023
+And this is the training pipeline. Training requests were distilled from a large model, the reader was fine-tuned with Lora, candidates were screened under decision rules fixed in advance, and the selected models were validated on held-out data. All of it ran on one machine with twenty-four gigabytes of memory.
+
+9
+00:02:25,573 --> 00:02:32,778
+Here is a recorded run. A grandparent asks for dinosaur figures for a seven year old, with a budget of five K.
+
+10
+00:02:33,328 --> 00:02:41,782
+The fine-tuned reader fills the form: age seven, budget five thousand rupees, interest dinosaurs, product type figures.
+
+11
+00:02:42,332 --> 00:02:46,874
+Search and filters return three dinosaur sets that fit the age and the budget.
+
+12
+00:02:47,424 --> 00:02:54,902
+The writer drafts a reason, but the verifier finds a sentence the evidence does not support, so the draft is rejected.
+
+13
+00:02:55,452 --> 00:03:03,407
+The parent receives three suggestions with facts and a real review quote, in 2.3 seconds, with no cloud tokens.
+
+14
+00:03:03,957 --> 00:03:19,957
+The second request is typed in Singlish: an action figure set for an eight year old son, under four thousand rupees. The reader, retrained with Singlish rows, reads the age, the budget and the product type, and the local catalogue returns three matching sets.
+
+15
+00:03:20,507 --> 00:03:28,355
+The evidence here is in Singlish and Sinhala. Again the checks reject the draft, and the reply quotes a customer review directly.
+
+16
+00:03:28,905 --> 00:03:43,144
+For the evaluation, four systems were compared on three request sets: ninety development requests, one hundred and twenty held-out requests, and ninety local-language requests, with confidence intervals and paired tests.
+
+17
+00:03:43,694 --> 00:03:53,532
+Development ran in rounds, from a keyword baseline to the selected pipeline. The main lesson: realistic training data mattered far more than model size.
+
+18
+00:03:54,082 --> 00:04:16,201
+The results. On held-out requests, ranking quality rises from 0.35 for keyword search and 0.54 for rules, to 0.66 for the small-model pipeline, and 0.69 with a fine-tuned four billion parameter reader. That is not significantly different from the large cloud model, at 0.72.
+
+19
+00:04:16,751 --> 00:04:28,865
+Explanations are trustworthy. The small writer's raw text has many unsupported claims, but after the checks only about 1 percent of what parents see lacks support, the same as the large model.
+
+20
+00:04:29,415 --> 00:04:42,760
+And it is cheaper and faster. The large-model service costs about 12 dollars per thousand requests and takes about 4.5 seconds. The small-model pipeline has no per-request fee and answers in about 2 seconds.
+
+21
+00:04:43,310 --> 00:04:55,630
+Six newer open models were screened on the same hardware. A fine-tuned Qwen three point five reader was adopted, the selected models need six gigabytes of memory, and four-bit weights lose nothing measurable.
+
+22
+00:04:56,180 --> 00:05:12,880
+In the Sri Lankan context, hand-written rules break down. Adding eight hundred and ten Sinhala and Singlish training rows lifts the small reader clearly, and the newer reader improves ranking further. The large model is still ahead here, so local languages are the next area to improve.
+
+23
+00:05:13,430 --> 00:05:24,355
+For the business this gives a clear division of labour: run reading, retrieval and evidence locally, show the evidence template by default, and keep a large model as an optional extra.
+
+24
+00:05:24,905 --> 00:05:39,881
+The next step is deployment. The selected models will be served with V L L M on an A W S E C 2 C P U instance, behind an A P I, and connected to the store's WhatsApp number through an N 8 N workflow, with hand-off to staff.
+
+25
+00:05:40,431 --> 00:05:53,300
+In conclusion: small language models, fine-tuned for one job and guarded by checks, can give a small business useful, trustworthy and affordable recommendations on hardware it can afford. Thank you.

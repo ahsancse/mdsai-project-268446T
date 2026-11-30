@@ -93,7 +93,7 @@ gguf_quants: {q4_k_m: ["Q4_K_M", "q4_k_m"], q8_0: ["Q8_0", "q8_0"]}   # file-nam
 
 reader_prompts:
   finetuned: {}                      # the one-line SYSTEM_PROMPT the LoRA readers were trained with
-  # label guide v3 + 4 distilled training rows (0-based lines of data/extractor_distil_v3/train.jsonl), chosen for
+  # label guide v3 + 4 distilled training rows (0-based lines of data/training/extractor_distil_v3/train.jsonl), chosen for
   # coverage (all fields / no type + avoid / no age / no budget) and leakage-tested: no 3- or 4-gram shared with any
   # evaluation request (tests/test_local_reader.py)
   guide_v3_fs4: {fewshot_rows: [3, 372, 33, 45]}
@@ -112,7 +112,7 @@ reader_conditions:
   srv_si: {format: mlx, quant: 4bit, prompt: finetuned, constrained: false, adapter: extractor_lora_distil_v4_si}   # M2 recipe + Sinhala/Singlish rows
 
 round6:
-  dev: {reader_rows: data/extractor_distil_v3/valid.jsonl, writer_requests: 60, determinism_rows: 50, parity_rows: 100}
+  dev: {reader_rows: data/training/extractor_distil_v3/valid.jsonl, writer_requests: 60, determinism_rows: 50, parity_rows: 100}
   # size ladder (Stage A): ordered by file size; stop climbing a runtime at its first failure
   ladder:
     gguf: [[q35_0p8b, q4_k_m], [nux2_2b, q4_k_m], [lfm3_1p7b, q4_k_m], [q35_2b, q4_k_m], [gr42_3b, q4_k_m],

@@ -41,7 +41,7 @@ One-off cost of building the small model's training data: $9.03. Evaluation (jud
 | Dependency | Risk | Mitigation |
 |---|---|---|
 | Anthropic API (comparison, judge, teacher) | price or model changes, outages, refusals; judge drift between runs | not in the deployed loop; every call logged; grades cached and tied to request-text hashes; failures raise `LLMFailure` with billed usage and fall back (rules / template); test-retest and blind audit of the judges |
-| Hugging Face Hub (dataset, Qwen, bge, NLI models) | files moved or changed (`resolve/main` is not pinned) | download checksums in `data/raw/CHECKSUMS.sha256`; pin revisions for Milestone 3; adapters are reproducible with `scripts/training/train_extractor.py` |
+| Hugging Face Hub (dataset, Qwen, bge, NLI models) | files moved or changed (`resolve/main` is not pinned) | download checksums in `data/amazon/raw/CHECKSUMS.sha256`; pin revisions for Milestone 3; adapters are reproducible with `scripts/training/train_extractor.py` |
 | Apple silicon / MLX | the small models' runtime is macOS-only | the rule reader and template are portable fallbacks; an equivalent PEFT/transformers path is planned for other hardware |
 | Amazon Reviews'23 licence / content | research use; US products and prices (Rs 300 per USD assumed) | Lamaa World catalogue test planned; currency rate in `configs/retrieval.yaml` |
 

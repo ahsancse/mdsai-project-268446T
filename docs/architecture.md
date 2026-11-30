@@ -1,5 +1,7 @@
 # System architecture
 
+> The Milestone 2 diagrams (problem and solution, data engineering, training and fine-tuning, inference, target deployment, evaluation) are in [`../architecture/`](../architecture/). This page describes the components in more detail.
+
 ![Architecture](figures/architecture.png)
 
 ## Request path (what runs for every parent message)
@@ -27,7 +29,7 @@ flowchart LR
 | Component | Where | Notes |
 |---|---|---|
 | Research dataset | `scripts/data/01-06`, `configs/data.yaml` | Amazon Reviews'23 Toys & Games -> 33,952 children's products, 648,752 reviews |
-| Indexes | `data/indexes/` (gitignored) | rebuilt automatically on first use |
+| Indexes | `data/amazon/indexes/` (gitignored) | rebuilt automatically on first use |
 | Extractor training data | `scripts/training_data/make_extractor_data.py`, `paraphrase_extractor_data.py`, `distill_extractor_data.py` | template + paraphrase + distilled pairs; leakage check against the eval set |
 | Extractor training | `scripts/training/train_extractor.py`, `configs/extractor.yaml` | MLX LoRA on Apple silicon |
 | Evaluation | `scripts/evaluation/run_eval.py`, `scripts/evaluation/eval_explanations.py`, `src/toyrec/eval/` | pooled LLM relevance judging, bootstrap CIs, paired tests, unsupported-claim judging |

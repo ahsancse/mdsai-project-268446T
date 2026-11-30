@@ -2,7 +2,7 @@
 """Describe the evaluation requests next to the small model's training data (labels and text), to check the
 synthetic-to-real distribution shift diagnosed in round 3. Writes docs/data/requests_vs_training.md.
 
-    python scripts/reports/compare_requests_training.py --train data/extractor_distil_v3
+    python scripts/reports/compare_requests_training.py --train data/training/extractor_distil_v3
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def describe(texts: list[str], forms: list[dict]) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--train", default=str(ROOT / "data" / "extractor_distil_v3"))
+    ap.add_argument("--train", default=str(ROOT / "data" / "training" / "extractor_distil_v3"))
     args = ap.parse_args()
     ev = [json.loads(line) for line in open(EVAL / "queries" / "parent_requests.jsonl")]
     tr = [json.loads(line) for line in open(Path(args.train) / "train.jsonl")]

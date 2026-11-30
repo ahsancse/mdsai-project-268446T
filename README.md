@@ -1,49 +1,90 @@
-# Small Models, Big Trust
+# Small Language Models for Cost-Effective Toy Recommendation on Small-Business Hardware
 
-**Evidence-grounded toy recommendations with a small language model** - CS5998 Capstone (MDSAI), student 268446T.
+**CS5998 Capstone (MDSAI) · Milestone 2 – Technical Checkpoint · student 268446T**
 
-Parents message [Lamaa World](https://lamaaworld.lk), a Sri Lankan online toy store, in ordinary sentences:
-*"my son is 5 and loves cars, something he can learn from, under Rs 5,000, nothing with small parts"*. This project
-builds a pipeline that reads such a request with a **small language model fine-tuned for that one job**, finds
-matching toys with conventional retrieval, and explains each choice **only from real product facts and customer
-reviews**. It is compared with a store-style keyword search and with a large-model version (Claude Sonnet 5.5) on
-quality, honesty, tokens, latency and cost.
+Parents message [Lamaa World](https://lamaaworld.lk), an online toy store in Sri Lanka, on WhatsApp in Sinhala,
+Singlish and English: *"my son is 5 and loves cars, something he can learn from, under Rs 5,000, nothing with small
+parts"*. This project evaluates how far **small language models (SLMs) on one modest machine** can answer such requests
+instead of a paid large-model service: a fine-tuned SLM reads the request, hybrid retrieval with hard filters finds the
+toys, and every recommendation is explained only from product facts and customer reviews, behind automatic checks.
 
-![Architecture](docs/figures/architecture.png)
+![The business problem and the solution](architecture/01_business_problem_and_solution.png)
 
-## Final submission at a glance
-| Deliverable | Where |
+Benchmark hardware: one machine with an Apple M5 Pro chip and 24 GB of unified memory, the class of machine a small
+business owns or can rent as a small virtual machine. All fine-tuning and evaluation of the small models ran on it.
+
+## Milestone 2 deliverables
+| Requirement (Student Guide) | Where |
 |---|---|
-| Final report (PDF, Word, source) | [`docs/report/final_report.pdf`](docs/report/final_report.pdf), `final_report.docx`, `final_report.md` (reproducibility checklist: Appendix A) |
-| Presentation | [`docs/report/final_presentation.pptx`](docs/report/final_presentation.pptx) |
-| Research paper draft | [`docs/paper/paper.pdf`](docs/paper/paper.pdf), `paper.md` |
-| Results | [`results/summary.md`](results/summary.md) (development requests), `results/round_test/final/` (held-out test), `results/round_6/` (local open-weight models), `results/round_local/final/` (local context), `results/analysis/` (risk-coverage) |
-| Round reports | [`docs/iterations/`](docs/iterations/) - rounds 1-5 (Milestone 2), [round 6](docs/iterations/round_6.md) (local open-weight models, pre-registered), [round 7](docs/iterations/round_7.md) (held-out test, local context) |
-| Data documentation | [data card](docs/data/data_card.md) (Amazon research dataset), [evaluation sets and local-context dataset](docs/data/evaluation_sets_card.md) |
+| **Report** (29 pages) | [`milestone2-doc/268446T-milestone2-report.pdf`](milestone2-doc/268446T-milestone2-report.pdf) (source: `.md`) |
+| **Presentation** (20 slides) | [`milestone2-doc/268446T-milestone2-presentation.pptx`](milestone2-doc/268446T-milestone2-presentation.pptx) |
+| **Demo video** (under 6 minutes) | [`milestone2-doc/268446T-milestone2-demo-video.mp4`](milestone2-doc/268446T-milestone2-demo-video.mp4) (narration script and subtitles beside it) |
+| Data preprocessing completed | Amazon: [`notebooks/01_amazon_data_engineering.ipynb`](notebooks/01_amazon_data_engineering.ipynb), `scripts/data/`, `configs/data.yaml` · Lamaa World: [`notebooks/03_lamaa_data_engineering.ipynb`](notebooks/03_lamaa_data_engineering.ipynb), `scripts/lamaa/`, `scripts/local_data/` |
+| Exploratory data analysis | [`notebooks/02_amazon_eda.ipynb`](notebooks/02_amazon_eda.ipynb) · [`notebooks/04_lamaa_eda.ipynb`](notebooks/04_lamaa_eda.ipynb) (executed, with outputs) |
+| Baseline + improved method | keyword baseline → hybrid retrieval → rules → fine-tuned SLM pipeline → newer 4B reader; [`notebooks/05_results_baseline_vs_improved.ipynb`](notebooks/05_results_baseline_vs_improved.ipynb), round reports in [`docs/iterations/`](docs/iterations/) |
+| System architecture diagrams | [`architecture/`](architecture/) - problem and solution, data engineering, training and fine-tuning, inference, target deployment, evaluation |
+| Code or system link | this repository (branch `milestone2`); demo app: `streamlit run app/streamlit_app.py` |
+| Own pipeline logic, comparison, failure modes | `src/toyrec/` (reader, retrieval, filters, evidence, checks); four systems on three request sets; [`docs/failure_modes.md`](docs/failure_modes.md) |
 
-**In one paragraph.** A small language model fine-tuned for one job reads a parent's request; ordinary retrieval finds
-toys; explanations use only product facts and reviews. The benchmark hardware is one machine with an Apple M5 Pro chip
-and 24 GB of unified memory - the class of machine a small business owns or can rent as a small virtual machine - and
-the aim is to cut LLM and token costs for such a business. The pipeline is meant to be hosted on a virtual machine and
-exposed through an API that a WhatsApp chatbot calls; this repository is the data-science core, and the API and chatbot
-integration are the next step.
+## Repository structure
+```
+architecture/        six high-level diagrams (PNG + SVG) and their index
+milestone2-doc/      Milestone 2 report (PDF + source), presentation, demo video
+notebooks/           01 Amazon data engineering · 02 Amazon EDA · 03 Lamaa World data engineering · 04 Lamaa World EDA
+                     · 05 results: baseline against improved methods (all executed)
+data/
+  amazon/            Amazon Reviews'23 Toys & Games: raw/ interim/ processed/ indexes/ (large files rebuilt by script)
+  local/             Lamaa World local-context dataset: processed/ (products, reviews), language profile, statistics
+  training/          request -> preference-form pairs for fine-tuning the reader (all versions)
+scripts/
+  data/              Amazon data engineering, steps 01-06
+  lamaa/, local_data/  Lamaa World data engineering: conversation parsing, language profile, dataset build
+  training_data/     training-data generation (templates, paraphrases, distillation, relabelling, local languages)
+  training/          LoRA fine-tuning of the reader
+  local/             local model serving, pre-flight safety check, benchmarks
+  evaluation/        evaluation runs, explanation judging, model screening and selection, statistics
+  reports/           summary tables and figures from the result files
+src/toyrec/          the pipeline package: extract/ retrieval/ recommend/ explain/ eval/ pipeline.py systems.py
+configs/             every threshold and hyper-parameter (seed 42)
+eval/                request sets with gold forms (development 90, held-out 120, local-context 90), cached judgments
+results/             one folder per round, figures, cost log; summary.md is generated
+docs/                methodology, data cards, round reports, failure modes, judge audit
+app/                 Streamlit demo
+tests/               630 unit tests
+```
 
-## Milestone 2 at a glance
-| Requirement (Student Guide, Milestone 2) | Where |
-|---|---|
-| Data preprocessing completed | `scripts/data/` (01-06), `configs/data.yaml`, [data card](docs/data/data_card.md), [dataset README](data/README.md) |
-| Exploratory data analysis | [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb), figures in `docs/data/figures/` |
-| Baseline + improved method | keyword baseline -> hybrid retrieval -> small-model pipeline; five improvement rounds in [`docs/iterations/`](docs/iterations/) |
-| System architecture diagram | [`docs/architecture.md`](docs/architecture.md) |
-| Code / system link | this repository; demo app `app/streamlit_app.py` |
-| Demo video (<= 6 min) | to be recorded by the author |
-| LLM projects: own pipeline logic, >= 1 comparison/ablation, failure modes | [`docs/failure_modes.md`](docs/failure_modes.md), ablations in rounds 2, 3, 4, 5 |
+## Engineering workflow
+The same steps were followed for both datasets; details and commands are in [`docs/methodology.md`](docs/methodology.md).
 
-Checkpoint summary: [`docs/milestones/m2_checkpoint.md`](docs/milestones/m2_checkpoint.md).
+| Step | Amazon research dataset | Lamaa World local-context dataset | Output |
+|---|---|---|---|
+| 1 Data engineering | `scripts/data/01-06`, notebook 01 | `scripts/lamaa/`, `scripts/local_data/`, notebook 03 | `data/amazon/processed/`, `data/local/processed/` |
+| 2 Exploratory analysis | notebook 02 | notebook 04 | `docs/data/figures/`, data cards |
+| 3 Training data | `scripts/training_data/` (templates, distillation, relabelling) | `translate_extractor_data.py` (Sinhala and Singlish rows) | `data/training/` |
+| 4 Fine-tuning | `scripts/training/train_extractor.py` (LoRA, MLX) | same script, local-language rows | adapters in `models/` |
+| 5 Model selection | `scripts/local/`, `scripts/evaluation/local_screen.py`, `round6_decide.py` | - | `results/round_6/` |
+| 6 Evaluation | `scripts/evaluation/run_eval.py --split dev\|test` | `scripts/local_data/run_local_study.sh` (`--split lamaa`) | `results/round_final/`, `round_test/`, `round_local/` |
+| 7 Results and figures | `scripts/reports/`, notebook 05 | same | `results/summary.md`, `results/figures/` |
+
+## How the system works
+![Inference pipeline](architecture/04_whatsapp_inference_pipeline.png)
+
+1. **Read** - a fine-tuned small model (Qwen2.5-0.5B or Qwen3.5-4B with a LoRA adapter) fills a preference form
+   {age, budget in LKR, interests, product type, things to avoid}. Invalid output falls back to a rule reader.
+2. **Find** - BM25 + bge-small embeddings fused by reciprocal rank; age, budget and avoid filters; if fewer than 10 toys
+   survive, avoid and then budget are relaxed (age never is).
+3. **Select evidence** - product facts plus the most relevant review sentences (rules, no model).
+4. **Explain and check** - a small writer (Qwen2.5-1.5B) writes 2-3 sentences from that evidence only; a rule check, a
+   constraint-claim rule and a local NLI verifier must all pass, otherwise an evidence template is shown.
+
+The training and fine-tuning pipeline, the evaluation design and the data engineering are drawn in
+[`architecture/`](architecture/).
 
 ## Results
 See [`results/summary.md`](results/summary.md) (generated by `scripts/reports/make_summary.py` from the result files; no number
-is typed by hand) and the round-by-round reports in [`docs/iterations/`](docs/iterations/).
+is typed by hand), [`notebooks/05_results_baseline_vs_improved.ipynb`](notebooks/05_results_baseline_vs_improved.ipynb) and the round reports in [`docs/iterations/`](docs/iterations/).
+
+![NDCG@10 on the three request sets](results/figures/three_sets_ndcg.png)
 
 <!-- RESULTS:START -->
 
@@ -98,19 +139,31 @@ Local-context dataset (90 requests in Sinhala, Singlish and English; modelled Sr
 
 <!-- RESULTS:END -->
 
-## How it works
-1. **Understand** - `extract/slm.py`: Qwen2.5-0.5B-Instruct + LoRA (MLX, on one small machine) fills a preference form
-   {age, budget in LKR, interests, product type, things to avoid} from ~37 input tokens. Invalid output falls back
-   to a rule reader (`extract/rules.py`).
-2. **Find** - BM25 + bge-small embeddings fused by reciprocal rank; the form adds interests/type words to the query and
-   applies age, budget and avoid filters; if fewer than 10 toys survive, avoid and then budget are relaxed (age never is).
-   (A transparent re-scoring stage was tested in round 4 and removed: it never helped and amplified reading errors.)
-3. **Select evidence** - product facts plus the most relevant review sentences (rules, no model).
-4. **Respond** - the small model (Qwen2.5-1.5B base, one worked example, no extra training) writes 2-3 sentences from
-   that evidence only; a rule check (numbers, ages, citations), a constraint-claim rule (no "no small parts"/"safe" claim
-   unless the evidence says so) and a small local NLI verifier must all pass, otherwise the evidence template is shown.
+## Target deployment (next step)
+![Target deployment](architecture/05_deployment_aws_vllm_n8n.png)
 
-**Where AI models were used** (full table with calls and costs: [`docs/cost_and_dependencies.md`](docs/cost_and_dependencies.md)):
+The evaluated pipeline is designed to be served as an API: the selected models behind vLLM on an AWS EC2 CPU instance,
+a recommendation REST API around the pipeline, and an n8n workflow that connects the store's WhatsApp Business webhook
+to it, with hand-off to staff. The models, retrieval, checks and evaluation in this repository are implemented and
+evaluated; the hosting and the WhatsApp integration are the next step.
+
+## Quick start
+```bash
+uv venv --python 3.11 && uv pip install -r requirements-lock.txt && uv pip install -e .   # exact versions used
+cp .env.example .env                            # only needed for the comparison system / judges (ANTHROPIC_API_KEY)
+scripts/data/run_all.sh                         # ~20 min: builds data/amazon/processed/ (1.2 GB download + 7.3 GB streamed)
+python scripts/training/train_extractor.py --data data/training/extractor_distil_v3 --adapter models/extractor_lora_distil_v3   # ~5 min
+streamlit run app/streamlit_app.py              # demo
+pytest -q                                       # 630 tests
+```
+`./reproduce.sh` lists the ordered commands behind the results; relevance and grounding judgments are cached in
+`eval/qrels/` and extraction forms in `results/cache/`, so tables can be recomputed without new API calls. Seed 42
+everywhere (`configs/*.yaml`).
+
+## Use of AI tools
+AI tools were used in line with the course rules; the deployed small-model pipeline makes no cloud call. Every call
+made by the project code is logged with tokens and cost (`results/llm_costs.jsonl`); details in
+[`docs/cost_and_dependencies.md`](docs/cost_and_dependencies.md).
 
 | Role | Model | When | Effect on validity |
 |---|---|---|---|
@@ -122,77 +175,23 @@ Local-context dataset (90 requests in Sinhala, Singlish and English; modelled Sr
 | Local judge (study only) | Qwen3.5-4B (llama.cpp, on the same machine) | round 6, Stage D | agreement with the Claude judge measured; its grades never enter `eval/qrels/` or any reported quality number |
 | Writers and annotators of the evaluation requests | Claude (coding agent, Claude Opus 5.5 and independent Claude annotator agents) | 2026-11-28 to 2026-11-30 | requests and gold forms are LLM-written and LLM-annotated under written protocols (double annotation, adjudication, agreement statistics); Claude Sonnet 5.5, the comparison system, took no part in the held-out sets |
 | Writer of the local-context dataset | Claude Opus 5.5 | 2026-11-30 | modelled product attributes, local-market products and reviews; results on this dataset are expectations under those assumptions |
-| Coding agent | Claude Code | development: the 26 Sep 2026 work (data pipeline, Milestone 1 report) and all work from 2026-11-28 | from 2026-11-28 it wrote most of the code, documents and figures, and the EDA notebook, under the author's direction; the author must be able to explain every decision |
+| Coding agent | Claude Code | development: the 26 Sep 2026 work (data pipeline, Milestone 1 report) and all work from 2026-11-28 | from 2026-11-28 it wrote most of the code, documents and figures, and the notebooks, under the author's direction; the author must be able to explain every decision |
 
-The deployed small-model loop makes no cloud call. Every call made by the project code is logged with tokens and cost
-(`results/llm_costs.jsonl`); the coding agent's own usage is not part of that log.
 
-## Quick start
-```bash
-uv venv --python 3.11 && uv pip install -r requirements-lock.txt && uv pip install -e .   # exact versions used
-cp .env.example .env                            # only needed for the comparison system / judges (ANTHROPIC_API_KEY)
-scripts/data/run_all.sh                         # ~20 min: builds data/processed/ (1.2 GB download + 7.3 GB streamed)
-python scripts/training/train_extractor.py --data data/extractor_distil_v3 --adapter models/extractor_lora_distil_v3   # ~5 min (M5 Pro)
-streamlit run app/streamlit_app.py              # demo
-pytest -q                                       # 260+ tests
-```
-Reproducing the evaluation (needs `ANTHROPIC_API_KEY` for anything not already cached; relevance and grounding judgments
-are cached in `eval/qrels/`, extraction forms in `results/cache/`): run `./reproduce.sh`, which lists the exact ordered
-commands behind the final results (final round with its ten systems, explanation judging, rescoring, stress test,
-summary, figures and cost report); the tables of earlier rounds in `docs/iterations/` come from the stored
-`results/round_*/` files.
-Hardware benchmark: one machine with an Apple M5 Pro chip and 24 GB of unified memory - the class of hardware a small business owns or can rent as a small virtual machine. Seed 42 everywhere (`configs/*.yaml`).
-
-## Repository map
-| Path | Contents |
-|---|---|
-| `configs/` | every threshold and hyper-parameter (data, retrieval, extractor, explain, LLM, taxonomy) |
-| `scripts/data/` | dataset build: download, product table, review streaming, research subset, EDA report, Lamaa mapping |
-| `src/toyrec/` | the pipeline package (`extract/`, `retrieval/`, `recommend/`, `explain/`, `eval/`, `pipeline.py`, `systems.py`) |
-| `scripts/` | command-line entry points by stage: `data/`, `training_data/`, `training/`, `evaluation/`, `reports/`, `local/` (local models), `local_data/` (local-context dataset), `lamaa/` (chat export parsing for the language profile) (see `scripts/README.md`) |
-| `eval/queries/` | request sets with gold forms: development (90), held-out test (120), Lamaa-style (90); annotation guidelines, every annotation and the review log |
-| `eval/qrels/` | cached relevance grades, grounding judgments, the blind judge-audit sample |
-| `results/` | one folder per round (`runs.json`, `per_query.csv`, `summary.csv`, `paired_tests.csv`), figures, LLM cost log |
-| `docs/` | architecture, data card, failure modes, judge audit, iteration reports, milestones, progress log |
-| `notebooks/` | EDA notebook (executed, with outputs) |
-
-## Honesty notes
-- **History.** Work done before this repository existed (26 Sep 2026: data pipeline, Milestone 1 report, both done with
-  Claude Code) was imported on 28 Nov in six commits; each commit's author date is the time of one of its files (to the minute) and its committer
-  date the import time. Some files are newer than their commit's author date - by up to 3.5 hours in `f7e9d9a` - but
-  all are from 26 Sep 2026; per-file times and checksums are in `docs/provenance/import_manifest.csv`. Later work was
-  committed as it was done.
-- **Evaluation data.** All request sets are written and labelled with language models under written protocols
-  ([`eval/queries/ANNOTATION_GUIDELINES.md`](eval/queries/ANNOTATION_GUIDELINES.md)); none is human-annotated. The author checked 100 test
-  items, with the labels visible, and judged 98 of 100 forms fully correct (`results/test_set/author_check.json`).
-  - *Development set* (`parent_requests.jsonl`, 90 requests): drafted by the coding agent, cross-checked by three
-    independent review agents per batch with adjudication; every change is in `eval/queries/review_log.jsonl`. Used
-    in every improvement round.
-  - *Held-out test set* (`test_requests.jsonl`, 120 requests): written from a seeded scenario grid, labelled by two
-    independent annotators on different models and adjudicated by a third, then frozen (sha256 recorded) before any
-    system was run on it; each system is run on it once. Agreement before adjudication: age and budget 99%, avoid
-    93%, product type 86% (kappa 0.78), interests F1 0.87 (`results/test_set/annotation_agreement.json`).
-  - *Lamaa-style set* (`lamaa_requests.jsonl`, 90 requests in Sinhala, Singlish and Sri Lankan English): same
-    protocol, written in the register of the store's real customers.
-  - *Local-context dataset* (`data/local/`): a model of the research dataset in the Sri Lankan context - the store's
-    catalogue (names, categories, prices) with modelled attributes, further modelled local-market products and
-    modelled reviews in Singlish, English and Sinhala (598 products, 10,410 reviews; same tables as the Amazon
-    data). The store's WhatsApp chats contribute only an aggregate language profile; no customer message is in any
-    dataset, experiment or file of this repository ([data card](docs/data/evaluation_sets_card.md)).
-- **Judging.** Relevance and claim support are judged by Claude Opus 5.5; a blind double-annotation audit gives weighted
-  kappa 0.86 against consensus ([`docs/judge_audit.md`](docs/judge_audit.md)). The annotators are the same model family.
-- **Selection.** All improvement rounds used the development set (80 requests up to round 3e, 90 from round 4), so
-  numbers on it carry selection bias; the held-out test set, run once, gives the unbiased comparison.
-- **Tools.** Built with Claude Code, which was already used for the 26 Sep 2026 work (data pipeline, Milestone 1 report,
-  design notes and figures). From 2026-11-28 the coding agent wrote most of the code, documents and figures, and the EDA
-  notebook, under the author's direction, and made every commit after the first (they carry a `Co-Authored-By`
-  trailer). Its multi-agent reviews (evaluation set, judge audit, two code reviews, a documentation audit, and an audit
-  plus fact-check of the 2026-11-29 reorganisation) are recorded in the iteration reports, [`docs/code_review_findings.md`](docs/code_review_findings.md),
-  [`docs/judge_audit.md`](docs/judge_audit.md) and [`docs/progress_log.md`](docs/progress_log.md).
-  This repository holds the deliverables and everything the reported numbers depend on (data pipeline, training data
-  and training, evaluation code, requests with gold forms and their review log, judgments, audit annotations, result
-  files). Kept outside it: Claude Code's configuration, the orchestration scripts of the multi-agent reviews, and helper
-  scripts used to write some deliverables (the notebook builder, the evaluation-set builder and review tooling, the
-  README results writer, the architecture-diagram scripts, the Milestone 1 report and figure builders), and the coding
-  agent's talking-point notes for the demo video.
-  The author is responsible for, and must be able to explain, every decision.
+## Notes on data and evaluation
+- **Request sets.** The three request sets and their gold forms were written and annotated with language models under
+  written protocols ([`eval/queries/ANNOTATION_GUIDELINES.md`](eval/queries/ANNOTATION_GUIDELINES.md)): double annotation on
+  different models, blinded adjudication and a checksum freeze before any system run. The author checked 100 test forms
+  and judged 98 fully correct (`results/test_set/author_check.json`). Details: [evaluation sets card](docs/data/evaluation_sets_card.md).
+- **Lamaa World local-context dataset** (`data/local/`). Modelled on the store's product catalogue and on the language
+  of its customer conversations; the conversations themselves are not part of the dataset, and no customer message is in
+  any file of this repository. It has the same tables and columns as the Amazon dataset (598 products, 10,410 reviews).
+- **Judging.** Relevance and claim support are judged by Claude Opus 5.5; a blind double-annotation audit gives a
+  weighted kappa of 0.86 against consensus ([`docs/judge_audit.md`](docs/judge_audit.md)).
+- **Selection.** Development rounds used the 90 development requests; the held-out test set, run once, gives the final
+  comparison.
+- **History and tooling.** Work done before this repository existed (26 Sep 2026) was imported on 28 Nov with per-file
+  times and checksums in `docs/provenance/import_manifest.csv`. Claude Code wrote most of the code, documents, figures
+  and notebooks under the author's direction (commits carry a `Co-Authored-By` trailer); the generator scripts for
+  notebooks, diagrams, documents and the evaluation-request files are kept outside this repository. The earlier final
+  report and paper draft are on the `main` branch.

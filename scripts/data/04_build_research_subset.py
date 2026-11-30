@@ -10,7 +10,7 @@ Stages (all thresholds in configs/data.yaml, every stage logged for the report):
      only if still over budget, a seeded stratified product sample by subcategory
   5. history labelling (NOT a filter): users with >= 3 interactions get a leave-last-out split
      (last -> test, second last -> valid, rest -> train); other rows are train/evidence
-Outputs -> data/processed/{products,reviews,interactions}.parquet, samples/*.csv, stats.json
+Outputs -> data/amazon/processed/{products,reviews,interactions}.parquet, samples/*.csv, stats.json
 """
 import json, time
 from pathlib import Path
@@ -18,7 +18,7 @@ import duckdb, numpy as np, pandas as pd, yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 CFG = yaml.safe_load(open(ROOT / "configs/data.yaml"))
-OUT = ROOT / "data/processed"; (OUT / "samples").mkdir(parents=True, exist_ok=True)
+OUT = ROOT / "data/amazon/processed"; (OUT / "samples").mkdir(parents=True, exist_ok=True)
 R, P, S = CFG["reviews"], CFG["products"], CFG["subset"]
 SEED = CFG["seed"]
 stats = {"config": CFG, "stages": []}
@@ -29,9 +29,9 @@ def log(stage, df_or_n, **extra):
 
 def main():
     t0 = time.time(); con = duckdb.connect(); con.execute(f"select setseed({(SEED % 1000)/1000})")
-    con.execute(f"create view raw as select * from read_parquet('{ROOT / 'data/interim/reviews_5core/*.parquet'}')")
-    con.execute(f"create view core as select user_id, parent_asin from read_csv_auto('{ROOT / 'data/raw/5core_rating_only_Toys_and_Games.csv'}')")
-    con.execute(f"create view prod as select * from read_parquet('{ROOT / 'data/interim/products_5core.parquet'}')")
+    con.execute(f"create view raw as select * from read_parquet('{ROOT / 'data/amazon/interim/reviews_5core/*.parquet'}')")
+    con.execute(f"create view core as select user_id, parent_asin from read_csv_auto('{ROOT / 'data/amazon/raw/5core_rating_only_Toys_and_Games.csv'}')")
+    con.execute(f"create view prod as select * from read_parquet('{ROOT / 'data/amazon/interim/products_5core.parquet'}')")
     log("streamed reviews (user & item in 5-core)", con.sql("select count(*) from raw").fetchone()[0])
 
     # 1. exact 5-core pairs, one review per (user,item) keeping the latest

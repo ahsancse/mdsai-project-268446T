@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # Ordered commands behind the final Milestone 2 results (results/summary.md, results/figures/, docs/cost_and_dependencies.md,
-# docs/data/requests_vs_training.md); earlier rounds' tables come from the stored results/round_*/ files. Needs data/processed (scripts/data/run_all.sh) and, for
+# docs/data/requests_vs_training.md); earlier rounds' tables come from the stored results/round_*/ files. Needs data/amazon/processed (scripts/data/run_all.sh) and, for
 # anything not already cached in eval/qrels/ and results/cache/, ANTHROPIC_API_KEY (comparison system and judges).
 # Each round writes results/<round>/run_meta.json (git commit, models, prompt, writer settings).
 set -euo pipefail
 cd "$(dirname "$0")"
 . .venv/bin/activate
 
-# 1) Small-model reader: training labels (guide v3, cached in data/extractor_distil_v3) and the LoRA adapter (~5 min)
-#    python scripts/training_data/relabel_distilled.py --src data/extractor_distil_clean --out data/extractor_distil_v3   # ~$2, optional
+# 1) Small-model reader: training labels (guide v3, cached in data/training/extractor_distil_v3) and the LoRA adapter (~5 min)
+#    python scripts/training_data/relabel_distilled.py --src data/training/extractor_distil_clean --out data/training/extractor_distil_v3   # ~$2, optional
 # (training refuses to overwrite an existing adapter; pass --force to retrain on purpose)
 [ -f models/extractor_lora_distil_v3/adapters.safetensors ] || \
-  python scripts/training/train_extractor.py --data data/extractor_distil_v3 --adapter models/extractor_lora_distil_v3
+  python scripts/training/train_extractor.py --data data/training/extractor_distil_v3 --adapter models/extractor_lora_distil_v3
 
 # 2) Round 5 writer comparison (committed results used the v2 reader/prompt - see results/round_5/run_meta.json;
 #    set configs/extractor.yaml adapter=extractor_lora_distil_v2 and PROMPT_VERSION v2 to reproduce them exactly)
@@ -33,4 +33,4 @@ python scripts/evaluation/judge_audit_stats.py
 python scripts/reports/make_summary.py --round round_final --expl-round round_5
 python scripts/reports/make_figures.py --final round_final --expl round_5
 python scripts/reports/cost_report.py --final round_final
-python scripts/reports/compare_requests_training.py --train data/extractor_distil_v3
+python scripts/reports/compare_requests_training.py --train data/training/extractor_distil_v3

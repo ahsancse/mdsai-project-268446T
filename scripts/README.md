@@ -6,21 +6,21 @@ and results. `reproduce.sh` (repository root) runs them in order. Settings come 
 ## `data/` - build the research dataset
 | Script | What it does | Input -> output |
 |---|---|---|
-| `01_download.py` | downloads the 5-core interaction file and product metadata | Hugging Face -> `data/raw/` |
-| `02_build_products.py` | product table with parsed ages, prices, details | `data/raw/` -> `data/interim/products_5core.parquet` |
-| `03_stream_reviews.py` | streams the 7.3 GB review dump, keeps 5-core rows | Hugging Face -> `data/interim/reviews_5core/` |
-| `04_build_research_subset.py` | children's scope, quality filters, review cap, review budget, splits | `data/interim/` -> `data/processed/` |
-| `05_eda_report.py` | data card and overview figures | `data/processed/` -> `docs/data/` |
-| `06_map_lamaa_categories.py` | maps products to Lamaa World store categories | `data/processed/` -> `products_lamaa_map.csv` |
+| `01_download.py` | downloads the 5-core interaction file and product metadata | Hugging Face -> `data/amazon/raw/` |
+| `02_build_products.py` | product table with parsed ages, prices, details | `data/amazon/raw/` -> `data/amazon/interim/products_5core.parquet` |
+| `03_stream_reviews.py` | streams the 7.3 GB review dump, keeps 5-core rows | Hugging Face -> `data/amazon/interim/reviews_5core/` |
+| `04_build_research_subset.py` | children's scope, quality filters, review cap, review budget, splits | `data/amazon/interim/` -> `data/amazon/processed/` |
+| `05_eda_report.py` | data card and overview figures | `data/amazon/processed/` -> `docs/data/` |
+| `06_map_lamaa_categories.py` | maps products to Lamaa World store categories | `data/amazon/processed/` -> `products_lamaa_map.csv` |
 | `run_all.sh` | runs 01-06 | |
 
 ## `training_data/` - training data for the small request reader
 | Script | What it does | Output |
 |---|---|---|
-| `make_extractor_data.py` | template requests built from catalogue attributes (labels known by construction) | `data/extractor*/` |
+| `make_extractor_data.py` | template requests built from catalogue attributes (labels known by construction) | `data/training/extractor*/` |
 | `paraphrase_extractor_data.py` | rewrites a share of them in natural parent language with the cloud LLM; fact-checked | in place |
-| `distill_extractor_data.py` | the cloud LLM writes and labels realistic requests seeded by catalogue products | `data/extractor_distil/` |
-| `relabel_distilled.py` | relabels the distilled requests with the current label guide | `data/extractor_distil_v*/` |
+| `distill_extractor_data.py` | the cloud LLM writes and labels realistic requests seeded by catalogue products | `data/training/extractor_distil/` |
+| `relabel_distilled.py` | relabels the distilled requests with the current label guide | `data/training/extractor_distil_v*/` |
 All four run a phrase-level leakage check against the evaluation requests (`src/toyrec/eval/leakage.py`).
 
 ## `local/` - round 6: local open-weight models (llama.cpp / MLX), run safely on the laptop
@@ -61,7 +61,7 @@ Every script runs the hardware pre-flight first and supervises each server with 
 | `local_data/build_local_dataset.py` | language profile; store catalogue with modelled attributes, modelled local-market products and reviews; tables with the columns of the Amazon dataset | `data/local/` |
 | `local_data/run_local_study.sh` | the system comparison on the local-context dataset (`TOYREC_DATASET=local`, `--split lamaa`) | `results/round_local/` |
 | `local_data/english_regression.py` | checks that the reader retrained with Sinhala / Singlish rows keeps its English accuracy | `results/round_local/si_reader_english.csv` |
-| `training_data/translate_extractor_data.py` | Sinhala and Singlish versions of training rows (fact- and leakage-checked) | `data/extractor_distil_v4_si/` |
+| `training_data/translate_extractor_data.py` | Sinhala and Singlish versions of training rows (fact- and leakage-checked) | `data/training/extractor_distil_v4_si/` |
 | `evaluation/annotation_agreement.py` | agreement of the two annotators of the held-out and Lamaa-style request sets | `results/test_set/`, `results/local/` |
 | `evaluation/author_check_stats.py` | the author's check of 100 test items (filled `eval/queries/author_check_sheet.xlsx`): agreement with the gold forms | `eval/queries/author_check.csv`, `results/test_set/author_check.json` |
 | `evaluation/risk_coverage.py` | risk-coverage analysis of the explanation gates | `results/analysis/` |

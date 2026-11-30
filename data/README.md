@@ -1,11 +1,22 @@
-# Toys & Games research dataset (Amazon Reviews'23)
+# Data
+
+| Folder | Contents |
+|---|---|
+| `amazon/` | Amazon Reviews'23 Toys & Games research dataset: `raw/` (downloads), `interim/`, `processed/` (products, reviews, interactions, `stats.json`, samples), `indexes/`. Large files are rebuilt by `scripts/data/run_all.sh`. Notebooks 01 and 02. |
+| `local/` | Lamaa World local-context dataset: `processed/` (products, reviews, `stats.json`), `style_profile.json` (language profile), `corpus_stats.json`. Built by `scripts/lamaa/` and `scripts/local_data/`. Notebooks 03 and 04. |
+| `training/` | request -> preference-form pairs for fine-tuning the reader (all versions; table at the end of this file) |
+
+The pipeline reads `data/amazon/` by default and `data/local/` with `TOYREC_DATASET=local`. The rest of this file
+documents the Amazon research dataset.
+
+## Toys & Games research dataset (Amazon Reviews'23)
 
 Data-preparation pipeline for the capstone project **"Small Models, Big Trust: Evidence-Grounded Toy
 Recommendations with Small Language Models"**. It turns the 16.3M-review Toys_and_Games
 category of Amazon Reviews'23 (McAuley Lab) into a ~649K-review, 34.0K-product research dataset
 without ever storing the 7.3 GB review dump on disk.
 
-## What you get (`data/processed/`)
+## What you get (`data/amazon/processed/`)
 
 | File | Rows | Purpose in the project |
 |---|---|---|
@@ -68,15 +79,15 @@ or step by step (repo-level Python 3.11 venv: `uv venv --python 3.11 && uv pip i
 
 | Step | Script | Input -> output | Time |
 |---|---|---|---|
-| 01 | `scripts/data/01_download.py` | 5-core CSV (224 MB) + metadata Parquet shards (970 MB) -> `data/raw/` | 3-5 min |
-| 02 | `scripts/data/02_build_products.py` | metadata -> `data/interim/products_5core.parquet` (162K items, parsed details) | 5 s |
-| 03 | `scripts/data/03_stream_reviews.py` | streams 7.3 GB JSONL from Hugging Face, keeps 5-core rows -> `data/interim/reviews_5core/*.parquet` | ~12 min at 10 MB/s, resumable |
-| 04 | `scripts/data/04_build_research_subset.py` | interim -> `data/processed/` | 9 s |
+| 01 | `scripts/data/01_download.py` | 5-core CSV (224 MB) + metadata Parquet shards (970 MB) -> `data/amazon/raw/` | 3-5 min |
+| 02 | `scripts/data/02_build_products.py` | metadata -> `data/amazon/interim/products_5core.parquet` (162K items, parsed details) | 5 s |
+| 03 | `scripts/data/03_stream_reviews.py` | streams 7.3 GB JSONL from Hugging Face, keeps 5-core rows -> `data/amazon/interim/reviews_5core/*.parquet` | ~12 min at 10 MB/s, resumable |
+| 04 | `scripts/data/04_build_research_subset.py` | interim -> `data/amazon/processed/` | 9 s |
 | 05 | `scripts/data/05_eda_report.py` | processed -> `docs/data/data_card.md`, `docs/data/figures/*.png` | 10 s |
 | 06 | `scripts/data/06_map_lamaa_categories.py` | labels each product with a Lamaa World store category (lamaaworld.lk) -> `products_lamaa_map.csv`, `lamaa_category_counts.json` | 2 s |
 
 Random seed: 42 (`configs/data.yaml`). Hardware used: MacBook Pro, Apple M5 Pro, 24 GB RAM, macOS 26 (data steps 01/03 on macOS 26.4.1, rebuild and evaluation on macOS 26.7.1, Darwin 25.6.0);
-peak RSS of the stream step is < 2 GB. Checksums of raw inputs: `data/raw/CHECKSUMS.sha256`.
+peak RSS of the stream step is < 2 GB. Checksums of raw inputs: `data/amazon/raw/CHECKSUMS.sha256`.
 
 Sources (McAuley Lab mirror on Hugging Face, `McAuley-Lab/Amazon-Reviews-2023`):
 `benchmark/5core/rating_only/Toys_and_Games.csv`, `raw_meta_Toys_and_Games/full-0000{0..4}-of-00005.parquet`,
@@ -91,23 +102,23 @@ Retrieval and Recommendation.* arXiv:2403.03952.
 
 ```python
 import pandas as pd
-products = pd.read_parquet("data/processed/products.parquet")
-reviews  = pd.read_parquet("data/processed/reviews.parquet")
+products = pd.read_parquet("data/amazon/processed/products.parquet")
+reviews  = pd.read_parquet("data/amazon/processed/reviews.parquet")
 evidence = reviews[reviews.parent_asin == "B07D1LQW2M"].sort_values("helpful_vote", ascending=False)
 test     = reviews[reviews.split == "test"]            # one held-out item per eval-cohort user
 ```
 
 ```python
 import duckdb
-duckdb.sql("select subcategory, count(*) from 'data/processed/products.parquet' group by 1 order by 2 desc")
+duckdb.sql("select subcategory, count(*) from 'data/amazon/processed/products.parquet' group by 1 order by 2 desc")
 ```
 
 ## How the rest of the project uses this data
 The retrieval indexes, the evidence selection and the claim checks described in the original plan are implemented in
 `src/toyrec/`, the evaluation requests are in `eval/queries/`, and both are evaluated in `docs/iterations/`;
-`data/indexes/` (gitignored) is rebuilt on first use.
+`data/amazon/indexes/` (gitignored) is rebuilt on first use.
 
-## Training data for the small request reader (`data/extractor*`)
+## Training data for the small request reader (`data/training/extractor*`)
 Each folder holds `train.jsonl` / `valid.jsonl` (chat-format request -> preference-form pairs). Older versions are kept
 because each round's results were produced with them (see `results/<round>/run_meta.json`).
 

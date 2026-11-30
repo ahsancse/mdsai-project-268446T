@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 """Step 01 - Download the small, pre-filtered inputs (NOT the 7 GB review dump).
-   * official 5-core benchmark interactions (224 MB CSV)  -> data/raw/
-   * product metadata as 5 Parquet shards (~970 MB)       -> data/raw/meta/
+   * official 5-core benchmark interactions (224 MB CSV)  -> data/amazon/raw/
+   * product metadata as 5 Parquet shards (~970 MB)       -> data/amazon/raw/meta/
 Resumable (curl -C -); verifies sizes against the Hugging Face API."""
 import json, subprocess, urllib.request
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]; RAW = ROOT / "data/raw"; (RAW / "meta").mkdir(parents=True, exist_ok=True)
+ROOT = Path(__file__).resolve().parents[2]; RAW = ROOT / "data/amazon/raw"; (RAW / "meta").mkdir(parents=True, exist_ok=True)
 REPO = "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023"
 API = "https://huggingface.co/api/datasets/McAuley-Lab/Amazon-Reviews-2023/tree/main/"
 

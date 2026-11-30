@@ -1,4 +1,4 @@
-"""Dense (sentence-embedding) index. Embeddings are cached to data/indexes/dense.npy."""
+"""Dense (sentence-embedding) index. Embeddings are cached to data/amazon/indexes/dense.npy."""
 from __future__ import annotations
 
 from functools import cache

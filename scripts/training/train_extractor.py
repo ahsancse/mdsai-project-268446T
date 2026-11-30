@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Fine-tune the small request reader with LoRA (MLX). Hyperparameters come from configs/extractor.yaml (train:).
 
-    python scripts/training/train_extractor.py --data data/extractor_distil_v3 --adapter models/extractor_lora_distil_v3
+    python scripts/training/train_extractor.py --data data/training/extractor_distil_v3 --adapter models/extractor_lora_distil_v3
     python scripts/training/train_extractor.py --base q35_2b --check-template   # serving prompt vs training rendering
     python scripts/training/train_extractor.py --base q35_2b --probe 20          # memory probe, then the full run
     python scripts/training/train_extractor.py --base q35_2b --dry-run           # print the config and the plan only
@@ -112,7 +112,7 @@ def default_paths(base_key: str | None) -> tuple[str, str | None]:
     """(data, adapter) when not given: unchanged without a base; with a base, the final training data and the adapter
     name the round-6 "lora" reader condition serves (None if configs/local_models.yaml does not name one)."""
     if base_key is None:
-        return str(ROOT / "data" / "extractor"), str(MODELS / "extractor_lora")
+        return str(ROOT / "data" / "training" / "extractor"), str(MODELS / "extractor_lora")
     pattern = (load("local_models").get("reader_conditions", {}).get("lora") or {}).get("adapter")
     return str(ROOT / load("extractor")["train_data"]), (str(MODELS / pattern.format(key=base_key)) if pattern else None)
 
@@ -624,7 +624,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--base", default=None, metavar="KEY",
                     help="round-6 base model key with a pinned MLX folder (configs/local_model_pins.yaml); "
                          "default: configs/extractor.yaml mlx_model with the round-3 LoRA keys")
-    ap.add_argument("--data", default=None, help="folder with train.jsonl and valid.jsonl (default: data/extractor; "
+    ap.add_argument("--data", default=None, help="folder with train.jsonl and valid.jsonl (default: data/training/extractor; "
                                                  "with --base: configs/extractor.yaml train_data)")
     ap.add_argument("--adapter", default=None, help="output adapter folder (default: models/extractor_lora; with "
                                                     "--base: models/ + configs/local_models.yaml reader_conditions.lora.adapter)")

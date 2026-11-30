@@ -2,7 +2,7 @@
 """Add Sinhala and Singlish versions of training requests, so the reader also meets the languages of Lamaa World's
 real customers (the chat study found mostly Singlish and Sinhala; the training data was English).
 
-    python scripts/training_data/translate_extractor_data.py --src data/extractor_distil_v3 --out data/extractor_distil_v4_si \
+    python scripts/training_data/translate_extractor_data.py --src data/training/extractor_distil_v3 --out data/training/extractor_distil_v4_si \
         --n-train 900 --n-valid 100
 A seeded sample of rows (half to Sinhala script, half to Singlish = Sinhala in Latin letters) is rewritten by the
 teacher model; the gold form is unchanged (interests stay short English topics, as the annotation guidelines ask for
@@ -106,8 +106,8 @@ def translate(rows: list[dict], lang: str, model: str, batch: int = 20) -> tuple
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="data/extractor_distil_v3")
-    ap.add_argument("--out", default="data/extractor_distil_v4_si")
+    ap.add_argument("--src", default="data/training/extractor_distil_v3")
+    ap.add_argument("--out", default="data/training/extractor_distil_v4_si")
     ap.add_argument("--n-train", type=int, default=900)
     ap.add_argument("--n-valid", type=int, default=100)
     args = ap.parse_args()

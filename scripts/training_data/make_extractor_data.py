@@ -5,7 +5,7 @@ Requests are composed from catalogue products and phrase templates, so the gold 
 construction. Templates are independent of eval/queries; a leakage check rejects any generated request that
 is too similar to an evaluation request (token Jaccard >= 0.6).
 
-    python scripts/training_data/make_extractor_data.py [--n 3000] [--out data/extractor]
+    python scripts/training_data/make_extractor_data.py [--n 3000] [--out data/training/extractor]
 """
 from __future__ import annotations
 
@@ -194,7 +194,7 @@ def main():
     ap = argparse.ArgumentParser()
     cfg = load("extractor")
     ap.add_argument("--n", type=int, default=cfg["train"]["n_examples"])
-    ap.add_argument("--out", default=str(ROOT / "data" / "extractor"))
+    ap.add_argument("--out", default=str(ROOT / "data" / "training" / "extractor"))
     ap.add_argument("--style", choices=["v1", "v2", "v3"], default="v3", help="v1 = round 3a; v2 = leaf nouns + topic map; v3 = + preschool split, toy topic as interest")
     args = ap.parse_args()
     rng = random.Random(cfg["seed"])

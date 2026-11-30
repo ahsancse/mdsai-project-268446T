@@ -5,7 +5,7 @@ The gold form is unchanged, so every paraphrase is fact-checked: the rule extrac
 age and budget from the new text, and every stated avoid-constraint must still be detectable. Paraphrases that
 fail the check are discarded and the template text is kept.
 
-    python scripts/training_data/paraphrase_extractor_data.py --data data/extractor_v2 --share 0.4
+    python scripts/training_data/paraphrase_extractor_data.py --data data/training/extractor_v2 --share 0.4
 """
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ def consistent(text: str, gold: dict) -> bool:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=str(ROOT / "data" / "extractor_v2"))
+    ap.add_argument("--data", default=str(ROOT / "data" / "training" / "extractor_v2"))
     ap.add_argument("--share", type=float, default=0.4)
     ap.add_argument("--batch", type=int, default=20)
     args = ap.parse_args()

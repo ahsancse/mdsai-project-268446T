@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Step 05 - EDA figures + data card for the processed research dataset.
-Reads data/processed/*.parquet, writes docs/data/figures/*.png and docs/data/data_card.md."""
+Reads data/amazon/processed/*.parquet, writes docs/data/figures/*.png and docs/data/data_card.md."""
 import json
 from pathlib import Path
 import duckdb, pandas as pd, matplotlib
@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
-PROC, FIG = ROOT / "data/processed", ROOT / "docs/data/figures"; FIG.mkdir(parents=True, exist_ok=True)
+PROC, FIG = ROOT / "data/amazon/processed", ROOT / "docs/data/figures"; FIG.mkdir(parents=True, exist_ok=True)
 BLUE, INK, INK2, GRID = "#2a78d6", "#0b0b0b", "#52514e", "#e6e5e1"   # single sequential hue; text wears ink, not series color
 plt.rcParams.update({"figure.dpi": 150, "font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2, "xtick.color": INK2,
                      "ytick.color": INK2, "axes.titlecolor": INK, "axes.titleweight": "bold", "axes.titlelocation": "left",
@@ -53,7 +53,7 @@ def main():
 
     f = stats["final"]; st = stats["stages"]
     md = ["# Data card - Toys & Games research dataset", "",
-          "Source: Amazon Reviews'23 (McAuley Lab), category Toys_and_Games, built from the official **5-core** benchmark subset plus raw product metadata, restricted to children's products (recommended min age <= 12). See `configs/data.yaml` for every threshold and `data/processed/stats.json` for full numbers.", "",
+          "Source: Amazon Reviews'23 (McAuley Lab), category Toys_and_Games, built from the official **5-core** benchmark subset plus raw product metadata, restricted to children's products (recommended min age <= 12). See `configs/data.yaml` for every threshold and `data/amazon/processed/stats.json` for full numbers.", "",
           "## Final dataset", "", "| Table | Rows | Key columns |", "|---|---|---|",
           f"| `reviews.parquet` | {f['reviews']:,} | review_id, user_id, parent_asin, rating, title, text, timestamp, helpful_vote, verified_purchase, user_n_interactions, in_history_eval, split |",
           f"| `products.parquet` | {f['products']:,} | parent_asin, title, subcategory, brand, price, average_rating, rating_number, age_min/max_years, features_text, description_text, doc_text |",

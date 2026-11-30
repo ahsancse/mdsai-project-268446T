@@ -4,7 +4,7 @@
 1. For random catalogue products, the LLM writes a realistic parent message that the product would answer.
 2. The LLM labels each message with the same instructions as the comparison extractor (extract/llm.py).
 3. Messages too similar to any evaluation request are dropped (token Jaccard >= 0.6).
-The result is merged with the template data (data/extractor_v3) into data/extractor_distil.
+The result is merged with the template data (data/training/extractor_v3) into data/training/extractor_distil.
 
     python scripts/training_data/distill_extractor_data.py --n 2000
 """
@@ -60,8 +60,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=2000)
     ap.add_argument("--batch", type=int, default=20)
-    ap.add_argument("--merge", default=str(ROOT / "data" / "extractor_v3"))
-    ap.add_argument("--out", default=str(ROOT / "data" / "extractor_distil"))
+    ap.add_argument("--merge", default=str(ROOT / "data" / "training" / "extractor_v3"))
+    ap.add_argument("--out", default=str(ROOT / "data" / "training" / "extractor_distil"))
     args = ap.parse_args()
     seed = load("extractor")["seed"]
     rng = random.Random(seed)

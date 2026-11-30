@@ -20,7 +20,7 @@ on the store's catalogue and an aggregate language profile of its chats).
 ## Change
 - Held-out test set of 120 requests (`eval/queries/test_requests.jsonl`), `run_eval.py --split test`.
 - Local-context dataset (`data/local/`, `TOYREC_DATASET=local`) and 90 Lamaa-style requests (`--split lamaa`).
-- Reader retrained with the M2 recipe on `data/extractor_distil_v4_si` (the M2 training rows plus
+- Reader retrained with the M2 recipe on `data/training/extractor_distil_v4_si` (the M2 training rows plus
   810 Sinhala and Singlish rewrites; adapter `extractor_lora_distil_v4_si`; system
   `M_slm_si_final`).
 

@@ -2,14 +2,14 @@
 """Step 02 - Build the product table for the 5-core items from raw metadata.
 Flattens description/features into text, parses the `details` JSON (recommended age,
 brand, pieces, batteries), casts price, drops images/videos. Output:
-data/interim/products_5core.parquet (one row per parent_asin)."""
+data/amazon/interim/products_5core.parquet (one row per parent_asin)."""
 import json, re, time
 from pathlib import Path
 import duckdb, pandas as pd, yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 CFG = yaml.safe_load(open(ROOT / "configs/data.yaml"))
-OUT = ROOT / "data/interim/products_5core.parquet"
+OUT = ROOT / "data/amazon/interim/products_5core.parquet"
 
 AGE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(month|year)s?", re.I)
 # "4 - 8 years": the unit follows only the second number, so the first number inherits it.
@@ -41,8 +41,8 @@ def main():
                m.categories, m.features, m.description, m.details,
                len(m.images.large) as n_images, len(m.videos.url) as n_videos
         from read_parquet($meta) m join core using (parent_asin)
-    """, params={"csv": str(ROOT / "data/raw/5core_rating_only_Toys_and_Games.csv"),
-                 "meta": str(ROOT / "data/raw/meta/*.parquet")}).df()
+    """, params={"csv": str(ROOT / "data/amazon/raw/5core_rating_only_Toys_and_Games.csv"),
+                 "meta": str(ROOT / "data/amazon/raw/meta/*.parquet")}).df()
     print(f"5-core items with metadata: {len(df):,} ({time.time()-t0:.0f}s)")
 
     df["features_text"] = df["features"].apply(lambda x: " ".join(x) if x is not None and len(x) else "")

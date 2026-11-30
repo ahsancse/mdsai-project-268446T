@@ -4,7 +4,7 @@
 Template rows keep their constructed labels; only rows marked "distilled" are relabelled. Prints how many labels
 changed per field (label drift between guide versions, measured on TRAINING data only).
 
-    python scripts/training_data/relabel_distilled.py --src data/extractor_distil_clean --out data/extractor_distil_v2
+    python scripts/training_data/relabel_distilled.py --src data/training/extractor_distil_clean --out data/training/extractor_distil_v2
 """
 from __future__ import annotations
 
@@ -33,8 +33,8 @@ class Labels(BaseModel):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default=str(ROOT / "data" / "extractor_distil_clean"))
-    ap.add_argument("--out", default=str(ROOT / "data" / "extractor_distil_v2"))
+    ap.add_argument("--src", default=str(ROOT / "data" / "training" / "extractor_distil_clean"))
+    ap.add_argument("--out", default=str(ROOT / "data" / "training" / "extractor_distil_v2"))
     ap.add_argument("--batch", type=int, default=20)
     args = ap.parse_args()
     model = load("llm")["comparison_model"]

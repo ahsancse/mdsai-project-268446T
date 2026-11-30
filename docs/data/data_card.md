@@ -1,6 +1,6 @@
 # Data card - Toys & Games research dataset
 
-Source: Amazon Reviews'23 (McAuley Lab), category Toys_and_Games, built from the official **5-core** benchmark subset plus raw product metadata, restricted to children's products (recommended min age <= 12). See `configs/data.yaml` for every threshold and `data/processed/stats.json` for full numbers.
+Source: Amazon Reviews'23 (McAuley Lab), category Toys_and_Games, built from the official **5-core** benchmark subset plus raw product metadata, restricted to children's products (recommended min age <= 12). See `configs/data.yaml` for every threshold and `data/amazon/processed/stats.json` for full numbers.
 
 ## Final dataset
 

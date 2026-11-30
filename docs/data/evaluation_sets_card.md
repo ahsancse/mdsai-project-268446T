@@ -6,13 +6,13 @@ to choose a model or a rule is used to report its final quality.**
 ## Roles of the splits
 | Split | File | Size | Role | Used for selection? |
 |---|---|---|---|---|
-| Reader training | `data/extractor_distil_v3/train.jsonl` | 4,485 request-form pairs | fits the small reader (LoRA) | training |
-| Reader validation | `data/extractor_distil_v3/valid.jsonl` | 498 pairs | model screening in round 6 (Stage B), early checks | yes |
+| Reader training | `data/training/extractor_distil_v3/train.jsonl` | 4,485 request-form pairs | fits the small reader (LoRA) | training |
+| Reader validation | `data/training/extractor_distil_v3/valid.jsonl` | 498 pairs | model screening in round 6 (Stage B), early checks | yes |
 | Development requests | `eval/queries/parent_requests.jsonl` | 90 | every improvement round (1-6); pre-registered round-6 adoption test | yes |
 | **Held-out test requests** | `eval/queries/test_requests.jsonl` | 120 | final, unbiased comparison; each system run once | **no** |
 | **Lamaa-style requests** | `eval/queries/lamaa_requests.jsonl` | 90 (40 Singlish, 30 Sinhala script, 20 English) | reading requests in the customers' languages; real-catalogue test | **no** |
 | Local-context dataset | `data/local/processed/` | 598 products, 10,410 reviews | the same study in the Sri Lankan context (`TOYREC_DATASET=local`) | no |
-| Reader training, local languages | `data/extractor_distil_v4_si/` | 4,485 + 810 Sinhala / Singlish rows (validation 498 + 88) | retrains the reader for the customers' languages | training |
+| Reader training, local languages | `data/training/extractor_distil_v4_si/` | 4,485 + 810 Sinhala / Singlish rows (validation 498 + 88) | retrains the reader for the customers' languages | training |
 
 ## Held-out test requests (120)
 - **Design.** A seeded grid (seed 42) of 120 scenarios stratified by sender, age band, budget phrasing, request shape,
