@@ -31,7 +31,11 @@ safety:                             # see docs/iterations/round_6.md "Safety pro
   require_ac: true
   min_battery_pct: 30
   max_swap_preflight_gb: 4
-  headroom_gb: 8                    # never planned for models: macOS, WindowServer and apps
+  headroom_gb: 8                    # never planned for models: all model memory together <= RAM - headroom
+  # available memory (free + inactive + purgeable) already excludes what macOS and open apps use, so the pre-flight
+  # asks only that this much stays available after the model is loaded (approved by the author, 2026-11-30;
+  # adding the 8 GB headroom on top counted that memory twice)
+  reserve_after_load_gb: 3
   overhead_gb: 0.6                  # runtime buffers on top of file + KV cache
   kv_allowance_gb: {2048: 0.5, 8192: 1.0}   # conservative KV-cache allowance by context cap (checked after load)
   budgets_gb: {small_server: 5.0, ceiling_server: 9.0, training: 10.0, all_servers: 10.0}

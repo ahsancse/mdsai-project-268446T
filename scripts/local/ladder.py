@@ -587,7 +587,7 @@ def dry_run(runtimes: list[str], keys: list[str] | None, s: dict) -> int:
           f"{'found' if shutil.which('macmon') else 'missing - temperature wait skipped'})")
     print("the first non-OK rung ends the climb of its runtime; gguf retries that rung once on the CPU (-ngl 0)")
     print(f"estimate = file + KV allowance + {c['safety']['overhead_gb']} GB; the pre-flight also needs estimate + "
-          f"{c['safety']['headroom_gb']} GB available")
+          f"{c['safety']['reserve_after_load_gb']} GB available")
     for rt, rungs in steps.items():
         print(f"\n{rt}: {len(rungs)} rung(s)")
         print(f"  {'#':>2}  {'key':<10} {'quant':<7} {'file GB':>7} {'estimate GB':>11} {'budget GB':>9}  "

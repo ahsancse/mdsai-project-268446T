@@ -238,10 +238,12 @@ def test_preflight_swap_limit_is_inclusive():
     assert failed(local_monitor.preflight(snap=snap(swap=swap))) == []
 
 
-def test_preflight_needs_the_model_plus_headroom_in_free_memory():
+def test_preflight_needs_the_model_plus_a_reserve_in_free_memory():
     need = 3.1
-    enough = snap(memory={"free_gb": 1.0, "inactive_gb": 1.0, "available_gb": need + SF["headroom_gb"], "wired_gb": 3.0})
-    short = snap(memory={"free_gb": 1.0, "inactive_gb": 1.0, "available_gb": need + SF["headroom_gb"] - 0.1, "wired_gb": 3.0})
+    enough = snap(memory={"free_gb": 1.0, "inactive_gb": 1.0, "available_gb": need + SF["reserve_after_load_gb"],
+                          "wired_gb": 3.0})
+    short = snap(memory={"free_gb": 1.0, "inactive_gb": 1.0, "available_gb": need + SF["reserve_after_load_gb"] - 0.1,
+                         "wired_gb": 3.0})
     assert failed(local_monitor.preflight(need_gb=need, budget_gb=5.0, snap=enough)) == []
     assert failed(local_monitor.preflight(need_gb=need, budget_gb=5.0, snap=short)) == ["memory available"]
 

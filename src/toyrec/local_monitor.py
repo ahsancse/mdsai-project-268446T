@@ -140,8 +140,9 @@ def preflight(need_gb: float | None = None, budget_gb: float | None = None, port
         f"{s['swap']['used_gb']:.1f} GB used (max {sf['max_swap_preflight_gb']} GB; restart the Mac if higher)")
     add("memory pressure normal", s["pressure_level"] in (1, None), f"level {s['pressure_level']} (1 = normal)")
     if need_gb is not None:
-        add("memory available", s["memory"]["available_gb"] >= need_gb + sf["headroom_gb"],
-            f"{s['memory']['available_gb']:.1f} GB available, need {need_gb:.1f} + {sf['headroom_gb']} GB headroom")
+        add("memory available", s["memory"]["available_gb"] >= need_gb + sf["reserve_after_load_gb"],
+            f"{s['memory']['available_gb']:.1f} GB available, need {need_gb:.1f} + {sf['reserve_after_load_gb']} GB "
+            f"left free after loading")
     if need_gb is not None and budget_gb is not None:
         add("within budget", need_gb <= budget_gb, f"estimate {need_gb:.1f} GB, budget {budget_gb} GB")
     add("disk", s["disk_free_gb"] >= sf["min_disk_free_gb"], f"{s['disk_free_gb']:.0f} GB free")

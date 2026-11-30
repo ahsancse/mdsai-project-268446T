@@ -202,7 +202,7 @@ def test_long_prompt_without_token_counts_stays_well_inside_the_context():
     ("pre-flight failed: swap (10.4 GB used (max 4 GB; restart the Mac if higher))", "gguf", "load", False, "", "STOP"),
     ("pre-flight failed: power (AC=False, battery 14% (need AC and >= 30%))", "gguf", "load", False, "", "STOP"),
     ("pre-flight failed: within budget (estimate 9.5 GB, budget 9.0 GB)", "gguf", "load", False, "", "BUDGET"),
-    ("pre-flight failed: memory available (6.0 GB available, need 6.4 + 8 GB headroom); within budget (x)", "mlx",
+    ("pre-flight failed: memory available (6.0 GB available, need 6.4 + 3 GB left free after loading); within budget (x)", "mlx",
      "load", False, "", "BUDGET"),
     ("pre-flight failed: memory available (x); port free (127.0.0.1:8091)", "gguf", "load", False, "", "STOP"),
     ("ABORT marker present (t r: swap grew by 2.1 GB); fix the cause, then delete it", "gguf", "load", False, "", "STOP"),
