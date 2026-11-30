@@ -63,6 +63,7 @@ Every script runs the hardware pre-flight first and supervises each server with 
 | `local_data/english_regression.py` | checks that the reader retrained with Sinhala / Singlish rows keeps its English accuracy | `results/round_local/si_reader_english.csv` |
 | `training_data/translate_extractor_data.py` | Sinhala and Singlish versions of training rows (fact- and leakage-checked) | `data/extractor_distil_v4_si/` |
 | `evaluation/annotation_agreement.py` | agreement of the two annotators of the held-out and Lamaa-style request sets | `results/test_set/`, `results/local/` |
+| `evaluation/author_check_stats.py` | the author's check of 100 test items (filled `eval/queries/author_check_sheet.xlsx`): agreement with the gold forms | `eval/queries/author_check.csv`, `results/test_set/author_check.json` |
 | `evaluation/risk_coverage.py` | risk-coverage analysis of the explanation gates | `results/analysis/` |
 
 ## `reports/` - documents and figures (read result files only; no number is typed by hand)
