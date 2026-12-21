@@ -27,3 +27,5 @@ ipykernel
 # Dev
 pytest
 ruff
+fastapi
+uvicorn

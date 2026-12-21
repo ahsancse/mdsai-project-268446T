@@ -127,3 +127,4 @@ uvicorn==0.54.0
 wcwidth==0.9.5
 webencodings==0.6.1
 websockets==17.4
+fastapi==0.168.3

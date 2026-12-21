@@ -1,0 +1,354 @@
+{
+ "note": "Multi-turn test conversations for the chat layer, written for this test (not customer messages, not evaluation requests). 'expect' lists the fields the merged form must hold after that turn; fields not listed are not checked.",
+ "conversations": [
+  {
+   "id": "c01",
+   "language": "english",
+   "turns": [
+    {
+     "text": "My son is 5 and loves cars, under Rs 5,000",
+     "expect": {
+      "child_age_years": 5,
+      "budget_max_lkr": 5000
+     }
+    },
+    {
+     "text": "something cheaper, under 2000",
+     "expect": {
+      "child_age_years": 5,
+      "budget_max_lkr": 2000
+     }
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "language": "english",
+   "turns": [
+    {
+     "text": "Gift for a 3 year old girl who likes dolls",
+     "expect": {
+      "child_age_years": 3,
+      "product_type": "dolls"
+     }
+    },
+    {
+     "text": "budget is 4000",
+     "expect": {
+      "child_age_years": 3,
+      "budget_max_lkr": 4000,
+      "product_type": "dolls"
+     }
+    },
+    {
+     "text": "no small parts please",
+     "expect": {
+      "child_age_years": 3,
+      "budget_max_lkr": 4000,
+      "avoid": [
+       "small_parts"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "language": "english",
+   "turns": [
+    {
+     "text": "building blocks for a 6 year old",
+     "expect": {
+      "child_age_years": 6,
+      "product_type": "building"
+     }
+    },
+    {
+     "text": "actually she is 8",
+     "expect": {
+      "child_age_years": 8,
+      "product_type": "building"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "language": "english",
+   "turns": [
+    {
+     "text": "puzzle for my 7 year old daughter, max 3000",
+     "expect": {
+      "child_age_years": 7,
+      "budget_max_lkr": 3000,
+      "product_type": "puzzles"
+     }
+    },
+    {
+     "text": "what about a board game instead",
+     "expect": {
+      "child_age_years": 7,
+      "budget_max_lkr": 3000,
+      "product_type": "games"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "language": "english",
+   "turns": [
+    {
+     "text": "toy for a 2 year old, nothing noisy",
+     "expect": {
+      "child_age_years": 2,
+      "avoid": [
+       "noise"
+      ]
+     }
+    },
+    {
+     "text": "and no batteries",
+     "expect": {
+      "child_age_years": 2,
+      "avoid": [
+       "batteries",
+       "noise"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "language": "singlish",
+   "turns": [
+    {
+     "text": "5 year puthata remote car ekak oni",
+     "expect": {
+      "child_age_years": 5
+     }
+    },
+    {
+     "text": "3000ta adu ekak",
+     "expect": {
+      "child_age_years": 5,
+      "budget_max_lkr": 3000
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "language": "singlish",
+   "turns": [
+    {
+     "text": "aurudu 4 duwata doll set ekak thiyenawada",
+     "expect": {
+      "child_age_years": 4,
+      "product_type": "dolls"
+     }
+    },
+    {
+     "text": "2500 wage",
+     "expect": {
+      "child_age_years": 4,
+      "budget_max_lkr": 2500,
+      "product_type": "dolls"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "language": "singlish",
+   "turns": [
+    {
+     "text": "babata 1 year learning toy ekak",
+     "expect": {
+      "child_age_years": 1
+     }
+    },
+    {
+     "text": "5k under",
+     "expect": {
+      "child_age_years": 1,
+      "budget_max_lkr": 5000
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "language": "sinhala",
+   "turns": [
+    {
+     "text": "අවුරුදු 6 පුතාට බ්ලොක්ස් සෙට් එකක් ඕන",
+     "expect": {
+      "child_age_years": 6
+     }
+    },
+    {
+     "text": "රුපියල් 4000 ට අඩු",
+     "expect": {
+      "child_age_years": 6,
+      "budget_max_lkr": 4000
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "language": "sinhala",
+   "turns": [
+    {
+     "text": "අවුරුදු 3 දුවට බෝනික්කෙක් ඕන",
+     "expect": {
+      "child_age_years": 3
+     }
+    },
+    {
+     "text": "2500/-",
+     "expect": {
+      "child_age_years": 3,
+      "budget_max_lkr": 2500
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "language": "english",
+   "turns": [
+    {
+     "text": "hi",
+     "expect": null
+    },
+    {
+     "text": "art set for a 9 year old under 3500",
+     "expect": {
+      "child_age_years": 9,
+      "budget_max_lkr": 3500,
+      "product_type": "arts_crafts"
+     }
+    },
+    {
+     "text": "thanks",
+     "expect": null
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "language": "english",
+   "turns": [
+    {
+     "text": "outdoor toy for a 10 year old boy",
+     "expect": {
+      "child_age_years": 10,
+      "product_type": "outdoor"
+     }
+    },
+    {
+     "text": "under 8000 and not messy",
+     "expect": {
+      "child_age_years": 10,
+      "budget_max_lkr": 8000,
+      "product_type": "outdoor",
+      "avoid": [
+       "mess"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "language": "english",
+   "turns": [
+    {
+     "text": "soft toy for a 2 year old under 3000",
+     "expect": {
+      "child_age_years": 2,
+      "budget_max_lkr": 3000,
+      "product_type": "plush"
+     }
+    },
+    {
+     "text": "how much is delivery to Kandy",
+     "expect": null
+    },
+    {
+     "text": "ok something under 2000",
+     "expect": {
+      "child_age_years": 2,
+      "budget_max_lkr": 2000,
+      "product_type": "plush"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "language": "singlish",
+   "turns": [
+    {
+     "text": "7 year duwata puzzle ekak oni",
+     "expect": {
+      "child_age_years": 7,
+      "product_type": "puzzles"
+     }
+    },
+    {
+     "text": "delivery kiyada",
+     "expect": null
+    },
+    {
+     "text": "2000ta adu",
+     "expect": {
+      "child_age_years": 7,
+      "budget_max_lkr": 2000,
+      "product_type": "puzzles"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "language": "english",
+   "turns": [
+    {
+     "text": "a doll for my daughter under 3000",
+     "asks": true,
+     "expect": {
+      "budget_max_lkr": 3000
+     }
+    },
+    {
+     "text": "she is 4",
+     "expect": {
+      "child_age_years": 4,
+      "budget_max_lkr": 3000
+     }
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "language": "singlish",
+   "turns": [
+    {
+     "text": "puthata remote car ekak oni",
+     "asks": true,
+     "expect": {}
+    },
+    {
+     "text": "eyata aurudu 6",
+     "expect": {
+      "child_age_years": 6
+     }
+    }
+   ]
+  }
+ ]
+}

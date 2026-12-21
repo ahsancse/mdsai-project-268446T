@@ -1,0 +1,134 @@
+{
+ "system": "M6_r",
+ "health": {
+  "status": "ok",
+  "reason": null,
+  "ready_s": 6.6,
+  "system": "M6_r",
+  "dataset": "local",
+  "reader": "Qwen3.5-4B (mlx 4bit, LoRA extractor_lora_r6_q35_4b)",
+  "writer": "evidence template (no model)",
+  "verifier": null,
+  "explanations": "evidence template",
+  "products": 598,
+  "reviews": 10410,
+  "cloud_calls": 0,
+  "writer_mode": "template"
+ },
+ "requests_lamaa": {
+  "split": "lamaa",
+  "n": 90,
+  "http_200": 90,
+  "recommendations": 80,
+  "asked_for_age": 9,
+  "asked_other": 1,
+  "gold_form_has_no_age": 8,
+  "ndcg@10_recommended_only": [
+   0.5702,
+   0.4902,
+   0.6503
+  ],
+  "form_score5": [
+   0.6651,
+   0.6254,
+   0.7053
+  ],
+  "form_scored": 90,
+  "ndcg@10": [
+   0.5069,
+   0.4273,
+   0.5864
+  ],
+  "unjudged@10": 0.0,
+  "latency_s": {
+   "extract_s": {
+    "p50": 0.712,
+    "p95": 0.785,
+    "max": 0.811
+   },
+   "retrieve_s": {
+    "p50": 0.008,
+    "p95": 0.021,
+    "max": 0.036
+   },
+   "explain_s": {
+    "p50": 0.002,
+    "p95": 0.002,
+    "max": 0.003
+   },
+   "total_s": {
+    "p50": 0.728,
+    "p95": 0.796,
+    "max": 0.839
+   },
+   "wall_s": {
+    "p50": 0.731,
+    "p95": 0.8,
+    "max": 0.843
+   }
+  },
+  "local_tokens_mean": 93.9,
+  "cloud_tokens_total": 0,
+  "own_text_share": 0.0,
+  "reader_fallbacks": 0,
+  "relaxed": 0,
+  "form_score5_by_group": {
+   "english": 0.8186,
+   "singlish": 0.6073,
+   "sinhala": 0.64
+  },
+  "parity_with_offline_run": {
+   "offline": "results/round_local/final",
+   "identical_form": 1.0,
+   "identical_top10": 1.0,
+   "identical_top3": 1.0,
+   "offline_ndcg@10": 0.5558,
+   "offline_form_score5": 0.6651
+  }
+ },
+ "conversations": {
+  "result_lists_checked": 29,
+  "result_lists_within_age_and_budget": 29,
+  "conversations": 16,
+  "turns": 36,
+  "turns_correct": 34,
+  "follow_up_turns": 20,
+  "follow_up_correct": 19,
+  "conversations_all_turns_correct": 15,
+  "turns_correct_by_language": {
+   "english": "19/21",
+   "singlish": "11/11",
+   "sinhala": "4/4"
+  }
+ },
+ "robustness": {
+  "stress_cases": 13,
+  "answered_http_200": 13,
+  "expectations_met": 11,
+  "malformed_handled": "4/4",
+  "healthy_after": true
+ },
+ "concurrency": {
+  "simultaneous_requests": 6,
+  "answered": 6,
+  "burst_s": 4.28,
+  "wall_s_max": 4.274,
+  "requests_per_minute": 84.2
+ },
+ "sustained": {
+  "seconds": 600,
+  "requests": 833,
+  "http_200": 833,
+  "requests_per_minute": 83.3,
+  "wall_s_p50": 0.71,
+  "wall_s_p95": 0.821,
+  "wall_s_p95_second_half": 0.821
+ },
+ "server_runs": {
+  "requests": "reader_q35_4b_mlx_4bit_20261221_190820",
+  "robustness": "reader_q35_4b_mlx_4bit_20261221_190820",
+  "concurrency": "reader_q35_4b_mlx_4bit_20261221_190820",
+  "sustained": "reader_q35_4b_mlx_4bit_20261221_190820",
+  "conversations": "reader_q35_4b_mlx_4bit_20261221_190820"
+ }
+}

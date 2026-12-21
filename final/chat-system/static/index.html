@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lamaa World - toy assistant</title>
+<style>
+:root{--navy:#1F3A5F;--teal:#0E9F8E;--teal-d:#0B7A6E;--amber:#F2994A;--ink:#1B2430;--muted:#5B6778;--bg:#F5F7FA;--line:#DCE3EC;--mint:#E6F5F2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Helvetica Neue",Arial,"Sinhala Sangam MN","Noto Sans Sinhala",sans-serif;color:var(--ink);background:var(--bg);height:100vh;display:flex;flex-direction:column}
+header{background:var(--navy);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:18px}
+header .logo{font-size:22px;font-weight:700;letter-spacing:.3px}header .logo span{color:#7FD8CC}
+header nav{display:flex;gap:18px;font-size:14px;color:#C9D6E6;margin-left:18px}
+header .status{margin-left:auto;font-size:12.5px;color:#C9D6E6;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#9AA7B8}.dot.ok{background:#3DDC97}.dot.bad{background:#F26D5B}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:20px 28px;min-height:0}
+.chat{background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.chat-head{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.chat-head h1{font-size:17px;color:var(--navy)}.chat-head p{font-size:12.5px;color:var(--muted)}
+.chat-head button{margin-left:auto}
+#log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(#fff,#FAFBFD)}
+.msg{max-width:78%;padding:11px 15px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-wrap}
+.msg.user{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:5px}
+.msg.bot{align-self:flex-start;background:var(--mint);border-bottom-left-radius:5px}
+.msg.err{align-self:flex-start;background:#FDECEA;color:#8A2B1F}
+.answer{align-self:flex-start;width:min(100%,860px);display:flex;flex-direction:column;gap:10px}
+.form{display:flex;flex-wrap:wrap;gap:7px;font-size:12.5px;align-items:center;color:var(--muted)}
+.chip{background:#E8EEF5;border-radius:999px;padding:4px 11px;color:var(--ink)}.chip b{color:var(--teal-d)}
+.chip.kept{border:1px dashed var(--amber);background:#FFF6EC}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card .rank{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.card h3{font-size:14.5px;line-height:1.3;color:var(--navy)}
+.facts{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.facts span{background:var(--bg);border-radius:6px;padding:3px 8px}
+.facts .price{background:#FFF1E0;color:#8A4B08;font-weight:700}.facts .out{background:#FDECEA;color:#8A2B1F}
+.card p{font-size:13.5px;line-height:1.45}
+.tag{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--teal-d)}.tag.t{color:var(--muted)}
+details{font-size:12.5px;color:var(--muted)}details summary{cursor:pointer;color:var(--teal-d);font-weight:600}
+details li{margin:5px 0 0 16px;line-height:1.4}.why{font-size:12px;color:#8A4B08;background:#FFF6EC;border-radius:6px;padding:5px 8px}
+.more{font-size:12.5px;color:var(--muted)}.note{font-size:12.5px;color:#8A4B08;background:#FFF6EC;border-radius:8px;padding:7px 10px}
+.meta{font-size:12px;color:var(--muted)}
+.typing{align-self:flex-start;color:var(--muted);font-size:13px;font-style:italic}
+form#f{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line);background:#fff}
+#q{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;outline:none}
+#q:focus{border-color:var(--teal)}
+button{font:inherit;border:0;border-radius:12px;padding:10px 18px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);font-weight:600;font-size:13px;padding:7px 12px}
+button:disabled{opacity:.5;cursor:default}
+aside{display:flex;flex-direction:column;gap:14px;min-height:0;overflow-y:auto}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.panel h2{font-size:14px;color:var(--navy);margin-bottom:10px}
+.ex{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);font-weight:400;font-size:13.5px;margin-bottom:7px;padding:9px 11px;border-radius:10px}
+.ex small{display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
+.kv{font-size:12.5px;line-height:1.5;color:var(--muted)}.kv b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:var(--navy);color:#fff;border-radius:10px;padding:9px 11px}
+.stat b{display:block;font-size:19px;color:#7FD8CC}.stat span{font-size:11.5px}
+@media(max-width:980px){main{grid-template-columns:1fr;padding:12px}aside{display:none}.cards{grid-template-columns:1fr}.msg{max-width:92%}header nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Lamaa<span>World</span></div>
+  <nav><span>Ride-ons</span><span>Remote control</span><span>Learning toys</span><span>Baby</span></nav>
+  <div class="status"><span class="dot" id="dot"></span><span id="status">connecting ...</span></div>
+</header>
+<main>
+  <section class="chat">
+    <div class="chat-head">
+      <div><h1>Toy assistant</h1><p>Tell us the child's age, what they like and your budget. English, Singlish or සිංහල.</p></div>
+      <button class="ghost" id="new" type="button">New chat</button>
+    </div>
+    <div id="log"></div>
+    <form id="f"><input id="q" autocomplete="off" maxlength="600" placeholder="e.g. 5 year putha ta remote car ekak, 5000 ta adu"><button id="send">Send</button></form>
+  </section>
+  <aside>
+    <div class="panel"><h2>Try an example</h2><div id="examples"></div></div>
+    <div class="panel"><h2>Last answer</h2>
+      <div class="stats">
+        <div class="stat"><b id="s-total">-</b><span>seconds in total</span></div>
+        <div class="stat"><b id="s-read">-</b><span>to read the request</span></div>
+        <div class="stat"><b id="s-local">-</b><span>local tokens</span></div>
+        <div class="stat"><b id="s-cloud">0</b><span>cloud tokens</span></div>
+      </div></div>
+    <div class="panel"><h2>Running on this machine</h2><div class="kv" id="models">-</div></div>
+  </aside>
+</main>
+<script>
+const $ = id => document.getElementById(id), log = $("log");
+let sid = null, busy = false;
+// Example messages written for this page (not customer messages, not evaluation requests)
+const EXAMPLES = [
+  ["English", "My daughter is 4 and loves drawing. Something under Rs 3,000 please."],
+  ["Singlish", "6 year puthata blocks set ekak oni, 4000ta adu"],
+  ["සිංහල", "අවුරුදු 3 දුවට බෝනික්කෙක් ඕන, රුපියල් 2500 ට අඩු"],
+  ["English", "Gift for a 1 year old baby, no small parts, nothing noisy"],
+  ["Follow-up", "something cheaper, under 2000"],
+];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+function add(cls, html) { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+function chips(r) {
+  const f = r.form, kept = new Set(r.carried || []), c = (k, label, v) => `<span class="chip${kept.has(k) ? " kept" : ""}" title="${kept.has(k) ? "kept from your earlier message" : ""}">${label}: <b>${esc(v)}</b></span>`;
+  return [c("child_age_years", "age", f.child_age_years == null ? "not stated" : f.child_age_years + " years"),
+          c("budget_max_lkr", "budget", f.budget_max_lkr == null ? "not stated" : "up to Rs " + Number(f.budget_max_lkr).toLocaleString()),
+          c("interests", "likes", f.interests.length ? f.interests.join(", ") : "not stated"),
+          c("product_type", "kind", f.product_type ? f.product_type.replace("_", " ") : "any"),
+          c("avoid", "avoid", f.avoid.length ? f.avoid.join(", ").replace(/_/g, " ") : "nothing")].join("");
+}
+function card(p) {
+  const ev = (p.evidence || []).map(q => `<li>[${esc(q.id)}] "${esc(q.text)}"${q.rating ? " (" + q.rating + "★)" : ""}</li>`).join("");
+  const why = !p.own_text && p.problems && p.problems.length ? `<div class="why">The model's own draft was not shown (check failed: ${esc(p.problems.join("; ").slice(0, 110))}).</div>` : "";
+  return `<div class="card"><div><span class="rank">${p.rank}</span></div><h3>${esc(p.title)}</h3>
+    <div class="facts"><span class="price">${esc(p.price || "price not listed")}</span><span>ages ${esc(p.age)}</span><span>${esc(p.rating)}</span>${p.in_stock === false ? '<span class="out">out of stock</span>' : ""}</div>
+    <p>${esc(p.text)}</p>
+    <div class="tag ${p.own_text ? "" : "t"}">${p.own_text ? "assistant's own words · checked" : "from product facts and a review"}</div>
+    ${why}<details><summary>Evidence used</summary><ul>${ev || "<li>product facts only</li>"}</ul></details></div>`;
+}
+function show(r) {
+  if (r.type !== "recommendation") { add("msg bot", esc(r.message) + (r.form ? `<div class="form" style="margin-top:8px">So far ${chips(r)}</div>` : "")); return; }
+  const more = (r.more || []).length ? `<div class="more">Also matching: ${r.more.map(p => esc(p.title) + (p.price ? " (" + esc(p.price) + ")" : "")).join(" · ")}</div>` : "";
+  const notes = (r.relaxed ? `<div class="note">Few toys matched everything, so the budget or the avoid list was relaxed for some of these. The age range was not relaxed.</div>` : "")
+              + (r.reader_fallback ? `<div class="note">The model's reading was not valid, so the rule reader was used.</div>` : "");
+  add("answer", `<div class="msg bot" style="max-width:100%">${esc(r.message)}</div>
+    <div class="form">Understood as ${chips(r)}</div>${notes}<div class="cards">${r.products.map(card).join("")}</div>${more}
+    <div class="meta">Answered in ${r.timings.total_s.toFixed(2)} s on this machine (read ${r.timings.extract_s.toFixed(2)} s · search ${r.timings.retrieve_s.toFixed(2)} s · explain and check ${r.timings.explain_s.toFixed(2)} s) · no cloud call</div>`);
+  $("s-total").textContent = r.timings.total_s.toFixed(2); $("s-read").textContent = r.timings.extract_s.toFixed(2);
+  $("s-local").textContent = (r.tokens.reader_in + r.tokens.reader_out + r.tokens.writer_in + r.tokens.writer_out).toLocaleString();
+  $("s-cloud").textContent = r.tokens.cloud;
+}
+async function send(text) {
+  text = text.trim(); if (!text || busy) return;
+  busy = true; $("send").disabled = true; $("q").value = "";
+  add("msg user", esc(text)); const t = add("typing", "reading your message ...");
+  try {
+    const res = await fetch("/api/chat", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({session_id: sid, message: text})});
+    const r = await res.json(); t.remove(); sid = r.session_id || sid;
+    if (!res.ok) add("msg err", esc(r.message || "Something went wrong.")); else show(r);
+  } catch (e) { t.remove(); add("msg err", "The assistant cannot be reached. Please try again."); }
+  busy = false; $("send").disabled = false; $("q").focus();
+}
+$("f").addEventListener("submit", e => { e.preventDefault(); send($("q").value); });
+$("new").addEventListener("click", async () => { if (sid) await fetch("/api/reset", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({session_id: sid})}); sid = null; log.innerHTML = ""; hello(); });
+function hello() { add("msg bot", "Hello! I can suggest toys from the Lamaa World catalogue. Who is the toy for?"); }
+EXAMPLES.forEach(([lang, text]) => { const b = document.createElement("button"); b.type = "button"; b.className = "ex"; b.innerHTML = `<small>${esc(lang)}</small>${esc(text)}`; b.onclick = () => send(text); $("examples").appendChild(b); });
+fetch("/api/health").then(r => r.json()).then(h => {
+  $("dot").className = "dot " + (h.status === "ok" ? "ok" : "bad");
+  $("status").textContent = h.status === "ok" ? `running on this machine · ${h.products.toLocaleString()} products` : "assistant stopped";
+  $("models").innerHTML = `<b>Reader</b> ${esc(h.reader)}<br><b>Writer</b> ${esc(h.writer)}<br>` + (h.verifier ? `<b>Verifier</b> ${esc(h.verifier)}<br>` : "") + `<b>Catalogue</b> ${h.products.toLocaleString()} products, ${h.reviews.toLocaleString()} reviews (${esc(h.dataset)})<br><b>Cloud calls per request</b> ${h.cloud_calls}`;
+}).catch(() => { $("dot").className = "dot bad"; $("status").textContent = "assistant not reachable"; });
+hello(); $("q").focus();
+const auto = new URLSearchParams(location.search).getAll("q");     // ?q=...&q=... sends messages on load (screenshots, demo)
+(async () => { for (const m of auto) await send(m); document.body.dataset.done = "1"; })();
+</script>
+</body>
+</html>

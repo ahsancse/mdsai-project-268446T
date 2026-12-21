@@ -75,7 +75,8 @@ def model_id(how: str, opts: dict | None = None) -> str:
 
 
 def extract(text: str, how: str, use_cache: bool = True, gold: dict | None = None,
-            opts: dict | None = None) -> tuple[PreferenceForm, dict]:
+            opts: dict | None = None, store: bool = True) -> tuple[PreferenceForm, dict]:
+    """store=False: the reading is not written to the extraction cache (the chat service must not keep message text)."""
     if how == "rules":
         return rules.extract(text), {}
     if how == "gold":                                # analysis only: the annotated form (upper bound for reading)
@@ -99,7 +100,7 @@ def extract(text: str, how: str, use_cache: bool = True, gold: dict | None = Non
     else:
         from .extract import llm as llm_extract
         form, info = llm_extract.extract(text)
-    if not info.get("error") and not info.get("fallback"):   # cache the model's own form; never a failed call or fallback
+    if store and not info.get("error") and not info.get("fallback"):   # cache the model's own form; never a failed call or fallback
         cache.put(how, mid, text, form, info)
     return guard_ranges(text, form, info)
 

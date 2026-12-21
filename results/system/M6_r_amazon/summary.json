@@ -1,0 +1,100 @@
+{
+ "system": "M6_r",
+ "health": {
+  "status": "ok",
+  "reason": null,
+  "ready_s": 8.2,
+  "system": "M6_r",
+  "dataset": "amazon",
+  "reader": "Qwen3.5-4B (mlx 4bit, LoRA extractor_lora_r6_q35_4b)",
+  "writer": "evidence template (no model)",
+  "verifier": null,
+  "explanations": "evidence template",
+  "products": 33952,
+  "reviews": 648752,
+  "cloud_calls": 0,
+  "writer_mode": "template"
+ },
+ "server_runs": {
+  "requests": "reader_q35_4b_mlx_4bit_20261221_192236",
+  "concurrency": "reader_q35_4b_mlx_4bit_20261221_192236"
+ },
+ "requests_test": {
+  "split": "test",
+  "n": 120,
+  "http_200": 120,
+  "recommendations": 109,
+  "asked_for_age": 10,
+  "asked_other": 1,
+  "gold_form_has_no_age": 11,
+  "ndcg@10_recommended_only": [
+   0.688,
+   0.6404,
+   0.7336
+  ],
+  "form_score5": [
+   0.8621,
+   0.8378,
+   0.8854
+  ],
+  "form_scored": 120,
+  "ndcg@10": [
+   0.6249,
+   0.5692,
+   0.6791
+  ],
+  "unjudged@10": 0.0,
+  "latency_s": {
+   "extract_s": {
+    "p50": 0.778,
+    "p95": 0.911,
+    "max": 1.002
+   },
+   "retrieve_s": {
+    "p50": 0.011,
+    "p95": 0.066,
+    "max": 0.083
+   },
+   "explain_s": {
+    "p50": 0.005,
+    "p95": 0.006,
+    "max": 0.006
+   },
+   "total_s": {
+    "p50": 0.814,
+    "p95": 0.948,
+    "max": 1.078
+   },
+   "wall_s": {
+    "p50": 0.828,
+    "p95": 0.962,
+    "max": 1.092
+   }
+  },
+  "local_tokens_mean": 125.0,
+  "cloud_tokens_total": 0,
+  "own_text_share": 0.0,
+  "reader_fallbacks": 1,
+  "relaxed": 0,
+  "form_score5_by_group": {
+   "easy": 0.9158,
+   "hard": 0.8586,
+   "medium": 0.8548
+  },
+  "parity_with_offline_run": {
+   "offline": "results/round_test/final",
+   "identical_form": 1.0,
+   "identical_top10": 1.0,
+   "identical_top3": 1.0,
+   "offline_ndcg@10": 0.6888,
+   "offline_form_score5": 0.8621
+  }
+ },
+ "concurrency": {
+  "simultaneous_requests": 6,
+  "answered": 6,
+  "burst_s": 4.4,
+  "wall_s_max": 4.399,
+  "requests_per_minute": 81.8
+ }
+}

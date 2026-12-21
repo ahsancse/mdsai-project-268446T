@@ -34,3 +34,18 @@ python scripts/reports/make_summary.py --round round_final --expl-round round_5
 python scripts/reports/make_figures.py --final round_final --expl round_5
 python scripts/reports/cost_report.py --final round_final
 python scripts/reports/compare_requests_training.py --train data/training/extractor_distil_v3
+
+# Working system (final/chat-system): start the chat assistant, then test it through its API in a second terminal.
+#   final/chat-system/run_chat.sh                                   # pre-flight, model server, http://127.0.0.1:8000
+#   python scripts/evaluation/system_eval.py                        # -> results/system/<system>/ (local-context requests)
+#   DATASET=amazon final/chat-system/run_chat.sh
+#   TOYREC_DATASET=amazon python scripts/evaluation/system_eval.py --split test --parts requests,concurrency
+
+# Later rounds (not re-run by this script; each is restartable and reuses the cached judgments in eval/qrels/):
+#   python scripts/training/train_extractor.py --base q35_4b                 # fine-tuned Qwen3.5-4B reader (about 3 h)
+#   python scripts/evaluation/local_screen.py ...; python scripts/evaluation/round6_decide.py reader|writer|quant|final
+#   scripts/local/stage_c.sh q35_4b lora q35_2b fs_json                      # model selection run -> results/round_6/stage_c
+#   SPLIT=test scripts/local/stage_c.sh q35_4b lora q35_2b fs_json           # held-out test set   -> results/round_test/final
+#   python scripts/training_data/translate_extractor_data.py                 # Sinhala and Singlish training rows
+#   scripts/local_data/run_local_study.sh q35_4b lora                        # local-context study -> results/round_local/final
+# Details: docs/iterations/round_6.md, round_7.md and docs/methodology.md.

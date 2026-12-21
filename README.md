@@ -50,7 +50,7 @@ eval/                request sets with gold forms (development 90, held-out 120,
 results/             one folder per round, figures, cost log; summary.md is generated
 docs/                methodology, data cards, round reports, failure modes, judge audit
 app/                 Streamlit demo
-tests/               630 unit tests
+tests/               656 unit tests
 ```
 
 ## Engineering workflow
@@ -154,7 +154,7 @@ cp .env.example .env                            # only needed for the comparison
 scripts/data/run_all.sh                         # ~20 min: builds data/amazon/processed/ (1.2 GB download + 7.3 GB streamed)
 python scripts/training/train_extractor.py --data data/training/extractor_distil_v3 --adapter models/extractor_lora_distil_v3   # ~5 min
 streamlit run app/streamlit_app.py              # demo
-pytest -q                                       # 630 tests
+pytest -q                                       # 656 tests
 ```
 `./reproduce.sh` lists the ordered commands behind the results; relevance and grounding judgments are cached in
 `eval/qrels/` and extraction forms in `results/cache/`, so tables can be recomputed without new API calls. Seed 42

@@ -1,0 +1,20 @@
+# Final demo video: narration script
+
+Video: `268446T-final-demo-video.mp4` (3 min 26 s). The chat screens are screenshots of the running system with the selected models serving. The narration is a synthetic voice; to use your own, record the text below scene by scene and replace the audio track.
+
+| Scene | Start | Picture | Narration |
+|---:|:---|:---|:---|
+| 1 | 00:00 | title.png | This is the final demo of the capstone project: a working chat assistant for Lamaa World, an online toy store in Sri Lanka, built on small language models that run on one machine. |
+| 2 | 00:11 | f_01_business_problem_and_solution.png | Parents ask the store what to buy, in Sinhala, Singlish and English. A large cloud model could answer, but it costs a fee for every message, and customer messages leave the business. This project answers with small models on the store's own hardware. |
+| 3 | 00:27 | f_07_working_chat_system.png | This is the working system. A web chat page talks to a chat service. Behind it runs the evaluated pipeline: a fine-tuned four billion parameter reader, hybrid search with hard filters, and answers built from product facts and customer reviews. Everything is hosted locally, with a safety check before any model starts. |
+| 4 | 00:48 | f_01_english.png | Here is the live system. A parent asks for something for a four year old who loves drawing, under three thousand rupees. The assistant shows how it understood the request, and three toys with price, age range and rating. |
+| 5 | 01:02 | f_02_singlish.png | The same in Singlish: a blocks set for a six year old son, under four thousand rupees. Each reason is built from product facts and a customer review, here in the customer's own language, and the evidence can be opened. |
+| 6 | 01:17 | f_03_sinhala.png | And in Sinhala script: a doll for a three year old daughter, under two thousand five hundred rupees. |
+| 7 | 01:24 | f_04_follow_up.png | The assistant remembers the conversation. After asking for a remote control car for a five year old, the parent only types: under three thousand. The age and the kind of toy are kept, and the budget is added. |
+| 8 | 01:37 | f_05_safety.png | Constraints matter most for small children. For a one year old, with no small parts and nothing noisy, the age filter is never relaxed, and the reasons use only product facts and review quotes. |
+| 9 | 01:50 | f_06_greeting_and_store_question.png | A greeting is answered directly, a delivery question is passed to the store team, and when a request has no age, the assistant asks for it before recommending, because the age filter is the main safety rule. |
+| 10 | 02:03 | f_07_amazon_writer_and_checks.png | The small writer can be switched on as a demonstration. Here one answer is in the model's own words, because it passed all three checks, and two drafts were rejected. The evaluation showed that most texts that pass still contain an unsupported claim, so by default the evidence template writes every answer. |
+| 11 | 02:22 | f_03_model_training_and_finetuning_pipeline.png | The reader was fine-tuned with Lora on training requests distilled from a large model, selected under decision rules fixed in advance, and validated on held-out requests. |
+| 12 | 02:33 | f_three_sets_ndcg.png | In the evaluation, the small-model pipeline ranks clearly above keyword search and hand-written rules. With the fine-tuned reader it comes close to a large cloud model on held-out English requests. In Sinhala and Singlish the large model is still ahead, which is the next area to improve. |
+| 13 | 02:50 | test.png | The running system was tested through its A P I. All 90 local-language requests were answered, in a median of 0.7 seconds, with no cloud call, and the recommendations are identical to the offline evaluation. 34 of 36 scripted conversation turns were handled correctly, and ten minutes of continuous requests were served without an error. |
+| 14 | 03:12 | end.png | In conclusion: a fine-tuned small reader, conventional search and evidence-based answers give a small business a useful assistant on hardware it can afford, with local languages as the next step. Thank you. |

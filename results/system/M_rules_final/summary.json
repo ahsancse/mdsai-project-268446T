@@ -1,0 +1,124 @@
+{
+ "system": "M_rules_final",
+ "health": {
+  "status": "ok",
+  "reason": null,
+  "ready_s": 4.0,
+  "system": "M_rules_final",
+  "dataset": "local",
+  "reader": "rule reader (no model)",
+  "writer": "evidence template (no model)",
+  "verifier": null,
+  "explanations": "evidence template",
+  "products": 598,
+  "reviews": 10410,
+  "cloud_calls": 0,
+  "writer_mode": "template"
+ },
+ "requests_lamaa": {
+  "split": "lamaa",
+  "n": 90,
+  "http_200": 90,
+  "recommendations": 20,
+  "asked_for_age": 32,
+  "asked_other": 38,
+  "gold_form_has_no_age": 8,
+  "ndcg@10_recommended_only": [
+   0.6555,
+   0.5361,
+   0.7637
+  ],
+  "form_score5": [
+   0.5393,
+   0.4937,
+   0.5859
+  ],
+  "form_scored": 90,
+  "ndcg@10": [
+   0.1457,
+   0.0866,
+   0.2118
+  ],
+  "unjudged@10": 0.0,
+  "latency_s": {
+   "extract_s": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "retrieve_s": {
+    "p50": 0.009,
+    "p95": 0.012,
+    "max": 0.021
+   },
+   "explain_s": {
+    "p50": 0.001,
+    "p95": 0.002,
+    "max": 0.002
+   },
+   "total_s": {
+    "p50": 0.01,
+    "p95": 0.014,
+    "max": 0.023
+   },
+   "wall_s": {
+    "p50": 0.013,
+    "p95": 0.018,
+    "max": 0.027
+   }
+  },
+  "local_tokens_mean": 0.0,
+  "cloud_tokens_total": 0,
+  "own_text_share": 0.0,
+  "reader_fallbacks": 0,
+  "relaxed": 0,
+  "form_score5_by_group": {
+   "english": 0.7683,
+   "singlish": 0.5292,
+   "sinhala": 0.4
+  },
+  "parity_with_offline_run": {
+   "offline": "results/round_local/final",
+   "identical_form": 1.0,
+   "identical_top10": 1.0,
+   "identical_top3": 1.0,
+   "offline_ndcg@10": 0.3361,
+   "offline_form_score5": 0.5393
+  }
+ },
+ "conversations": {
+  "result_lists_checked": 19,
+  "result_lists_within_age_and_budget": 19,
+  "conversations": 16,
+  "turns": 36,
+  "turns_correct": 24,
+  "follow_up_turns": 20,
+  "follow_up_correct": 12,
+  "conversations_all_turns_correct": 8,
+  "turns_correct_by_language": {
+   "english": "19/21",
+   "singlish": "5/11",
+   "sinhala": "0/4"
+  }
+ },
+ "robustness": {
+  "stress_cases": 13,
+  "answered_http_200": 13,
+  "expectations_met": 11,
+  "malformed_handled": "4/4",
+  "healthy_after": true
+ },
+ "concurrency": {
+  "simultaneous_requests": 6,
+  "answered": 6,
+  "burst_s": 0.06,
+  "wall_s_max": 0.061,
+  "requests_per_minute": 5714.7
+ },
+ "server_runs": {
+  "requests": null,
+  "conversations": null,
+  "robustness": null,
+  "concurrency": null
+ }
+}
