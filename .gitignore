@@ -20,8 +20,15 @@ data/amazon/indexes/
 *.state.json
 logs/
 
-# Models: adapters are rebuilt with scripts/training/train_extractor.py
-models/
+# Models: the fine-tuned adapters in use are versioned in models/ (weights through Git LFS, see models/README.md);
+# base-model downloads, superseded adapters and training checkpoints stay local
+models/*
+!models/README.md
+!models/extractor_lora_r6_q35_4b/
+!models/extractor_lora_distil_v4_si/
+!models/extractor_lora_distil_v3/
+models/*/0*_adapters.safetensors
+models/*/resumed_from_*.safetensors
 
 # Lamaa World: customer chats are personal data - raw and derived message files never enter the repository
 data/lamaa/

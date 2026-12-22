@@ -1,0 +1,24 @@
+adapter_path: /Users/ahsanshamsudeen/Documents/MDSAI-2026/Semester-3/Capstone Project/mdsai-project-268446T/models/extractor_lora_r6_q35_4b
+batch_size: 1
+data: /Users/ahsanshamsudeen/Documents/MDSAI-2026/Semester-3/Capstone Project/mdsai-project-268446T/data/extractor_distil_v3
+fine_tune_type: lora
+grad_accumulation_steps: 8
+grad_checkpoint: true
+iters: 6400
+learning_rate: 0.0002
+lora_parameters:
+  dropout: 0.05
+  rank: 16
+  scale: 2.0
+mask_prompt: true
+max_seq_length: 512
+model: /Users/ahsanshamsudeen/Documents/MDSAI-2026/Semester-3/Capstone Project/mdsai-project-268446T/models/hf/q35_4b-mlx
+num_layers: -1
+resume_adapter_file: /Users/ahsanshamsudeen/Documents/MDSAI-2026/Semester-3/Capstone
+  Project/mdsai-project-268446T/models/extractor_lora_r6_q35_4b/resumed_from_0001600.safetensors
+save_every: 1600
+seed: 42
+steps_per_eval: 800
+steps_per_report: 400
+train: true
+val_batches: -1
