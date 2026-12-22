@@ -32,6 +32,20 @@
    "own_text_claims_unsupported": 0.0179,
    "shown_unsupported": 0.0052,
    "meets_rule": false
+  },
+  "rules_repair": {
+   "own_text_share": [
+    0.9741,
+    0.9519,
+    0.9926
+   ],
+   "own_texts": 263,
+   "own_texts_with_unsupported": 12,
+   "own_text_any_unsupported": 0.0456,
+   "own_text_claims_unsupported": 0.0079,
+   "shown_unsupported": 0.0077,
+   "answers_changed_by_repair": 0.2074,
+   "meets_rule": true
   }
  },
  "chosen_gate_set": "rules",
@@ -63,6 +77,53 @@
    "own_text_claims_unsupported": 0.1005,
    "shown_unsupported": 0.1002,
    "meets_rule": false
+  }
+ },
+ "round9": {
+  "gate_set": "rules_repair",
+  "development": {
+   "own_text_share": [
+    0.9741,
+    0.9519,
+    0.9926
+   ],
+   "own_texts": 263,
+   "own_texts_with_unsupported": 12,
+   "own_text_any_unsupported": 0.0456,
+   "own_text_claims_unsupported": 0.0079,
+   "shown_unsupported": 0.0077,
+   "answers_changed_by_repair": 0.2074,
+   "meets_rule": true
+  },
+  "amazon": {
+   "set": "test",
+   "own_text_share": [
+    0.9889,
+    0.9778,
+    0.9972
+   ],
+   "own_texts": 356,
+   "own_texts_with_unsupported": 17,
+   "own_text_any_unsupported": 0.0478,
+   "own_text_claims_unsupported": 0.0082,
+   "shown_unsupported": 0.0081,
+   "answers_changed_by_repair": 0.2583,
+   "meets_rule": true
+  },
+  "local": {
+   "set": "lamaa",
+   "own_text_share": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "own_texts": 270,
+   "own_texts_with_unsupported": 3,
+   "own_text_any_unsupported": 0.0111,
+   "own_text_claims_unsupported": 0.0017,
+   "shown_unsupported": 0.0017,
+   "answers_changed_by_repair": 0.8741,
+   "meets_rule": true
   }
  }
 }
