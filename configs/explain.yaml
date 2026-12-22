@@ -16,3 +16,33 @@ claim_check:
     model: cross-encoder/nli-deberta-v3-small
     min_entail: 0.5              # a priori threshold (softmax entailment probability), not tuned on the eval set
     mode: "off"                  # off | reject (any non-entailed sentence -> template) | keep_entailed (drop those sentences)
+
+# Round 8: the 1.5B writer fine-tuned (LoRA) on teacher answers that pass the deterministic checks
+# (scripts/training_data/make_writer_data.py -> data/training/writer_distil_v1; scripts/training/train_writer.py).
+finetuned_small_writer:
+  slm_model: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+  adapter: writer_lora_v1        # models/writer_lora_v1
+  prompt: ft                     # instructions only, as in training (no worked example)
+  nli_mode: "off"                # gate set chosen by the round-8 rule below (rule checks only, or rule checks + NLI)
+writer_train:
+  data: data/training/writer_distil_v1
+  lora_rank: 16
+  lora_alpha: 32
+  dropout: 0.05
+  learning_rate: 2.0e-4
+  optimizer_steps: 600           # about 2 epochs of the training rows at the effective batch
+  batch_size: 4                  # micro-batch; x grad_accumulation_steps = effective batch 8, as for the reader
+  grad_accumulation_steps: 2
+  max_seq_length: 768            # request + evidence block + answer
+  seed: 42
+# Decision rule for the fine-tuned writer, fixed before any evaluation of it (the commit that adds this block precedes
+# results/round_8/). Gate sets: "rules" (rule check + constraint-claim rule) and "rules_nli" (+ NLI verifier, reject).
+round8:
+  eval_sets: {dev: round_6/stage_c, test: round_test/final, lamaa: round_local/final}   # evidence of system M6_r, re-written
+  reference_system: M6_r
+  rule:
+    shown_unsupported_max: 0.02          # pooled share of unsupported claims in everything shown (trust-first rule)
+    own_text_any_unsupported_max: 0.10   # share of own-text explanations shown that contain an unsupported claim
+    choose: "highest own-text share among the gate sets that meet both limits on the development requests"
+    adopt_per_dataset: "the chosen gate set must also meet both limits on that dataset's test set (held-out for Amazon, lamaa for local), run once"
+    otherwise: "the evidence template keeps writing every answer"

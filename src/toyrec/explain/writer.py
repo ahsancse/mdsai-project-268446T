@@ -284,9 +284,16 @@ def check(text: str, f: dict, qs: list[dict], request: str = "", form: Preferenc
 
 
 @cache
-def _base_slm(model_id: str):
+def _base_slm(model_id: str, adapter: str | None = None):
+    """The writer model: the base model, or (round 8) the base model with a fine-tuned LoRA adapter from models/."""
     from mlx_lm import load as mlx_load
-    return mlx_load(model_id)                                # base model, no adapter, no extra training
+    if adapter:
+        from ..config import MODELS
+        path = MODELS / adapter
+        if not (path / "adapters.safetensors").exists():
+            raise FileNotFoundError(f"writer adapter {path} not found (scripts/training/train_writer.py)")
+        return mlx_load(model_id, adapter_path=str(path))
+    return mlx_load(model_id)
 
 
 def _writer_messages(request: str, ev: str, instructions: str, cfg: dict) -> list[dict]:
@@ -317,12 +324,13 @@ def _write_slm(request: str, ev: str, instructions: str = INSTRUCTIONS, opts: di
         return _write_local(request, ev, instructions, cfg)
     from mlx_lm import generate
     from mlx_lm.sample_utils import make_sampler
-    model, tok = _base_slm(cfg["slm_model"])
+    model, tok = _base_slm(cfg["slm_model"], cfg.get("adapter"))
     msgs = _writer_messages(request, ev, instructions, cfg)
     prompt = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
     out = generate(model, tok, prompt=prompt, max_tokens=cfg["max_tokens"], sampler=make_sampler(temp=0.0), verbose=False)
     return out.strip(), {"slm_tokens_in": len(tok.encode(prompt)), "slm_tokens_out": len(tok.encode(out)),
-                         "writer_model": cfg["slm_model"], "prompt": cfg["prompt"]}
+                         "writer_model": cfg["slm_model"] + (f"+{cfg['adapter']}" if cfg.get("adapter") else ""),
+                         "prompt": cfg["prompt"]}
 
 
 class _Expl(BaseModel):

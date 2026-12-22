@@ -153,7 +153,8 @@ def warm_up(system: System) -> None:
             from . import local_llm
             local_llm.warm("writer")
         elif system.explainer == "slm":
-            writer._base_slm({**load("explain")["writer"], **system.writer_opts}["slm_model"])
+            _w = {**load("explain")["writer"], **system.writer_opts}
+            writer._base_slm(_w["slm_model"], _w.get("adapter"))
         if (system.writer_opts.get("nli_mode") or load("explain")["claim_check"]["nli"]["mode"]) != "off":
             writer._nli(load("explain")["claim_check"]["nli"]["model"])
     if system.scorer:
