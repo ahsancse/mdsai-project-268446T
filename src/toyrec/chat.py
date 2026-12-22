@@ -73,8 +73,10 @@ def serving_system(system: System, dataset: str, writer: str | None = None) -> S
         return system
     if mode == "template":
         return replace(system, explainer="template", writer_opts={})
-    if mode == "finetuned":          # round 8: the fine-tuned writer behind the gate set chosen by the round-8 rule
-        return replace(system, explainer="slm", writer_opts=dict(load("explain")["finetuned_small_writer"]))
+    if mode == "finetuned" and system.explainer != "slm":      # a model-free system keeps its template
+        return system
+    if mode == "finetuned":          # rounds 8-9: the fine-tuned writer with quote repair behind the rule checks
+        return replace(system, explainer="slm", writer_opts=dict(load("explain")["repaired_small_writer"]))
     return system
 
 

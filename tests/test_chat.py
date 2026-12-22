@@ -92,6 +92,7 @@ def test_serving_system_uses_the_template_on_the_local_dataset():
     assert chat.serving_system(m, "amazon", "model").explainer == "slm" and chat.serving_system(m, "local").extractor == m.extractor
     ft = chat.serving_system(m, "amazon", "finetuned")
     assert ft.explainer == "slm" and ft.writer_opts["adapter"] and ft.writer_opts["prompt"] == "ft"
+    assert ft.writer_opts["guard"] == "quote_repair" and chat.serving_system(m, "local").writer_opts.get("guard") == "quote_repair"
 
 
 @pytest.mark.parametrize("text,store", [("how much is delivery to Kandy", True), ("delivery kiyada", True), ("delivery charge kohomada", True), ("can I pay cash on delivery", True),

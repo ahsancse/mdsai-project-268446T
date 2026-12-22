@@ -3,12 +3,10 @@ max_chars: 600                 # longer messages are cut: the reader was trained
 more_results: 3                # further matching toys listed under the three explained ones
 session: {ttl_s: 3600, max_sessions: 500}
 ask_age: true                  # no age read -> ask for it before recommending (the age filter needs an age)
-# Who writes the explanation, per dataset: "template" = the evidence template for every answer; "model" = the small
-# writer behind the three checks (template when a check fails). Default: template. The checks keep the pooled share of
-# unsupported claims low only because the template carries most answers; of the model texts that pass all checks, more
-# than half still contain an unsupported claim (results/*/explanations_eval.csv), and on local-language evidence the
-# verifier lets 3.5-4.1% of shown claims through. WRITER=model (run_chat.sh) switches the writer on as a demonstration.
-writer: {amazon: template, local: template}
+# Who writes the explanation, per dataset: "finetuned" = the fine-tuned 1.5B writer with quote repair behind the rule
+# checks (rounds 8-9; adopted for both datasets under the pre-registered rule, results/round_8/decision.json);
+# "template" = the evidence template for every answer; "model" = the base writer behind the three checks (demonstration).
+writer: {amazon: finetuned, local: finetuned}
 
 # ---- Natural chat (final2/chat-system; chat.respond(..., natural=True)) -------------------------------------------
 # Every user-facing sentence of the dialogue manager. Facts ({price}, {age}, {rating}, {title}) are filled from the
