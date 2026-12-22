@@ -377,6 +377,10 @@ def write(request: str, form: PreferenceForm, f: dict, qs: list[dict], how: str,
         text, usage = _generate(how, request, ev, opts)
     except Exception as e:  # noqa: BLE001 - any model failure falls back to the template (billed usage is kept)
         text, usage = "", _failed_usage(e)
+    raw_text, repair_notes = text, []
+    if text and _cfg(opts).get("guard") == "quote_repair":            # round 9: sentence-level repair before the checks
+        from .repair import repair
+        text, repair_notes = repair(text, f, qs)
     problems = check(text, f, qs, request, form) if text else ["generation failed"]
     shown_model = None
     if text and not problems:                                       # round-5b gates (constraint claims, local NLI)
@@ -386,7 +390,9 @@ def write(request: str, form: PreferenceForm, f: dict, qs: list[dict], how: str,
             problems = check(shown_model, f, qs, request, form)
         if shown_model is not None and gate_problems and not problems:
             usage = {**usage, "gate_notes": gate_problems}
-    out = {"evidence": qs, "facts": f, "model_text": text, "problems": problems, "latency_s": time.perf_counter() - t0, **usage}
+    out = {"evidence": qs, "facts": f, "model_text": raw_text, "problems": problems, "latency_s": time.perf_counter() - t0, **usage}
+    if repair_notes:
+        out["repair_notes"] = repair_notes
     if problems:
         out.update(text=template.render(f, qs), source=f"template_fallback({how})")
     else:

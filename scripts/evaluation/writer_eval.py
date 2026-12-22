@@ -28,9 +28,10 @@ from toyrec.config import RESULTS, load, requests_path, use_split
 from toyrec.eval import grounding
 from toyrec.eval.stats import bootstrap_ci_clustered
 from toyrec.explain import template, writer
+from toyrec.explain.repair import repair
 from toyrec.extract.schema import PreferenceForm
 
-GATES = ("rules", "rules_nli")
+GATES = ("rules", "rules_nli", "rules_repair")
 OUT = RESULTS / "round_8"
 
 
@@ -69,7 +70,7 @@ def judged(texts: list[str], its: list[dict]) -> list[dict]:
     return [grounding.rates(c) for c in claims]
 
 
-def evaluate(set_name: str) -> None:
+def evaluate(set_name: str, from_drafts: bool = False) -> None:
     cfg = load("explain")
     r8, wopts = cfg["round8"], dict(cfg["finetuned_small_writer"])
     use_split(set_name)
@@ -78,7 +79,12 @@ def evaluate(set_name: str) -> None:
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
     drafts, lat, tok = [], [], []
-    for it in its:                                        # the fine-tuned writer, in process (MLX), one draft at a time
+    if from_drafts:                                       # round 9: the stored drafts of the round-8 run (no model run)
+        old = pd.read_csv(out / "writer_eval.csv")
+        old = old[old.writer == "finetuned"].reset_index(drop=True)
+        assert list(old["qid"]) == [it["qid"] for it in its] and list(old["asin"]) == [it["asin"] for it in its]
+        drafts, lat, tok = [str(d) for d in old["draft"]], list(old["latency_s"]), list(old["tokens"])
+    for it in ([] if from_drafts else its):               # the fine-tuned writer, in process (MLX), one draft at a time
         t1 = time.perf_counter()
         text, usage = writer._write_slm(it["request"], writer.evidence_block(it["facts"], it["quotes"]), writer.INSTRUCTIONS, wopts)
         drafts.append(text)
@@ -90,10 +96,15 @@ def evaluate(set_name: str) -> None:
     rows = []
     for name, texts in (("base", [it["base_draft"] for it in its]), ("finetuned", drafts)):
         j = judged([t or "(no text)" for t in texts], its)
+        fixed = [repair(t, it["facts"], it["quotes"]) if t else ("", ["no text"]) for t, it in zip(texts, its, strict=True)]
+        jr = judged([t or "(no text)" for t, _ in fixed], its)                 # round 9: the repaired text, judged as shown
         for k, (it, text) in enumerate(zip(its, texts, strict=True)):
             rules_ok, nli_ok, why = gate_flags(text, it)
             rows.append({"writer": name, "qid": it["qid"], "asin": it["asin"], "draft": text, "rules_ok": rules_ok, "nli_ok": nli_ok,
                          "problems": "; ".join(why), "n_claims": j[k]["n_claims"], "n_unsupported": j[k]["n_unsupported"],
+                         "repaired": fixed[k][0], "repair_notes": "; ".join(fixed[k][1]), "repair_changed": bool(fixed[k][1]),
+                         "repaired_rules_ok": gate_flags(fixed[k][0], it)[0], "repaired_claims": jr[k]["n_claims"],
+                         "repaired_unsupported": jr[k]["n_unsupported"],
                          "tmpl_claims": j_tmpl[k]["n_claims"], "tmpl_unsupported": j_tmpl[k]["n_unsupported"],
                          "latency_s": round(lat[k], 3) if name == "finetuned" else None, "tokens": tok[k] if name == "finetuned" else None})
     df = pd.DataFrame(rows)
@@ -112,6 +123,8 @@ def summarise(df: pd.DataFrame) -> dict:
         res[name] = {"raw": {"claims_unsupported": round(g["n_unsupported"].sum() / max(g["n_claims"].sum(), 1), 4),
                              "drafts_with_unsupported": round(float((g["n_unsupported"] > 0).mean()), 4)}}
         for gate in GATES:
+            if gate == "rules_repair":                     # the repaired text is what would be shown
+                g = g.assign(rules_ok=g["repaired_rules_ok"], n_claims=g["repaired_claims"], n_unsupported=g["repaired_unsupported"])
             own = g["rules_ok"] & (g["nli_ok"] if gate == "rules_nli" else True)
             shown_u = np.where(own, g["n_unsupported"], g["tmpl_unsupported"])
             shown_c = np.where(own, g["n_claims"], g["tmpl_claims"])
@@ -123,6 +136,8 @@ def summarise(df: pd.DataFrame) -> dict:
                 "own_text_any_unsupported": round(float((o["n_unsupported"] > 0).mean()), 4) if len(o) else None,
                 "own_text_claims_unsupported": round(float(o["n_unsupported"].sum() / max(o["n_claims"].sum(), 1)), 4) if len(o) else None,
                 "shown_unsupported": round(float(shown_u.sum() / max(shown_c.sum(), 1)), 4)}
+            if gate == "rules_repair":
+                res[name][gate]["answers_changed_by_repair"] = round(float(g["repair_changed"].mean()), 4)
     return res
 
 
@@ -135,15 +150,22 @@ def decide() -> None:
     def meets(r: dict) -> bool:
         return (r["shown_unsupported"] <= rule["shown_unsupported_max"] and r["own_text_any_unsupported"] is not None
                 and r["own_text_any_unsupported"] <= rule["own_text_any_unsupported_max"])
-    ok = [g for g in GATES if meets(sums["dev"][g])]
+    r8_gates = ("rules", "rules_nli")                      # round 8 chose among these two; round 9 adds rules_repair
+    ok = [g for g in r8_gates if meets(sums["dev"][g])]
     chosen = max(ok, key=lambda g: sums["dev"][g]["own_text_share"][0]) if ok else None
-    out = {"rule": rule, "development": {g: {**sums["dev"][g], "meets_rule": meets(sums["dev"][g])} for g in GATES},
+    out = {"rule": rule, "development": {g: {**sums["dev"][g], "meets_rule": meets(sums["dev"][g])} for g in GATES if g in sums["dev"]},
            "chosen_gate_set": chosen, "adopted": {}}
     for s, dataset in (("test", "amazon"), ("lamaa", "local")):
         if s in sums and chosen:
             out["adopted"][dataset] = {"set": s, **sums[s][chosen], "meets_rule": meets(sums[s][chosen])}
         else:
             out["adopted"][dataset] = {"set": s, "meets_rule": False, "note": "no gate set met the rule on the development requests" if not chosen else "not run"}
+    g9 = load("explain")["round9"]["gate_set"]             # round 9: the same limits for the repaired text
+    if g9 in sums["dev"]:
+        out["round9"] = {"gate_set": g9, "development": {**sums["dev"][g9], "meets_rule": meets(sums["dev"][g9])}}
+        for s, dataset in (("test", "amazon"), ("lamaa", "local")):
+            if s in sums and g9 in sums[s]:
+                out["round9"][dataset] = {"set": s, **sums[s][g9], "meets_rule": meets(sums[s][g9])}
     (OUT / "decision.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
@@ -152,11 +174,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=["dev", "test", "lamaa"])
     ap.add_argument("--decide", action="store_true")
+    ap.add_argument("--from-drafts", action="store_true", help="reuse the stored drafts of results/round_8/<set>/ (no model run)")
     args = ap.parse_args()
     if args.decide:
         decide()
     elif args.set:
-        evaluate(args.set)
+        evaluate(args.set, args.from_drafts)
     else:
         ap.error("--set or --decide")
 
