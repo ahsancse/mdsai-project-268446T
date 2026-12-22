@@ -1,0 +1,50 @@
+{
+ "seed": 42,
+ "teacher": "claude-sonnet-5-5",
+ "source_requests": "data/training/extractor_distil_v4_si",
+ "checks": "rule check and constraint-claim rule as at chat time; NLI verdict recorded only",
+ "sets": {
+  "raw_amazon_train": {
+   "written": 1785,
+   "kept": 1778,
+   "kept_after_rewrite": 23,
+   "kept_passing_nli": 660,
+   "by_language": {
+    "english": 1778
+   }
+  },
+  "raw_local_train": {
+   "written": 1510,
+   "kept": 1505,
+   "kept_after_rewrite": 16,
+   "kept_passing_nli": 282,
+   "by_language": {
+    "english": 700,
+    "singlish": 360,
+    "sinhala": 445
+   }
+  },
+  "raw_amazon_valid": {
+   "written": 197,
+   "kept": 197,
+   "kept_after_rewrite": 2,
+   "kept_passing_nli": 57,
+   "by_language": {
+    "english": 197
+   }
+  },
+  "raw_local_valid": {
+   "written": 168,
+   "kept": 168,
+   "kept_after_rewrite": 2,
+   "kept_passing_nli": 26,
+   "by_language": {
+    "english": 80,
+    "singlish": 40,
+    "sinhala": 48
+   }
+  }
+ },
+ "train_rows": 3283,
+ "valid_rows": 365
+}

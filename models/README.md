@@ -11,9 +11,12 @@ Each folder holds the weights, `adapter_config.json`, `lora_config.yaml` and the
 | `extractor_lora_r6_q35_4b/` | v1.0 | Request reader of the selected system (`M6_r`) | Qwen3.5-4B, 4-bit (MLX) | 130 MB | `cf20820677dbbc3e9dcd8b20f8d8e53a46c271f62e0cebc6927dae42182400f2` |
 | `extractor_lora_distil_v4_si/` | v1.0 | Request reader trained with Sinhala and Singlish rows (`M_slm_si_final`) | Qwen2.5-0.5B-Instruct, 4-bit (MLX) | 35 MB | `06d0a6d3f1da6aa4949b8aadddebef757cd9fcae52b2504fae44f726af49f22a` |
 | `extractor_lora_distil_v3/` | v1.0 | Request reader of the Milestone 2 pipeline (`M_slm_final`) | Qwen2.5-0.5B-Instruct, 4-bit (MLX) | 35 MB | `abb00b55790c98038850bff983d992e0728820da2f15193c1112c7d5572d15f4` |
+| `writer_lora_v1/` | v1.0 | Explanation writer, fine-tuned (round 8); opt-in mode `WRITER=finetuned` | Qwen2.5-1.5B-Instruct, 4-bit (MLX) | 74 MB | `68c51e9645184680aed4f9f7a7e80724f6a2f194fd7ae7609e3ec7a97c2fd643` |
 
 Version history
-- **v1.0** (2026-11-30): the adapters evaluated in the final report. The 4B reader is the checkpoint at 800 of 1,000
+- **v1.0** (2026-11-30, readers; 2026-12-22, writer): the adapters evaluated in the final report. The writer was trained on
+  `data/training/writer_distil_v1` and is not the default: it missed the pre-registered trust rule narrowly
+  (`results/round_8/decision.json`). The 4B reader is the checkpoint at 800 of 1,000
   planned optimiser steps (training resumed once; see the report, Section 4.4, and `train_meta.json`).
 
 A new version gets a new row here and a new folder name suffix only when its evaluation is in `results/`; superseded

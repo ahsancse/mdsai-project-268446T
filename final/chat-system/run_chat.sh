@@ -6,7 +6,8 @@
 #   SYSTEM=M_slm_final    final/chat-system/run_chat.sh   # 0.5B reader, in-process (no model server)
 #   SYSTEM=M_rules_final  final/chat-system/run_chat.sh   # no language model at all (rules + evidence template)
 #   DATASET=amazon PORT=8001 final/chat-system/run_chat.sh
-#   WRITER=model DATASET=amazon final/chat-system/run_chat.sh   # demonstration: the small writer behind the three checks
+#   WRITER=finetuned DATASET=amazon final/chat-system/run_chat.sh   # fine-tuned writer (round 8), rule checks only
+#   WRITER=model DATASET=amazon final/chat-system/run_chat.sh   # demonstration: the base writer behind the three checks
 #                                                         # (default in configs/chat.yaml: the evidence template)
 #
 # The reader of the first two systems runs on a local model server (MLX, 127.0.0.1 only). It is started through

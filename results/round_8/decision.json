@@ -1,0 +1,68 @@
+{
+ "rule": {
+  "shown_unsupported_max": 0.02,
+  "own_text_any_unsupported_max": 0.1,
+  "choose": "highest own-text share among the gate sets that meet both limits on the development requests",
+  "adopt_per_dataset": "the chosen gate set must also meet both limits on that dataset's test set (held-out for Amazon, lamaa for local), run once",
+  "otherwise": "the evidence template keeps writing every answer"
+ },
+ "development": {
+  "rules": {
+   "own_text_share": [
+    0.9741,
+    0.9519,
+    0.9926
+   ],
+   "own_texts": 263,
+   "own_texts_with_unsupported": 26,
+   "own_text_any_unsupported": 0.0989,
+   "own_text_claims_unsupported": 0.0162,
+   "shown_unsupported": 0.0159,
+   "meets_rule": true
+  },
+  "rules_nli": {
+   "own_text_share": [
+    0.237,
+    0.1852,
+    0.2889
+   ],
+   "own_texts": 64,
+   "own_texts_with_unsupported": 7,
+   "own_text_any_unsupported": 0.1094,
+   "own_text_claims_unsupported": 0.0179,
+   "shown_unsupported": 0.0052,
+   "meets_rule": false
+  }
+ },
+ "chosen_gate_set": "rules",
+ "adopted": {
+  "amazon": {
+   "set": "test",
+   "own_text_share": [
+    0.9861,
+    0.9722,
+    0.9972
+   ],
+   "own_texts": 355,
+   "own_texts_with_unsupported": 41,
+   "own_text_any_unsupported": 0.1155,
+   "own_text_claims_unsupported": 0.0196,
+   "shown_unsupported": 0.0194,
+   "meets_rule": false
+  },
+  "local": {
+   "set": "lamaa",
+   "own_text_share": [
+    0.9963,
+    0.9889,
+    1.0
+   ],
+   "own_texts": 269,
+   "own_texts_with_unsupported": 134,
+   "own_text_any_unsupported": 0.4981,
+   "own_text_claims_unsupported": 0.1005,
+   "shown_unsupported": 0.1002,
+   "meets_rule": false
+  }
+ }
+}

@@ -88,8 +88,10 @@ def test_unreadable_follow_up_does_not_trigger_a_new_recommendation():
 def test_serving_system_uses_the_template_on_the_local_dataset():
     from toyrec.systems import SYSTEMS
     m = SYSTEMS["M_slm_final"]
-    assert chat.serving_system(m, "local").explainer == "template" and chat.serving_system(m, "amazon").explainer == "template"
+    assert chat.serving_system(m, "local", "template").explainer == "template"
     assert chat.serving_system(m, "amazon", "model").explainer == "slm" and chat.serving_system(m, "local").extractor == m.extractor
+    ft = chat.serving_system(m, "amazon", "finetuned")
+    assert ft.explainer == "slm" and ft.writer_opts["adapter"] and ft.writer_opts["prompt"] == "ft"
 
 
 @pytest.mark.parametrize("text,store", [("how much is delivery to Kandy", True), ("delivery kiyada", True), ("delivery charge kohomada", True), ("can I pay cash on delivery", True),

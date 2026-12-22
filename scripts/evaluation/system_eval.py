@@ -237,7 +237,7 @@ def main():
             raise SystemExit(f"the system is not healthy: {health}")
         system = health["system"]
         out = RESULTS / "system" / "_".join([system] + ([health["dataset"]] if health["dataset"] != "local" else [])
-                                            + (["writer"] if health.get("writer_mode") == "model" else []))
+                                            + ({"model": ["writer"], "finetuned": ["ftwriter"]}.get(health.get("writer_mode"), [])))
         out.mkdir(parents=True, exist_ok=True)
         path = out / "summary.json"
         summary = json.loads(path.read_text()) if path.exists() else {}

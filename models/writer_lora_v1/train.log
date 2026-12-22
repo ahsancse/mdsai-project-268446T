@@ -1,0 +1,42 @@
+Loading configuration file /Users/ahsanshamsudeen/Documents/MDSAI-2026/Semester-3/Capstone Project/mdsai-project-268446T/models/writer_lora_v1/lora_config.yaml
+Loading pretrained model
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2739.78it/s]
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           mlx-community/Qwen2.5-1.5B-Instruct-4bit                                                          │
+│    type            lora · -1 layers · rank 16                                                                        │
+│    dataset         /Users/ahsanshamsudeen/Documents/MDSAI-2026/Semester-3/Capstone                                   │
+│  Project/mdsai-project-268446T/data/training/writer_distil_v1                                                        │
+│    optimizer       adam · lr 2.0e-04                                                                                 │
+│    batch · iters   4 · 1,200                                                                                         │
+│    max seq         768                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 1.196% (18.465M/1543.714M)
+  iter   train_loss     tok/s     tokens
+     1    val 1.786    9.45s
+[WARNING] Some sequences are longer than 768 tokens. The longest sentence 906 will be truncated to 768. Consider pre-splitting your data to save memory.
+   100    0.520 ▼      324     35.0k
+   200    val 0.360    8.47s
+   200    0.410 ▼      350     70.3k
+   300    0.375 ▼      333    105.3k
+   400    val 0.616    8.64s
+   400    0.396 ▲      345    140.5k
+  save  0000400_adapters.safetensors
+   500    0.422 ▲      332    176.3k
+   600    val 0.305    8.32s
+   600    0.317 ▼      341    210.8k
+   700    0.322 ▲      344    246.2k
+   800    val 0.299    8.44s
+   800    0.393 ▲      338    281.8k
+  save  0000800_adapters.safetensors
+   900    0.229 ▼      338    316.4k
+  1000    val 0.305    8.82s
+  1000    0.206 ▼      342    351.1k
+  1100    0.214 ▲      341    386.4k
+  1200    val 0.363    8.48s
+  1200    0.216 ▲      344    421.4k
+  save  0001200_adapters.safetensors
+train ██████████████████████████████ 100% · 1,200/1,200

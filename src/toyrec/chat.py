@@ -55,9 +55,15 @@ def serving_system(system: System, dataset: str, writer: str | None = None) -> S
     """The system as served on a dataset: configs/chat.yaml decides per dataset whether the small writer may show its
     own (checked) text or the evidence template carries every explanation. Reader, retrieval and filters are unchanged."""
     mode = writer or load("chat")["writer"].get(dataset, "model")
-    if mode not in ("model", "template"):
+    if mode not in ("model", "template", "finetuned"):
         raise ValueError(f"unknown chat writer mode {mode!r}")
-    return replace(system, explainer="template", writer_opts={}) if mode == "template" and system.explainer != "none" else system
+    if system.explainer == "none":
+        return system
+    if mode == "template":
+        return replace(system, explainer="template", writer_opts={})
+    if mode == "finetuned":          # round 8: the fine-tuned writer behind the gate set chosen by the round-8 rule
+        return replace(system, explainer="slm", writer_opts=dict(load("explain")["finetuned_small_writer"]))
+    return system
 
 
 def is_store_question(text: str) -> bool:

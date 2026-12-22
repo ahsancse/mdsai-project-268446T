@@ -57,13 +57,16 @@ def describe() -> dict:
         reader = f"{cand.get('label', o['local_model'])} ({o['format']} {o['quant']}" + (f", LoRA {o['adapter']})" if o.get("adapter") else ")")
     else:
         reader = f"{ex['mlx_model']} + LoRA {ex['adapter']}"
+    w = {**explain["writer"], **SYSTEM.writer_opts}
     writer = ("evidence template (no model)" if SYSTEM.explainer == "template"
-              else {**explain["writer"], **SYSTEM.writer_opts}["slm_model"])
+              else w["slm_model"] + (f" + LoRA {w['adapter']}" if w.get("adapter") else ""))
     return {"system": NAME, "dataset": DATASET, "reader": reader, "writer": writer,
-            "verifier": explain["claim_check"]["nli"]["model"] if SYSTEM.explainer == "slm" else None,
-            "explanations": "small writer behind three checks, template fallback" if SYSTEM.explainer == "slm" else "evidence template",
+            "verifier": (explain["claim_check"]["nli"]["model"] if SYSTEM.explainer == "slm"
+                         and (SYSTEM.writer_opts.get("nli_mode") or explain["claim_check"]["nli"]["mode"]) != "off" else None),
+            "explanations": ("evidence template" if SYSTEM.explainer != "slm" else "fine-tuned writer behind the rule checks, template fallback"
+                             if SYSTEM.writer_opts.get("adapter") else "small writer behind three checks, template fallback"),
             "products": int(len(products())), "reviews": int(len(reviews())), "cloud_calls": 0,
-            "writer_mode": "model" if SYSTEM.explainer == "slm" else "template"}
+            "writer_mode": ("finetuned" if SYSTEM.writer_opts.get("adapter") else "model") if SYSTEM.explainer == "slm" else "template"}
 
 
 @asynccontextmanager

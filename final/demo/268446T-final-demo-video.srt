@@ -39,17 +39,21 @@ A greeting is answered directly, a delivery question is passed to the store team
 The small writer can be switched on as a demonstration. Here one answer is in the model's own words, because it passed all three checks, and two drafts were rejected. The evaluation showed that most texts that pass still contain an unsupported claim, so by default the evidence template writes every answer.
 
 11
-00:02:22,985 --> 00:02:33,285
-The reader was fine-tuned with Lora on training requests distilled from a large model, selected under decision rules fixed in advance, and validated on held-out requests.
+00:02:22,985 --> 00:02:45,525
+In a last round the writer itself was fine-tuned, on answers written by a large model from the same evidence. Here all three answers are in the model's own words and pass the rule checks. On held-out requests its unsupported claims fell from thirty-six percent to two percent. It narrowly missed the trust rule fixed in advance, so it is offered as an option, not as the default.
 
 12
-00:02:33,835 --> 00:02:50,639
-In the evaluation, the small-model pipeline ranks clearly above keyword search and hand-written rules. With the fine-tuned reader it comes close to a large cloud model on held-out English requests. In Sinhala and Singlish the large model is still ahead, which is the next area to improve.
+00:02:46,075 --> 00:02:56,375
+The reader was fine-tuned with Lora on training requests distilled from a large model, selected under decision rules fixed in advance, and validated on held-out requests.
 
 13
-00:02:51,189 --> 00:03:12,576
-The running system was tested through its A P I. All 90 local-language requests were answered, in a median of 0.7 seconds, with no cloud call, and the recommendations are identical to the offline evaluation. 34 of 36 scripted conversation turns were handled correctly, and ten minutes of continuous requests were served without an error.
+00:02:56,925 --> 00:03:13,729
+In the evaluation, the small-model pipeline ranks clearly above keyword search and hand-written rules. With the fine-tuned reader it comes close to a large cloud model on held-out English requests. In Sinhala and Singlish the large model is still ahead, which is the next area to improve.
 
 14
-00:03:13,126 --> 00:03:25,972
+00:03:14,279 --> 00:03:35,666
+The running system was tested through its A P I. All 90 local-language requests were answered, in a median of 0.7 seconds, with no cloud call, and the recommendations are identical to the offline evaluation. 34 of 36 scripted conversation turns were handled correctly, and ten minutes of continuous requests were served without an error.
+
+15
+00:03:36,216 --> 00:03:49,062
 In conclusion: a fine-tuned small reader, conventional search and evidence-based answers give a small business a useful assistant on hardware it can afford, with local languages as the next step. Thank you.

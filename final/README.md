@@ -7,7 +7,7 @@ for Lamaa World, an online toy store in Sri Lanka, with its evaluation.
 |---|---|
 | Final report (reproducibility checklist: Appendix A) | [`268446T-final-report.pdf`](268446T-final-report.pdf) (source `.md`, editable `.docx`) |
 | Working system: web chat on locally hosted small models | [`chat-system/`](chat-system/) - `server.py` (API), `static/index.html` (chat page), `run_chat.sh` (start) |
-| Demo video (3 min 26 s) and screenshots of the running system | [`demo/268446T-final-demo-video.mp4`](demo/268446T-final-demo-video.mp4), [`demo/screenshots/`](demo/screenshots/) |
+| Demo video (3 min 49 s) and screenshots of the running system | [`demo/268446T-final-demo-video.mp4`](demo/268446T-final-demo-video.mp4), [`demo/screenshots/`](demo/screenshots/) |
 | Source code of the pipeline, training and evaluation | the rest of this repository: `src/toyrec/`, `scripts/`, `configs/`, `tests/` |
 | Results behind every number | `results/` (system test: `results/system/`) |
 
@@ -15,12 +15,13 @@ for Lamaa World, an online toy store in Sri Lanka, with its evaluation.
 ```bash
 uv venv --python 3.11 && uv pip install -r requirements-lock.txt && uv pip install -e .
 final/chat-system/run_chat.sh                        # selected reader, evidence template; open http://127.0.0.1:8000
-WRITER=model DATASET=amazon final/chat-system/run_chat.sh   # demonstration: small writer behind the three checks
+WRITER=finetuned DATASET=amazon final/chat-system/run_chat.sh   # fine-tuned writer (round 8) behind the rule checks
+WRITER=model DATASET=amazon final/chat-system/run_chat.sh   # demonstration: base writer behind the three checks
 SYSTEM=M_rules_final final/chat-system/run_chat.sh   # no language model: runs without trained adapters
 python scripts/evaluation/system_eval.py             # system test through the API
 ```
-The selected configuration needs the fine-tuned reader adapter (`models/extractor_lora_r6_q35_4b`, rebuilt by
-`scripts/training/train_extractor.py --base q35_4b`) and about 8 GB of free memory; the launch script checks the
+The fine-tuned adapters are in `models/` (weights through Git LFS: `git lfs pull`; versions in `models/README.md`). The
+selected configuration needs about 8 GB of free memory; the launch script checks the
 machine before any model starts.
 
 ## Where the grading criteria are addressed

@@ -1,0 +1,51 @@
+{
+    "adapter_path": "/Users/ahsanshamsudeen/Documents/MDSAI-2026/Semester-3/Capstone Project/mdsai-project-268446T/models/writer_lora_v1",
+    "batch_size": 4,
+    "clear_cache_threshold": 0,
+    "config": "/Users/ahsanshamsudeen/Documents/MDSAI-2026/Semester-3/Capstone Project/mdsai-project-268446T/models/writer_lora_v1/lora_config.yaml",
+    "data": "/Users/ahsanshamsudeen/Documents/MDSAI-2026/Semester-3/Capstone Project/mdsai-project-268446T/data/training/writer_distil_v1",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 2,
+    "grad_checkpoint": true,
+    "iters": 1200,
+    "learning_rate": 0.0002,
+    "lora_parameters": {
+        "dropout": 0.05,
+        "keys": [
+            "self_attn.q_proj",
+            "self_attn.k_proj",
+            "self_attn.v_proj",
+            "self_attn.o_proj",
+            "mlp.gate_proj",
+            "mlp.up_proj",
+            "mlp.down_proj"
+        ],
+        "rank": 16,
+        "scale": 2.0
+    },
+    "lr_schedule": null,
+    "mask_prompt": true,
+    "max_seq_length": 768,
+    "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "num_layers": -1,
+    "optimizer": "adam",
+    "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": null,
+    "save_every": 400,
+    "seed": 42,
+    "steps_per_eval": 200,
+    "steps_per_report": 100,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "trust_remote_code": false,
+    "val_batches": 25
+}

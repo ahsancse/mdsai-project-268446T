@@ -1,0 +1,80 @@
+{
+ "set": "dev",
+ "reference": {
+  "round": "round_6/stage_c",
+  "system": "M6_r"
+ },
+ "explanations": 270,
+ "writer": {
+  "slm_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "adapter": "writer_lora_v1",
+  "prompt": "ft",
+  "nli_mode": "off"
+ },
+ "finetuned_latency_s_per_draft": {
+  "p50": 0.6562347705475986,
+  "p95": 0.7513405914360192
+ },
+ "results": {
+  "base": {
+   "raw": {
+    "claims_unsupported": 0.2337,
+    "drafts_with_unsupported": 0.7222
+   },
+   "rules": {
+    "own_text_share": [
+     0.5704,
+     0.4926,
+     0.6444
+    ],
+    "own_texts": 154,
+    "own_texts_with_unsupported": 89,
+    "own_text_any_unsupported": 0.5779,
+    "own_text_claims_unsupported": 0.1575,
+    "shown_unsupported": 0.099
+   },
+   "rules_nli": {
+    "own_text_share": [
+     0.0815,
+     0.0481,
+     0.1185
+    ],
+    "own_texts": 22,
+    "own_texts_with_unsupported": 10,
+    "own_text_any_unsupported": 0.4545,
+    "own_text_claims_unsupported": 0.1271,
+    "shown_unsupported": 0.0119
+   }
+  },
+  "finetuned": {
+   "raw": {
+    "claims_unsupported": 0.0158,
+    "drafts_with_unsupported": 0.0963
+   },
+   "rules": {
+    "own_text_share": [
+     0.9741,
+     0.9519,
+     0.9926
+    ],
+    "own_texts": 263,
+    "own_texts_with_unsupported": 26,
+    "own_text_any_unsupported": 0.0989,
+    "own_text_claims_unsupported": 0.0162,
+    "shown_unsupported": 0.0159
+   },
+   "rules_nli": {
+    "own_text_share": [
+     0.237,
+     0.1852,
+     0.2889
+    ],
+    "own_texts": 64,
+    "own_texts_with_unsupported": 7,
+    "own_text_any_unsupported": 0.1094,
+    "own_text_claims_unsupported": 0.0179,
+    "shown_unsupported": 0.0052
+   }
+  }
+ }
+}
