@@ -41,4 +41,4 @@ def test_an_answer_without_a_citation_gets_a_quote():
 
 def test_helpers():
     assert quote_overlap("One reviewer says their 3 year old plays with it every day [R1].", QS[0]["text"]) == 1.0
-    assert fact_coverage(FACTS, F, {"list", "rat"}) == 1.0 and "reviewer" not in tokens("One reviewer says hello")
+    assert fact_coverage(FACTS, F, {"list", "rat", "ages"}) == 1.0 and "reviewer" not in tokens("One reviewer says hello")

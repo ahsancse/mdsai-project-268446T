@@ -9,3 +9,117 @@ ask_age: true                  # no age read -> ask for it before recommending (
 # than half still contain an unsupported claim (results/*/explanations_eval.csv), and on local-language evidence the
 # verifier lets 3.5-4.1% of shown claims through. WRITER=model (run_chat.sh) switches the writer on as a demonstration.
 writer: {amazon: template, local: template}
+
+# ---- Natural chat (final2/chat-system; chat.respond(..., natural=True)) -------------------------------------------
+# Every user-facing sentence of the dialogue manager. Facts ({price}, {age}, {rating}, {title}) are filled from the
+# catalogue row; nothing here is written by a model. A key missing in a language falls back to English.
+# The Singlish and Sinhala strings are short on purpose and are TO BE REVIEWED BY A NATIVE SPEAKER.
+singlish_markers: [oni, ekak, eka, puthata, duwata, babata, lamayata, thiyenawada, tiyenawada, thiyanawada, kiyada,
+                   awurudu, aurudu, avurudu, adu, wage, mage, monawada, mokadda, hoda, honda, puluwanda, denna,
+                   ganna, ewanna, karanna, thawa, wena, nadda, kohomada, ganana, wisthara]
+phrases:
+  english:
+    welcome: "Hi! I'm the Lamaa World toy assistant. Tell me who the toy is for - the child's age, what they like, and your budget if you have one. You can write in English, Singlish or Sinhala."
+    goodbye: "You're welcome! Message me any time you need a toy idea."
+    empty: "Please type a short message, for example: a toy for a 5 year old who loves cars, under Rs 5,000."
+    need_more: "I couldn't quite catch who the toy is for. Could you tell me the child's age and what they like?"
+    unclear_follow_up: "I'm not sure what to change. You can tell me a new age, budget or kind of toy, ask about one of the toys (for example: how much is number 2?), or say: more options."
+    store: "That's one for the store team (orders, delivery, payment, stock) - please contact Lamaa World directly. I can help you choose a toy: tell me the child's age and what they like."
+    ask_age: "Happy to help! How old is the child? I only suggest toys that suit the child's age."
+    nothing: "I couldn't find a toy that fits all of that. Try a higher budget or a different kind of toy."
+    reset: "All cleared. Who is the next toy for?"
+    lead: ["{who}, here are {n} picks{budget}.", "Here are {n} ideas {who_lower}{budget}.", "{who}{budget}, these {n} look like a good fit."]
+    numbers: {1: one, 2: two, 3: three}
+    lead_plain: ["Here are {n} toys that fit what you asked for.", "These {n} match your request."]
+    who_age: "For a {age}"
+    who_age_likes: "For a {age} who likes {likes}"
+    who_likes: "For a child who likes {likes}"
+    budget: " under Rs {budget}"
+    kept: " I kept {fields} from before."
+    relaxed: " Few toys matched everything, so I relaxed the budget or the avoid list for some of these - never the age."
+    more: "Here are {n} more options."
+    no_more: "Those were all the matches I have for this request. Try changing the budget or the kind of toy."
+    no_products: "I haven't suggested any toys yet. Tell me the child's age and what they like, and I'll find some."
+    bad_ref: "I've shown you {shown} toys so far (1 to {shown}). Which one do you mean?"
+    which_one: "Which toy do you mean? You can say its number, for example: number 2."
+    price: "{title} costs {price}."
+    price_unknown: "{title} has no price listed - please check with the store."
+    age: "{title} is recommended for ages {age}."
+    rating: "{title} is rated {rating}."
+    stock_yes: "{title} is marked as in stock. Please confirm with the store before ordering."
+    stock_no: "{title} is marked as out of stock right now."
+    stock_unknown: "I can't see live stock for {title} here - please check with the store."
+    batteries_yes: "The listing for {title} says: batteries {batteries}."
+    batteries_unknown: "The listing for {title} doesn't say whether it needs batteries - please check with the store."
+    about: "{title} ({category}) is recommended for ages {age}, {price_phrase}, and rated {rating}."
+    price_phrase: "costs {price}"
+    price_phrase_unknown: "has no price listed"
+    why: "Here is what parents wrote about {title}:"
+    why_none: "I have no review quotes for {title}, only its listing facts."
+    cheapest: "The cheapest of these is number {rank}: {title}, at {price}."
+    priciest: "The most expensive of these is number {rank}: {title}, at {price}."
+    best_rated: "The best rated of these is number {rank}: {title}, rated {rating}."
+    youngest: "The one for the youngest children is number {rank}: {title}, recommended for ages {age}."
+    no_prices: "None of these has a price listed - please check with the store."
+    compare: "Here is number {a} next to number {b}:"
+    compare_line: "{rank}. {title} - {price_or_unknown}, ages {age}, rated {rating}."
+    list_line: "{rank}. {title}: {value}"
+    all_prices: "Here are the prices:"
+    all_ages: "Here are the recommended ages:"
+    all_ratings: "Here are the ratings:"
+    field_names: {child_age_years: the age, budget_max_lkr: the budget, interests: the interests, product_type: the kind of toy, avoid: the things to avoid}
+    age_years: "{n}-year-old"
+    age_months: "{n}-month-old"
+  singlish:
+    welcome: "Hi! Mama Lamaa World toy assistant. Lamayage wayasa, kamathi dewal saha budget eka kiyanna. English, Singlish ho Sinhala walin liyanna puluwan."
+    goodbye: "Sthuthi! Toy ekak oni unama message ekak danna."
+    need_more: "Toy eka kaatada kiyala therune na. Lamayage wayasa saha kamathi dewal kiyanna puluwanda?"
+    unclear_follow_up: "Wenas karanna one mokakda kiyala therune na. Aluth wayasak, budget ekak ho toy wargayak kiyanna, nathnam 'thawa ewa' kiyanna."
+    store: "Eka store team eken ahanna one (order, delivery, payment, stock) - Lamaa World ekata kelinma katha karanna. Toy ekak thoraganna mata udaw karanna puluwan."
+    ask_age: "Hari! Lamayata wayasa kiyada? Wayasata galapena toys witharai mama pennanne."
+    nothing: "Ekata galapena toy ekak hoyaganna bari una. Budget eka wadi karala ho wena toy wargayak balanna."
+    reset: "Hari, aluthen patan gamu. Toy eka kaatada?"
+    lead: ["{who}{budget}, me toys {n} balanna.", "{who}{budget} galapena toys {n} menna."]
+    lead_plain: ["Oyata galapena toys {n} menna."]
+    who_age: "Awurudu {age_n} lamayata"
+    who_age_likes: "Awurudu {age_n} lamayata ({likes})"
+    who_likes: "{likes} kamathi lamayata"
+    budget: " Rs {budget} ta adu"
+    kept: " Kalin kiyapu {fields} thiyagaththa."
+    relaxed: " Okkoma galapena toys adu nisa budget eka poddak wenas kala - wayasa wenas kale na."
+    more: "Thawa toys {n} menna."
+    no_more: "Me request ekata thiyena toys okkoma pennuwa. Budget eka ho toy wargaya wenas karala balanna."
+    price: "{title} - mila {price}."
+    price_unknown: "{title} - mila danata na, store eken ahanna."
+    age: "{title} - awurudu {age} lamayinta."
+    rating: "{title} - rating {rating}."
+    cheapest: "Me walin aduma mila number {rank}: {title}, {price}."
+    all_prices: "Mila mehemai:"
+    bad_ref: "Mama danata toys {shown} pennuwa (1 sita {shown}). Oya kiyanne mokakda?"
+    field_names: {child_age_years: wayasa, budget_max_lkr: budget eka, interests: kamathi dewal, product_type: toy wargaya, avoid: epa dewal}
+  sinhala:
+    welcome: "ආයුබෝවන්! මම Lamaa World සෙල්ලම් බඩු සහායකයා. දරුවාගේ වයස, කැමති දේවල් සහ ඔබේ මුදල් සීමාව කියන්න. සිංහල, Singlish හෝ English වලින් ලියන්න පුළුවන්."
+    goodbye: "ස්තූතියි! සෙල්ලම් බඩුවක් ඕන වුණාම නැවත පණිවිඩයක් එවන්න."
+    need_more: "සෙල්ලම් බඩුව කාටද කියලා පැහැදිලි නැහැ. දරුවාගේ වයස සහ කැමති දේවල් කියන්න පුළුවන්ද?"
+    unclear_follow_up: "වෙනස් කරන්න ඕන මොකක්ද කියලා පැහැදිලි නැහැ. අලුත් වයසක්, මුදල් සීමාවක් හෝ සෙල්ලම් බඩු වර්ගයක් කියන්න."
+    store: "ඒක වෙළඳසැලෙන් අහන්න ඕන (ඇණවුම්, ඩිලිවරි, ගෙවීම්, තොග) - Lamaa World එකට කෙලින්ම කතා කරන්න. සෙල්ලම් බඩුවක් තෝරගන්න මට උදව් කරන්න පුළුවන්."
+    ask_age: "හරි! දරුවාගේ වයස කීයද? වයසට ගැළපෙන සෙල්ලම් බඩු විතරයි මම පෙන්නන්නේ."
+    nothing: "ඒකට ගැළපෙන සෙල්ලම් බඩුවක් හොයාගන්න බැරි වුණා. මුදල් සීමාව වැඩි කරලා හෝ වෙන වර්ගයක් බලන්න."
+    reset: "හරි, අලුතින් පටන් ගමු. සෙල්ලම් බඩුව කාටද?"
+    lead: ["{who}{budget} ගැළපෙන සෙල්ලම් බඩු {n}ක් මෙන්න."]
+    lead_plain: ["ඔබට ගැළපෙන සෙල්ලම් බඩු {n}ක් මෙන්න."]
+    who_age: "අවුරුදු {age_n} දරුවාට"
+    who_age_likes: "අවුරුදු {age_n} දරුවාට"
+    who_likes: "දරුවාට"
+    budget: " රු. {budget} ට අඩු"
+    kept: ""
+    relaxed: " සියල්ලට ගැළපෙන ඒවා අඩු නිසා මුදල් සීමාව ටිකක් වෙනස් කළා - වයස වෙනස් කළේ නැහැ."
+    more: "තවත් සෙල්ලම් බඩු {n}ක් මෙන්න."
+    no_more: "මේ ඉල්ලීමට තියෙන සියල්ල පෙන්නුවා. මුදල් සීමාව හෝ වර්ගය වෙනස් කරලා බලන්න."
+    price: "{title} - මිල {price}."
+    price_unknown: "{title} - මිල සඳහන් කර නැහැ, වෙළඳසැලෙන් අහන්න."
+    age: "{title} - අවුරුදු {age} දරුවන්ට."
+    rating: "{title} - ඇගයීම {rating}."
+    cheapest: "මේවායින් අඩුම මිල අංක {rank}: {title}, {price}."
+    all_prices: "මිල ගණන් මෙන්න:"
+    bad_ref: "මම දැනට සෙල්ලම් බඩු {shown}ක් පෙන්නුවා (1 සිට {shown}). ඔබ කියන්නේ කුමක්ද?"

@@ -20,6 +20,7 @@ import argparse
 import ast
 import importlib.util
 import json
+import re
 import threading
 import time
 from pathlib import Path
@@ -116,22 +117,47 @@ def holds(form: dict, expect: dict) -> bool:
     return True
 
 
+def answer_value(want: str, shown_ids: list[str], page_ids: list[str]) -> str | None:
+    """The string a follow-up answer must contain: a literal, or the catalogue value of toy number N as shown
+    ({price:N}, {age:N}, {rating:N}, {title:N}; {cheapest_price} = the lowest listed price of the toys last shown)."""
+    from toyrec.explain import evidence
+    m = re.fullmatch(r"\{(price|age|rating|title):(\d+)\}", want)
+    if m:
+        n = int(m.group(2))
+        if n > len(shown_ids):
+            return None
+        f = evidence.facts(shown_ids[n - 1])
+        v = f[m.group(1)]
+        return None if v is None else (v.replace(" years", "") if m.group(1) == "age" else v[:40] if m.group(1) == "title" else v)
+    if want == "{cheapest_price}":
+        priced = [f["price"] for f in map(evidence.facts, page_ids) if f["price"]]
+        return min(priced, key=lambda v: float(re.sub(r"[^\d.]", "", v))) if priced else None
+    return want
+
+
 def part_conversations(client, url, out: Path) -> dict:
     spec = json.loads((EVAL / "system" / "conversations.json").read_text())["conversations"]
     cat = products().set_index("parent_asin")
     rows = []
     for c in spec:
-        sid = None
+        sid, shown_ids, page_ids = None, [], []
         for i, t in enumerate(c["turns"], 1):
             code, r, wall = post(client, url, t["text"], sid)
             sid = r.get("session_id", sid)
-            exp = t["expect"]
-            if exp is None:
+            exp = t.get("expect")
+            if "answer_contains" in t:                        # follow-up answered by the dialogue manager (natural chat)
+                want = [answer_value(w, shown_ids, page_ids) for w in t["answer_contains"]]
+                body = " ".join([str(r.get("message", ""))] + [str(p.get(k, "")) for p in r.get("products", []) for k in ("title", "price", "age", "rating")])
+                good = r.get("type") in ("answer", "recommendation") and all(w is not None and w in body for w in want)
+            elif exp is None:
                 good = r.get("type") == "prompt"
             elif t.get("asks"):                               # the assistant must ask (e.g. for the age) and keep the form
                 good = r.get("type") == "prompt" and holds(r.get("form") or {}, exp)
             else:
                 good = r.get("type") == "recommendation" and holds(r["form"], exp)
+            if r.get("type") == "recommendation" and r.get("ranked"):
+                shown_ids = list(r["ranked"])                 # numbering of the toys the parent has seen
+                page_ids = [p["id"] for p in r.get("products", [])]
             fits = None                                       # do the toys returned respect the expected age and budget?
             if exp and r.get("type") == "recommendation" and not r.get("relaxed"):
                 rows_p = cat.loc[[a for a in r["ranked"] if a in cat.index]]
@@ -142,13 +168,14 @@ def part_conversations(client, url, out: Path) -> dict:
                 fits = ok_age and ok_budget
             rows.append({"conversation": c["id"], "language": c["language"], "turn": i, "http": code, "type": r.get("type"),
                          "expected": json.dumps(exp), "form": json.dumps(r.get("form")), "carried": json.dumps(r.get("carried")),
-                         "correct": bool(good), "results_fit": fits, "wall_s": round(wall, 3)})
+                         "correct": bool(good), "results_fit": fits, "is_answer": "answer_contains" in t, "wall_s": round(wall, 3)})
     df = pd.DataFrame(rows)
     df.to_csv(out / "conversations.csv", index=False)
     follow = df[df["turn"] > 1]
     whole = df.groupby("conversation")["correct"].all()
+    answers = df[df["is_answer"]]
     fit = df["results_fit"].dropna()
-    return {"result_lists_checked": len(fit), "result_lists_within_age_and_budget": int(fit.astype(bool).sum()),
+    return {"answer_turns": len(answers), "answers_correct": int(answers["correct"].sum()), "result_lists_checked": len(fit), "result_lists_within_age_and_budget": int(fit.astype(bool).sum()),
             "conversations": len(spec), "turns": len(df), "turns_correct": int(df["correct"].sum()),
             "follow_up_turns": len(follow), "follow_up_correct": int(follow["correct"].sum()),
             "conversations_all_turns_correct": int(whole.sum()),

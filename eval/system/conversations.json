@@ -1,5 +1,5 @@
 {
- "note": "Multi-turn test conversations for the chat layer, written for this test (not customer messages, not evaluation requests). 'expect' lists the fields the merged form must hold after that turn; fields not listed are not checked.",
+ "note": "Multi-turn test conversations for the chat layer, written for this test (not customer messages, not evaluation requests). 'expect' lists the fields the merged form must hold after that turn; fields not listed are not checked. Turns with 'answer_contains' are follow-up questions answered by the dialogue manager of the natural chat (final2/chat-system): the reply must be an answer (or a recommendation for 'more options') and contain every listed string; {price:N}, {age:N}, {rating:N} and {title:N} stand for the catalogue value of toy number N as shown, looked up in the catalogue by the test.",
  "conversations": [
   {
    "id": "c01",
@@ -346,6 +346,232 @@
      "text": "eyata aurudu 6",
      "expect": {
       "child_age_years": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "n01",
+   "language": "english",
+   "turns": [
+    {
+     "text": "My son is 5 and loves cars, under Rs 5,000",
+     "expect": {
+      "child_age_years": 5,
+      "budget_max_lkr": 5000
+     }
+    },
+    {
+     "text": "how much is number 2?",
+     "answer_contains": [
+      "{price:2}"
+     ]
+    },
+    {
+     "text": "which is the cheapest?",
+     "answer_contains": [
+      "{cheapest_price}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n02",
+   "language": "english",
+   "turns": [
+    {
+     "text": "a puzzle for my 7 year old daughter, max 3000",
+     "expect": {
+      "child_age_years": 7,
+      "budget_max_lkr": 3000
+     }
+    },
+    {
+     "text": "what ages is the first one for?",
+     "answer_contains": [
+      "{age:1}"
+     ]
+    },
+    {
+     "text": "what is the rating of number 3",
+     "answer_contains": [
+      "{rating:3}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n03",
+   "language": "english",
+   "turns": [
+    {
+     "text": "building blocks for a 6 year old",
+     "expect": {
+      "child_age_years": 6
+     }
+    },
+    {
+     "text": "compare 1 and 2",
+     "answer_contains": [
+      "{age:1}",
+      "{age:2}",
+      "{rating:1}",
+      "{rating:2}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n04",
+   "language": "english",
+   "turns": [
+    {
+     "text": "soft toy for a 2 year old under 3000",
+     "expect": {
+      "child_age_years": 2,
+      "budget_max_lkr": 3000
+     }
+    },
+    {
+     "text": "more options",
+     "answer_contains": [
+      "{title:4}"
+     ]
+    },
+    {
+     "text": "how much is number 5",
+     "answer_contains": [
+      "{price:5}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n05",
+   "language": "english",
+   "turns": [
+    {
+     "text": "art set for a 9 year old under 3500",
+     "expect": {
+      "child_age_years": 9,
+      "budget_max_lkr": 3500
+     }
+    },
+    {
+     "text": "tell me more about the fourth one",
+     "expect": null
+    },
+    {
+     "text": "tell me more about number 1",
+     "answer_contains": [
+      "{age:1}",
+      "{rating:1}",
+      "{price:1}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n06",
+   "language": "english",
+   "turns": [
+    {
+     "text": "outdoor toy for a 10 year old boy",
+     "expect": {
+      "child_age_years": 10
+     }
+    },
+    {
+     "text": "start over",
+     "expect": null
+    },
+    {
+     "text": "how much is number 1",
+     "expect": null
+    }
+   ]
+  },
+  {
+   "id": "n07",
+   "language": "singlish",
+   "turns": [
+    {
+     "text": "5 year puthata remote car ekak oni",
+     "expect": {
+      "child_age_years": 5
+     }
+    },
+    {
+     "text": "2 eka kiyada",
+     "answer_contains": [
+      "{price:2}"
+     ]
+    },
+    {
+     "text": "thawa ewa",
+     "answer_contains": [
+      "{title:4}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n08",
+   "language": "singlish",
+   "turns": [
+    {
+     "text": "aurudu 4 duwata doll set ekak thiyenawada",
+     "expect": {
+      "child_age_years": 4
+     }
+    },
+    {
+     "text": "aduma mila eka mokakda",
+     "answer_contains": [
+      "{cheapest_price}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n09",
+   "language": "sinhala",
+   "turns": [
+    {
+     "text": "අවුරුදු 6 පුතාට බ්ලොක්ස් සෙට් එකක් ඕන",
+     "expect": {
+      "child_age_years": 6
+     }
+    },
+    {
+     "text": "දෙවෙනි එකේ මිල කීයද",
+     "answer_contains": [
+      "{price:2}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "language": "english",
+   "turns": [
+    {
+     "text": "toy for a 3 year old who likes animals",
+     "expect": {
+      "child_age_years": 3
+     }
+    },
+    {
+     "text": "why number 1?",
+     "answer_contains": [
+      "{title:1}"
+     ]
+    },
+    {
+     "text": "under 2000 please",
+     "expect": {
+      "child_age_years": 3,
+      "budget_max_lkr": 2000
      }
     }
    ]
