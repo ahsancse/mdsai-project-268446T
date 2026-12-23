@@ -1,0 +1,36 @@
+{
+ "base": "data/training/extractor_distil_v4_si",
+ "teacher": "claude-sonnet-5-5",
+ "seed": 42,
+ "new": {
+  "asked": 1430,
+  "kept": 1155,
+  "missing": 1,
+  "script": 63,
+  "age_mismatch": 3,
+  "budget_mismatch": 0,
+  "leak": 208
+ },
+ "kept_by_language": {
+  "singlish": 532,
+  "sinhala": 370,
+  "sl_english": 175,
+  "mixed": 78
+ },
+ "kept_by_length": {
+  "medium": 530,
+  "short": 362,
+  "long": 263
+ },
+ "median_words": 16.0,
+ "valid_rows": {
+  "base": 586,
+  "added": 105,
+  "total": 691
+ },
+ "train_rows": {
+  "base": 5295,
+  "added": 1050,
+  "total": 6345
+ }
+}

@@ -1,0 +1,13 @@
+ref,system,metric,n_pairs,diff,ci_lo,ci_hi,wilcoxon_p
+M_slm_si_final,M10_si_ml,ndcg@10,90,0.0309,-0.0037,0.0648,0.1413
+M_slm_si_final,M10_si_ml,recall@10,90,0.0318,0.0025,0.0608,0.0517
+M_slm_si_final,M10_si_ml,violation@10,90,-0.0011,-0.0111,0.01,0.8549
+M_slm_si_final,M10_si_ml,form_score5,90,0.0,0.0,0.0,1.0
+M_slm_si_final,M6_r,ndcg@10,90,0.0659,-0.0053,0.1379,0.6124
+M_slm_si_final,M6_r,recall@10,90,0.0524,0.0015,0.1054,0.2949
+M_slm_si_final,M6_r,violation@10,90,-0.0322,-0.1033,0.04,0.3531
+M_slm_si_final,M6_r,form_score5,90,-0.0263,-0.061,0.0088,0.1259
+M_slm_si_final,L_llm_final,ndcg@10,90,0.3148,0.2398,0.3914,0.0
+M_slm_si_final,L_llm_final,recall@10,90,0.2163,0.1572,0.2762,0.0
+M_slm_si_final,L_llm_final,violation@10,90,-0.1589,-0.2356,-0.0856,0.0013
+M_slm_si_final,L_llm_final,form_score5,90,0.2439,0.2048,0.2836,0.0
