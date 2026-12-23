@@ -23,7 +23,7 @@
     #text(size: 11.5pt)[268446T \ Master of Data Science and Artificial Intelligence] \
     #text(size: 11.5pt, fill: rgb("#6B7686"))[23rd December 2026]
     #v(2.4cm)
-    #text(size: 10pt, style: "italic", fill: rgb("#6B7686"))[Repository: github.com/ahsancse/mdsai-project-268446T (branch final)]
+    #text(size: 10pt, style: "italic", fill: rgb("#6B7686"))[Repository: github.com/ahsancse/mdsai-project-268446T (branch main)]
   ]
 ]
 #[#set text(size: 9.3pt)
