@@ -4,7 +4,7 @@
 <rect x="40" y="30" width="8" height="62" rx="4" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
 <text x="64" y="62" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="31" fill="#1F3A5F" text-anchor="start" font-weight="700">Model training and fine-tuning pipeline</text>
 <text x="64" y="91" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="17" fill="#5B6778" text-anchor="start">From training data to selected, validated small models - every stage was run in this project</text>
-<text x="40" y="876" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12" fill="#5B6778" text-anchor="start">Small language models for cost-effective toy recommendation on small-business hardware  ·  Milestone 2 technical checkpoint</text>
+<text x="40" y="876" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12" fill="#5B6778" text-anchor="start">Small language models for cost-effective toy recommendation on small-business hardware  ·  CS5998 capstone</text>
 <rect x="1010" y="864" width="26" height="16" rx="4" fill="#E7F6F3" stroke="#0E9F8E" stroke-width="2"/>
 <text x="1044" y="877" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.5" fill="#1B2430" text-anchor="start">Implemented and evaluated in this project</text>
 <rect x="1310" y="864" width="26" height="16" rx="4" fill="#FFF6EC" stroke="#F2994A" stroke-width="2" stroke-dasharray="5 3"/>
@@ -47,7 +47,7 @@
 <rect x="364" y="192" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
 <text x="376" y="218" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Request reader: Qwen2.5-0.5B</text>
 <text x="376" y="240.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">LoRA adapter on a 4-bit base model -</text>
-<text x="376" y="257.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">the Milestone 2 pipeline</text>
+<text x="376" y="257.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">the first small-model pipeline</text>
 <rect x="364" y="334" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
 <text x="376" y="360" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Request reader: Qwen3.5-4B</text>
 <text x="376" y="382.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">LoRA adapter trained in round 6 with</text>

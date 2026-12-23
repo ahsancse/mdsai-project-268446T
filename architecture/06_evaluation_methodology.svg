@@ -4,7 +4,7 @@
 <rect x="40" y="30" width="8" height="62" rx="4" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
 <text x="64" y="62" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="31" fill="#1F3A5F" text-anchor="start" font-weight="700">Evaluation methodology</text>
 <text x="64" y="91" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="17" fill="#5B6778" text-anchor="start">The same requests, four systems, judged outputs, and decisions fixed before the final runs</text>
-<text x="40" y="876" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12" fill="#5B6778" text-anchor="start">Small language models for cost-effective toy recommendation on small-business hardware  ·  Milestone 2 technical checkpoint</text>
+<text x="40" y="876" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12" fill="#5B6778" text-anchor="start">Small language models for cost-effective toy recommendation on small-business hardware  ·  CS5998 capstone</text>
 <rect x="1010" y="864" width="26" height="16" rx="4" fill="#E7F6F3" stroke="#0E9F8E" stroke-width="2"/>
 <text x="1044" y="877" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.5" fill="#1B2430" text-anchor="start">Implemented and evaluated in this project</text>
 <rect x="1310" y="864" width="26" height="16" rx="4" fill="#FFF6EC" stroke="#F2994A" stroke-width="2" stroke-dasharray="5 3"/>
@@ -32,7 +32,7 @@
 <g transform="translate(67,577) scale(0.875)" fill="none" stroke="#0A7D70" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"/><path d="M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.300c2.100.8 3.500 2.800 3.500 5.700"/></g>
 <text x="98" y="594" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15" fill="#0A7D70" text-anchor="start" font-weight="700">Gold preference forms</text>
 <text x="68" y="617" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13" fill="#334155" text-anchor="start">Two independent annotators and an adjudicator; the</text>
-<text x="68" y="634.42" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13" fill="#334155" text-anchor="start">author checked a sample</text>
+<text x="68" y="634.42" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13" fill="#334155" text-anchor="start">founder checked a sample</text>
 <path d="M405,417 L423,417" fill="none" stroke="#0E9F8E" stroke-width="3" stroke-linecap="round" marker-end="url(#a-teal)"/>
 <rect x="426" y="128" width="362" height="578" rx="16" fill="#F5F7FA" stroke="none" stroke-width="2"/>
 <circle cx="457" cy="159" r="14" fill="#1F3A5F"/>

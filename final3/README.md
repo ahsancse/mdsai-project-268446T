@@ -8,9 +8,9 @@ chat assistant can guide customers in English, Singlish and Sinhala.
 
 | Deliverable | File |
 |---|---|
-| Final report (PDF, 45 pages; 26 figures, 25 tables) | [`268446T-final-report.pdf`](268446T-final-report.pdf) |
+| Final report (PDF, 54 pages; 23 figures, 30 tables) | [`268446T-final-report.pdf`](268446T-final-report.pdf) |
 | Final report, editable (Word) and source (Markdown) | [`268446T-final-report.docx`](268446T-final-report.docx), [`268446T-final-report.md`](268446T-final-report.md) |
-| Presentation (18 slides, PowerPoint and PDF) | [`268446T-final-presentation.pptx`](268446T-final-presentation.pptx), [`268446T-final-presentation.pdf`](268446T-final-presentation.pdf) |
+| Presentation (17 slides, PowerPoint and PDF) | [`268446T-final-presentation.pptx`](268446T-final-presentation.pptx), [`268446T-final-presentation.pdf`](268446T-final-presentation.pdf) |
 | Working system: natural chat on locally hosted fine-tuned models | [`../final2/chat-system/`](../final2/chat-system/) |
 | Fine-tuned models (versioned, Git LFS) | [`../models/`](../models/README.md) |
 | Diagrams (twelve, PNG and SVG) | [`../architecture/`](../architecture/) |

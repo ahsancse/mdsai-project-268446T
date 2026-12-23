@@ -284,9 +284,10 @@ def fig_local_languages(rnd: str = "round_local/final"):
     pq = pd.read_csv(path)
     systems = {"M_rules_final": ("Rule reader", AQUA), "M_slm_final": ("Small reader, English training", BLUE),
                "M_slm_si_final": ("Small reader, + Sinhala / Singlish rows", NAVY),
-               "M6_q35_4b_fs_json_ret": ("Qwen3.5-4B reader, prompted", GRAY), "L_llm_final": ("Large-model reader", ORANGE)}
+               "M6_r": ("4B reader, fine-tuned (selected)", "#6b4fbb"),
+               "M6_q35_4b_fs_json_ret": ("4B reader, prompted", GRAY), "L_llm_final": ("Large-model reader", ORANGE)}
     langs = (("english", "English"), ("singlish", "Singlish"), ("sinhala", "Sinhala script"))
-    fig, axes = plt.subplots(1, 3, figsize=(13.2, 3.3), dpi=200)
+    fig, axes = plt.subplots(1, 3, figsize=(13.2, 3.7), dpi=200)
     for i, (ax, (key, title)) in enumerate(zip(axes, langs, strict=True)):
         g = pq[pq["difficulty"] == key].groupby("system")["form_score5"].mean()
         order = [k for k in systems if k in g.index]
@@ -368,7 +369,12 @@ def fig_scorecard(rnd: str = "round_test/final"):
     usd = [pq[pq.system == k][["llm_usd", "expl_usd"]].fillna(0).sum(axis=1).mean() * 1000 for k in order]
     hbar(axes[1, 0], names, usd, fmt="${:.2f}", colors=cols)
     style(axes[1, 0], "Cloud fee per 1,000 requests (lower is better)")
-    hbar(axes[1, 1], names, [s.loc[k, "latency_p50_s"] for k in order], fmt="{:.2f} s", colors=cols)
+    secs = {k: s.loc[k, "latency_p50_s"] for k in order}
+    served = RESULTS / "system_v2" / "M6_r_amazon_ftwriter" / "summary.json"
+    if "M6_r" in secs and served.exists():        # the selected system as served with the adopted writer (system test)
+        d = json.loads(served.read_text())
+        secs["M6_r"] = d[next(k for k in d if k.startswith("requests_"))]["latency_s"]["total_s"]["p50"]
+    hbar(axes[1, 1], names, [secs[k] for k in order], fmt="{:.2f} s", colors=cols)
     style(axes[1, 1], "Median time per request (lower is better)")
     for ax in (axes[0, 1], axes[0, 2], axes[1, 1]):
         ax.set_yticks([])

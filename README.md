@@ -14,19 +14,20 @@ Benchmark hardware: one machine with an Apple M5 Pro chip and 24 GB of unified m
 business owns or can rent as a small virtual machine. All fine-tuning and evaluation of the small models ran on it.
 
 ## Final submission
-The final deliverables are in [`final2/`](final2/) (start with [`final2/README.md`](final2/README.md)):
+The final deliverables are in [`final3/`](final3/) (start with [`final3/README.md`](final3/README.md)). The project is an
+experimental study by the founder of Lamaa World: before investing in the consolidation of customer data from many
+sales channels, it tests whether a small-model chat assistant is worth building.
 
 | Deliverable | Where |
 |---|---|
-| **Final report** | [`final2/268446T-final-report.pdf`](final2/268446T-final-report.pdf) (source `.md`, also `.docx`) |
-| **Presentation** (7 slides) | [`final2/268446T-final-presentation.pptx`](final2/268446T-final-presentation.pptx) (also `.pdf`) |
-| **Demo video** | [`final2/268446T-final-demo-video.mp4`](final2/268446T-final-demo-video.mp4) (narration script and subtitles beside it) |
+| **Final report** | [`final3/268446T-final-report.pdf`](final3/268446T-final-report.pdf) (Word: `.docx`, source: `.md`) |
+| **Presentation** (17 slides) | [`final3/268446T-final-presentation.pptx`](final3/268446T-final-presentation.pptx) (also `.pdf`) |
 | **Working chat system** | [`final2/chat-system/`](final2/chat-system/) - web chat served by the fine-tuned reader and writer on the benchmark hardware |
 | Fine-tuned adapters | [`models/`](models/) (versions in [`models/README.md`](models/README.md)) |
-| Writer rounds | [`docs/iterations/round_8.md`](docs/iterations/round_8.md), [`docs/iterations/round_9.md`](docs/iterations/round_9.md) |
+| Improvement rounds | [`docs/iterations/`](docs/iterations/) (rounds 1 to 9) |
 | System test of the chat | `scripts/evaluation/system_eval.py` -> `results/system_v2/` |
 
-[`final/`](final/) holds the first version of the final submission (template-written answers) and is kept as a record.
+[`final2/`](final2/) and [`final/`](final/) hold the earlier versions of the final submission and are kept as a record.
 
 ## Milestone 2 deliverables
 | Requirement (Student Guide) | Where |
