@@ -14,20 +14,20 @@ Benchmark hardware: one machine with an Apple M5 Pro chip and 24 GB of unified m
 business owns or can rent as a small virtual machine. All fine-tuning and evaluation of the small models ran on it.
 
 ## Final submission
-The final deliverables are in [`final4/`](final4/) (start with [`final4/README.md`](final4/README.md)): a founder's study
-that starts from the WhatsApp channel and tests whether an intelligent messaging assistant on small language models is
-worth building for every sales channel.
+The final deliverables are in [`final5/`](final5/) (start with [`final5/README.md`](final5/README.md)): a data science
+problem from the founder's own business, an intelligent messaging assistant on small language models, built and proven
+on the WhatsApp channel as the first step towards one assistant for every sales channel.
 
 | Deliverable | Where |
 |---|---|
-| **Final report** (28 pages) | [`final4/268446T-final-report.pdf`](final4/268446T-final-report.pdf) (Word: `.docx`, source: `.md`) |
-| **Presentation** (15 slides, demo video embedded) | [`final4/268446T-final-presentation.pptx`](final4/268446T-final-presentation.pptx) |
-| **Demo video** (97 s) | [`final4/268446T-final-demo-video.mp4`](final4/268446T-final-demo-video.mp4) |
+| **Final report** (30 pages) | [`final5/268446T-final-report.pdf`](final5/268446T-final-report.pdf) (Word: `.docx`, source: `.md`) |
+| **Presentation** (17 slides, demo video embedded, speaker notes) | [`final5/268446T-final-presentation.pptx`](final5/268446T-final-presentation.pptx) |
+| **Demo video** (97 s) | [`final5/268446T-final-demo-video.mp4`](final5/268446T-final-demo-video.mp4) |
 | **Working chat system** | [`final2/chat-system/`](final2/chat-system/) - web chat served by fine-tuned small models on the benchmark hardware |
 | Fine-tuned adapters | [`models/`](models/) (versions in [`models/README.md`](models/README.md)) |
 | Improvement rounds | [`docs/iterations/`](docs/iterations/) |
 
-[`final3/`](final3/), [`final2/`](final2/) and [`final/`](final/) hold earlier versions and are kept as a record.
+[`final4/`](final4/), [`final3/`](final3/), [`final2/`](final2/) and [`final/`](final/) hold earlier versions and are kept as a record.
 
 ## Milestone 2 deliverables
 | Requirement (Student Guide) | Where |
