@@ -53,16 +53,17 @@
 <text x="376" y="382.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">LoRA adapter trained in round 6 with</text>
 <text x="376" y="399.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">the same data</text>
 <rect x="364" y="476" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
-<text x="376" y="502" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Training setup</text>
-<text x="376" y="524.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">MLX · rank 16, alpha 32 · learning rate</text>
-<text x="376" y="541.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">2e-4 · seed 42</text>
+<text x="376" y="502" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Explanation writer:</text>
+<text x="376" y="522" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Qwen2.5-1.5B</text>
+<text x="376" y="544.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">LoRA adapter trained in round 8 on</text>
+<text x="376" y="561.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">checked teacher answers</text>
 <rect x="364" y="618" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
-<text x="376" y="644" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Hardware safety monitor</text>
-<text x="376" y="666.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">Memory, heat and power checked</text>
-<text x="376" y="683.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">during every run</text>
+<text x="376" y="644" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Training setup</text>
+<text x="376" y="666.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">MLX · rank 16, alpha 32 · learning rate</text>
+<text x="376" y="683.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">2e-4 · seed 42</text>
 <rect x="364" y="750" width="252" height="76" rx="10" fill="#E7F6F3" stroke="none" stroke-width="1.5"/>
-<text x="376" y="772" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">Resumable training with saved</text>
-<text x="376" y="789.136" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">checkpoints</text>
+<text x="376" y="772" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">Resumable training; memory, heat</text>
+<text x="376" y="789.136" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">and power monitored in every run</text>
 <path d="M634,484 L656,484" fill="none" stroke="#0E9F8E" stroke-width="3" stroke-linecap="round" marker-end="url(#a-teal)"/>
 <rect x="660" y="128" width="280" height="712" rx="16" fill="#F5F7FA" stroke="none" stroke-width="2"/>
 <circle cx="691" cy="159" r="14" fill="#1F3A5F"/>
@@ -85,8 +86,8 @@
 <text x="686" y="666.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">llama.cpp (GGUF) and MLX on the</text>
 <text x="686" y="683.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">same machine</text>
 <rect x="674" y="750" width="252" height="76" rx="10" fill="#E7F6F3" stroke="none" stroke-width="1.5"/>
-<text x="686" y="772" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">Smallest model within the margin of</text>
-<text x="686" y="789.136" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">the best wins</text>
+<text x="686" y="772" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">A component is adopted only if it</text>
+<text x="686" y="789.136" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">meets the rule fixed in advance</text>
 <path d="M944,484 L966,484" fill="none" stroke="#0E9F8E" stroke-width="3" stroke-linecap="round" marker-end="url(#a-teal)"/>
 <rect x="970" y="128" width="280" height="712" rx="16" fill="#F5F7FA" stroke="none" stroke-width="2"/>
 <circle cx="1001" cy="159" r="14" fill="#1F3A5F"/>
@@ -107,7 +108,7 @@
 <rect x="984" y="618" width="252" height="118" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
 <text x="996" y="644" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14.6" fill="#0A7D70" text-anchor="start" font-weight="700">Judge audit</text>
 <text x="996" y="666.8" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">The large-model judge checked against</text>
-<text x="996" y="683.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">human annotations</text>
+<text x="996" y="683.952" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.8" fill="#334155" text-anchor="start">two independent model annotators</text>
 <rect x="984" y="750" width="252" height="76" rx="10" fill="#E7F6F3" stroke="none" stroke-width="1.5"/>
 <text x="996" y="772" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">Confidence intervals and paired tests</text>
 <text x="996" y="789.136" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#0A7D70" text-anchor="start" font-weight="700">on every comparison</text>
@@ -120,19 +121,19 @@
 <circle cx="1324" cy="243" r="19" fill="#FFFFFF" opacity=".18"/>
 <g transform="translate(1313,232) scale(0.9166666666666666)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M9 11h6M9 15h6"/></g>
 <text x="1354" y="238" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.2" fill="#FFFFFF" text-anchor="start" font-weight="700">Request reader</text>
-<text x="1354" y="259" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">Fine-tuned LoRA adapter</text>
+<text x="1354" y="259" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">Qwen3.5-4B, fine-tuned (LoRA)</text>
 <rect x="1294" y="314" width="252" height="102" rx="12" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
 <circle cx="1324" cy="365" r="19" fill="#FFFFFF" opacity=".18"/>
 <g transform="translate(1313,354) scale(0.9166666666666666)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></g>
 <text x="1354" y="360" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.2" fill="#FFFFFF" text-anchor="start" font-weight="700">Explanation writer</text>
-<text x="1354" y="381" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">Qwen2.5-1.5B behind the</text>
-<text x="1354" y="397.38" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">checks</text>
+<text x="1354" y="381" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">Qwen2.5-1.5B, fine-tuned</text>
+<text x="1354" y="397.38" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">(LoRA)</text>
 <rect x="1294" y="436" width="252" height="102" rx="12" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
 <circle cx="1324" cy="487" r="19" fill="#FFFFFF" opacity=".18"/>
 <g transform="translate(1313,476) scale(0.9166666666666666)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z"/><path d="M8.5 12l2.500 2.500 4.500-5"/></g>
-<text x="1354" y="482" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.2" fill="#FFFFFF" text-anchor="start" font-weight="700">Claim verifier</text>
-<text x="1354" y="503" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">NLI model</text>
-<text x="1354" y="519.38" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">(DeBERTa-v3-small)</text>
+<text x="1354" y="482" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15.2" fill="#FFFFFF" text-anchor="start" font-weight="700">Guard</text>
+<text x="1354" y="503" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">Quote repair and rule checks,</text>
+<text x="1354" y="519.38" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#E3F6F3" text-anchor="start">no model</text>
 <rect x="1294" y="558" width="252" height="102" rx="12" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
 <circle cx="1324" cy="609" r="19" fill="#FFFFFF" opacity=".18"/>
 <g transform="translate(1313,598) scale(0.9166666666666666)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21"/></g>

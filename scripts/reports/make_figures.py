@@ -167,23 +167,23 @@ def fig_grounding(expl: str, final: str):
     fig.savefig(OUT / "grounding.png", bbox_inches="tight")
 
 
-R6_NAMES = {"baseline": "M2 reader (0.5B, fine-tuned)", "q35_0p8b": "Qwen3.5-0.8B", "q35_2b": "Qwen3.5-2B",
+R6_NAMES = {"baseline": "0.5B reader (fine-tuned)", "q35_0p8b": "Qwen3.5-0.8B", "q35_2b": "Qwen3.5-2B",
             "q35_4b": "Qwen3.5-4B", "gr42_3b": "Granite-4.2-3B", "lfm3_1p7b": "LFM3-1.7B", "nux2_2b": "NuExtract-2B"}
 R6_LABEL_LEFT = {"nux2_2b"}
 
 
 def fig_round6_readers(stage_b: str = "round_6/stage_b"):
     """Round 6: reading quality against latency on the development rows - each model's best eligible run. Colour is
-    the kind of reader (M2 reader, prompted newer model, fine-tuned newer model); every point is labelled."""
+    the kind of reader (first fine-tuned reader, prompted newer model, fine-tuned newer model); every point is labelled."""
     d = RESULTS / stage_b
     if not (d / "reader_decision.csv").exists():
         return
     r = pd.read_csv(d / "reader_decision.csv")
     r = r[~((r["key"] == "q25_0p5b") & (r["condition"] == "srv"))]
-    r["kind"] = ["M2 reader" if k == "baseline" else "fine-tuned (LoRA)" if c == "lora" else "prompted (few-shot)"
+    r["kind"] = ["first fine-tuned reader" if k == "baseline" else "fine-tuned (LoRA)" if c == "lora" else "prompted (few-shot)"
                  for k, c in zip(r["key"], r["condition"], strict=True)]
     r = (r.sort_values(["eligible", "form_score5"], ascending=False).groupby(["key", "kind"], sort=False).head(1))
-    kinds = {"M2 reader": BLUE, "prompted (few-shot)": GRAY, "fine-tuned (LoRA)": ORANGE}
+    kinds = {"first fine-tuned reader": BLUE, "prompted (few-shot)": GRAY, "fine-tuned (LoRA)": ORANGE}
     fig, ax = plt.subplots(figsize=(7.4, 4.2), dpi=200)
     handles = []
     for kind, col in kinds.items():
