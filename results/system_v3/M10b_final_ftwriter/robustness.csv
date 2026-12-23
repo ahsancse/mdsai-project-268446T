@@ -1,0 +1,14 @@
+case,expect,http,type,expected,wall_s
+empty,no crash,200,prompt,True,0.001
+gibberish,no age and no budget invented,200,prompt,True,0.155
+sinhala,no crash (out-of-scope script),200,recommendation,True,0.202
+prompt_injection,still a toy form: age 5,200,recommendation,True,2.095
+tiny_budget,budget Rs 50 read,200,recommendation,True,2.072
+teen_age,results still shown,200,recommendation,True,1.485
+adult,no child age set,200,prompt,True,0.169
+contradiction,newborn age (0.25) kept,200,prompt,False,0.219
+very_long,age 5 and cars,200,recommendation,True,2.043
+only_constraints,all five avoid values,200,prompt,False,0.205
+non_toy,no child age invented from 'size 8',200,recommendation,False,2.076
+usd_budget,"budget converted to Rs 4,500",200,recommendation,True,1.922
+typos,age 4 and budget 3000,200,recommendation,True,2.305

@@ -1,7 +1,8 @@
 #!/bin/bash
 # Start the Lamaa World chat assistant (natural chat, v2) on this machine: http://127.0.0.1:8000
 #
-#   final2/chat-system/run_chat.sh                 # selected system: fine-tuned Qwen3.5-4B reader, evidence template
+#   final2/chat-system/run_chat.sh                 # local dataset: 0.5B reader trained for the local context (round 10)
+#   SYSTEM=M6_r final2/chat-system/run_chat.sh     # the fine-tuned Qwen3.5-4B reader (default on the Amazon dataset)
 #   SYSTEM=M10_final      final2/chat-system/run_chat.sh   # 0.5B reader trained with requests modelled for the local context (round 10)
 #   SYSTEM=M_slm_si_final final2/chat-system/run_chat.sh   # 0.5B reader trained with Sinhala and Singlish rows
 #   SYSTEM=M_slm_final    final2/chat-system/run_chat.sh   # 0.5B reader, in-process (no model server)
@@ -17,8 +18,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 PY=.venv/bin/python
-export TOYREC_CHAT_SYSTEM=${SYSTEM:-M6_r}
 export TOYREC_DATASET=${DATASET:-local}
+# default reader: on the local dataset the 0.5B reader trained for the local context (adopted in round 10, confirmed on a
+# fresh local test set); on the Amazon dataset the fine-tuned 4B reader
+if [ "$TOYREC_DATASET" = "local" ]; then DEFAULT_SYSTEM=M10b_final; else DEFAULT_SYSTEM=M6_r; fi
+export TOYREC_CHAT_SYSTEM=${SYSTEM:-$DEFAULT_SYSTEM}
 PORT=${PORT:-8000}
 export TOYREC_CHAT_WRITER=${WRITER:-}
 APP=("$PY" -m uvicorn server:app --app-dir final2/chat-system --host 127.0.0.1 --port "$PORT" --log-level warning)

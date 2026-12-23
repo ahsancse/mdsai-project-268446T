@@ -151,3 +151,61 @@ evaluation requests rejected, two independent annotators and an adjudicator, fro
   of 0.8 or more was rejected when the set was written), but 26 of the 120 requests (21 Singlish, 5 mixed) share a
   three-word phrase of everyday Singlish with some training row ("kiyala kiyanna puluwanda", "podi kalli nathi").
   The result is therefore also reported on the 94 requests without such a phrase, as a sensitivity check.
+
+### Result on the first local set and in the chat (development)
+`M10_v5b` on the 90 requests: NDCG@10 0.653, reading 0.800, violations 5.7% (`results/round_10/final_b/`); English
+reading not lower than the original 0.5B reader (development +0.057, held-out +0.007). In the chat
+(`results/system_v2/M10b_final_ftwriter`): 62 of 63 scripted turns correct (4B reader: 61 of 63; reader without
+fragments: 56 of 63).
+
+### Confirmation on the fresh set (120 requests, each system run once; 3,498 judged pairs)
+Numbers from `results/round_10/confirm/`.
+
+| System | NDCG@10 [95% CI] | Violations | Reading | Interests F1 | NDCG@10 English / Singlish / mixed / Sinhala |
+|---|---|---|---|---|---|
+| keyword baseline | 0.340 [0.281, 0.402] | 38.7% | 0.549 | 0.478 | 0.529 / 0.457 / 0.346 / 0.118 |
+| rules + template | 0.383 [0.324, 0.444] | 56.2% | 0.549 | 0.478 | 0.560 / 0.505 / 0.356 / 0.180 |
+| 0.5B reader, translated rows (reference) | 0.617 [0.554, 0.679] | 16.0% | 0.694 | 0.411 | 0.812 / 0.717 / 0.636 / 0.408 |
+| 0.5B reader, + modelled local rows | 0.743 [0.687, 0.795] | 10.4% | 0.810 | 0.665 | 0.794 / 0.832 / 0.793 / 0.574 |
+| **0.5B reader, + modelled local rows and fragments (primary)** | 0.730 [0.676, 0.779] | 10.7% | 0.854 | 0.836 | 0.743 / 0.816 / 0.747 / 0.598 |
+| 4B reader (selected system of the report) | 0.611 [0.542, 0.677] | 15.8% | 0.684 | 0.262 | 0.807 / 0.760 / 0.679 / 0.301 |
+| large cloud model | 0.856 [0.821, 0.887] | 4.4% | 0.929 | 0.926 | 0.816 / 0.872 / 0.811 / 0.877 |
+
+- Primary minus reference: reading +0.160 [+0.127, +0.193], NDCG@10 +0.112 [+0.057, +0.169]: **confirmed**.
+- Primary minus the 4B reader: NDCG@10 +0.119 [+0.065, +0.174], violations -0.052 [-0.108, +0.003]: not lower in
+  ranking, not higher in violations -> **adopted as the reader of the local chat** (`final2/chat-system/run_chat.sh`
+  now starts `M10b_final` on the local dataset; the 4B reader stays the default on the Amazon dataset).
+- Cloud model minus primary: NDCG@10 +0.126 [+0.084, +0.174]. The gap on this set is 0.126; for the 4B reader it is 0.245.
+- Sensitivity: on the 94 requests that share no three-word phrase with a training row, the primary reaches NDCG@10
+  0.702 and reading 0.851 against 0.581 and 0.684 for the reference (ranking +0.122 [+0.057, +0.190]) and 0.563 and
+  0.682 for the 4B reader (ranking +0.140 [+0.076, +0.208]).
+- The fragments cost nothing in ranking against the reader without them (-0.013 [-0.062, +0.034]) and improved reading
+  (+0.044 [+0.015, +0.074]).
+- Sinhala script remains the weakest class (NDCG@10 0.598 against 0.877 for the cloud model): the catalogue text and
+  the embedding model are English.
+
+### The chat with the adopted reader (`results/system_v3/M10b_final_ftwriter`)
+On the fresh set through the API: 120 of 120 requests answered, 103 with toys and 17 with a question back; reading
+0.854; NDCG@10 0.741 over the requests that received toys and 0.636 over all requests. Scripted
+conversations: 62 of 63 turns, 13 of 13 follow-up answers, 40 of 40 result lists within age and budget; stress
+expectations 10 of 13 (4B reader: 11).
+
+## Round 11 - reasons in the customer's language
+For a customer who writes in Singlish or Sinhala the chat now builds each reason from the listed facts and the first
+review quote in its original wording, with the fixed words in the customer's language (`template.render_local`,
+`configs/chat.yaml` `local_reasons` and the `reason_*` phrases). It is grounded by construction and needs no model
+call: on the fresh set the median answer takes 0.2 s (95th percentile 2.1 s, the English requests, which still use the
+fine-tuned writer). Why not a fine-tuned local-language writer: on local-language evidence quote repair already
+replaced a sentence in 87% of the writer's answers (round 9), and the guard for fact sentences relies on an English
+word list, so a Singlish or Sinhala writer could not be checked without building and validating such a list first.
+The local phrases were written for the project and need a native speaker's review. Not judged: the claims are the
+listed facts and a verbatim quote.
+
+## Limits of rounds 10 and 11
+- All requests, labels and judgments are model-made, as in the rest of the study; the fresh set was written by a
+  different model than the training data, but both come from the same family.
+- One training run per reader, one seed.
+- The file of WhatsApp lead conversations supplied during the round describes itself as simulated; it informed the
+  scenario shares of the fresh set and the chat's routing rules, and was not used as training data.
+- Stress expectations met fell from 11 to 10 of 13 with the 0.5B reader.
+- Sinhala script is still far behind the cloud model.
