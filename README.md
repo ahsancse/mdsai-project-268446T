@@ -22,6 +22,7 @@ sales channels, it tests whether a small-model chat assistant is worth building.
 |---|---|
 | **Final report** | [`final3/268446T-final-report.pdf`](final3/268446T-final-report.pdf) (Word: `.docx`, source: `.md`) |
 | **Presentation** (17 slides) | [`final3/268446T-final-presentation.pptx`](final3/268446T-final-presentation.pptx) (also `.pdf`) |
+| **Demo video** | [`final3/268446T-final-demo-video.mp4`](final3/268446T-final-demo-video.mp4) (narration script and subtitles beside it) |
 | **Working chat system** | [`final2/chat-system/`](final2/chat-system/) - web chat served by the fine-tuned reader and writer on the benchmark hardware |
 | Fine-tuned adapters | [`models/`](models/) (versions in [`models/README.md`](models/README.md)) |
 | Improvement rounds | [`docs/iterations/`](docs/iterations/) (rounds 1 to 9) |
