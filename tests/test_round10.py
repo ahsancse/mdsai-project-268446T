@@ -74,3 +74,17 @@ def test_chat_routes_local_language_messages():
         assert chat.LOCAL_FACT.search(text), text
     assert not chat.LOCAL_FACT.search("මේක stock තියෙනවද?") and not chat.LOCAL_FACT.search("Price eka kiyada?")
     assert chat.language("Home delivery karanawada?") == "singlish"
+
+
+def test_local_language_reason_is_built_from_facts_and_the_quote():
+    """Round 11: a Singlish or Sinhala customer gets the listed facts and the original quote; nothing else."""
+    from toyrec.explain import template
+    f = {"title": "Bristle Blocks 60 Pcs", "category": "Building Toys", "age": "3-6 years", "price": "Rs 1,350", "rating": "3.9/5 from 156 ratings"}
+    qs = [{"id": "R1", "text": "duwata aurudu 4 ekata gaththe, godak asai."}]
+    for lang in ("singlish", "sinhala"):
+        words = load("chat")["phrases"][lang]
+        text = template.render_local(f, qs, words)
+        for part in (f["title"], f["category"], "3-6", f["price"], f["rating"], qs[0]["text"], "[R1]"):
+            assert part in text, (lang, part)
+        assert "Rs" not in template.render_local({**f, "price": None}, [], words)          # no price listed: none stated
+    assert load("chat")["local_reasons"] == {"singlish": "local_template", "sinhala": "local_template"}

@@ -564,7 +564,15 @@ def respond_natural(text: str, session: Session, system: System, more: int | Non
         on_status("writing")
         from .explain import generate
         t1 = time.perf_counter()
-        expl = generate.explain(text, form, res.ranked, system.explainer, opts=system.writer_opts)
+        if load("chat").get("local_reasons", {}).get(lang) == "local_template":
+            # a Singlish or Sinhala customer: listed facts and the original quote, fixed words in the customer's language
+            from .explain import template
+            expl = generate.explain(text, form, res.ranked, "template")
+            words = load("chat")["phrases"][lang]
+            for e in expl.values():
+                e.update(text=template.render_local(e["facts"], e["evidence"], words), source="template_local")
+        else:
+            expl = generate.explain(text, form, res.ranked, system.explainer, opts=system.writer_opts)
         explain_s = time.perf_counter() - t1
     session.form = form
     session.ranked, session.shown, session.page = list(res.ranked), min(top_n, len(res.ranked)), list(res.ranked[:top_n])

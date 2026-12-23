@@ -7,6 +7,11 @@ ask_age: true                  # no age read -> ask for it before recommending (
 # checks (rounds 8-9; adopted for both datasets under the pre-registered rule, results/round_8/decision.json);
 # "template" = the evidence template for every answer; "model" = the base writer behind the three checks (demonstration).
 writer: {amazon: finetuned, local: finetuned}
+# Reasons for customers who write in Singlish or Sinhala: "local_template" = the listed facts and the original review
+# quote with the fixed words in the customer's language (grounded by construction, no model call); "writer" = the same
+# writer path as for English (English sentences; on local-language evidence quote repair replaces most review sentences
+# by the original quote anyway, round 9). Round 11.
+local_reasons: {singlish: local_template, sinhala: local_template}
 
 # ---- Natural chat (final2/chat-system; chat.respond(..., natural=True)) -------------------------------------------
 # Every user-facing sentence of the dialogue manager. Facts ({price}, {age}, {rating}, {title}) are filled from the
@@ -95,6 +100,10 @@ phrases:
     cheapest: "Me walin aduma mila number {rank}: {title}, {price}."
     all_prices: "Mila mehemai:"
     all_ages: "Galapena wayas mehemai:"
+    reason_facts: "{title} ({category}) - awurudu {age} lamayinta galapenawa."
+    reason_price: "Mila {price}."
+    reason_rating: "Rating eka {rating}."
+    reason_quote: "Gaththa kenek liyala thiyenne: \"{quote}\" [{id}]"
     all_ratings: "Ratings mehemai:"
     which_one: "Oya kiyanne mona toy ekada? Number eka kiyanna, udaharanayak: number 2."
     bad_ref: "Mama danata toys {shown} pennuwa (1 sita {shown}). Oya kiyanne mokakda?"
@@ -125,6 +134,10 @@ phrases:
     cheapest: "මේවායින් අඩුම මිල අංක {rank}: {title}, {price}."
     all_prices: "මිල ගණන් මෙන්න:"
     all_ages: "ගැළපෙන වයස් මෙන්න:"
+    reason_facts: "{title} ({category}) - අවුරුදු {age} දරුවන්ට ගැළපෙනවා."
+    reason_price: "මිල {price}."
+    reason_rating: "ඇගයීම {rating}."
+    reason_quote: "මිලදී ගත් කෙනෙක් ලියා තිබුණා: \"{quote}\" [{id}]"
     all_ratings: "ඇගයීම් මෙන්න:"
     which_one: "ඔබ කියන්නේ කුමන සෙල්ලම් බඩුවද? අංකය කියන්න, උදාහරණයක්: අංක 2."
     bad_ref: "මම දැනට සෙල්ලම් බඩු {shown}ක් පෙන්නුවා (1 සිට {shown}). ඔබ කියන්නේ කුමක්ද?"
