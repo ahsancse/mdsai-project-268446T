@@ -90,3 +90,15 @@ for _spec in _R6["round6"].get("systems") or []:          # Stage C combinations
     _ext = _r6_reader_opts(_spec["reader"], _spec["condition"]) if _spec.get("reader") else {}
     _wr = _r6_writer_opts(_spec["writer"]) if _spec.get("writer") else dict(load("explain")["final_small_writer"])
     SYSTEMS[_spec["name"]] = System(_spec["name"], extractor="slm", extractor_opts=_ext, explainer="slm", writer_opts=_wr, **_RET)
+
+
+# Round 10 (local-language quick test, configs/round10.yaml): the 0.5B reader retrained with requests modelled for the
+# Sri Lankan context, a multilingual embedding model, and both; retrieval only, compared with M_slm_si_final.
+_R10 = load("round10")
+_R10_KEY, _R10_ML = _R10["reader"]["base_key"], _R10["dense_variant"]
+SYSTEMS.update({
+    "M10_v5": System("M10_v5", extractor="slm", extractor_opts=_r6_reader_opts(_R10_KEY, _R10["reader"]["condition"]), **_RET),
+    "M10_si_ml": System("M10_si_ml", extractor="slm", extractor_opts=_r6_reader_opts(_R10_KEY, "srv_si"), dense_variant=_R10_ML, **_RET),
+    "M10_v5_ml": System("M10_v5_ml", extractor="slm", extractor_opts=_r6_reader_opts(_R10_KEY, _R10["reader"]["condition"]),
+                        dense_variant=_R10_ML, **_RET),
+})

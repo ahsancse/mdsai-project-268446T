@@ -36,6 +36,7 @@ class System:
     writer_opts: dict = field(default_factory=dict)      # per-system overrides of configs/explain.yaml writer settings
     demote_unpriced: bool = False     # analysis: with a budget, rank priced in-budget items before unpriced ones
     extractor_opts: dict = field(default_factory=dict)   # per-system reader settings (round 6: local runtimes)
+    dense_variant: str = ""           # embedding model variant of configs/retrieval.yaml dense_variants (round 10)
 
     def __post_init__(self):
         """Fail loudly on a misspelled component: an unknown reader used to give an empty form, an unknown writer
@@ -138,8 +139,8 @@ def warm_up(system: System) -> None:
     bm25._model()
     if system.retriever in ("dense", "hybrid"):
         from .retrieval import dense
-        dense._encoder()
-        dense._matrix()
+        dense._encoder(system.dense_variant)
+        dense._matrix(system.dense_variant)
     if system.extractor == "slm":
         if is_local(system.extractor_opts):         # round 6: the server must answer and serve the expected model
             from . import local_llm
@@ -172,13 +173,13 @@ def build_query(text: str, form: PreferenceForm, from_form: bool) -> str:
     return text + " " + " ".join(extra)
 
 
-def retrieve(query: str, how: str) -> np.ndarray:
+def retrieve(query: str, how: str, dense_variant: str = "") -> np.ndarray:
     if how == "bm25":
         return bm25.search(query)[0]
     from .retrieval import dense
     if how == "dense":
-        return dense.search(query)[0]
-    return hybrid.rrf(bm25.search(query)[0], dense.search(query)[0])[0]
+        return dense.search(query, variant=dense_variant)[0]
+    return hybrid.rrf(bm25.search(query)[0], dense.search(query, variant=dense_variant)[0])[0]
 
 
 def recommend(text: str, system: System, k: int | None = None, gold: dict | None = None,
@@ -194,7 +195,7 @@ def recommend(text: str, system: System, k: int | None = None, gold: dict | None
 
     t0 = time.perf_counter()
     relaxed_flag = False
-    raw = retrieve(build_query(text, form, system.query_from_form), system.retriever)
+    raw = retrieve(build_query(text, form, system.query_from_form), system.retriever, system.dense_variant)
     tiers = [raw[filters.mask(p.iloc[raw], form, use_avoid=system.use_avoid)] if len(raw) else raw]
     if system.relax and len(raw) and len(tiers[0]) < k:
         seen = set(tiers[0].tolist())

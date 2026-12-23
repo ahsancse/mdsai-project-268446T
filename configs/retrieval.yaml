@@ -12,6 +12,12 @@ dense:
   max_doc_chars: 1500
   batch_size: 128
   candidates: 200
+dense_variants:             # alternative embedding models, selected per system (System.dense_variant); index: indexes/dense_<name>.npy
+  ml:                       # round 10: multilingual model (XLM-R tokenizer, covers Sinhala script), safetensors weights
+    model: intfloat/multilingual-e5-small
+    revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3   # pinned commit; weights: model.safetensors
+    query_prefix: "query: "
+    doc_prefix: "passage: "
 hybrid:
   rrf_k: 60                 # reciprocal rank fusion constant
 filters:

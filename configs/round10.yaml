@@ -1,0 +1,33 @@
+# Round 10 - local-language quick test (pre-registered before any run; see docs/iterations/round_10.md).
+# Question: do (a) reader training data modelled for the Sri Lankan context and (b) a multilingual embedding model
+# improve the small pipeline on local-language requests enough to justify the full round (4B reader, local writer,
+# fresh local test set)?
+seed: 42
+data:
+  base: data/training/extractor_distil_v4_si        # English rows + the 810 translated rows of round 7
+  out: data/training/extractor_local_v5
+  n_train: 1300                                     # new modelled requests asked for (kept after the checks: fewer)
+  n_valid: 130
+  seeds_local_share: 0.6                            # share of seed products from the local catalogue (rest: Amazon)
+  language_share: {singlish: 0.45, sinhala: 0.30, mixed: 0.10, sl_english: 0.15}
+  length_share: {short: 0.30, medium: 0.45, long: 0.25}    # words: short 3-8, medium 9-20, long 21-40
+  p_age: 0.85
+  p_budget: 0.60
+  p_avoid: 0.25
+  profile: data/local/style_profile.json            # aggregate statistics only; no message text
+reader:
+  base_key: q25_0p5b
+  adapter: extractor_lora_local_v5                  # same hyperparameters as extractor_lora_distil_v4_si
+  condition: srv_v5
+dense_variant: ml                                   # configs/retrieval.yaml dense_variants.ml
+eval:
+  split: lamaa                                      # the 90 local-context requests; used in earlier rounds, so this is a development result
+  reference: M_slm_si_final                         # 0.5B reader with the translated rows, English embeddings
+  systems: {M10_v5: "new reader", M10_si_ml: "multilingual embeddings", M10_v5_ml: "both"}
+# Decision rule, fixed before the data was generated or any system was run
+rule:
+  primary_reader: "form_score5 of M10_v5 minus M_slm_si_final: paired bootstrap CI excludes zero and is positive"
+  primary_search: "ndcg@10 of M10_si_ml minus M_slm_si_final: paired bootstrap CI excludes zero and is positive"
+  english_guard: "form_score5 of the new reader on the development and held-out English requests not lower than the original 0.5B reader by more than 0.01"
+  go_full_round: "at least one primary criterion met, and the english_guard met if the reader criterion is the one met"
+  otherwise: "report a negative result; do not train the 4B reader on this data"
