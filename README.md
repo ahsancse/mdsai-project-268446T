@@ -1,6 +1,6 @@
 # Small Language Models for Cost-Effective Toy Recommendation on Small-Business Hardware
 
-**CS5998 Capstone (MDSAI) · Milestone 2 – Technical Checkpoint · student 268446T**
+**CS5998 Capstone (MDSAI) · Final submission · student 268446T**
 
 Parents message [Lamaa World](https://lamaaworld.lk), an online toy store in Sri Lanka, on WhatsApp in Sinhala,
 Singlish and English: *"my son is 5 and loves cars, something he can learn from, under Rs 5,000, nothing with small
@@ -12,6 +12,21 @@ toys, and every recommendation is explained only from product facts and customer
 
 Benchmark hardware: one machine with an Apple M5 Pro chip and 24 GB of unified memory, the class of machine a small
 business owns or can rent as a small virtual machine. All fine-tuning and evaluation of the small models ran on it.
+
+## Final submission
+The final deliverables are in [`final2/`](final2/) (start with [`final2/README.md`](final2/README.md)):
+
+| Deliverable | Where |
+|---|---|
+| **Final report** | [`final2/268446T-final-report.pdf`](final2/268446T-final-report.pdf) (source `.md`, also `.docx`) |
+| **Presentation** (7 slides) | [`final2/268446T-final-presentation.pptx`](final2/268446T-final-presentation.pptx) (also `.pdf`) |
+| **Demo video** | [`final2/268446T-final-demo-video.mp4`](final2/268446T-final-demo-video.mp4) (narration script and subtitles beside it) |
+| **Working chat system** | [`final2/chat-system/`](final2/chat-system/) - web chat served by the fine-tuned reader and writer on the benchmark hardware |
+| Fine-tuned adapters | [`models/`](models/) (versions in [`models/README.md`](models/README.md)) |
+| Writer rounds | [`docs/iterations/round_8.md`](docs/iterations/round_8.md), [`docs/iterations/round_9.md`](docs/iterations/round_9.md) |
+| System test of the chat | `scripts/evaluation/system_eval.py` -> `results/system_v2/` |
+
+[`final/`](final/) holds the first version of the final submission (template-written answers) and is kept as a record.
 
 ## Milestone 2 deliverables
 | Requirement (Student Guide) | Where |

@@ -49,3 +49,6 @@ Fine-tuning on faithful, checked teacher answers cut unsupported claims by a fac
 requests, at the cost of $11.43 and 22 minutes, and came within 1.5 percentage points of the adoption limit. The
 remaining errors are concentrated where the evidence is in Singlish or Sinhala. Next: a second round aimed at the
 remaining error types, more local-language rows, and a verifier that separates supported from unsupported text.
+
+Follow-up: [round 9](round_9.md) adds a deterministic quote repair on top of this writer; with it the writer meets
+both limits on the held-out and local sets and is adopted.
