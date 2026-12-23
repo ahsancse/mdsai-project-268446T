@@ -40,3 +40,6 @@ data/local/interim/
 
 # Office lock files
 ~$*
+
+# private business data placed in the working tree: never commit
+/datasets/
