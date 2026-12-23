@@ -517,6 +517,32 @@ def fig_latency_breakdown():
     plt.close(fig)
 
 
+def fig_round10(rnd: str = "round_10/confirm"):
+    """Round 10, fresh local test set: NDCG@10 by request language for the previous local reader, the reader trained
+    for the local context, the 4B reader and the large cloud model."""
+    path = RESULTS / rnd / "per_query.csv"
+    if not path.exists():
+        return
+    pq = pd.read_csv(path)
+    systems = {"M_slm_si_final": ("0.5B reader, translated rows", AQUA), "M6_r": ("4B reader", GRAY),
+               "M10_v5b": ("0.5B reader trained for the local context", NAVY), "L_llm_final": ("Large cloud model", ORANGE)}
+    groups = (("all", "All requests"), ("singlish", "Singlish"), ("mixed", "Mixed script"), ("sinhala", "Sinhala script"), ("english", "English"))
+    fig, axes = plt.subplots(1, len(groups), figsize=(14.6, 3.0), dpi=200)
+    for i, (ax, (key, title)) in enumerate(zip(axes, groups, strict=True)):
+        d = pq if key == "all" else pq[pq["difficulty"] == key]
+        g = d.groupby("system")["ndcg@10"].mean()
+        order = [k for k in systems if k in g.index]
+        hbar(ax, [systems[k][0] for k in order], [g[k] for k in order], colors=[systems[k][1] for k in order])
+        ax.set_xlim(0, 1.18)
+        if i:
+            ax.set_yticks([])
+        style(ax, f"{title} ({d['qid'].nunique()})")
+    fig.suptitle("Ranking quality (NDCG@10) on the fresh local test set, by language of the request", x=0.01, ha="left", fontsize=11, color=INK)
+    fig.tight_layout()
+    fig.savefig(OUT / "round10_local_confirmation.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", default="round_final")
@@ -535,6 +561,7 @@ def main():
     fig_cost_volume()
     fig_reading_fields()
     fig_latency_breakdown()
+    fig_round10()
     if (RESULTS / args.final / "summary.csv").exists():
         fig_final(args.final)
         fig_cost(args.final)

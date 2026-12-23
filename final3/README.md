@@ -8,7 +8,7 @@ chat assistant can guide customers in English, Singlish and Sinhala.
 
 | Deliverable | File |
 |---|---|
-| Final report (PDF, 57 pages; 22 figures, 30 tables) | [`268446T-final-report.pdf`](268446T-final-report.pdf) |
+| Final report (PDF, 59 pages; 23 figures, 31 tables) | [`268446T-final-report.pdf`](268446T-final-report.pdf) |
 | Final report, editable (Word) and source (Markdown) | [`268446T-final-report.docx`](268446T-final-report.docx), [`268446T-final-report.md`](268446T-final-report.md) |
 | Presentation (17 slides, PowerPoint and PDF) | [`268446T-final-presentation.pptx`](268446T-final-presentation.pptx), [`268446T-final-presentation.pdf`](268446T-final-presentation.pdf) |
 | Demo video (4 min 53 s): the founder's problem, the live system, how it was built, the comparison and the outcome | [`268446T-final-demo-video.mp4`](268446T-final-demo-video.mp4) with narration script and subtitles |

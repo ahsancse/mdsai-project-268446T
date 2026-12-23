@@ -17,7 +17,7 @@
           ("0.689 vs 0.354", "ranking quality (NDCG@10) on unseen English requests: selected system against keyword search"),
           ("$0 vs $12.32", "cloud fees per 1,000 requests against a large-model service"),
           ("16.7% → 0.8%", "claims shown without support: base writer behind rule checks, to our fine-tuned writer with quote repair"),
-          ("0.556 vs 0.805", "ranking quality in the customers' own languages against a large cloud model: the open gap"),
+          ("0.730 vs 0.856", "ranking quality in the customers' own languages against a large cloud model, after the reader was retrained for the local context (0.611 before)"),
         ).map(t => rect(fill: rgb("#274B77"), radius: 6pt, inset: 11pt, width: 100%, height: 3.9cm)[
           #text(fill: rgb("#7FD8CC"), size: 12.5pt, weight: "bold")[#t.at(0)]
           #v(0.2cm)
@@ -69,7 +69,7 @@
 #grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), gutter: 6pt,
   ..(
     ("Understands requests", "Yes, in English", "#0E9F8E"),
-    ("Singlish and Sinhala", "Partly", "#F2994A"),
+    ("Singlish and Sinhala", "Largely; Sinhala script behind", "#F2994A"),
     ("Trustworthy answers", "Yes for the text; age needs oversight", "#0E9F8E"),
     ("Affordable", "Yes; cost alone does not decide", "#0E9F8E"),
     ("Works as a chat", "Yes, in scripted tests", "#0E9F8E"),
@@ -87,12 +87,12 @@
 | Question for the business | Evidence | Answer |
 |:----------------------------|:--------------------------------------------------|:------------------------|
 | Does a small model understand what customers ask? | Unseen English requests: ranking quality 0.689 against 0.719 for a large cloud model and 0.354 for keyword search | **Yes, in English** |
-| Does it work in Singlish and Sinhala? | Ranking 0.556 against 0.805 for the cloud model; local-language training rows lifted reading from 0.574 to 0.691 | **Partly; needs local data and multilingual search** |
+| Does it work in Singlish and Sinhala? | On a fresh local test set a reader retrained with requests modelled for the local context ranks 0.730 against 0.611 before and 0.856 for the cloud model; Sinhala script stays weakest (0.598 against 0.877) | **Largely, after local retraining; Sinhala script still behind** |
 | Can its answers be trusted? | 0.8% of claims shown are unsupported, with 99% of answers written by the model (in a quarter of them the guard replaced a sentence by the original quote); but 3.4% (English) and 12.2% (local) of the top-10 toys fall outside the child's true age when the age is misread | **Yes for the text; age reading needs staff oversight** |
 | Is it affordable? | No cloud fee against $12.32 per 1,000 requests, on one machine with 24 GB; at today's volume a cloud service would also be cheap | **Yes; cost alone does not decide** |
 | Does it work as a chat? | 90 of 90 requests answered, 61 of 63 scripted conversation turns correct, 2.8 s per answer | **Yes, in scripted tests** |
 
-**The outcome.** The evidence supports going ahead in stages (Figure 21): consolidate the data, starting with real local-language requests and a human-labelled sample; run an online pilot in which staff approve every reply; then bring the assistant to the showroom displays. The largest open gap is the customers' own languages. The study points to what should narrow it: realistic local-language requests improved reading, a newer model improved ranking, and the search component is still English-only. What the study could not do is price the investment: the cost of the data work, the total volume across channels and the staff time saved are the first things stage 1 must establish (Section 11.1).
+**The outcome.** The evidence supports going ahead in stages (Figure 22): consolidate the data, starting with real local-language requests and a human-labelled sample; run an online pilot in which staff approve every reply; then bring the assistant to the showroom displays. The largest gap was the customers' own languages, and a follow-up round (Section 8.8) showed how to narrow it: a small reader retrained with requests modelled for the Sri Lankan context halved the gap to the cloud model on a fresh local test set, at a data cost of under $3. Requests in Sinhala script remain the weak spot. What the study could not do is price the investment: the cost of the data work, the total volume across channels and the staff time saved are the first things stage 1 must establish (Section 11.1).
 
 **Table 2.** How to read the measures used in this report.
 
@@ -108,7 +108,7 @@
 
 # Abstract
 
-Customers of Lamaa World, a toy retailer in Sri Lanka, ask for buying advice on many channels (calls, voice messages, messaging applications and two showrooms) in English, Singlish and Sinhala, and no single dataset of these conversations exists. Before investing in the consolidation of that data, the founder carried out this experimental study: can small language models (SLMs) on one modest machine provide a useful and honest toy-recommendation chat assistant? The study uses an engineered subset of Amazon Reviews'23 (33,952 products, 648,752 reviews) and a local-context dataset in the same schema, modelled on the store's catalogue and on the language of its customers (598 products, 10,410 reviews). A fine-tuned SLM reads a request into a preference form, hybrid retrieval with hard filters finds the toys, and a second fine-tuned SLM explains each recommendation only from product facts and review text, behind deterministic checks. Six approaches were compared in nine improvement rounds. On 120 held-out English requests the selected pipeline reached NDCG@10 0.689 against 0.354 for keyword search, 0.536 for rules and 0.719 for a large cloud model, at no cloud fee. Fine-tuning the writer and adding quote repair, a deterministic sentence-level guard, raised the share of answers written by the model, not by a template, from about 2% to 99% while 0.8% of the claims shown lack support, under limits fixed in advance. In the customers' own languages a better reader lifted ranking from 0.447 to 0.556, with the cloud model at 0.805: the largest remaining gap. The selected models serve a multi-turn chat assistant on the benchmark machine, tested through its interface. The study concludes that the approach is worth pursuing in stages, states what the data consolidation must deliver and what remains unpriced, and reports the limits found by independent reviewers.
+Customers of Lamaa World, a toy retailer in Sri Lanka, ask for buying advice on many channels (calls, voice messages, messaging applications and two showrooms) in English, Singlish and Sinhala, and no single dataset of these conversations exists. Before investing in the consolidation of that data, the founder carried out this experimental study: can small language models (SLMs) on one modest machine provide a useful and honest toy-recommendation chat assistant? The study uses an engineered subset of Amazon Reviews'23 (33,952 products, 648,752 reviews) and a local-context dataset in the same schema, modelled on the store's catalogue and on the language of its customers (598 products, 10,410 reviews). A fine-tuned SLM reads a request into a preference form, hybrid retrieval with hard filters finds the toys, and a second fine-tuned SLM explains each recommendation only from product facts and review text, behind deterministic checks. Six approaches were compared in nine improvement rounds. On 120 held-out English requests the selected pipeline reached NDCG@10 0.689 against 0.354 for keyword search, 0.536 for rules and 0.719 for a large cloud model, at no cloud fee. Fine-tuning the writer and adding quote repair, a deterministic sentence-level guard, raised the share of answers written by the model, not by a template, from about 2% to 99% while 0.8% of the claims shown lack support, under limits fixed in advance. In the customers' own languages the selected system reached only 0.556 against 0.805 for the cloud model; in a follow-up round a 0.5B reader retrained with requests modelled for the local context reached 0.730 against 0.856 on a fresh local test set (0.611 for the 4B reader), and the chat now answers Singlish and Sinhala customers in their own language. The selected models serve a multi-turn chat assistant on the benchmark machine, tested through its interface. The study concludes that the approach is worth pursuing in stages, states what the data consolidation must deliver and what remains unpriced, and reports the limits found by independent reviewers.
 
 <!--@context-->
 <!--landscape-->
@@ -454,6 +454,8 @@ The system was developed in evaluate-analyse-improve rounds, each with a hypothe
 | 7 | Held-out test set; local-context dataset (Sections 7.6, 8.5) | SLM pipeline clearly ahead of rules on unseen requests | Final comparison |
 | 8 | Writer fine-tuned on 3,283 checked teacher answers (Section 8.6) | Unsupported claims 36.0% to 2.0% on held-out requests; one limit missed narrowly | Improved, not adopted |
 | 9 | Quote repair, a sentence-level guard (Section 8.7) | 0.8% of claims shown unsupported; both limits met on both test sets | Adopted; chat default |
+| 10 (follow-up) | Reader retrained with requests modelled for the local context, and follow-up fragments (Section 8.8) | Fresh local set: NDCG@10 0.730 against 0.611 for the 4B reader | Adopted for the local chat |
+| 11 (follow-up) | Reasons in the customer's language from listed facts and the original quote (Section 8.8) | No model call for Singlish and Sinhala customers; grounded by construction | Chat default for local languages |
 
 Three lessons stand out (Figure 11 shows the first).
 
@@ -671,13 +673,50 @@ Reading the 26 faulty development answers showed one pattern: the facts were rig
 
 **Decision in round 9: adopted for both datasets.** The repaired writer meets both limits on the development requests and on both test sets (Table 19, Figure 16): on the held-out requests 0.8% of the claims shown are unsupported, against 16.7% for the base writer behind the same rule checks and 1.9% for the large cloud model, and the answers are written by the model in 98.9% of cases instead of the template (in 25.8% of the answers the guard replaced at least one sentence by the original quote; 74% are shown exactly as written). It is now the default of the working system. Three things qualify the result. The held-out set was used a second time for this component, after round 8. On local-language evidence the repair replaces a sentence in 87% of the answers, so there the model mainly writes the product sentence and the reviews are quoted in the original language. And the repair alone is strong: applied to the base writer it also meets the limits (5.3% and 1.2% on held-out), but it then rewrites every answer, so fine-tuning is what makes the text natural and the repair is what makes it safe. A reversed meaning that reuses the quote's own words is not caught; the judge measures that residual.
 
-> **For the decision.** Trust in the text is solved to the limit set in advance, for English and for local-language evidence, by a writer and a guard built in this study. The customers' own languages remain the open gap: a better model and local-language training rows each helped, and neither closed it.
+## 8.8 Follow-up: a reader for the local context (rounds 10 and 11)
+
+The local-language gap of Section 8.5 was the largest limitation of the study, so two follow-up rounds addressed it after the main results (`docs/iterations/round_10.md`). They were run as a quick test with a rule fixed in advance, then confirmed on a fresh test set.
+
+**Round 10: data written for the context.** The 810 local-language rows of round 7 were English requests rewritten into Sinhala and Singlish, so they kept English sentence shapes. For round 10 the teacher wrote 1,430 requests from scratch, each for a seed product of one of the two catalogues and a specification drawn from a seeded grid: language (Singlish, Sinhala script, mixed, Sri Lankan English), length, and which facts the customer states. A second call labelled each request, and a row was kept only if the label agreed with the specification on age and budget, the script was right and no wording was shared with an evaluation request; 1,155 rows were kept, at a teacher cost of $2.77. The 0.5B reader was retrained with the unchanged settings in seven minutes. A multilingual embedding model was tested in the same round.
+
+**A fault found in the chat, and its fix.** In the chat the retrained reader read single requests better but made scripted conversations worse (56 of 63 turns correct against 61): for a follow-up that is only a fragment, such as "under 4000", it invented interests, because its training data had two requests of four words or fewer. Adding 462 follow-up fragments in three languages, composed from phrase lists at no cost, fixed this (62 of 63 turns).
+
+**Confirmation on a fresh set.** Because the 90 local requests had been used since round 7, a second local set was built for a clean check: 120 requests written by a different model than the training data, with a mixed-script class, annotated twice independently with 34 adjudications, and frozen by checksum before any system was run on it. The rule was fixed in advance: the retrained reader is confirmed if reading and ranking both beat the previous local reader with intervals above zero, and it becomes the reader of the local chat if it also ranks no worse than the 4B reader and breaks no more constraints (Table 20, Figure 17).
+
+**Table 20.** Confirmation test on the fresh local set (120 requests, each system run once; `results/round_10/confirm/`).
+
+| System | NDCG@10 [95% CI] | Violations | Reading | Interests F1 | Singlish / mixed / Sinhala |
+|:--------------------------------------|:---------------------|---------:|-------:|--------:|:---------------------|
+| Keyword baseline | 0.340 [0.281, 0.402] | 38.7% | 0.549 | 0.478 | 0.457 / 0.346 / 0.118 |
+| Rules + template | 0.383 [0.324, 0.444] | 56.2% | 0.549 | 0.478 | 0.505 / 0.356 / 0.180 |
+| 0.5B reader, translated rows (previous local reader) | 0.617 [0.554, 0.679] | 16.0% | 0.694 | 0.411 | 0.717 / 0.636 / 0.408 |
+| 4B reader (selected system of Section 8.4) | 0.611 [0.542, 0.677] | 15.8% | 0.684 | 0.262 | 0.760 / 0.679 / 0.301 |
+| **0.5B reader trained for the local context** | **0.730 [0.676, 0.779]** | **10.7%** | **0.854** | **0.836** | 0.816 / 0.747 / 0.598 |
+| Large cloud model | 0.856 [0.821, 0.887] | 4.4% | 0.929 | 0.926 | 0.872 / 0.811 / 0.877 |
+
+<!--@round10-->
+![Round 10, fresh local test set: ranking quality by language of the request for the previous local reader, the 4B reader, the reader trained for the local context and the large cloud model](../results/figures/round10_local_confirmation.png){width=100%}
+
+- **Confirmed.** Against the previous local reader, reading rises by +0.160 [+0.127, +0.193] and NDCG@10 by +0.112 [+0.057, +0.169]. Against the 4B reader NDCG@10 is higher by +0.119 [+0.065, +0.174] with fewer violations, so the retrained 0.5B reader is now the reader of the local chat; the 4B reader stays the default on the Amazon data.
+- **The gap to the cloud model is halved**: 0.126 on this set against 0.245 for the 4B reader. The interests field, the largest reading gap, rose from 0.262 (4B reader) to 0.836 F1.
+- **It holds without shared phrases.** Twenty-six of the 120 requests share a three-word phrase of everyday Singlish with some training row; on the other 94 the retrained reader still gains +0.122 [+0.057, +0.190] over the previous local reader.
+- **No loss in English.** On the English development and held-out requests its reading score is not below the original 0.5B reader's (+0.057 and +0.007).
+- **A multilingual embedding model did not help** (+0.030 [-0.004, +0.062] with the previous reader, nothing on top of the new one) and was not adopted.
+- **Sinhala script remains the weak spot** (0.598 against 0.877): the catalogue text and the embedding model are English.
+
+**Round 11: reasons in the customer's language.** For a customer who writes in Singlish or Sinhala the chat now builds each reason from the listed facts and the first review quote in its original wording, with the fixed words in the customer's language. It is grounded by construction and needs no model call, so such an answer arrives in 0.2 s at the median. A fine-tuned local-language writer was not pursued: on local-language evidence quote repair already replaced a sentence in 87% of the writer's answers (Section 8.7), and the guard for fact sentences relies on an English word list. English customers still get the fine-tuned writer.
+
+**The chat with both changes** (`results/system_v3/`): on the fresh set 120 of 120 requests are answered, 103 with toys and 17 with a question back; reading 0.854; scripted conversations 62 of 63 turns, 13 of 13 follow-up answers and 40 of 40 result lists within age and budget.
+
+The finding repeats the lesson of Section 6 in a new place: a smaller model with data written for the context beat a model eight times larger trained on English data.
+
+> **For the decision.** Trust in the text is solved to the limit set in advance, for English and for local-language evidence, by a writer and a guard built in this study. The customers' own languages were the open gap, and Section 8.8 shows that it can be narrowed cheaply with training requests written for the local context; Sinhala script still needs work.
 
 # 9 The Working System Under Test
 
-The chat assistant of Section 4.5 was started with `final2/chat-system/run_chat.sh` and tested through its HTTP API as described in Section 5.5, with the fine-tuned reader and the fine-tuned, repaired writer serving on the benchmark machine: on the Lamaa World local-context dataset (90 requests, 26 scripted conversations, 13 stress cases, five minutes of continuous load) and on the Amazon dataset (120 held-out requests). The model-free rule system through the same interface is the baseline (Tables 20 and 21).
+The chat assistant of Section 4.5 was started with `final2/chat-system/run_chat.sh` and tested through its HTTP API as described in Section 5.5, with the fine-tuned reader and the fine-tuned, repaired writer serving on the benchmark machine: on the Lamaa World local-context dataset (90 requests, 26 scripted conversations, 13 stress cases, five minutes of continuous load) and on the Amazon dataset (120 held-out requests). The model-free rule system through the same interface is the baseline (Tables 21 and 22).
 
-**Table 20.** System test through the API: quality. "Recom." is the number of requests that received a recommendation and "asked back" the number answered with a question (for the child's age, or for more detail). Reading is the reading score over all requests. "NDCG served" is NDCG@10 over the requests that received a recommendation, "NDCG offline" the offline evaluation of the same reader over all requests; "same top 10" compares the served ranking with the offline run. "Turns" are scripted conversation turns after which the form was right, "answers" follow-up questions answered with the correct catalogue value.
+**Table 21.** System test through the API: quality. "Recom." is the number of requests that received a recommendation and "asked back" the number answered with a question (for the child's age, or for more detail). Reading is the reading score over all requests. "NDCG served" is NDCG@10 over the requests that received a recommendation, "NDCG offline" the offline evaluation of the same reader over all requests; "same top 10" compares the served ranking with the offline run. "Turns" are scripted conversation turns after which the form was right, "answers" follow-up questions answered with the correct catalogue value.
 
 <!-- SYS:quality -->
 | Configuration | Answered | Recom. | Asked back | Reading | NDCG served | NDCG offline | Same top 10 | Turns | Answers | Stress |
@@ -687,7 +726,7 @@ The chat assistant of Section 4.5 was started with `final2/chat-system/run_chat.
 | **Held-out: selected system** | 120/120 | 109 | 11 | 0.862 | 0.688 | 0.689 | 100% | - | - | - |
 <!-- /SYS:quality -->
 
-**Table 21.** System test through the API: median reading and writing time, median and 95th-percentile total time, local tokens per answer, share of explanations in the model's own words, time to answer a burst of six simultaneous requests, and peak wired memory, mean power and peak GPU temperature of the whole machine during the run.
+**Table 22.** System test through the API: median reading and writing time, median and 95th-percentile total time, local tokens per answer, share of explanations in the model's own words, time to answer a burst of six simultaneous requests, and peak wired memory, mean power and peak GPU temperature of the whole machine during the run.
 
 <!-- SYS:ops -->
 | Configuration | Read s | Write s | p50 s | p95 s | Tokens | Own text | Burst s | Wired GB | Mean W | GPU °C |
@@ -711,9 +750,9 @@ The chat assistant of Section 4.5 was started with `final2/chat-system/run_chat.
 <!--@latency-->
 ![Where the time of one answer goes: median seconds per stage of the served system](../results/figures/latency_breakdown.png){width=92%}
 
-Figure 17 shows the chat page in a recorded session (the reviews it quotes are the modelled reviews of the local-context dataset) and Figure 18 where the time of one answer goes.
+Figure 18 shows the chat page in a recorded session (the reviews it quotes are the modelled reviews of the local-context dataset) and Figure 19 where the time of one answer goes.
 
-- **The served system is the evaluated system.** For every request that received a recommendation, on both datasets, the form and the top 10 returned by the API are identical to the offline evaluation run of the same reader (Table 20). This is a consistency check of the service, not a second evaluation. Counted over all requests, with a request that was answered by a question scored as zero, the first reply reaches NDCG@10 0.625 on the held-out requests and 0.507 on the local ones: asking before guessing costs first-turn ranking and is repaid only when the customer answers. "NDCG served" covers only the requests that received a recommendation, which is why the rule system shows 0.655 on the 20 requests it answered with toys against 0.336 offline over all 90: the two columns are comparable only for a system that recommends for most requests.
+- **The served system is the evaluated system.** For every request that received a recommendation, on both datasets, the form and the top 10 returned by the API are identical to the offline evaluation run of the same reader (Table 21). This is a consistency check of the service, not a second evaluation. Counted over all requests, with a request that was answered by a question scored as zero, the first reply reaches NDCG@10 0.625 on the held-out requests and 0.507 on the local ones: asking before guessing costs first-turn ranking and is repaid only when the customer answers. "NDCG served" covers only the requests that received a recommendation, which is why the rule system shows 0.655 on the 20 requests it answered with toys against 0.336 offline over all 90: the two columns are comparable only for a system that recommends for most requests.
 - **The model writes the answers, and they are checked.** 100% of the explanations on the local requests and 99.1% on the held-out requests were written by the fine-tuned writer and passed quote repair and the rule checks; the rest fell back to the template. Section 8.7 gives the judged quality of exactly these texts.
 - **It asks before it guesses.** All 90 local and all 120 held-out requests were answered. The assistant recommended toys for 80 and 109 of them and asked back in the other cases, nearly always for the child's age, which most of those requests do not state.
 - **Conversations work.** After 61 of 63 scripted turns the form was right (every Singlish and Sinhala turn; the two misses are one English conversation in which the reader filed "dolls" as an interest), all 13 follow-up questions about a shown toy were answered with the correct catalogue value, and all 40 result lists checked contained only toys within the expected age range and budget. The rule system managed 47 turns and 11 answers. These conversations were scripted by the founder and several rules were fixed on them, so the score is not a held-out result.
@@ -723,7 +762,7 @@ Figure 17 shows the chat page in a recorded session (the reviews it quotes are t
 
 ## 9.1 Failure modes and how the system handles them
 
-**Table 22.** Failure modes observed, how often, what the system does and what remains.
+**Table 23.** Failure modes observed, how often, what the system does and what remains.
 
 | Failure mode | Measured | Handling in the system | What remains |
 |:-----------------------------|:-----------------------------|:----------------------------------|:---------------------------|
@@ -742,12 +781,12 @@ Figure 17 shows the chat page in a recorded session (the reviews it quotes are t
 
 # 10 Comparative Analysis of the Approaches
 
-This section brings the approaches of Sections 6 to 9 side by side. Figure 19 compares five systems on the held-out requests (the prompted 4B reader, run for retrieval only, is in Table 23); Table 23 gives the verdict on each system and Table 24 on each technique that was tried.
+This section brings the approaches of Sections 6 to 9 side by side. Figure 20 compares five systems on the held-out requests (the prompted 4B reader, run for retrieval only, is in Table 24); Table 24 gives the verdict on each system and Table 25 on each technique that was tried.
 
 <!--@scorecard-->
 ![Five systems side by side on the 120 held-out requests: ranking, reading, constraint violations, cloud fee, time per request (the selected system as served with the adopted writer), and unsupported claims for three writers behind the rule checks](../results/figures/approach_scorecard.png){width=100%}
 
-**Table 23.** The systems compared on the held-out requests, with the reason each was or was not selected. The prompted 4B reader was run for retrieval only.
+**Table 24.** The systems compared on the held-out requests, with the reason each was or was not selected. The prompted 4B reader was run for retrieval only.
 
 | Approach | NDCG@10 | Violations | Fee per 1,000 | Strength | Weakness | Outcome |
 |:------------------------|--------:|----------:|---------:|:--------------------------|:----------------------------|:--------------|
@@ -762,7 +801,7 @@ Three patterns run through the comparison. **Each step of understanding adds qua
 
 **Why the fine-tuned 4B reader was selected.** The choice followed the rule committed before the candidates were run (Section 8.4): a reading gain on development data whose interval excludes zero, ranking not worse, the stress cases and the latency limit. The prompted 4B reader was not a candidate under that rule. On the held-out requests it ranks level with the selected reader and breaks fewer constraints (0.8% against 4.6%); on the local-language requests it reads better but breaks more constraints (24.0% against 13.8%), and it needs twelve times the input tokens. It is kept as the alternative that needs no training data.
 
-**Table 24.** Techniques tried during the nine rounds, what was found and what was decided. Negative results are kept because they tell a small business what not to spend on.
+**Table 25.** Techniques tried during the nine rounds, what was found and what was decided. Negative results are kept because they tell a small business what not to spend on.
 
 | Technique | Finding | Decision |
 |:------------------------------|:--------------------------------------------------|:----------------------|
@@ -779,10 +818,13 @@ Three patterns run through the comparison. **Each step of understanding adds qua
 | Local 4B model as judge | weighted kappa 0.62, below the 0.70 set in advance | rejected |
 | Fine-tuned writer | unsupported claims 36.0% to 2.0%; missed one limit narrowly | improved, not adopted alone |
 | Quote repair | claims shown unsupported 0.8%; both limits met | adopted |
-| 810 Sinhala and Singlish training rows | reading 0.574 to 0.691 on local requests | kept as the local-language reader option |
+| 810 Sinhala and Singlish training rows (translated) | reading 0.574 to 0.691 on local requests | superseded in round 10 |
+| 1,155 requests modelled for the local context, and 462 follow-up fragments | fresh local set: NDCG@10 0.730 against 0.617 (translated rows) and 0.611 (4B reader) | adopted for the local chat |
+| Multilingual embedding model | +0.030 NDCG@10, interval includes zero | not adopted |
+| Reasons in the customer's language from facts and the original quote | grounded by construction; no model call | chat default for Singlish and Sinhala |
 | Asking for the child's age | closes the "no age read" case before any recommendation | kept |
 
-Figure 16 (Section 8.7) and Figure 20 show the two model-selection comparisons in detail: the three writer configurations of rounds 8 and 9 against the limits fixed in advance, and the candidate readers of round 6.
+Figure 16 (Section 8.7) and Figure 21 show the two model-selection comparisons in detail: the three writer configurations of rounds 8 and 9 against the limits fixed in advance, and the candidate readers of round 6.
 
 <!--@readers-->
 ![Candidate readers on the development rows (round 6): fine-tuned models against prompted models](../results/figures/round6_readers.png){width=92%}
@@ -797,35 +839,35 @@ Figure 16 (Section 8.7) and Figure 20 show the two model-selection comparisons i
 
 ## 11.1 The outcome: is the investment in data worth making?
 
-The study was designed to inform one decision (Section 1.2). Table 25 sets the evidence against each part of the decision question.
+The study was designed to inform one decision (Section 1.2). Table 26 sets the evidence against each part of the decision question.
 
-**Table 25.** The decision question, part by part.
+**Table 26.** The decision question, part by part.
 
 | Question | Evidence from the study | Answer | What it means for the next stage |
 |:--------------------|:------------------------------------------|:----------------|:------------------------------|
 | **Well enough:** does it understand and find the right toys? | English held-out requests: NDCG@10 0.689, within 0.030 of the cloud model (0.719) and nearly twice keyword search (0.354) | Yes, in English | the pipeline design can be kept |
-| **Well enough in the customers' languages?** | Local requests: 0.556 against 0.805, a gap of 0.249; local-language rows lifted reading from 0.574 to 0.691, a newer model lifted ranking from 0.447 to 0.556 | Partly | real Singlish and Sinhala requests, and multilingual search |
+| **Well enough in the customers' languages?** | Fresh local set: 0.730 against 0.856 for the cloud model after retraining the reader for the local context (0.611 before); Sinhala script 0.598 against 0.877 | Largely, after local retraining | real requests in Sinhala script first; catalogue text and search in Sinhala |
 | **Safely enough:** can the answers be trusted? | 0.8% of claims shown unsupported (limit 2%); on local-language evidence most review sentences are shown as original quotes; 3.4% (English) and 12.2% (local) of top-10 toys are outside the child's true age when the age is misread | Yes for the text; age reading needs oversight | staff approve replies in the pilot; show the manufacturer's age label |
 | **Cheaply enough?** | no cloud fee against $12.32 per 1,000 requests; $20.46 one-off for training data; 8.7 GB of a 24 GB machine. At the volume measured on one channel a cloud service would cost little as well | Yes; cost alone does not decide | measure the volume over all channels before choosing local, cloud or hybrid |
 | **Does it work as a product?** | 90 of 90 and 120 of 120 requests answered; 61 of 63 scripted conversation turns; 2.8 s per answer; no error in five minutes of load | Yes, in scripted tests | real customers are the next test |
 
 **Answer to the main question.** A small model trained for one narrow task can support useful and honest toy recommendations with far fewer tokens than a large model. For reading and finding in English the answer is yes: clearly better than keyword search and rules on held-out requests (0.656 and 0.689 against 0.354 and 0.536), a small gap to the large model (0.719), 82 against 1,469 input tokens to read a request and no cloud fee. For writing it is yes after two more rounds: fine-tuning cut the writer's unsupported claims from 36.0% to 2.0% on held-out requests, and quote repair brought the claims shown to 0.8% under limits fixed in advance. In the customers' own languages it is not yet: the adapted readers reach 0.491 to 0.556 against 0.805.
 
-**Outcome.** On this evidence the approach is worth pursuing, and starting the data consolidation is justified if it is done in stages (Figure 21). The study does not show that the assistant is ready for customers: its local-context results come from a modelled dataset and must be confirmed on real requests, which is what the first stage delivers.
+**Outcome.** On this evidence the approach is worth pursuing, and starting the data consolidation is justified if it is done in stages (Figure 22). The study does not show that the assistant is ready for customers: its local-context results come from a modelled dataset and must be confirmed on real requests, which is what the first stage delivers.
 
-**What the outcome does and does not rest on.** It does not rest on cloud fees. On the one channel that was measured there are 605 conversations a month; even with several requests in each, a cloud service at $12.32 per 1,000 requests would cost a few tens of dollars a month, and the cloud model is clearly better in the customers' languages today. The outcome rests on four other things. Customer messages stay inside the business. The cost is fixed and known, whatever the volume across all channels and showrooms turns out to be. The trust guard built here (evidence selection, quote repair, rule checks) is under the business's control and applies to any writer, small or large. And the consolidated data is needed for every option: a cloud assistant would need the same catalogue, the same evidence and the same real requests for testing. Table 26 compares the options; the choice between them does not have to be made before the pilot.
+**What the outcome does and does not rest on.** It does not rest on cloud fees. On the one channel that was measured there are 605 conversations a month; even with several requests in each, a cloud service at $12.32 per 1,000 requests would cost a few tens of dollars a month, and the cloud model is clearly better in the customers' languages today. The outcome rests on four other things. Customer messages stay inside the business. The cost is fixed and known, whatever the volume across all channels and showrooms turns out to be. The trust guard built here (evidence selection, quote repair, rule checks) is under the business's control and applies to any writer, small or large. And the consolidated data is needed for every option: a cloud assistant would need the same catalogue, the same evidence and the same real requests for testing. Table 27 compares the options; the choice between them does not have to be made before the pilot.
 
-**Table 26.** Three ways to run the assistant, with what this study measured for each.
+**Table 27.** Three ways to run the assistant, with what this study measured for each.
 
 | Option | English ranking | Local ranking | Fee per 1,000 | Customer messages | Unsupported claims shown | Status |
 |:----------------------------------|----------:|----------:|:------------|:------------------|:--------------------|:----------------------|
-| A. Small models on the business's machine (selected system) | 0.689 | 0.556 | $0 | stay in the business | 0.8% (English), 0.2% (local) | built and tested here |
+| A. Small models on the business's machine | 0.689 | 0.556 with the 4B reader; 0.730 on the fresh local set with the reader of Section 8.8 | $0 | stay in the business | 0.8% (English), 0.2% (local) | built and tested here |
 | B. Large cloud model only | 0.719 | 0.805 | $11.45 to $13.46 | go to a provider abroad | 1.9% (English), 1.4% (local) | measured as the reference |
 | C. Hybrid: small models first, cloud model for difficult local-language requests | between A and B | between A and B | paid per fallback only | only fallback messages leave | the same guard on both writers | recommended to test in the pilot; not measured |
 
-**What the study could not price.** Three numbers that a go or no-go decision needs are outside this study: the cost of consolidating each channel, the number of buying-advice requests across all channels (the staff wrote 5,275 messages in one month on one channel, but the share that is buying advice was not measured), and the staff time an assistant would save. The thresholds for the business decision were also not fixed in advance; only the model-adoption rules were. Stage 1 therefore begins with these measurements; Table 27 proposes the criteria for each stage and Table 28 lists the main risks with the stage that handles each.
+**What the study could not price.** Three numbers that a go or no-go decision needs are outside this study: the cost of consolidating each channel, the number of buying-advice requests across all channels (the staff wrote 5,275 messages in one month on one channel, but the share that is buying advice was not measured), and the staff time an assistant would save. The thresholds for the business decision were also not fixed in advance; only the model-adoption rules were. Stage 1 therefore begins with these measurements; Table 28 proposes the criteria for each stage and Table 29 lists the main risks with the stage that handles each.
 
-**Table 27.** Proposed stage criteria, to be fixed before each stage starts. The limits on claims reuse the rule of rounds 8 and 9.
+**Table 28.** Proposed stage criteria, to be fixed before each stage starts. The limits on claims reuse the rule of rounds 8 and 9.
 
 | Stage | First task | Exit criterion | Stop or rethink if |
 |:----------------|:----------------------------|:--------------------------------------------|:------------------------------|
@@ -833,12 +875,12 @@ The study was designed to inform one decision (Section 1.2). Table 25 sets the e
 | 2 Online pilot | one messaging channel; staff approve every reply | at most 2% of claims unsupported; no approved reply outside the child's age; staff accept most suggested replies unchanged | local-language quality stays far below the cloud option after retraining: choose option B or C |
 | 3 Showroom assistant | one display in one showroom | stock filter verified against the shelf; staff sign-off after a trial period | customers do not use it |
 
-**Table 28.** Main risks, the evidence for each in this study, and how the staged plan handles them.
+**Table 29.** Main risks, the evidence for each in this study, and how the staged plan handles them.
 
 | Risk | Evidence in this study | Mitigation | Stage |
 |:------------------------------|:----------------------------------|:----------------------------------------|:-------|
 | A misread age leads to an unsuitable toy | 3.4% (English) and 12.2% (local) of top-10 toys outside the child's true age | ask for a missing age; show the form and the manufacturer's age label; staff approval | 2 |
-| Local-language understanding stays too weak | NDCG@10 0.556 against 0.805 | real requests for training; multilingual search; cloud fallback (option C) | 1, 2 |
+| Local-language understanding stays too weak | fresh local set: NDCG@10 0.730 against 0.856; Sinhala script 0.598 against 0.877 | real requests for training; Sinhala text in the catalogue and the search; cloud fallback (option C) | 1, 2 |
 | An answer states something the evidence does not say | 0.8% of claims shown; 4.8% of the model-written answers contain one | quote repair, rule checks, template fallback; staff approval | 2 |
 | Modelled data does not represent real requests | no real request has been through the system | the human-labelled real sample is the exit criterion of stage 1 | 1 |
 | Personal data in conversations | conversations used only as an aggregate profile | consent, anonymisation and retention rules before any use | 1 |
@@ -848,9 +890,9 @@ The study was designed to inform one decision (Section 1.2). Table 25 sets the e
 
 ## 11.2 What the study tells us about the data engineering to come
 
-The study also shows what the consolidated data must contain, so that the expensive work is aimed where it pays (Table 29).
+The study also shows what the consolidated data must contain, so that the expensive work is aimed where it pays (Table 30).
 
-**Table 29.** Findings of the study that set requirements for the data consolidation.
+**Table 30.** Findings of the study that set requirements for the data consolidation.
 
 | Finding in this study | Requirement for the consolidated data |
 |:--------------------------------------------------|:--------------------------------------------------|
@@ -865,7 +907,7 @@ The study also shows what the consolidated data must contain, so that the expens
 
 ## 11.3 Trade-offs for a small business
 
-**Cost** (Figure 22). The large-model version costs $11.45 to $13.46 per 1,000 requests at list prices, about 70% of it for writing explanations. The SLM pipeline has no per-request fee: its costs are a fixed machine and a one-off $20.46 for training data ($9.03 for the reader and $11.43 for the writer), which equals the fees for about 1,660 large-model requests. The reference was not optimised for cost (no prompt caching, no cheaper model tier), so its fee is an upper bound.
+**Cost** (Figure 23). The large-model version costs $11.45 to $13.46 per 1,000 requests at list prices, about 70% of it for writing explanations. The SLM pipeline has no per-request fee: its costs are a fixed machine and a one-off $20.46 for training data ($9.03 for the reader and $11.43 for the writer), which equals the fees for about 1,660 large-model requests. The reference was not optimised for cost (no prompt caching, no cheaper model tier), so its fee is an upper bound.
 
 <!--@costvol-->
 ![Cloud fees per month against request volume, at the fees per request measured on the held-out and local-language requests](../results/figures/cost_volume.png){width=74%}
@@ -878,16 +920,16 @@ At 3,000 requests a month (about 100 a day) the large-model service costs $37 to
 
 **Hardware.** The selected models take 5.99 GB as files, and the serving machine's wired memory peaked at 8.7 GB. A 4B reader beside a 1.5B writer is the practical ceiling on a 24 GB machine when a reserve is kept for other work; 4-bit quantisation is what makes this possible.
 
-**What to run where.** The evidence supports a clear division of labour (Table 30).
+**What to run where.** The evidence supports a clear division of labour (Table 31).
 
-**Table 30.** Recommended division of labour for the store.
+**Table 31.** Recommended division of labour for the store.
 
 | Task | Recommendation | Why |
 |:--------------------------|:----------------------------------|:----------------------------------------|
 | Reading English requests | Local fine-tuned reader (4B, or 0.5B on smaller hardware) | Within reach of the large model; 18 to 38 times fewer input tokens |
 | Retrieval, filters, evidence | Local, conventional code | No model needed; age filter never relaxed |
 | Explanations | Fine-tuned writer with quote repair behind the rule checks; evidence template as fallback | 0.8% of claims shown unsupported on held-out requests, written by the model in 99% of answers |
-| Requests in Sinhala and Singlish | Local reader retrained with local-language rows; large model as a fallback for low-confidence readings | Largest remaining quality gap |
+| Requests in Sinhala and Singlish | Local 0.5B reader trained for the local context (Section 8.8); reasons in the customer's language; large model as a fallback for Sinhala script | Halves the gap to the cloud model; Sinhala script still behind |
 | Richer explanations in the model's own words | Optional paid large-model writer | Its text passes the checks in 67 to 86% of cases |
 
 ## 11.4 Limitations
@@ -898,7 +940,7 @@ The submission was reviewed in several rounds by independent AI reviewer agents 
 2. **Explanations: improved, with qualifications.** The adopted writer leaves 0.8% of the claims shown unsupported and 4.8% of its answers still contain one such claim, mostly a distortion that reuses the quote's own words, which a lexical check cannot catch. The held-out set was used twice for the writer (rounds 8 and 9), so its second result is not as clean as a first look. On local-language evidence the repair replaces a sentence in 87% of the answers: the model writes the product sentence and the reviews are quoted in the original language, without translation. The writer was trained on answers from the model family that also judges it, the cloud reference runs behind different checks, and how helpful parents find the answers was not measured.
 3. **Age safety depends on the reader.** In the offline runs 3.4% (held-out) and 12.2% (local, 14 of 90 requests) of the selected system's top-10 items lie outside the child's true age, because an age was misread or not read. Asking for a missing age closes one part of this; a wrong or invented age is not caught, the age filter is only as good as the parsed age ranges (39.7% of the Amazon products state exactly three years, 50.9% have no maximum, and the parser's accuracy was not audited), and in one stress case a stated newborn age was not kept.
 4. **The local-context dataset is modelled.** It rests on 118 catalogue products extended to 598; all 10,410 reviews and the 90 requests are modelled. No real customer request or review has been through the system, so the results for the Sri Lankan context describe a modelled setting and must be confirmed in a pilot.
-5. **A large gap remains in the customers' languages, and the selected reader was chosen on English data.** NDCG@10 is 0.556 against 0.805 for the cloud model. On the local requests the selected reader reads worse than the 0.5B local-language reader and the prompted 4B, and its interests F1 (0.25) is below the rule reader's. The embedding model and the verifier are English-only; a 4B reader fine-tuned with the Sinhala and Singlish rows, multilingual retrieval and a reranker were not tried, because their rankings need new paid judgments. The assistant's own messages and the template are in English whatever language the parent writes in.
+5. **A gap remains in the customers' languages.** With the selected 4B reader NDCG@10 was 0.556 against 0.805 for the cloud model, and the reader had been chosen on English data. The follow-up of Section 8.8 narrowed the gap on a fresh local set to 0.730 against 0.856, but requests in Sinhala script stay far behind (0.598 against 0.877), the embedding model and the catalogue text are English, a multilingual embedding model did not help, and a 4B reader was not trained on the new data. The follow-up rests on one training run, its requests, labels and judgments are model-made like the rest of the study, and 26 of the 120 fresh requests share an everyday phrase with a training row (the result holds without them). For Singlish and Sinhala customers the reasons are fixed local sentences around the listed facts and the original quote, not model-written text, and their wording has not been reviewed by a native speaker.
 6. **Statistical power and selection.** With 90 to 120 requests per set, the ranking gains of the 4B reader over the 0.5B reader and of the local-language reader are not significant, and the gap to the cloud model on held-out ranking is borderline, not absent. The 90 development requests were reused in every round, the held-out set was created late and has no component ablation of its own, and readers were screened on teacher-labelled rows.
 7. **Scope of the system test.** One machine and one request at a time, queued; 26 conversations scripted by the founder, scored after fixes developed on some of them and checked on form fields and on age and budget of the results, not on relevance; a chat rule was adjusted after it caught two evaluation requests; five minutes of continuous load, not hours; no real users. The parity check is a consistency check, not an independent validation. The demonstration video is an automated screen recording of the running system with a synthesized narration.
 8. **Chat memory and dialogue are rule-based.** Follow-up questions are recognised by rules and answered from catalogue fields, so an unusual phrasing falls through to the reader; the Singlish and Sinhala phrases of the assistant were written for the project and need a native review; only the lead-in is in the parent's language, the reasons are in English. A conversation is one merged form: a follow-up search sees only the latest message text, a budget or an avoid constraint cannot be withdrawn except by starting a new chat, and the state is lost when the service restarts. There is no staff hand-off, order or delivery handling, authentication or messaging-channel integration.
@@ -911,9 +953,9 @@ The submission was reviewed in several rounds by independent AI reviewer agents 
 15. **One training run per model.** Each adapter was trained once with one seed, so small differences between models (such as 0.033 in NDCG@10) may lie within training noise.
 16. **First-turn quality as served.** Because the assistant asks back for about one request in ten, its first reply scores NDCG@10 0.625 on the held-out requests and 0.507 on the local ones when every request is counted, below the offline 0.689 and 0.556. The cloud reference was not run through the same chat layer.
 17. **What fine-tuning the writer adds was not measured.** Quote repair on the base writer already meets both limits (1.2% of claims shown), at the price of rewriting every answer. The benefit claimed for fine-tuning is natural text, and no reader study measured it.
-18. **The hybrid option is a proposal.** Option C of Table 26 needs a signal that tells a difficult request from an easy one; none was built or tested.
+18. **The hybrid option is a proposal.** Option C of Table 27 needs a signal that tells a difficult request from an easy one; none was built or tested.
 19. **The rule fixed in advance did not pick the reader with the fewest violations.** On the held-out requests the prompted 4B reader breaks fewer constraints than the selected reader (0.8% against 4.6%) at equal ranking; on the local requests the order is reversed. The language breakdowns rest on 40 Singlish and 30 Sinhala requests, without intervals of their own.
-20. **Explanations quote modelled reviews.** The assistant shows sentences such as "One parent wrote: ..." taken from the modelled reviews of the local-context dataset. A deployment has no such review corpus yet and must build its evidence source first (Table 29).
+20. **Explanations quote modelled reviews.** The assistant shows sentences such as "One parent wrote: ..." taken from the modelled reviews of the local-context dataset. A deployment has no such review corpus yet and must build its evidence source first (Table 30).
 21. **Capacity and transfer.** One request slot gives about 24 answers a minute, and six simultaneous requests take 16 to 17 s. The Apple-silicon and MLX stack is not what a typical rented virtual machine offers, and latency on a CPU-only server was not measured. The showroom stock filter and the voice channels are untested.
 
 ## 11.5 Professional judgement and reflection
@@ -946,14 +988,14 @@ The submission was reviewed in several rounds by independent AI reviewer agents 
 
 # 13 Conclusion and Future Work
 
-**Conclusion.** The founder of Lamaa World wanted to know, before paying for the consolidation of customer data from many channels, whether a small-model chat assistant could do the job at all, and built one on low-cost data to find out. In English it can: on held-out requests the selected pipeline ranks far above keyword search and rules (0.689 against 0.354 and 0.536) and close to a large cloud model (0.719), with no cloud fee. Its answers can be trusted to the limit fixed in advance: a fine-tuned writer with quote repair writes 99% of the answers and 0.8% of the claims shown lack support. In the store's own languages it cannot yet: 0.556 against 0.805. The models run as a working multi-turn chat assistant on one 24 GB machine, and the system test shows that the assistant serves exactly the ranking that was evaluated wherever it recommends.
+**Conclusion.** The founder of Lamaa World wanted to know, before paying for the consolidation of customer data from many channels, whether a small-model chat assistant could do the job at all, and built one on low-cost data to find out. In English it can: on held-out requests the selected pipeline ranks far above keyword search and rules (0.689 against 0.354 and 0.536) and close to a large cloud model (0.719), with no cloud fee. Its answers can be trusted to the limit fixed in advance: a fine-tuned writer with quote repair writes 99% of the answers and 0.8% of the claims shown lack support. In the store's own languages the selected system could not (0.556 against 0.805), and a follow-up showed the way: a 0.5B reader retrained with requests modelled for the local context reached 0.730 against 0.856 on a fresh local set, and the chat now answers Singlish and Sinhala customers in their own language. Sinhala script remains behind. The models run as a working multi-turn chat assistant on one 24 GB machine, and the system test shows that the assistant serves exactly the ranking that was evaluated wherever it recommends.
 
 **What it means for the business.** The idea is worth pursuing, and the data consolidation is worth starting, in stages and with its first tasks now clear: price the work, count the requests, and collect real requests in Singlish and Sinhala, labelled by people. The recommended design is a hybrid: the fine-tuned reader, retrieval, filters and the fine-tuned, repaired writer run locally, and a large model remains a paid fallback for difficult local-language requests. The same assistant, behind one interface, can then serve the online channels and the showroom displays.
 
-**Future work**, in the order of the staged plan (Figure 21):
+**Future work**, in the order of the staged plan (Figure 22):
 
 1. **Stage 1, data consolidation.** Text channels first, with consent and anonymisation; one schema for all channels; a verified catalogue with age range, price and stock per showroom; and a blind human-labelled sample of relevance grades, claim judgments and gold forms.
-2. **Close the local-language gap.** A multilingual embedding model and verifier, the 4B reader fine-tuned with real Sinhala and Singlish rows, attention to interests, and Tamil.
+2. **Close the rest of the local-language gap.** Real requests in Sinhala script, Sinhala text in the catalogue and the search, the 4B reader trained on the local data, and Tamil.
 3. **Stage 2, an online pilot.** One messaging channel behind the existing API, with staff approving every reply, and a measure of time saved and conversion.
 4. **Stage 3, the showroom assistant.** The chat on a large display, limited to the stock of that showroom; then voice channels, after a feasibility test of speech recognition for Sinhala and code-mixed speech.
 5. **Explanations in the customer's language.** A writer that reports Singlish and Sinhala reviews faithfully in the language of the request, and a check for distortions that reuse the quote's own words; rank unpriced items last.
