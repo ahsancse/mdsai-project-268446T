@@ -1,0 +1,21 @@
+# Final demo video: narration script
+
+Video: `268446T-final-demo-video.mp4` (3 min 17 s). The chat scenes are a screen recording of the running system with the fine-tuned reader and writer serving on the benchmark machine. The narration is the author's voice synthesized on the same machine from a short sample of the author's own recording; no audio left the machine.
+
+| Scene | Start | Picture | Narration |
+|:---|:---|:---|:---|
+| 01_page | 00:00 | slide 1 | This is my capstone project. Lamaa World is my online toy store in Sri Lanka. Parents message us asking what to buy, in English, Singlish and Sinhala, and we answer by hand. A large cloud chatbot could do this, but it costs a fee for every message, and nothing checks what it claims. So I built this assistant on small language models that run on one machine. |
+| 02_english | 00:17 | clip english | Here is the live system. I ask for a car toy for a five year old, under five thousand rupees, with no small parts. The assistant shows how it understood me, and suggests three toys with price, age range and rating. Each reason is written by my fine-tuned model, and I can open the evidence behind it. |
+| 03_followups | 00:36 | clip followups | It remembers the conversation. I can ask which one is the cheapest, or the price of number two, and it answers from the catalogue, so a price is never invented. I can also ask for more options. |
+| 04_made | 00:52 | clip made | This panel shows how the answer was made: the time for each step, the models used, and zero cloud calls. |
+| 05_singlish | 00:57 | clip singlish | Now in Singlish. I ask for a blocks set for a six year old, under four thousand. Then I only type: under three thousand. The age and the kind of toy are kept, and only the budget changes. |
+| 06_sinhala | 01:17 | clip sinhala | It also understands a request written in Sinhala script. |
+| 07_safety | 01:28 | clip safety | If I do not give an age, it asks before recommending, because the age filter is our main safety rule. And a delivery question is passed to the store team. |
+| 08_workflow | 01:47 | arch 08_message_workflow | So how does it work inside? First, rules decide the route. A fine-tuned reader model turns the message into a form. Search and hard filters pick the toys. Review sentences are chosen as evidence. My fine-tuned writer writes the reason, and a repair step checks every sentence against the review it cites. |
+| 09_training | 02:02 | arch 03_model_training_and_finetuning_pipeline | Both models were trained on this same machine. A large model wrote realistic training examples offline, and I fine-tuned the small models with low rank adapters. Every model choice followed rules that I fixed before seeing the results. |
+| 10_data | 02:13 | arch 02_data_engineering_pipeline | The data was engineered from sixteen million Amazon reviews, down to thirty four thousand children's products, together with a local dataset in the same structure. |
+| 11_approach | 02:21 | slide 2 | What is my own work here? Six things. Distilling a large model into small ones. A frozen test set. Decisions fixed in advance. A risk and coverage analysis of trust. The fine-tuned writer with quote repair. And running everything safely on small hardware. |
+| 12_results | 02:35 | slide 4 | The results. On unseen requests, my system ranks far better than keyword search and hand-written rules, and it comes close to a large cloud model, with no cloud fee. |
+| 13_trust | 02:44 | slide 5 | For trust, the base writer made unsupported claims in most of its answers. Fine-tuning cut that sharply, but it missed my own limit, so I rejected it. Quote repair then brought it under the limit. Less than one percent of the claims shown lack support. |
+| 14_system | 02:56 | slide 6 | The whole system was tested through its interface. Every request was answered, in about three seconds, with no cloud call, and with the same results as the offline evaluation. |
+| 15_limits | 03:05 | slide 7 | The limits are stated openly. The test data and the judgments are model generated, local language ranking is still behind, and it runs on one machine. Next come human labels, a pilot with real customers, and the WhatsApp channel. Thank you. |

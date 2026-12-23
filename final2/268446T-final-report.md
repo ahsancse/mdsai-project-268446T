@@ -49,8 +49,8 @@ Everything below was designed, built and measured in this project; open models a
 | **Decision rules fixed in advance** for every model choice (reader, writer, quantisation, judge) | negative results were kept: a new writer, a local judge and the first fine-tuned writer were rejected by our own rules | 8.4, 8.6 |
 | **Risk-coverage analysis** of explanation trust | showed that a popular safeguard (an NLI verifier) protects by abstaining, not by telling good text from bad | 7.4 |
 | **Fine-tuned the writer and added quote repair**, a deterministic sentence-level guard | unsupported claims on held-out requests fell from 36.0% to 0.8% with the model's own words in 99% of answers | 8.6, 8.7 |
-| **A working multi-turn chat assistant** in three languages with conversation memory, follow-up answers from catalogue facts, age-safety questions and streaming | every factual statement is deterministic or evidence-checked; tested through its API, not only offline | 4.6, 9 |
-| **Hardware safety protocol** (pre-flight, monitor, pinned models) | all training and serving stayed inside one small-business machine | 4.5 |
+| **A working multi-turn chat assistant** in three languages with conversation memory, follow-up answers from catalogue facts, age-safety questions and streaming | every factual statement is deterministic or evidence-checked; tested through its API, not only offline | 4.5, 9 |
+| **Hardware safety protocol** (pre-flight, monitor, pinned models) | all training and serving stayed inside one small-business machine | 4.4 |
 | **Three independent reviews** of the submission, with the limitations written from them | the system was changed, not only the text: age question, store-question guard, privacy fix | 10.3 |
 
 # 1 Introduction – Problem and Objectives
@@ -88,9 +88,9 @@ The objectives are (1) to engineer a research dataset and a local-context datase
 
 1. **Two engineered datasets**: the Amazon research dataset (33,952 children's products, 648,752 reviews) and the Lamaa World local-context dataset (598 products, 10,410 reviews), each with a data-engineering notebook and an exploratory-analysis notebook (Section 3).
 2. **A complete recommendation pipeline** with four comparable systems: a keyword baseline, a rule-based system, the SLM pipeline and a large-model reference (Sections 4 and 5).
-3. **A training and model-selection pipeline**: training data by distillation, LoRA fine-tuning of a 0.5B and a 4B reader and of the 1.5B writer, selection under decision rules fixed in advance, and a quantisation check (Sections 4.4 and 8).
+3. **A training and model-selection pipeline**: training data by distillation, LoRA fine-tuning of a 0.5B and a 4B reader and of the 1.5B writer, selection under decision rules fixed in advance, and a quantisation check (Sections 4.3 and 8).
 4. **A three-set evaluation** with a frozen held-out test set, confidence intervals and paired tests, including a risk-coverage analysis of the explanation checks (Sections 5 to 8).
-5. **A working system**: a web chat assistant in front of the selected models, hosted on the benchmark machine, with multi-turn memory, safe failure and a system test through its API (Sections 4.6 and 9).
+5. **A working system**: a web chat assistant in front of the selected models, hosted on the benchmark machine, with multi-turn memory, safe failure and a system test through its API (Sections 4.5 and 9).
 6. **An account of trade-offs and limits** for a small business deciding what to run locally (Section 10).
 
 # 2 Background and Related Work
@@ -98,8 +98,6 @@ The objectives are (1) to engineer a research dataset and a local-context datase
 **Small language models and fine-tuning.** Open-weight model families such as Qwen2.5 (Qwen Team, 2024) include instruction-tuned models from 0.5 billion parameters (0.5B) under permissive licences. Low-rank adaptation (LoRA) trains small low-rank updates on frozen weights (Hu et al., 2022), and QLoRA shows that this works on 4-bit quantised weights (Dettmers et al., 2023), which is what makes fine-tuning possible on a 24 GB machine. Knowledge distillation trains a small student to imitate a larger teacher (Hinton et al., 2015); here it takes a data-level form, in which a large model writes and labels realistic parent messages offline and the small model learns from them.
 
 **Serving small models.** Three runtimes matter for this project. MLX and mlx-lm (Apple ml-explore) run and fine-tune models on Apple silicon; llama.cpp (ggml-org) runs 4-bit GGUF files on CPU or GPU and can constrain the output to a JSON schema (Willard and Louf, 2023); and vLLM (Kwon et al., 2023) is a serving engine with an OpenAI-compatible interface that is widely used on cloud VMs. All three expose the same chat interface, so the pipeline's model client does not depend on the runtime.
-
-**Retrieval.** BM25 weights query terms that are rare in the collection (Robertson and Zaragoza, 2009) but matches words, not meaning. Dense retrieval compares embeddings of the query and the documents (Reimers and Gurevych, 2019), here with bge-small-en-v1.5 (Xiao et al., 2023). Reciprocal rank fusion (RRF) merges ranked lists without training (Cormack et al., 2009).
 
 **Grounding and verification.** Retrieval-augmented generation conditions a generator on retrieved passages (Lewis et al., 2020), yet models still state things the passages do not support (Ji et al., 2023). Following FActScore (Min et al., 2023), honesty is measured here by splitting each explanation into atomic claims and checking each against the evidence. Natural language inference (NLI) models offer a cheap check at request time (Laban et al., 2022); the pipeline's verifier is such a model, built on DeBERTaV3 (He et al., 2023).
 
@@ -231,11 +229,7 @@ Figure 5 follows one message through the pipeline.
 
 If any check fails, the parent sees a template built from the same facts and the first review quote, which is grounded by construction (the judge still marked 2 of 1,549 template claims on the held-out set as unsupported, which gives the scale of judging noise).
 
-## 4.3 Worked example
-
-In a recorded run of the selected pipeline on a held-out request, "Grandson 7, mad about dinosaurs. 5k max. What figures do you have?", the fine-tuned reader fills the form correctly, including the budget written as "5k"; retrieval and the filters return three dinosaur figure sets for ages three and up within the budget; and the writer drafts an explanation for each. The verifier rejects the first draft because "perfect for a 7-year-old" is not supported by the evidence, and the rule check rejects the second because it states the parent's budget as the toy's price, so the parent is shown the evidence template instead. The whole answer took 2.31 s with no cloud tokens. The example shows the design at work: the model proposes, the checks decide.
-
-## 4.4 Model training and fine-tuning pipeline
+## 4.3 Model training and fine-tuning pipeline
 
 Figure 6 shows how the reader is produced. The pipeline has four stages, all implemented and run in this project.
 
@@ -246,11 +240,11 @@ Figure 6 shows how the reader is produced. The pipeline has four stages, all imp
 3. **Selection** (`scripts/evaluation/local_screen.py`, `round6_decide.py`): candidates are screened on development rows; eligibility (valid JSON, latency, memory) and adoption rules were fixed in `configs/local_models.yaml` before any candidate was run; a quantisation check compares 4-bit with 8-bit weights.
 4. **Validation** (`scripts/evaluation/run_eval.py`): the selected models are run once on the held-out and local-context requests.
 
-## 4.5 Running models safely on small hardware
+## 4.4 Running models safely on small hardware
 
 Running several models on one 24 GB machine needs discipline, and the project encodes it in code (`scripts/local/preflight.py`, `src/toyrec/local_monitor.py`). A pre-flight check runs before every model start (power, temperature, free memory for the model's estimated footprint), and a monitor samples memory, swap, power and temperature every second and stops a run that leaves its budget. Model servers listen only on the machine's own address, one request at a time. Every model file is pinned to a repository revision and verified by checksum. This is the operating practice a small business would need on its own machine, and it kept the benchmark machine stable through every run.
 
-## 4.6 The working system: a natural chat on locally hosted models
+## 4.5 The working system: a natural chat on locally hosted models
 
 The selected pipeline runs as a working chat assistant on the benchmark machine (source in `final2/chat-system/`). A parent opens the Lamaa World chat page, writes in English, Singlish or Sinhala as in any messenger, and receives three toys with price, age range, rating, a reason in the assistant's own words and the evidence behind it, with no cloud call. Figure 7 shows the parts and Figure 8 follows one message through them.
 
@@ -267,7 +261,7 @@ The selected pipeline runs as a working chat assistant on the benchmark machine 
 
 For a one-message conversation the reader, retrieval, filters and evidence selection are the evaluated pipeline, unchanged, so the ranking is the one the offline evaluation scored (verified in Section 9).
 
-## 4.7 From the web chat to WhatsApp
+## 4.6 From the web chat to WhatsApp
 
 The store's customers write on WhatsApp, so the natural next channel is the WhatsApp Business Platform, which delivers each incoming message to a webhook. A workflow tool such as n8n would receive the webhook, call the same `POST /api/chat` endpoint and send the reply, with hand-off to staff for orders, delivery questions and complaints. For a hosted service the model client already speaks the OpenAI-style interface that vLLM and llama.cpp servers expose, so the runtime is a configuration choice. This integration needs a business account and a public endpoint and is outside the scope of this project; the web chat exercises the same API end to end.
 
@@ -382,22 +376,13 @@ A sweep of the verifier's threshold gives, for three writers, the share of unsup
 
 ## 7.5 RQ4: Tokens, latency and cost
 
-**Table 10.** Tokens, latency and cloud fee per request (reading plus three explanations), development requests.
-
-| System | Cloud tokens in / out | Local tokens in / out | Latency p50 / p95 (s) | Cloud fee per 1,000 requests |
-|:------------------------|-------------------:|-------------------:|-------------------:|-------------------:|
-| Keyword baseline | 0 / 0 | 0 / 0 | 0.01 / 0.01 | $0.00 |
-| Rules + template | 0 / 0 | 0 / 0 | 0.02 / 0.05 | $0.00 |
-| SLM pipeline | 0 / 0 | 1,254 / 285 | 1.46 / 1.68 | $0.00 |
-| Large-model reference | 3,084 / 528 | 0 / 0 | 4.17 / 10.27 | $11.45 |
-
-To read a request the small model uses 37 input tokens against 1,412 for the large model, 38 times fewer, because the fine-tuned model has learned the labelling instructions that the large model must be sent with every request. Over the whole request the SLM pipeline uses 1,539 local tokens and no cloud tokens; the reference uses 3,612 paid tokens. The SLM pipeline answers in 1.46 s at the median and 1.68 s at p95, against 4.17 s and 10.27 s (Table 10).
+To read a request the small model uses 37 input tokens against 1,412 for the large model, 38 times fewer, because the fine-tuned model has learned the labelling instructions that the large model must be sent with every request. Over the whole request the SLM pipeline uses 1,539 local tokens and no cloud tokens; the reference uses 3,612 paid tokens. The SLM pipeline answers in 1.46 s at the median and 1.68 s at p95, against 4.17 s and 10.27 s.
 
 ## 7.6 Held-out test set
 
-Every system was run once on the 120 held-out requests and scored on one judged pool (Table 11); the large-model reference cost $12.32 per 1,000 requests here.
+Every system was run once on the 120 held-out requests and scored on one judged pool (Table 10); the large-model reference cost $12.32 per 1,000 requests here.
 
-**Table 11.** Held-out test set (120 requests). "Violations" is violations@10; "reading" is `form_score5`; "own text" is the share of explanations shown in the model's own words.
+**Table 10.** Held-out test set (120 requests). "Violations" is violations@10; "reading" is `form_score5`; "own text" is the share of explanations shown in the model's own words.
 
 | System | NDCG@10 [95% CI] | Violations | Reading | Interests | Own text | Median s |
 |:------------------------------|:----------------------|------------:|---------:|----------:|---------:|---------:|
@@ -425,9 +410,9 @@ All six candidates loaded and answered on the benchmark machine. Peak GPU memory
 
 ## 8.2 Reader selection and fine-tuning
 
-Each candidate read the 498 validation rows (Table 12).
+Each candidate read the 498 validation rows (Table 11).
 
-**Table 12.** Readers on the 498 development rows: each model's best eligible run.
+**Table 11.** Readers on the 498 development rows: each model's best eligible run.
 
 <!-- R6:reader_m2 -->
 | Reader | Condition (best eligible) | JSON-valid | form_score5 [95% CI] | p95 s | Decision |
@@ -441,7 +426,7 @@ Each candidate read the 498 validation rows (Table 12).
 | Qwen3.5-0.8B | few-shot + JSON grammar | 100.0% | 0.734 [0.719, 0.748] | 0.21 | eligible |
 <!-- /R6:reader_m2 -->
 
-Two findings guide model choice for a small business. **Fine-tuning beats prompting on the task's own data**: no prompted model reached the fine-tuned 0.5B reader (the best prompted run, Qwen3.5-4B with the JSON grammar, scored 0.904 against 0.953; Table 12 lists each model's best eligible run), and the fine-tuned Qwen3.5-4B was best of all at 0.966 [0.959, 0.973], with valid JSON on 99.6% of rows and a p95 latency of 0.91 s. **Constrained decoding buys validity, not accuracy**: with the JSON grammar 99.8 to 100% of outputs were valid forms, against 59 to 99% without it.
+Two findings guide model choice for a small business. **Fine-tuning beats prompting on the task's own data**: no prompted model reached the fine-tuned 0.5B reader (the best prompted run, Qwen3.5-4B with the JSON grammar, scored 0.904 against 0.953; Table 11 lists each model's best eligible run), and the fine-tuned Qwen3.5-4B was best of all at 0.966 [0.959, 0.973], with valid JSON on 99.6% of rows and a p95 latency of 0.91 s. **Constrained decoding buys validity, not accuracy**: with the JSON grammar 99.8 to 100% of outputs were valid forms, against 59 to 99% without it.
 
 **Quantisation check.** For Qwen3.5-2B the 4-bit file scored 0.841 against 0.837 for the 8-bit file (difference +0.004 [-0.006, +0.014]) and was faster (p95 0.33 s against 0.44 s). Four-bit weights are therefore the right choice on this hardware: half the memory at no measurable loss.
 
@@ -455,15 +440,15 @@ The adoption checks were fixed in advance and evaluated on the 90 development re
 
 **Reader: adopted.** The fine-tuned Qwen3.5-4B reader raised the reading score from 0.840 to 0.864 (Holm-adjusted p = 0.013), product type from 0.678 to 0.800 and NDCG@10 from 0.745 to 0.764, at a p95 reading latency of 0.85 s. **Writer: not adopted** (own text shown in 5.9% against 7.0%). The selected pipeline is therefore the fine-tuned 4B reader with the 1.5B writer: p95 latency 2.21 s end to end and 5.99 GB of models.
 
-**Confirmation on held-out data.** The adopted reader keeps its advantage on the 120 held-out requests: reading score 0.862 against 0.795 (+0.067 [+0.040, +0.097], p < 0.0001), and the pipeline's NDCG@10 rises from 0.656 to 0.689 (Table 11; +0.033 [-0.003, +0.070], p = 0.34, not significant). A prompted Qwen3.5-4B with the JSON grammar is a useful alternative that needs no training data: it reads equally well on the held-out requests (0.856) but uses 943 input tokens per request instead of 41.
+**Confirmation on held-out data.** The adopted reader keeps its advantage on the 120 held-out requests: reading score 0.862 against 0.795 (+0.067 [+0.040, +0.097], p < 0.0001), and the pipeline's NDCG@10 rises from 0.656 to 0.689 (Table 10; +0.033 [-0.003, +0.070], p = 0.34, not significant). A prompted Qwen3.5-4B with the JSON grammar is a useful alternative that needs no training data: it reads equally well on the held-out requests (0.856) but uses 943 input tokens per request instead of 41.
 
 A local 4B model was also tried as a replacement for the paid judge. Its agreement with the audit consensus (weighted kappa 0.62) stayed below the threshold of 0.70 set in advance, so the large-model judge was kept for all reported numbers.
 
 ## 8.5 The Sri Lankan context (RQ6)
 
-The systems were run unchanged on the Lamaa World local-context dataset with the 90 local-context requests, then with adapted readers (Table 13, Figure 10).
+The systems were run unchanged on the Lamaa World local-context dataset with the 90 local-context requests, then with adapted readers (Table 12, Figure 10).
 
-**Table 13.** Local-context dataset (90 requests in Sinhala script, Singlish and Sri Lankan English; 598 products).
+**Table 12.** Local-context dataset (90 requests in Sinhala script, Singlish and Sri Lankan English; 598 products).
 
 | System | NDCG@10 [95% CI] | Violations | Reading | English / Singlish / Sinhala | Median s |
 |:---------------------------------|:---------------------|-----------:|---------:|:-------------------|--------:|
@@ -483,7 +468,7 @@ The systems were run unchanged on the Lamaa World local-context dataset with the
 - **The newer 4B model helps more.** Fine-tuned on English data only it reaches NDCG@10 0.556 (+0.109 over the 0.5B pipeline, p = 0.005); prompted, it reaches 0.586 and reads Sinhala script well (0.822).
 - **The large model is the reference to reach** (0.805) at $13.46 per 1,000 requests and a median of 5.79 s against 1.4 to 1.9 s.
 
-The selected 4B reader was chosen on English data under the rules fixed in advance, and on these requests it is not the best reader: its reading score (0.665) is below the 0.5B local-language reader (0.691) and the prompted 4B (0.771), and its interests F1 (0.248) is below even the rule reader's (0.363). It is still the configuration served, because it ranks best among the fine-tuned pipelines (0.556) and breaks the fewest constraints (13.8% against 17.0% and, for the prompted 4B, 24.0%). Of those violations nearly all are age violations (12.2% of the top-10 items, in 14 of the 90 requests; held-out: 3.4%, in 5 of 120), which is why the working system asks for the age when none was read (Section 4.6).
+The selected 4B reader was chosen on English data under the rules fixed in advance, and on these requests it is not the best reader: its reading score (0.665) is below the 0.5B local-language reader (0.691) and the prompted 4B (0.771), and its interests F1 (0.248) is below even the rule reader's (0.363). It is still the configuration served, because it ranks best among the fine-tuned pipelines (0.556) and breaks the fewest constraints (13.8% against 17.0% and, for the prompted 4B, 24.0%). Of those violations nearly all are age violations (12.2% of the top-10 items, in 14 of the 90 requests; held-out: 3.4%, in 5 of 120), which is why the working system asks for the age when none was read (Section 4.5).
 
 The remaining gap lies in the interests field, where the reader must turn Sinhala words into English search topics, and in the verifier, an English model: with local-language evidence the small writer's own text is shown more often (14.8% with the 4B reader, 18.1% with the 0.5B readers) and less reliably. Over everything shown, 3.5 to 4.1% of the small pipelines' claims on this dataset are unsupported (10.7 to 11.9% of explanations contain one), against 1.4% for the large model: above the 2% limit of the trust-first rule. This is the problem that the fine-tuned writer and quote repair of Sections 8.6 and 8.7 solve for local-language evidence.
 
@@ -491,7 +476,7 @@ The remaining gap lies in the interests field, where the reader must turn Sinhal
 
 The base writer is the weakest component, so a last round fine-tuned it. **Data.** For 3,283 training requests of the reader's data (none of them an evaluation request) the unchanged pipeline retrieved toys and selected the evidence exactly as at chat time: 1,778 examples on the Amazon data and 1,505 on the local-context data, of which 805 are Singlish or Sinhala requests. The large model, as an offline teacher, wrote each answer from that evidence under strict style rules (every sentence states a listed fact or reports one cited review quote; no judgement, no promise). An answer became a training row only if it passed the deterministic checks of the chat system; 99.7% did (3,648 of 3,660 including the validation rows), 43 of them after one rewrite. The NLI verifier accepted only 29% of these faithful answers, which again shows that it is a blunt filter, so it was recorded but not used to select rows. **Training.** LoRA (rank 16, learning rate 2e-4, 600 optimiser steps at an effective batch of 8) on the 4-bit Qwen2.5-1.5B writer took 22 minutes on the benchmark machine and 8.6 GB of wired memory; the validation loss fell from 1.79 to about 0.30. **Rule.** Before training, a decision rule was committed (`configs/explain.yaml`, commit `5eeed3c`): the fine-tuned writer replaces the template only if at most 2% of all claims shown are unsupported and at most 10% of its own shown answers contain an unsupported claim, with the gate set chosen on the development requests and confirmed once on each dataset's test set.
 
-**Table 14.** The base and the fine-tuned 1.5B writer on the same requests, toys and evidence (the explanations of the selected system), judged by the same judge. "Rule checks" is the gate set chosen on the development requests (rule check and constraint-claim rule, without the NLI verifier).
+**Table 13.** The base and the fine-tuned 1.5B writer on the same requests, toys and evidence (the explanations of the selected system), judged by the same judge. "Rule checks" is the gate set chosen on the development requests (rule check and constraint-claim rule, without the NLI verifier).
 
 | Set (explanations) | Writer | Raw claims unsupported | Own words shown, rule checks | Own answers with an unsupported claim | Claims shown unsupported |
 |:-------------------------|:-----------|-----------:|-----------:|-----------------:|-----------:|
@@ -502,7 +487,7 @@ The base writer is the weakest component, so a last round fine-tuned it. **Data.
 | Local-context (270) | base | 29.3% | 77.8% | 86.7% (182 of 210) | 23.3% |
 | Local-context (270) | fine-tuned | 10.1% | 99.6% | 49.8% (134 of 269) | 10.0% |
 
-Fine-tuning changed the writer more than any check had (Table 14). On the held-out requests its unsupported claims fell from 36.0% to 2.0%, and with the rule checks alone its own words would be shown in 98.6% of explanations with 1.9% of the claims shown unsupported, where the base writer behind the same checks shows 16.7%. On the development requests it met both limits (1.6% and 9.9%), and the rule chose the gate set without the verifier, which would have cut coverage to 24% without making the surviving answers better (10.9% with an unsupported claim).
+Fine-tuning changed the writer more than any check had (Table 13). On the held-out requests its unsupported claims fell from 36.0% to 2.0%, and with the rule checks alone its own words would be shown in 98.6% of explanations with 1.9% of the claims shown unsupported, where the base writer behind the same checks shows 16.7%. On the development requests it met both limits (1.6% and 9.9%), and the rule chose the gate set without the verifier, which would have cut coverage to 24% without making the surviving answers better (10.9% with an unsupported claim).
 
 **Decision in round 8: improved, not adopted.** On the held-out requests the fine-tuned writer met the first limit (1.9% against 2%) and missed the second narrowly: 41 of its 355 own answers (11.5%) contain an unsupported claim, against the limit of 10%. On the local-context requests, where most evidence is in Singlish or Sinhala, it is far from both limits (10.0% of claims shown, 49.8% of answers), so translating and reporting local-language quotes remains beyond a 1.5B model trained on 1,505 such examples. Under the rule the template would have stayed. It writes one answer in 0.67 s at the median.
 
@@ -510,7 +495,7 @@ Fine-tuning changed the writer more than any check had (Table 14). On the held-o
 
 Reading the 26 faulty development answers showed one pattern: the facts were right, and the errors sat in sentences that report a review, where two quotes were merged, a detail was added or the wrong review was cited. A whole-answer check cannot fix that; a sentence-level one can. **Quote repair** (`src/toyrec/explain/repair.py`) is a deterministic guard with no model. A sentence that cites a review must stay close to it: at least 85% of its content words must occur, in order, in the cited quote; otherwise the sentence is replaced by the quote itself ("One parent wrote: ..."). A sentence without a citation may only use words of the listed facts and a small neutral vocabulary; otherwise it becomes the fact sentence of the template. Because the test is lexical it works in any language: an English paraphrase of a Singlish or Sinhala quote has little overlap with it and is replaced by the original quote. The thresholds were set a priori and the round-8 limits were kept unchanged; both were committed (`3e9270f`) before any repaired text was judged.
 
-**Table 15.** The fine-tuned writer with quote repair and the rule checks, judged as shown to the parent. "Changed" is the share of answers in which the repair replaced at least one sentence.
+**Table 14.** The fine-tuned writer with quote repair and the rule checks, judged as shown to the parent. "Changed" is the share of answers in which the repair replaced at least one sentence.
 
 | Set (explanations) | Own words shown | Own answers with an unsupported claim (limit 10%) | Claims shown unsupported (limit 2%) | Changed by repair |
 |:-------------------------|-----------:|-----------------:|-----------:|-----------:|
@@ -518,13 +503,13 @@ Reading the 26 faulty development answers showed one pattern: the facts were rig
 | Held-out (360) | 98.9% | 4.8% (17 of 356) | 0.8% | 25.8% |
 | Local-context (270) | 100% | 1.1% (3 of 270) | 0.2% | 87.4% |
 
-**Decision in round 9: adopted for both datasets.** The repaired writer meets both limits on the development requests and on both test sets (Table 15): on the held-out requests 0.8% of the claims shown are unsupported, against 16.7% for the base writer behind the same rule checks and 1.9% for the large cloud model, and the answers are in the model's own words in 98.9% of cases instead of the template. It is now the default of the working system. Three things qualify the result. The held-out set was used a second time for this component, after round 8. On local-language evidence the repair replaces a sentence in 87% of the answers, so there the model mainly writes the product sentence and the reviews are quoted in the original language. And the repair alone is strong: applied to the base writer it also meets the limits (5.3% and 1.2% on held-out), but it then rewrites every answer, so fine-tuning is what makes the text natural and the repair is what makes it safe. A reversed meaning that reuses the quote's own words is not caught; the judge measures that residual.
+**Decision in round 9: adopted for both datasets.** The repaired writer meets both limits on the development requests and on both test sets (Table 14): on the held-out requests 0.8% of the claims shown are unsupported, against 16.7% for the base writer behind the same rule checks and 1.9% for the large cloud model, and the answers are in the model's own words in 98.9% of cases instead of the template. It is now the default of the working system. Three things qualify the result. The held-out set was used a second time for this component, after round 8. On local-language evidence the repair replaces a sentence in 87% of the answers, so there the model mainly writes the product sentence and the reviews are quoted in the original language. And the repair alone is strong: applied to the base writer it also meets the limits (5.3% and 1.2% on held-out), but it then rewrites every answer, so fine-tuning is what makes the text natural and the repair is what makes it safe. A reversed meaning that reuses the quote's own words is not caught; the judge measures that residual.
 
 # 9 The Working System Under Test
 
-The chat assistant of Section 4.6 was started with `final2/chat-system/run_chat.sh` and tested through its HTTP API as described in Section 5.5, with the fine-tuned reader and the fine-tuned, repaired writer serving on the benchmark machine: on the Lamaa World local-context dataset (90 requests, 26 scripted conversations, 13 stress cases, five minutes of continuous load) and on the Amazon dataset (120 held-out requests). The model-free rule system through the same interface is the baseline (Tables 16 and 17).
+The chat assistant of Section 4.5 was started with `final2/chat-system/run_chat.sh` and tested through its HTTP API as described in Section 5.5, with the fine-tuned reader and the fine-tuned, repaired writer serving on the benchmark machine: on the Lamaa World local-context dataset (90 requests, 26 scripted conversations, 13 stress cases, five minutes of continuous load) and on the Amazon dataset (120 held-out requests). The model-free rule system through the same interface is the baseline (Tables 15 and 16).
 
-**Table 16.** System test through the API: quality. "Recom." is the number of requests that received a recommendation and "asked back" the number answered with a question (for the child's age, or for more detail). Reading is the reading score over all requests. "NDCG served" is NDCG@10 over the requests that received a recommendation, "NDCG offline" the offline evaluation of the same reader over all requests; "same top 10" compares the served ranking with the offline run. "Turns" are scripted conversation turns after which the form was right, "answers" follow-up questions answered with the correct catalogue value.
+**Table 15.** System test through the API: quality. "Recom." is the number of requests that received a recommendation and "asked back" the number answered with a question (for the child's age, or for more detail). Reading is the reading score over all requests. "NDCG served" is NDCG@10 over the requests that received a recommendation, "NDCG offline" the offline evaluation of the same reader over all requests; "same top 10" compares the served ranking with the offline run. "Turns" are scripted conversation turns after which the form was right, "answers" follow-up questions answered with the correct catalogue value.
 
 <!-- SYS:quality -->
 | Configuration | Answered | Recom. | Asked back | Reading | NDCG served | NDCG offline | Same top 10 | Turns | Answers | Stress |
@@ -534,7 +519,7 @@ The chat assistant of Section 4.6 was started with `final2/chat-system/run_chat.
 | **Held-out: selected system** | 120/120 | 109 | 11 | 0.862 | 0.688 | 0.689 | 100% | - | - | - |
 <!-- /SYS:quality -->
 
-**Table 17.** System test through the API: median reading and explaining time, median and 95th-percentile total time, local tokens per answer, share of explanations in the model's own words, time to answer a burst of six simultaneous requests, and peak wired memory, mean power and peak GPU temperature of the whole machine during the run.
+**Table 16.** System test through the API: median reading and explaining time, median and 95th-percentile total time, local tokens per answer, share of explanations in the model's own words, time to answer a burst of six simultaneous requests, and peak wired memory, mean power and peak GPU temperature of the whole machine during the run.
 
 <!-- SYS:ops -->
 | Configuration | Read s | Explain s | p50 s | p95 s | Tokens | Own text | Burst s | Wired GB | Mean W | GPU °C |
@@ -546,7 +531,7 @@ The chat assistant of Section 4.6 was started with `final2/chat-system/run_chat.
 
 ![The working chat assistant in a recorded session: a request, the reply in the assistant's own words with its evidence, and follow-up questions](demo/screenshots/chat_english.png){width=80%}
 
-- **The served system is the evaluated system.** For every request that received a recommendation, on both datasets, the form and the top 10 returned by the API are identical to the offline evaluation run of the same reader (Table 16). This is a consistency check of the service, not a second evaluation.
+- **The served system is the evaluated system.** For every request that received a recommendation, on both datasets, the form and the top 10 returned by the API are identical to the offline evaluation run of the same reader (Table 15). This is a consistency check of the service, not a second evaluation.
 - **It answers in its own words, and they are checked.** 100% of the explanations on the local requests and 99.1% on the held-out requests were written by the fine-tuned writer and passed quote repair and the rule checks; the rest fell back to the template. Section 8.7 gives the judged quality of exactly these texts.
 - **It asks before it guesses.** All 90 local and all 120 held-out requests were answered. The assistant recommended toys for 80 and 109 of them and asked back in the other cases, nearly always for the child's age, which most of those requests do not state.
 - **Conversations work.** After 61 of 63 scripted turns the form was right (every Singlish and Sinhala turn; the two misses are one English conversation in which the reader filed "dolls" as an interest), all 13 follow-up questions about a shown toy were answered with the correct catalogue value, and all 40 result lists checked contained only toys within the expected age range and budget. The rule system managed 47 turns and 11 answers. These conversations were scripted by the developer and several rules were fixed on them, so the score is not a held-out result.
@@ -556,7 +541,7 @@ The chat assistant of Section 4.6 was started with `final2/chat-system/run_chat.
 
 ## 9.1 Failure modes and how the system handles them
 
-**Table 18.** Failure modes observed, how often, what the system does and what remains.
+**Table 17.** Failure modes observed, how often, what the system does and what remains.
 
 | Failure mode | Measured | Handling in the system | What remains |
 |:-----------------------------|:-----------------------------|:----------------------------------|:---------------------------|
@@ -591,9 +576,9 @@ At 3,000 requests a month (about 100 a day) the large-model service costs $34 to
 
 **Hardware.** The selected models take 5.99 GB. A 4B reader beside a 1.5B writer is the practical ceiling on a 24 GB machine when a reserve is kept for other work; 4-bit quantisation is what makes this possible.
 
-**What to run where.** The evidence supports a clear division of labour (Table 19).
+**What to run where.** The evidence supports a clear division of labour (Table 18).
 
-**Table 19.** Recommended division of labour for the store.
+**Table 18.** Recommended division of labour for the store.
 
 | Task | Recommendation | Why |
 |:--------------------------|:----------------------------------|:----------------------------------------|
@@ -658,7 +643,7 @@ The practical recommendation for Lamaa World is a hybrid by design: run the fine
 1. **Human evaluation.** A blind human-labelled sample of relevance grades, claim judgments and gold forms, and a small user study of the template against model-written explanations.
 2. **Close the local-language gap.** A multilingual embedding model and verifier, the 4B reader fine-tuned with Sinhala and Singlish rows, more local-language training data with attention to interests, and Tamil.
 3. **A pilot on live data.** The store's live catalogue and, with consent and anonymisation, real requests, with staff approving every reply.
-4. **The WhatsApp channel.** The existing API behind the store's WhatsApp Business number through an n8n workflow, hosted on a cloud virtual machine (Section 4.7).
+4. **The WhatsApp channel.** The existing API behind the store's WhatsApp Business number through an n8n workflow, hosted on a cloud virtual machine (Section 4.5).
 5. **Explanations in the parent's language.** A writer that reports Singlish and Sinhala reviews faithfully in the language of the request, and a check for distortions that reuse the quote's own words; rank unpriced items last.
 
 # References
