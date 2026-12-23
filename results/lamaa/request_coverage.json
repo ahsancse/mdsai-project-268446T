@@ -1,0 +1,16 @@
+{
+ "source": "pattern counts over the store's customer text messages; no message text",
+ "customer_text_messages": 1234,
+ "state_a_child_age": 13,
+ "state_a_budget": 16,
+ "state_age_and_budget_in_one_message": 3,
+ "ask_a_price": 226,
+ "conversations": 390,
+ "conversations_with_an_age": 13,
+ "conversations_with_age_and_budget": 3,
+ "patterns": {
+  "age": "(\\d+\\s*(years?|yrs?|y/o|awurudu|aurudu|avurudu|awrudu|month|months|masa|මාස|අවුරුදු))|((awurudu|aurudu|avurudu|අවුරුදු|age|wayasa|වයස)\\s*\\d+)",
+  "budget": "(rs\\.?\\s*\\d{3,}|\\d{3,}\\s*(/=|/-|ta adu|ට අඩු)|budget|under\\s*\\d{3,}|\\d+\\s*k\\b|රු\\.?\\s*\\d{3,})",
+  "price_question": "(price|kiyada|keeyada|ganana|mila|කීයද|ගාන|how much)"
+ }
+}

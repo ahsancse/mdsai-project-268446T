@@ -200,7 +200,7 @@ def fig_round6_readers(stage_b: str = "round_6/stage_b"):
             ax.annotate(f"{name}  {x['form_score5']:.3f}", (x["latency_p95_s"], x["form_score5"]),
                         xytext=(-8 if left else 8, -3), textcoords="offset points", fontsize=8, color=INK,
                         ha="right" if left else "left")
-    style(ax, "Reading quality and latency of local readers (498 development rows)",
+    style(ax, "Reading quality and latency of candidate readers (498 validation rows)",
           "95th-percentile latency per request (s)")
     ax.grid(axis="y", color=GRID, linewidth=0.8)
     ax.set_ylabel("form_score5 (mean of five fields)", color=INK2, fontsize=9)
