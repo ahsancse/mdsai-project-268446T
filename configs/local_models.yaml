@@ -111,6 +111,7 @@ reader_conditions:
   q8_json: {format: gguf, quant: q8_0, prompt: guide_v3_fs4, constrained: true}      # quantisation check (Q8_0 vs Q4_K_M)
   srv_si: {format: mlx, quant: 4bit, prompt: finetuned, constrained: false, adapter: extractor_lora_distil_v4_si}   # M2 recipe + Sinhala/Singlish rows
   srv_v5: {format: mlx, quant: 4bit, prompt: finetuned, constrained: false, adapter: extractor_lora_local_v5}       # round 10: + requests modelled for the Sri Lankan context
+  srv_v5b: {format: mlx, quant: 4bit, prompt: finetuned, constrained: false, adapter: extractor_lora_local_v5b}     # round 10b: + follow-up fragments
 
 round6:
   dev: {reader_rows: data/training/extractor_distil_v3/valid.jsonl, writer_requests: 60, determinism_rows: 50, parity_rows: 100}

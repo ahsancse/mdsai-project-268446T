@@ -1,0 +1,16 @@
+{
+ "src": "data/training/extractor_local_v5",
+ "seed": 42,
+ "fragments": 462,
+ "dropped_for_leak": 10,
+ "valid_rows": {
+  "source": 691,
+  "added": 42,
+  "total": 733
+ },
+ "train_rows": {
+  "source": 6345,
+  "added": 420,
+  "total": 6765
+ }
+}

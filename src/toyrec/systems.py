@@ -102,3 +102,10 @@ SYSTEMS.update({
     "M10_v5_ml": System("M10_v5_ml", extractor="slm", extractor_opts=_r6_reader_opts(_R10_KEY, _R10["reader"]["condition"]),
                         dense_variant=_R10_ML, **_RET),
 })
+# the round-10 reader in the full pipeline (writer settings as M6_r; the chat serves it with the adopted writer)
+SYSTEMS["M10_final"] = System("M10_final", extractor="slm", extractor_opts=_r6_reader_opts(_R10_KEY, _R10["reader"]["condition"]),
+                              explainer="slm", writer_opts=dict(load("explain")["final_small_writer"]), **_RET)
+# round 10b: the same reader trained with follow-up fragments as well (scripts/training_data/add_fragment_rows.py)
+SYSTEMS["M10_v5b"] = System("M10_v5b", extractor="slm", extractor_opts=_r6_reader_opts(_R10_KEY, "srv_v5b"), **_RET)
+SYSTEMS["M10b_final"] = System("M10b_final", extractor="slm", extractor_opts=_r6_reader_opts(_R10_KEY, "srv_v5b"),
+                               explainer="slm", writer_opts=dict(load("explain")["final_small_writer"]), **_RET)

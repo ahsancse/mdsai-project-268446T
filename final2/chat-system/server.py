@@ -41,7 +41,7 @@ from toyrec.pipeline import is_local, warm_up
 from toyrec.systems import SYSTEMS
 
 HERE = Path(__file__).resolve().parent
-ALLOWED = ("M6_r", "M_slm_si_final", "M_slm_final", "M_rules_final")     # local systems only: no cloud call at request time
+ALLOWED = ("M6_r", "M10_final", "M10b_final", "M_slm_si_final", "M_slm_final", "M_rules_final")     # local systems only: no cloud call at request time
 NAME = os.environ.get("TOYREC_CHAT_SYSTEM", "M6_r")
 if NAME not in ALLOWED:
     raise SystemExit(f"TOYREC_CHAT_SYSTEM must be one of {ALLOWED}")

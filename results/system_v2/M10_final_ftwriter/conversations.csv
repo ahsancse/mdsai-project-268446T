@@ -1,0 +1,64 @@
+conversation,language,turn,http,type,expected,form,carried,correct,results_fit,is_answer,wall_s
+c01,english,1,200,recommendation,"{""child_age_years"": 5, ""budget_max_lkr"": 5000}","{""child_age_years"": 5.0, ""budget_max_lkr"": 5000.0, ""interests"": [""cars""], ""product_type"": null, ""avoid"": []}",[],True,True,False,1.859
+c01,english,2,200,recommendation,"{""child_age_years"": 5, ""budget_max_lkr"": 2000}","{""child_age_years"": 5.0, ""budget_max_lkr"": 2000.0, ""interests"": [""small animals""], ""product_type"": null, ""avoid"": []}","[""child_age_years""]",True,True,False,2.269
+c02,english,1,200,recommendation,"{""child_age_years"": 3, ""product_type"": ""dolls""}","{""child_age_years"": 3.0, ""budget_max_lkr"": null, ""interests"": [""dolls""], ""product_type"": null, ""avoid"": []}",[],False,True,False,2.072
+c02,english,2,200,recommendation,"{""child_age_years"": 3, ""budget_max_lkr"": 4000, ""product_type"": ""dolls""}","{""child_age_years"": 3.0, ""budget_max_lkr"": 4000.0, ""interests"": [""building""], ""product_type"": null, ""avoid"": []}","[""child_age_years""]",False,True,False,2.142
+c02,english,3,200,recommendation,"{""child_age_years"": 3, ""budget_max_lkr"": 4000, ""avoid"": [""small_parts""]}","{""child_age_years"": 3.0, ""budget_max_lkr"": 4000.0, ""interests"": [""building""], ""product_type"": null, ""avoid"": [""small_parts""]}","[""child_age_years"", ""budget_max_lkr"", ""interests"", ""product_type""]",True,True,False,2.256
+c03,english,1,200,recommendation,"{""child_age_years"": 6, ""product_type"": ""building""}","{""child_age_years"": 6.0, ""budget_max_lkr"": null, ""interests"": [""building blocks""], ""product_type"": ""building"", ""avoid"": []}",[],True,True,False,2.192
+c03,english,2,200,recommendation,"{""child_age_years"": 8, ""product_type"": ""building""}","{""child_age_years"": 8.0, ""budget_max_lkr"": null, ""interests"": [""building blocks""], ""product_type"": ""building"", ""avoid"": []}","[""interests"", ""product_type""]",True,True,False,2.278
+c04,english,1,200,recommendation,"{""child_age_years"": 7, ""budget_max_lkr"": 3000, ""product_type"": ""puzzles""}","{""child_age_years"": 7.0, ""budget_max_lkr"": 3000.0, ""interests"": [""puzzle""], ""product_type"": ""puzzles"", ""avoid"": []}",[],True,True,False,2.187
+c04,english,2,200,recommendation,"{""child_age_years"": 7, ""budget_max_lkr"": 3000, ""product_type"": ""games""}","{""child_age_years"": 7.0, ""budget_max_lkr"": 3000.0, ""interests"": [""board game""], ""product_type"": ""games"", ""avoid"": []}","[""child_age_years"", ""budget_max_lkr""]",True,True,False,2.016
+c05,english,1,200,recommendation,"{""child_age_years"": 2, ""avoid"": [""noise""]}","{""child_age_years"": 2.0, ""budget_max_lkr"": null, ""interests"": [], ""product_type"": null, ""avoid"": [""noise""]}",[],True,True,False,1.963
+c05,english,2,200,recommendation,"{""child_age_years"": 2, ""avoid"": [""batteries"", ""noise""]}","{""child_age_years"": 2.0, ""budget_max_lkr"": null, ""interests"": [], ""product_type"": null, ""avoid"": [""batteries"", ""noise""]}","[""child_age_years"", ""avoid""]",True,,False,2.063
+c06,singlish,1,200,recommendation,"{""child_age_years"": 5}","{""child_age_years"": 5.0, ""budget_max_lkr"": null, ""interests"": [""remote control car""], ""product_type"": ""vehicles"", ""avoid"": []}",[],True,True,False,2.167
+c06,singlish,2,200,recommendation,"{""child_age_years"": 5, ""budget_max_lkr"": 3000}","{""child_age_years"": 5.0, ""budget_max_lkr"": 3000.0, ""interests"": [""soft toys""], ""product_type"": null, ""avoid"": []}","[""child_age_years""]",True,True,False,2.213
+c07,singlish,1,200,recommendation,"{""child_age_years"": 4, ""product_type"": ""dolls""}","{""child_age_years"": 4.0, ""budget_max_lkr"": null, ""interests"": [""doll set""], ""product_type"": ""dolls"", ""avoid"": []}",[],True,True,False,2.084
+c07,singlish,2,200,recommendation,"{""child_age_years"": 4, ""budget_max_lkr"": 2500, ""product_type"": ""dolls""}","{""child_age_years"": 4.0, ""budget_max_lkr"": 2500.0, ""interests"": [""soft toys""], ""product_type"": null, ""avoid"": []}","[""child_age_years""]",False,True,False,2.308
+c08,singlish,1,200,recommendation,"{""child_age_years"": 1}","{""child_age_years"": 1.0, ""budget_max_lkr"": null, ""interests"": [""learning toy""], ""product_type"": null, ""avoid"": []}",[],True,True,False,2.06
+c08,singlish,2,200,recommendation,"{""child_age_years"": 1, ""budget_max_lkr"": 5000}","{""child_age_years"": 5.0, ""budget_max_lkr"": 5000.0, ""interests"": [""wooden puzzle""], ""product_type"": ""puzzles"", ""avoid"": []}",[],False,False,False,2.211
+c09,sinhala,1,200,recommendation,"{""child_age_years"": 6}","{""child_age_years"": 6.0, ""budget_max_lkr"": null, ""interests"": [""soft toys""], ""product_type"": null, ""avoid"": []}",[],True,True,False,2.399
+c09,sinhala,2,200,recommendation,"{""child_age_years"": 6, ""budget_max_lkr"": 4000}","{""child_age_years"": 6.0, ""budget_max_lkr"": 4000.0, ""interests"": [""supermarket"", ""pretend play""], ""product_type"": null, ""avoid"": []}","[""child_age_years""]",True,True,False,2.151
+c10,sinhala,1,200,recommendation,"{""child_age_years"": 3}","{""child_age_years"": 3.0, ""budget_max_lkr"": null, ""interests"": [""building blocks""], ""product_type"": ""building"", ""avoid"": []}",[],True,True,False,2.089
+c10,sinhala,2,200,recommendation,"{""child_age_years"": 3, ""budget_max_lkr"": 2500}","{""child_age_years"": 3.0, ""budget_max_lkr"": 2500.0, ""interests"": [""soft toys""], ""product_type"": null, ""avoid"": []}","[""child_age_years""]",True,True,False,2.401
+c11,english,1,200,prompt,null,null,null,True,,False,0.001
+c11,english,2,200,recommendation,"{""child_age_years"": 9, ""budget_max_lkr"": 3500, ""product_type"": ""arts_crafts""}","{""child_age_years"": 9.0, ""budget_max_lkr"": 3500.0, ""interests"": [""art set""], ""product_type"": ""baby_toddler"", ""avoid"": []}",[],False,True,False,2.102
+c11,english,3,200,prompt,null,null,null,True,,False,0.001
+c12,english,1,200,recommendation,"{""child_age_years"": 10, ""product_type"": ""outdoor""}","{""child_age_years"": 10.0, ""budget_max_lkr"": null, ""interests"": [""outdoor play""], ""product_type"": ""outdoor"", ""avoid"": []}",[],True,True,False,2.068
+c12,english,2,200,recommendation,"{""child_age_years"": 10, ""budget_max_lkr"": 8000, ""product_type"": ""outdoor"", ""avoid"": [""mess""]}","{""child_age_years"": 10.0, ""budget_max_lkr"": 8000.0, ""interests"": [""outdoor play""], ""product_type"": ""outdoor"", ""avoid"": [""mess""]}","[""child_age_years""]",True,True,False,2.123
+c13,english,1,200,recommendation,"{""child_age_years"": 2, ""budget_max_lkr"": 3000, ""product_type"": ""plush""}","{""child_age_years"": 2.0, ""budget_max_lkr"": 3000.0, ""interests"": [""soft toy""], ""product_type"": ""plush"", ""avoid"": []}",[],True,True,False,2.48
+c13,english,2,200,prompt,null,null,null,True,,False,0.002
+c13,english,3,200,recommendation,"{""child_age_years"": 2, ""budget_max_lkr"": 2000, ""product_type"": ""plush""}","{""child_age_years"": 2.0, ""budget_max_lkr"": 2000.0, ""interests"": [""soft toys""], ""product_type"": null, ""avoid"": []}","[""child_age_years""]",False,True,False,2.305
+c14,singlish,1,200,recommendation,"{""child_age_years"": 7, ""product_type"": ""puzzles""}","{""child_age_years"": 7.0, ""budget_max_lkr"": null, ""interests"": [""puzzles""], ""product_type"": ""puzzles"", ""avoid"": []}",[],True,True,False,2.175
+c14,singlish,2,200,prompt,null,null,null,True,,False,0.002
+c14,singlish,3,200,recommendation,"{""child_age_years"": 7, ""budget_max_lkr"": 2000, ""product_type"": ""puzzles""}","{""child_age_years"": 7.0, ""budget_max_lkr"": 2000.0, ""interests"": [""soft toys""], ""product_type"": null, ""avoid"": []}","[""child_age_years""]",False,True,False,2.292
+c15,english,1,200,prompt,"{""budget_max_lkr"": 3000}","{""child_age_years"": null, ""budget_max_lkr"": 3000.0, ""interests"": [""doll""], ""product_type"": ""dolls"", ""avoid"": []}",[],True,,False,0.189
+c15,english,2,200,recommendation,"{""child_age_years"": 4, ""budget_max_lkr"": 3000}","{""child_age_years"": 4.0, ""budget_max_lkr"": 3000.0, ""interests"": [""doll""], ""product_type"": ""dolls"", ""avoid"": []}","[""budget_max_lkr"", ""interests"", ""product_type""]",True,True,False,2.123
+c16,singlish,1,200,prompt,{},"{""child_age_years"": null, ""budget_max_lkr"": null, ""interests"": [""remote control car""], ""product_type"": ""vehicles"", ""avoid"": []}",[],True,,False,0.171
+c16,singlish,2,200,recommendation,"{""child_age_years"": 6}","{""child_age_years"": 6.0, ""budget_max_lkr"": null, ""interests"": [""remote control car""], ""product_type"": ""vehicles"", ""avoid"": []}","[""interests"", ""product_type""]",True,True,False,2.078
+n01,english,1,200,recommendation,"{""child_age_years"": 5, ""budget_max_lkr"": 5000}","{""child_age_years"": 5.0, ""budget_max_lkr"": 5000.0, ""interests"": [""cars""], ""product_type"": null, ""avoid"": []}",[],True,True,False,1.851
+n01,english,2,200,answer,null,null,null,True,,True,0.002
+n01,english,3,200,answer,null,null,null,True,,True,0.003
+n02,english,1,200,recommendation,"{""child_age_years"": 7, ""budget_max_lkr"": 3000}","{""child_age_years"": 7.0, ""budget_max_lkr"": 3000.0, ""interests"": [], ""product_type"": ""puzzles"", ""avoid"": []}",[],True,True,False,2.253
+n02,english,2,200,answer,null,null,null,True,,True,0.002
+n02,english,3,200,answer,null,null,null,True,,True,0.002
+n03,english,1,200,recommendation,"{""child_age_years"": 6}","{""child_age_years"": 6.0, ""budget_max_lkr"": null, ""interests"": [""building blocks""], ""product_type"": ""building"", ""avoid"": []}",[],True,True,False,2.192
+n03,english,2,200,answer,null,null,null,True,,True,0.003
+n04,english,1,200,recommendation,"{""child_age_years"": 2, ""budget_max_lkr"": 3000}","{""child_age_years"": 2.0, ""budget_max_lkr"": 3000.0, ""interests"": [""soft toy""], ""product_type"": ""plush"", ""avoid"": []}",[],True,True,False,2.491
+n04,english,2,200,recommendation,null,"{""child_age_years"": 2.0, ""budget_max_lkr"": 3000.0, ""interests"": [""soft toy""], ""product_type"": ""plush"", ""avoid"": []}",[],True,,True,2.044
+n04,english,3,200,answer,null,null,null,True,,True,0.002
+n05,english,1,200,recommendation,"{""child_age_years"": 9, ""budget_max_lkr"": 3500}","{""child_age_years"": 9.0, ""budget_max_lkr"": 3500.0, ""interests"": [""art set""], ""product_type"": ""baby_toddler"", ""avoid"": []}",[],True,True,False,2.106
+n05,english,2,200,prompt,null,null,null,True,,False,0.001
+n05,english,3,200,answer,null,null,null,True,,True,0.002
+n06,english,1,200,recommendation,"{""child_age_years"": 10}","{""child_age_years"": 10.0, ""budget_max_lkr"": null, ""interests"": [""outdoor play""], ""product_type"": ""outdoor"", ""avoid"": []}",[],True,True,False,2.063
+n06,english,2,200,prompt,null,null,null,True,,False,0.001
+n06,english,3,200,prompt,null,null,null,True,,False,0.18
+n07,singlish,1,200,recommendation,"{""child_age_years"": 5}","{""child_age_years"": 5.0, ""budget_max_lkr"": null, ""interests"": [""remote control car""], ""product_type"": ""vehicles"", ""avoid"": []}",[],True,True,False,2.162
+n07,singlish,2,200,answer,null,null,null,True,,True,0.002
+n07,singlish,3,200,recommendation,null,"{""child_age_years"": 5.0, ""budget_max_lkr"": null, ""interests"": [""remote control car""], ""product_type"": ""vehicles"", ""avoid"": []}",[],True,,True,1.892
+n08,singlish,1,200,recommendation,"{""child_age_years"": 4}","{""child_age_years"": 4.0, ""budget_max_lkr"": null, ""interests"": [""doll set""], ""product_type"": ""dolls"", ""avoid"": []}",[],True,True,False,2.091
+n08,singlish,2,200,answer,null,null,null,True,,True,0.003
+n09,sinhala,1,200,recommendation,"{""child_age_years"": 6}","{""child_age_years"": 6.0, ""budget_max_lkr"": null, ""interests"": [""soft toys""], ""product_type"": null, ""avoid"": []}",[],True,True,False,2.405
+n09,sinhala,2,200,answer,null,null,null,True,,True,0.002
+n10,english,1,200,recommendation,"{""child_age_years"": 3}","{""child_age_years"": 3.0, ""budget_max_lkr"": null, ""interests"": [""animals""], ""product_type"": null, ""avoid"": []}",[],True,True,False,2.018
+n10,english,2,200,answer,null,null,null,True,,True,0.002
+n10,english,3,200,recommendation,"{""child_age_years"": 3, ""budget_max_lkr"": 2000}","{""child_age_years"": 3.0, ""budget_max_lkr"": 2000.0, ""interests"": [""soft toys""], ""product_type"": null, ""avoid"": []}","[""child_age_years""]",True,True,False,2.456
