@@ -14,7 +14,8 @@ writer: {amazon: finetuned, local: finetuned}
 # The Singlish and Sinhala strings are short on purpose and are TO BE REVIEWED BY A NATIVE SPEAKER.
 singlish_markers: [oni, ekak, eka, puthata, duwata, babata, lamayata, thiyenawada, tiyenawada, thiyanawada, kiyada,
                    awurudu, aurudu, avurudu, adu, wage, mage, monawada, mokadda, hoda, honda, puluwanda, denna,
-                   ganna, ewanna, karanna, thawa, wena, nadda, kohomada, ganana, wisthara]
+                   ganna, ewanna, karanna, thawa, wena, nadda, kohomada, ganana, wisthara, karanawada, ewannako, aduwen,
+                   tikak, galapena, meka, putha, duwa, mila, salli, lamaya]
 phrases:
   english:
     welcome: "Hi! I'm the Lamaa World toy assistant. Tell me who the toy is for - the child's age, what they like, and your budget if you have one. You can write in English, Singlish or Sinhala."
@@ -93,6 +94,9 @@ phrases:
     rating: "{title} - rating {rating}."
     cheapest: "Me walin aduma mila number {rank}: {title}, {price}."
     all_prices: "Mila mehemai:"
+    all_ages: "Galapena wayas mehemai:"
+    all_ratings: "Ratings mehemai:"
+    which_one: "Oya kiyanne mona toy ekada? Number eka kiyanna, udaharanayak: number 2."
     bad_ref: "Mama danata toys {shown} pennuwa (1 sita {shown}). Oya kiyanne mokakda?"
     field_names: {child_age_years: wayasa, budget_max_lkr: budget eka, interests: kamathi dewal, product_type: toy wargaya, avoid: epa dewal}
   sinhala:
@@ -120,4 +124,7 @@ phrases:
     rating: "{title} - ඇගයීම {rating}."
     cheapest: "මේවායින් අඩුම මිල අංක {rank}: {title}, {price}."
     all_prices: "මිල ගණන් මෙන්න:"
+    all_ages: "ගැළපෙන වයස් මෙන්න:"
+    all_ratings: "ඇගයීම් මෙන්න:"
+    which_one: "ඔබ කියන්නේ කුමන සෙල්ලම් බඩුවද? අංකය කියන්න, උදාහරණයක්: අංක 2."
     bad_ref: "මම දැනට සෙල්ලම් බඩු {shown}ක් පෙන්නුවා (1 සිට {shown}). ඔබ කියන්නේ කුමක්ද?"

@@ -39,7 +39,7 @@ NEED_MORE = ("I could not read an age, an interest or a kind of toy from that. C
              "what they like?")
 STORE_TOPIC = re.compile(r"\b(deliver\w*|courier|shipping|order\w*|track\w*|payment|pay|cod|cash on delivery|warranty|"
                          r"returns?|refund\w*|exchange|address|location|branch|opening hours|open|close[sd]?|"
-                         r"charges?)\b|ඩිලිවරි|ඇණවුම|ගෙවීම", re.I)
+                         r"installments?|fees?)\b|ඩිලිවරි|ඇණවුම|ගෙවීම|ගෙදරටම", re.I)   # "charge" alone is not a store word: "can it be charged?" asks about the toy
 STORE_MAX_WORDS = 8                   # store questions are short; a long message with such a word is read as a request
 STORE = ("That is a question for the store team (orders, delivery, payment, stock). Please contact Lamaa World directly. "
          "I can help you choose a toy: tell me the child's age and what they like.")
@@ -211,11 +211,15 @@ ATTRIBUTE = {                                   # the first that matches decides
     "why": re.compile(r"\b(why|reason|what (do|did) (parents|people|reviewers|others|customers) (say|think)|reviews?( say)?|evidence|aei)\b|ඇයි|අදහස්", re.I),
     "price": re.compile(r"\b(prices?|cost|costs|how much|kiyada|keeyada|ganana|mila)\b|මිල|කීයද|ගණන", re.I),
     "stock": re.compile(r"\b(in stock|stock|available|availability|thiyenawada|tiyenawada|thiyanawada)\b|තියෙනවද|තොග", re.I),
-    "batteries": re.compile(r"\bbatter(y|ies)\b|බැටරි", re.I),
+    "batteries": re.compile(r"\b(batter(y|ies)|recharg\w*|charging|charge (karanna|karanne|wenawada))\b|බැටරි|චාජ්|charge කරන්න", re.I),
     "age": re.compile(r"\b(what ages?|age range|which ages?|suitable for|ok for|okay for|good for|recommended age|wayasa)\b|වයස", re.I),
     "rating": re.compile(r"\b(rating|ratings|rated|stars?|score)\b|ඇගයීම", re.I),
     "about": re.compile(r"\b(tell me (more )?about|more (about|on|info|details)|details?|describe|about (the|number|#)|what is|wisthara)\b|විස්තර", re.I),
 }
+# an age or a budget stated in Sinhala or Singlish forms that the rule reader does not read: such a message is a
+# request for the reader, even if it also contains a word like "thiyenawada" (is there ...?)
+LOCAL_FACT = re.compile(r"අවුරුදු\s*\d+|\d+\s*(යි|ක්)?\s*අවුරුදු|මාස\s*\d+|\d+\s*මාස|රු\.?\s*\d{3,}|\d{3,}\s*ට\b|"
+                        r"\b(awurudu|aurudu|avurudu|awrudu|masa|age)\s*\d+|\b\d+\s*(awurudu|aurudu|avurudu|awrudu)\b", re.I)
 _ORDINALS = [("first", "1st", "palaweni", "palamu", "පළමු"), ("second", "2nd", "deweni", "දෙවෙනි", "දෙවන"),
              ("third", "3rd", "thunweni", "තුන්වෙනි", "තුන්වන"), ("fourth", "4th", "hatharaweni", "හතරවෙනි", "හතරවන"),
              ("fifth", "5th", "pasweni", "පස්වෙනි"), ("sixth", "6th", "hayaweni", "හයවෙනි"),
@@ -389,7 +393,7 @@ def follow_up(text: str, session: Session, system: System, lang: str, on_status)
         session.form, session.ranked, session.shown, session.page = None, [], 0, []
         return _reply("prompt", phrase("reset", lang), session, intent="reset", lang=lang, suggestions=[])
     read = rules.extract(text)
-    if read.child_age_years is not None or read.budget_max_lkr is not None or read.avoid:
+    if read.child_age_years is not None or read.budget_max_lkr is not None or read.avoid or LOCAL_FACT.search(text):
         return None                                       # states an age, a budget or a constraint: a request
     if is_store_question(text) and not refs(text, session)[0]:
         return None                                       # delivery, orders, payment: the store's answer, not a toy fact

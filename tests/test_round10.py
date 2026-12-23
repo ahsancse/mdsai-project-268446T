@@ -58,3 +58,18 @@ def test_dense_variants_and_systems():
     assert SYSTEMS["M10_v5_ml"].extractor_opts["adapter"] == "extractor_lora_local_v5"
     assert SYSTEMS["M_slm_si_final"].dense_variant == ""                  # existing systems are unchanged
     assert not Path(load("round10")["data"]["out"]).parts[0] == "eval"
+
+
+def test_chat_routes_local_language_messages():
+    """Message types of the founder's WhatsApp lead file (round 10): a question whether a toy can be charged is about
+    the toy, not about delivery charges; a Sinhala or Singlish message that states an age or a budget is a request."""
+    from toyrec import chat
+    assert chat.is_store_question("Delivery charge eka kiyada?") and chat.is_store_question("COD thiyenawada?")
+    assert chat.is_store_question("Delivery ගෙදරටම කරනවද?")
+    assert not chat.is_store_question("මේක charge කරන්න පුළුවන්ද?") and not chat.is_store_question("Recharge karanna puluwanda?")
+    assert chat.ATTRIBUTE["batteries"].search("Recharge karanna puluwanda?") and chat.ATTRIBUTE["batteries"].search("මේක charge කරන්න පුළුවන්ද?")
+    for text in ("පුතාට අවුරුදු 4යි. ගැලපෙන toy එකක් තියෙනවද?", "රු. 7000ට අඩුවෙන් තියෙන toys ටිකක් එවන්නකෝ.",
+                 "duwata awurudu 6 toy ekak thiyenawada"):
+        assert chat.LOCAL_FACT.search(text), text
+    assert not chat.LOCAL_FACT.search("මේක stock තියෙනවද?") and not chat.LOCAL_FACT.search("Price eka kiyada?")
+    assert chat.language("Home delivery karanawada?") == "singlish"
