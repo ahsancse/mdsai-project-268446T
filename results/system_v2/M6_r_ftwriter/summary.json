@@ -1,0 +1,136 @@
+{
+ "system": "M6_r",
+ "health": {
+  "status": "ok",
+  "reason": null,
+  "ready_s": 9.3,
+  "system": "M6_r",
+  "dataset": "local",
+  "reader": "Qwen3.5-4B (mlx 4bit, LoRA extractor_lora_r6_q35_4b)",
+  "writer": "mlx-community/Qwen2.5-1.5B-Instruct-4bit + LoRA writer_lora_v1",
+  "verifier": null,
+  "explanations": "fine-tuned writer behind the rule checks, template fallback",
+  "products": 598,
+  "reviews": 10410,
+  "cloud_calls": 0,
+  "writer_mode": "finetuned"
+ },
+ "server_runs": {
+  "requests": "reader_q35_4b_mlx_4bit_20261223_081324",
+  "conversations": "reader_q35_4b_mlx_4bit_20261223_081324",
+  "robustness": "reader_q35_4b_mlx_4bit_20261223_081324",
+  "concurrency": "reader_q35_4b_mlx_4bit_20261223_081324",
+  "sustained": "reader_q35_4b_mlx_4bit_20261223_081324"
+ },
+ "requests_lamaa": {
+  "split": "lamaa",
+  "n": 90,
+  "http_200": 90,
+  "recommendations": 80,
+  "asked_for_age": 0,
+  "asked_other": 10,
+  "gold_form_has_no_age": 8,
+  "ndcg@10_recommended_only": [
+   0.5702,
+   0.4902,
+   0.6503
+  ],
+  "form_score5": [
+   0.6651,
+   0.6254,
+   0.7053
+  ],
+  "form_scored": 90,
+  "ndcg@10": [
+   0.5069,
+   0.4273,
+   0.5864
+  ],
+  "unjudged@10": 0.0,
+  "latency_s": {
+   "extract_s": {
+    "p50": 0.746,
+    "p95": 0.85,
+    "max": 0.886
+   },
+   "retrieve_s": {
+    "p50": 0.024,
+    "p95": 0.032,
+    "max": 0.054
+   },
+   "explain_s": {
+    "p50": 2.05,
+    "p95": 2.295,
+    "max": 2.392
+   },
+   "total_s": {
+    "p50": 2.813,
+    "p95": 3.152,
+    "max": 3.285
+   },
+   "wall_s": {
+    "p50": 2.817,
+    "p95": 3.158,
+    "max": 3.291
+   }
+  },
+  "local_tokens_mean": 1085.3,
+  "cloud_tokens_total": 0,
+  "own_text_share": 1.0,
+  "reader_fallbacks": 0,
+  "relaxed": 0,
+  "form_score5_by_group": {
+   "english": 0.8186,
+   "singlish": 0.6073,
+   "sinhala": 0.64
+  },
+  "parity_with_offline_run": {
+   "offline": "results/round_local/final",
+   "identical_form": 1.0,
+   "identical_top10": 1.0,
+   "identical_top3": 1.0,
+   "offline_ndcg@10": 0.5558,
+   "offline_form_score5": 0.6651
+  }
+ },
+ "conversations": {
+  "answer_turns": 13,
+  "answers_correct": 13,
+  "result_lists_checked": 40,
+  "result_lists_within_age_and_budget": 40,
+  "conversations": 26,
+  "turns": 63,
+  "turns_correct": 61,
+  "follow_up_turns": 37,
+  "follow_up_correct": 36,
+  "conversations_all_turns_correct": 25,
+  "turns_correct_by_language": {
+   "english": "39/41",
+   "singlish": "16/16",
+   "sinhala": "6/6"
+  }
+ },
+ "robustness": {
+  "stress_cases": 13,
+  "answered_http_200": 13,
+  "expectations_met": 11,
+  "malformed_handled": "4/4",
+  "healthy_after": true
+ },
+ "sustained": {
+  "seconds": 300,
+  "requests": 122,
+  "http_200": 122,
+  "requests_per_minute": 24.4,
+  "wall_s_p50": 2.701,
+  "wall_s_p95": 2.877,
+  "wall_s_p95_second_half": 2.821
+ },
+ "concurrency": {
+  "simultaneous_requests": 6,
+  "answered": 6,
+  "burst_s": 16.08,
+  "wall_s_max": 16.079,
+  "requests_per_minute": 22.4
+ }
+}

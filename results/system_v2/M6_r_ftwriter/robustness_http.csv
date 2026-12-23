@@ -1,0 +1,5 @@
+case,http,handled
+not_json,422,True
+wrong_type,422,True
+no_body,422,True
+5000_characters,200,True

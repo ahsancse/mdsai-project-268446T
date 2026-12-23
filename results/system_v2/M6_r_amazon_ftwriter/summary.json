@@ -1,0 +1,100 @@
+{
+ "system": "M6_r",
+ "health": {
+  "status": "ok",
+  "reason": null,
+  "ready_s": 10.9,
+  "system": "M6_r",
+  "dataset": "amazon",
+  "reader": "Qwen3.5-4B (mlx 4bit, LoRA extractor_lora_r6_q35_4b)",
+  "writer": "mlx-community/Qwen2.5-1.5B-Instruct-4bit + LoRA writer_lora_v1",
+  "verifier": null,
+  "explanations": "fine-tuned writer behind the rule checks, template fallback",
+  "products": 33952,
+  "reviews": 648752,
+  "cloud_calls": 0,
+  "writer_mode": "finetuned"
+ },
+ "server_runs": {
+  "requests": "reader_q35_4b_mlx_4bit_20261223_082723",
+  "concurrency": "reader_q35_4b_mlx_4bit_20261223_082723"
+ },
+ "requests_test": {
+  "split": "test",
+  "n": 120,
+  "http_200": 120,
+  "recommendations": 109,
+  "asked_for_age": 0,
+  "asked_other": 11,
+  "gold_form_has_no_age": 11,
+  "ndcg@10_recommended_only": [
+   0.688,
+   0.6404,
+   0.7336
+  ],
+  "form_score5": [
+   0.8621,
+   0.8378,
+   0.8854
+  ],
+  "form_scored": 120,
+  "ndcg@10": [
+   0.6249,
+   0.5692,
+   0.6791
+  ],
+  "unjudged@10": 0.0,
+  "latency_s": {
+   "extract_s": {
+    "p50": 0.764,
+    "p95": 0.898,
+    "max": 0.982
+   },
+   "retrieve_s": {
+    "p50": 0.03,
+    "p95": 0.076,
+    "max": 0.087
+   },
+   "explain_s": {
+    "p50": 2.035,
+    "p95": 2.272,
+    "max": 2.369
+   },
+   "total_s": {
+    "p50": 2.842,
+    "p95": 3.161,
+    "max": 3.25
+   },
+   "wall_s": {
+    "p50": 2.856,
+    "p95": 3.176,
+    "max": 3.264
+   }
+  },
+  "local_tokens_mean": 1248.8,
+  "cloud_tokens_total": 0,
+  "own_text_share": 0.9908,
+  "reader_fallbacks": 1,
+  "relaxed": 0,
+  "form_score5_by_group": {
+   "easy": 0.9158,
+   "hard": 0.8586,
+   "medium": 0.8548
+  },
+  "parity_with_offline_run": {
+   "offline": "results/round_test/final",
+   "identical_form": 1.0,
+   "identical_top10": 1.0,
+   "identical_top3": 1.0,
+   "offline_ndcg@10": 0.6888,
+   "offline_form_score5": 0.8621
+  }
+ },
+ "concurrency": {
+  "simultaneous_requests": 6,
+  "answered": 6,
+  "burst_s": 16.72,
+  "wall_s_max": 16.721,
+  "requests_per_minute": 21.5
+ }
+}
