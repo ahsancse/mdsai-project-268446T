@@ -1,0 +1,3 @@
+requests,n,original_reader,local_v5_reader,diff,ci_lo,ci_hi,wilcoxon_p
+development,90,0.8399,0.8709,0.031,0.0058,0.0573,0.0183
+held-out test,120,0.7946,0.8265,0.0319,0.0077,0.0567,0.0599

@@ -2,6 +2,7 @@
 # Start the Lamaa World chat assistant (natural chat, v2) on this machine: http://127.0.0.1:8000
 #
 #   final2/chat-system/run_chat.sh                 # selected system: fine-tuned Qwen3.5-4B reader, evidence template
+#   SYSTEM=M10_v5         final2/chat-system/run_chat.sh   # 0.5B reader trained with requests modelled for the local context (round 10)
 #   SYSTEM=M_slm_si_final final2/chat-system/run_chat.sh   # 0.5B reader trained with Sinhala and Singlish rows
 #   SYSTEM=M_slm_final    final2/chat-system/run_chat.sh   # 0.5B reader, in-process (no model server)
 #   SYSTEM=M_rules_final  final2/chat-system/run_chat.sh   # no language model at all (rules + evidence template)
@@ -25,6 +26,7 @@ APP=("$PY" -m uvicorn server:app --app-dir final2/chat-system --host 127.0.0.1 -
 case "$TOYREC_CHAT_SYSTEM" in
   M6_r)           SPEC="reader:q35_4b:mlx:4bit:extractor_lora_r6_q35_4b" ;;
   M_slm_si_final) SPEC="reader:q25_0p5b:mlx:4bit:extractor_lora_distil_v4_si" ;;
+  M10_v5)         SPEC="reader:q25_0p5b:mlx:4bit:extractor_lora_local_v5" ;;
   *)              SPEC="" ;;
 esac
 echo "Lamaa World chat assistant: system $TOYREC_CHAT_SYSTEM on the $TOYREC_DATASET dataset -> http://127.0.0.1:$PORT"

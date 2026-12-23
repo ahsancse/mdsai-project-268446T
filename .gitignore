@@ -28,6 +28,7 @@ models/*
 !models/extractor_lora_distil_v4_si/
 !models/extractor_lora_distil_v3/
 !models/writer_lora_v1/
+!models/extractor_lora_local_v5/
 models/*/0*_adapters.safetensors
 models/*/resumed_from_*.safetensors
 

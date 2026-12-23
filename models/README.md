@@ -11,6 +11,7 @@ Each folder holds the weights, `adapter_config.json`, `lora_config.yaml` and the
 | `extractor_lora_r6_q35_4b/` | v1.0 | Request reader of the selected system (`M6_r`) | Qwen3.5-4B, 4-bit (MLX) | 130 MB | `cf20820677dbbc3e9dcd8b20f8d8e53a46c271f62e0cebc6927dae42182400f2` |
 | `extractor_lora_distil_v4_si/` | v1.0 | Request reader trained with Sinhala and Singlish rows (`M_slm_si_final`) | Qwen2.5-0.5B-Instruct, 4-bit (MLX) | 35 MB | `06d0a6d3f1da6aa4949b8aadddebef757cd9fcae52b2504fae44f726af49f22a` |
 | `extractor_lora_distil_v3/` | v1.0 | Request reader of the Milestone 2 pipeline (`M_slm_final`) | Qwen2.5-0.5B-Instruct, 4-bit (MLX) | 35 MB | `abb00b55790c98038850bff983d992e0728820da2f15193c1112c7d5572d15f4` |
+| `extractor_lora_local_v5/` | v1.0 | Request reader trained with requests modelled for the Sri Lankan context (round 10; `M10_v5`) | Qwen2.5-0.5B-Instruct, 4-bit (MLX) | 35 MB | `64f13bc7c6406258c3acda5dee55e2da338e0682cee58ef0da7ef9c64c151e2f` |
 | `writer_lora_v1/` | v1.0 | Explanation writer, fine-tuned (round 8); opt-in mode `WRITER=finetuned` | Qwen2.5-1.5B-Instruct, 4-bit (MLX) | 74 MB | `68c51e9645184680aed4f9f7a7e80724f6a2f194fd7ae7609e3ec7a97c2fd643` |
 
 Version history
