@@ -11,7 +11,7 @@ toys, and every recommendation is explained only from product facts and customer
 ![The business problem and the solution](architecture/01_business_problem_and_solution.png)
 
 Benchmark hardware: one machine with an Apple M5 Pro chip and 24 GB of unified memory, the class of machine a small
-business owns or can rent as a small virtual machine. All fine-tuning and evaluation of the small models ran on it.
+business can own. All fine-tuning and evaluation of the small models ran on it.
 
 ## Final submission
 The final deliverables are in [`final5/`](final5/) (start with [`final5/README.md`](final5/README.md)): a data science
@@ -23,11 +23,9 @@ on the WhatsApp channel as the first step towards one assistant for every sales 
 | **Final report** | [`final5/268446T-final-report.pdf`](final5/268446T-final-report.pdf) (Word: `.docx`, source: `.md`) |
 | **Presentation** (17 slides, demo video embedded, speaker notes) | [`final5/268446T-final-presentation.pptx`](final5/268446T-final-presentation.pptx) |
 | **Demo video** (97 s) | [`final5/268446T-final-demo-video.mp4`](final5/268446T-final-demo-video.mp4) |
-| **Working chat system** | [`final2/chat-system/`](final2/chat-system/) - web chat served by fine-tuned small models on the benchmark hardware |
+| **Working chat system** | [`chat-system/`](chat-system/) - web chat served by fine-tuned small models on the benchmark hardware |
 | Fine-tuned adapters | [`models/`](models/) (versions in [`models/README.md`](models/README.md)) |
 | Improvement rounds | [`docs/iterations/`](docs/iterations/) |
-
-[`final4/`](final4/), [`final3/`](final3/), [`final2/`](final2/) and [`final/`](final/) hold earlier versions and are kept as a record.
 
 ## Milestone 2 deliverables
 | Requirement (Student Guide) | Where |
@@ -44,7 +42,9 @@ on the WhatsApp channel as the first step towards one assistant for every sales 
 
 ## Repository structure
 ```
-architecture/        six high-level diagrams (PNG + SVG) and their index
+final5/              final submission: report (PDF, Word, source), presentation with the embedded demo, demo video
+chat-system/         the working chat assistant: web page, API server and the start script (run_chat.sh)
+architecture/        twelve diagrams (PNG + SVG) and their index
 milestone2-doc/      Milestone 2 report (PDF + source), presentation, demo video
 notebooks/           01 Amazon data engineering · 02 Amazon EDA · 03 Lamaa World data engineering · 04 Lamaa World EDA
                      · 05 results: baseline against improved methods (all executed)
@@ -56,17 +56,18 @@ scripts/
   data/              Amazon data engineering, steps 01-06
   lamaa/, local_data/  Lamaa World data engineering: conversation parsing, language profile, dataset build
   training_data/     training-data generation (templates, paraphrases, distillation, relabelling, local languages)
-  training/          LoRA fine-tuning of the reader
+  training/          LoRA fine-tuning of the readers and the writer
   local/             local model serving, pre-flight safety check, benchmarks
   evaluation/        evaluation runs, explanation judging, model screening and selection, statistics
   reports/           summary tables and figures from the result files
-src/toyrec/          the pipeline package: extract/ retrieval/ recommend/ explain/ eval/ pipeline.py systems.py
+src/toyrec/          the pipeline package: extract/ retrieval/ recommend/ explain/ eval/ pipeline.py systems.py chat.py
+models/              the fine-tuned adapters (Git LFS) with checksums
 configs/             every threshold and hyper-parameter (seed 42)
-eval/                request sets with gold forms (development 90, held-out 120, local-context 90), cached judgments
+eval/                request sets with gold forms (development 90, held-out 120, local-context 90 and 120), cached judgments
 results/             one folder per round, figures, cost log; summary.md is generated
 docs/                methodology, data cards, round reports, failure modes, judge audit
-app/                 Streamlit demo
-tests/               656 unit tests
+app/                 Streamlit demo of Milestone 2 (the final system is chat-system/)
+tests/               697 unit tests
 ```
 
 ## Engineering workflow
@@ -90,8 +91,10 @@ The same steps were followed for both datasets; details and commands are in [`do
 2. **Find** - BM25 + bge-small embeddings fused by reciprocal rank; age, budget and avoid filters; if fewer than 10 toys
    survive, avoid and then budget are relaxed (age never is).
 3. **Select evidence** - product facts plus the most relevant review sentences (rules, no model).
-4. **Explain and check** - a small writer (Qwen2.5-1.5B) writes 2-3 sentences from that evidence only; a rule check, a
-   constraint-claim rule and a local NLI verifier must all pass, otherwise an evidence template is shown.
+4. **Explain and check** - a fine-tuned small writer (Qwen2.5-1.5B with a LoRA adapter) writes 2-3 sentences from that
+   evidence only; quote repair replaces a sentence that strays from its review quote, rule checks follow, and a failed
+   answer becomes an evidence template. Singlish and Sinhala messages get reasons built from the listed facts and the
+   original review quote.
 
 The training and fine-tuning pipeline, the evaluation design and the data engineering are drawn in
 [`architecture/`](architecture/).

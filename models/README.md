@@ -4,7 +4,7 @@ The adapters the systems in this repository load. Weights (`adapters.safetensors
 it once (`brew install git-lfs && git lfs install`) before cloning, or run `git lfs pull` in an existing clone.
 Each folder holds the weights, `adapter_config.json`, `lora_config.yaml` and the training record (`train_meta.json`,
 `train.log`). The folder names are the names the configuration uses (`configs/extractor.yaml`,
-`configs/local_models.yaml`), so a clone with the weights runs `final/chat-system/run_chat.sh` directly.
+`configs/local_models.yaml`), so a clone with the weights runs `chat-system/run_chat.sh` directly.
 
 | Folder | Version | Role | Base model (downloaded on first use) | Weights | SHA-256 of `adapters.safetensors` |
 |---|---|---|---|---|---|

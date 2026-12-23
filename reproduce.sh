@@ -35,10 +35,10 @@ python scripts/reports/make_figures.py --final round_final --expl round_5
 python scripts/reports/cost_report.py --final round_final
 python scripts/reports/compare_requests_training.py --train data/training/extractor_distil_v3
 
-# Working system (final/chat-system): start the chat assistant, then test it through its API in a second terminal.
-#   final/chat-system/run_chat.sh                                   # pre-flight, model server, http://127.0.0.1:8000
-#   python scripts/evaluation/system_eval.py                        # -> results/system/<system>/ (local-context requests)
-#   DATASET=amazon final/chat-system/run_chat.sh
+# Working system (chat-system): start the chat assistant, then test it through its API in a second terminal.
+#   chat-system/run_chat.sh                                   # pre-flight, model server, http://127.0.0.1:8000
+#   python scripts/evaluation/system_eval.py --out system_v3       # -> results/system_v3/<system>/ (local-context requests)
+#   DATASET=amazon chat-system/run_chat.sh
 #   TOYREC_DATASET=amazon python scripts/evaluation/system_eval.py --split test --parts requests,concurrency
 
 # Later rounds (not re-run by this script; each is restartable and reuses the cached judgments in eval/qrels/):

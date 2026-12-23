@@ -1,12 +1,18 @@
-"""Lamaa World chat assistant: web interface and API in front of the evaluated small-model pipeline.
+"""Lamaa World chat assistant: web interface and API in front of the evaluated pipeline.
 
-    final/chat-system/run_chat.sh                 # pre-flight, model server, then this app on http://127.0.0.1:8000
+    chat-system/run_chat.sh                # pre-flight, model server, then this app on http://127.0.0.1:8000
 
 Endpoints
     GET  /                 the chat page (static/index.html)
     GET  /api/health       which system and models are serving, on which dataset
-    POST /api/chat         {"session_id": "...", "message": "..."} -> the reply (toyrec.chat.respond)
+    POST /api/chat         {"session_id": "...", "message": "..."} -> the reply (toyrec.chat.respond, natural=True)
+    POST /api/chat/stream  the same as Server-Sent Events: "status" events (reading, searching, writing) while the
+                           answer is produced, then one "reply" event with the full reply
     POST /api/reset        {"session_id": "..."} -> forget the conversation
+
+The rule-based dialogue manager of toyrec.chat answers follow-up questions about a toy from the catalogue, offers more
+options and comparisons, starts over, and replies in English, Singlish and Sinhala; status events drive a typing
+indicator. The reader, retrieval, filters, evidence and explanation path are the evaluated pipeline (src/toyrec).
 
 The app binds to 127.0.0.1. Requests are answered one at a time, as the local models have one slot each. A
 conversation is remembered as its last preference form only; no message text is stored or logged
@@ -16,6 +22,7 @@ from __future__ import annotations
 
 import json
 import os
+import queue
 import threading
 import time
 import uuid
@@ -23,7 +30,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -34,7 +41,7 @@ from toyrec.pipeline import is_local, warm_up
 from toyrec.systems import SYSTEMS
 
 HERE = Path(__file__).resolve().parent
-ALLOWED = ("M6_r", "M_slm_si_final", "M_slm_final", "M_rules_final")     # local systems only: no cloud call at request time
+ALLOWED = ("M6_r", "M10_final", "M10b_final", "M_slm_si_final", "M_slm_final", "M_rules_final")     # local systems only: no cloud call at request time
 NAME = os.environ.get("TOYREC_CHAT_SYSTEM", "M6_r")
 if NAME not in ALLOWED:
     raise SystemExit(f"TOYREC_CHAT_SYSTEM must be one of {ALLOWED}")
@@ -73,13 +80,14 @@ def describe() -> dict:
 async def lifespan(_: FastAPI):
     t0 = time.perf_counter()
     warm_up(SYSTEM)                                   # indexes, reader (or its server), writer and verifier
-    chat.respond("A toy for a 5 year old.", chat.Session(), SYSTEM)     # generic warm request, not an evaluation text
+    chat.respond("A toy for a 5 year old.", chat.Session(), SYSTEM, natural=True)     # generic warm request, not an evaluation text
     app.state.ready_s = round(time.perf_counter() - t0, 1)
     app.state.info = describe()
     yield
 
 
-app = FastAPI(title="Lamaa World chat assistant", lifespan=lifespan)
+app = FastAPI(title="Lamaa World chat assistant (v2)", lifespan=lifespan)
+STATUS = {"reading": "reading your message", "searching": "searching the catalogue", "writing": "writing the answer"}
 
 
 class ChatIn(BaseModel):
@@ -114,27 +122,51 @@ def health():
     return {"status": "stopped" if stop else "ok", "reason": stop, "ready_s": app.state.ready_s, **app.state.info}
 
 
-@app.post("/api/chat")
-def chat_turn(body: ChatIn):
+ERROR = "The assistant is not available right now. Please try again in a moment or contact the store."
+
+
+def answer(body: ChatIn, on_status=None) -> tuple[int, dict]:
+    """One turn under the lock (each local model has one slot). Returns (HTTP status, reply); never raises."""
     t0 = time.perf_counter()
     sid = body.session_id
     try:
-        with lock:                                    # one request at a time: each local model has one slot
+        with lock:
             sid, session = session_for(body.session_id)
             queued_s = time.perf_counter() - t0
-            reply = chat.respond(body.message, session, SYSTEM)
+            reply = chat.respond(body.message, session, SYSTEM, natural=True, on_status=on_status)
     except Exception as e:                            # a model or server failure must not take the page down
         log({"ts": time.time(), "system": NAME, "ok": False, "error": type(e).__name__})
-        return JSONResponse(status_code=503, content={
-            "type": "error", "session_id": sid,
-            "message": "The assistant is not available right now. Please try again in a moment or contact the store."})
+        return 503, {"type": "error", "session_id": sid, "message": ERROR}
     wall = time.perf_counter() - t0
     reply.update(session_id=sid, wall_s=round(wall, 3), queued_s=round(queued_s, 3), system=NAME)
-    log({"ts": time.time(), "system": NAME, "ok": True, "type": reply["type"], "wall_s": reply["wall_s"],
-         "timings": reply.get("timings"), "tokens": reply.get("tokens"), "relaxed": reply.get("relaxed"),
+    log({"ts": time.time(), "system": NAME, "ok": True, "type": reply["type"], "intent": reply.get("intent"), "lang": reply.get("lang"),
+         "wall_s": reply["wall_s"], "timings": reply.get("timings"), "tokens": reply.get("tokens"), "relaxed": reply.get("relaxed"),
          "reader_fallback": reply.get("reader_fallback"), "carried": reply.get("carried"),
          "own_text": [p.get("own_text") for p in reply.get("products", [])], "n_chars": len(body.message)})
-    return reply
+    return 200, reply
+
+
+@app.post("/api/chat")
+def chat_turn(body: ChatIn):
+    code, reply = answer(body)
+    return reply if code == 200 else JSONResponse(status_code=code, content=reply)
+
+
+@app.post("/api/chat/stream")
+def chat_stream(body: ChatIn):
+    """The turn as Server-Sent Events: status events as the work proceeds, then the reply (or an error event)."""
+    events: queue.Queue = queue.Queue()
+
+    def work():
+        code, reply = answer(body, on_status=lambda name: events.put(("status", {"stage": name, "text": STATUS.get(name, name)})))
+        events.put(("reply" if code == 200 else "error", reply))
+        events.put(None)
+
+    def stream():
+        threading.Thread(target=work, daemon=True).start()
+        while (item := events.get()) is not None:
+            yield f"event: {item[0]}\ndata: {json.dumps(item[1], ensure_ascii=False)}\n\n"
+    return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 @app.post("/api/reset")

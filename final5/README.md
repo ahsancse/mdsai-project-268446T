@@ -14,14 +14,14 @@ deploys the result as a working chat.
 | Presentation (17 slides; the demo video is embedded on slide 4; speaker notes on every slide) | [`268446T-final-presentation.pptx`](268446T-final-presentation.pptx) |
 | Speaker notes as text | [`268446T-final-presentation-notes.md`](268446T-final-presentation-notes.md) |
 | Demo video of the running system (97 s, captions, no narration) | [`268446T-final-demo-video.mp4`](268446T-final-demo-video.mp4) |
-| Working system | [`../final2/chat-system/`](../final2/chat-system/) (the folder keeps the name of the version in which it was first built) |
+| Working system | [`../chat-system/`](../chat-system/) |
 | Fine-tuned models (Git LFS) | [`../models/`](../models/README.md) |
 
 ## Where the assessment criteria are addressed
 | Criterion | Report | Slides | Repository |
 |---|---|---|---|
 | Problem execution and technical depth | Sections 1, 4, 6.1, 7, 8 | 2, 3, 8, 9 | `src/toyrec/`, `scripts/training/`, `models/` |
-| End-to-end pipeline and system completeness | Sections 4, 8.2 | 4, 8, 10 | `final2/chat-system/`, `src/toyrec/chat.py`, `results/system_v3/` |
+| End-to-end pipeline and system completeness | Sections 4, 8.2 | 4, 8, 10 | `chat-system/`, `src/toyrec/chat.py`, `results/system_v3/` |
 | Data preparation and engineering quality | Section 3 | 5, 6, 7 | `scripts/lamaa/`, `scripts/local_data/`, `scripts/data/`, `scripts/training_data/`, notebooks 01-04 |
 | Baseline, improvements and comparative analysis | Sections 6, 7, 8, 9.2 | 11, 12, 14, 15 | `docs/iterations/` (rounds 1-10), `results/` |
 | Evaluation, analysis and interpretation | Sections 5, 7, 8, 9.1 | 11, 12, 13, 14 | `scripts/evaluation/`, `eval/`, `results/` |
@@ -32,11 +32,8 @@ deploys the result as a working chat.
 ```bash
 git lfs pull
 uv venv --python 3.11 && uv pip install -r requirements-lock.txt && uv pip install -e .
-final2/chat-system/run_chat.sh                            # http://127.0.0.1:8000 (local dataset, adopted models)
-DATASET=amazon final2/chat-system/run_chat.sh             # English configuration
+chat-system/run_chat.sh                            # http://127.0.0.1:8000 (local dataset, adopted models)
+DATASET=amazon chat-system/run_chat.sh             # English configuration
 python scripts/evaluation/system_eval.py --out system_v3  # system test through the API
 pytest -q
 ```
-
-Earlier versions of the submission are in [`../final4/`](../final4/), [`../final3/`](../final3/), [`../final2/`](../final2/)
-and [`../final/`](../final/) and are kept as a record.

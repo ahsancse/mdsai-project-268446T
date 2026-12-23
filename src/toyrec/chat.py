@@ -9,7 +9,7 @@ The pipeline answers one request at a time. A chat needs three more things, all 
 The reader, retrieval, filters, evidence selection, writer and checks are the evaluated pipeline, unchanged
 (toyrec.pipeline); with one turn per conversation the ranking is the one the offline evaluation scored.
 
-respond(..., natural=True) adds a rule-based dialogue manager (final2/chat-system): follow-up questions about a toy
+respond(..., natural=True) adds a rule-based dialogue manager (chat-system): follow-up questions about a toy
 that was shown (price, age, rating, stock, batteries, "tell me more", "why", cheapest / best rated), "more options",
 "compare 1 and 2" and "start over", a lead-in sentence built from the form, and the assistant's fixed sentences in
 English, Singlish and Sinhala (configs/chat.yaml, phrases). Every fact in such an answer is read from the catalogue
@@ -137,7 +137,7 @@ def _reply(kind: str, message: str, session: Session, **extra) -> dict:
 def respond(text: str, session: Session, system: System, more: int | None = None, natural: bool = False,
             on_status=None) -> dict:
     """Answer one chat message. Changes the session (form, turn count) and returns the reply for the interface.
-    natural=True: the dialogue manager of final2/chat-system (see the module docstring); on_status(name) is then
+    natural=True: the dialogue manager of chat-system (see the module docstring); on_status(name) is then
     called with "reading", "searching" and "writing" as the work proceeds (for a typing indicator)."""
     if natural:
         return respond_natural(text, session, system, more, on_status or (lambda _name: None))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-"""System test of the running chat assistant through its HTTP API (final/chat-system).
+"""System test of the running chat assistant through its HTTP API (chat-system).
 
-    final/chat-system/run_chat.sh &                                   # start the system first
+    chat-system/run_chat.sh &                                   # start the system first
     python scripts/evaluation/system_eval.py [--url http://127.0.0.1:8000] [--split lamaa]
 
 Parts (each writes a file under results/system/<system>/):
@@ -256,7 +256,7 @@ def main():
     ap.add_argument("--split", default="lamaa", choices=["lamaa", "lamaa2", "test", "dev"])
     ap.add_argument("--burst", type=int, default=6)
     ap.add_argument("--parts", default="requests,conversations,robustness,concurrency")
-    ap.add_argument("--out", default="system", help="results/<out>/<system>/ (system_v2 for the final2 chat)")
+    ap.add_argument("--out", default="system", help="results/<out>/<system>/ (system_v3 for the adopted chat system)")
     ap.add_argument("--sustained-s", type=int, default=300, help="length of the sustained-load part (--parts sustained)")
     args = ap.parse_args()
     with httpx.Client(timeout=180) as client:

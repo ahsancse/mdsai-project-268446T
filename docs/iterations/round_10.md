@@ -173,7 +173,7 @@ Numbers from `results/round_10/confirm/`.
 
 - Primary minus reference: reading +0.160 [+0.127, +0.193], NDCG@10 +0.112 [+0.057, +0.169]: **confirmed**.
 - Primary minus the 4B reader: NDCG@10 +0.119 [+0.065, +0.174], violations -0.052 [-0.108, +0.003]: not lower in
-  ranking, not higher in violations -> **adopted as the reader of the local chat** (`final2/chat-system/run_chat.sh`
+  ranking, not higher in violations -> **adopted as the reader of the local chat** (`chat-system/run_chat.sh`
   now starts `M10b_final` on the local dataset; the 4B reader stays the default on the Amazon dataset).
 - Cloud model minus primary: NDCG@10 +0.126 [+0.084, +0.174]. The gap on this set is 0.126; for the 4B reader it is 0.245.
 - Sensitivity: on the 94 requests that share no three-word phrase with a training row, the primary reaches NDCG@10

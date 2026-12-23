@@ -267,7 +267,7 @@ Each model was chosen for a reason that was measured; Table 7 gives the choice a
 
 ## 4.5 The working chat system: how it is built, deployed and how it works
 
-The selected models run as a working chat assistant (repository folder `final2/chat-system/`, named after the submission version in which it was first built; Figure 9). Its web chat page stands in for the WhatsApp channel: a WhatsApp webhook would deliver the same text to the same interface.
+The selected models run as a working chat assistant (repository folder `chat-system/`; Figure 9). Its web chat page stands in for the WhatsApp channel: a WhatsApp webhook would deliver the same text to the same interface.
 
 <!--@shot-->
 ![The working chat assistant on the local-context dataset (a frame of the recorded demo): three toys with price, age range and rating, and a reason that cites quotes from the modelled reviews](assets/chat-english.png){width=90%}
@@ -612,7 +612,7 @@ Software: MLX and mlx-lm (github.com/ml-explore); llama.cpp (github.com/ggml-org
 ```
 git lfs pull
 uv venv --python 3.11 && uv pip install -r requirements-lock.txt && uv pip install -e .
-final2/chat-system/run_chat.sh                  # chat on http://127.0.0.1:8000
-DATASET=amazon final2/chat-system/run_chat.sh   # English configuration
+chat-system/run_chat.sh                  # chat on http://127.0.0.1:8000
+DATASET=amazon chat-system/run_chat.sh   # English configuration
 python scripts/evaluation/system_eval.py --out system_v3 && pytest -q
 ```

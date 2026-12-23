@@ -1,5 +1,5 @@
 {
- "note": "Multi-turn test conversations for the chat layer, written for this test (not customer messages, not evaluation requests). 'expect' lists the fields the merged form must hold after that turn; fields not listed are not checked. Turns with 'answer_contains' are follow-up questions answered by the dialogue manager of the natural chat (final2/chat-system): the reply must be an answer (or a recommendation for 'more options') and contain every listed string; {price:N}, {age:N}, {rating:N} and {title:N} stand for the catalogue value of toy number N as shown, looked up in the catalogue by the test.",
+ "note": "Multi-turn test conversations for the chat layer, written for this test (not customer messages, not evaluation requests). 'expect' lists the fields the merged form must hold after that turn; fields not listed are not checked. Turns with 'answer_contains' are follow-up questions answered by the dialogue manager of the natural chat (chat-system): the reply must be an answer (or a recommendation for 'more options') and contain every listed string; {price:N}, {age:N}, {rating:N} and {title:N} stand for the catalogue value of toy number N as shown, looked up in the catalogue by the test.",
  "conversations": [
   {
    "id": "c01",

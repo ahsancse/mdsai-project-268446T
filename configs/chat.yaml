@@ -1,4 +1,4 @@
-# Chat assistant (final/chat-system, src/toyrec/chat.py)
+# Chat assistant (chat-system, src/toyrec/chat.py)
 max_chars: 600                 # longer messages are cut: the reader was trained on short requests
 more_results: 3                # further matching toys listed under the three explained ones
 session: {ttl_s: 3600, max_sessions: 500}
@@ -13,7 +13,7 @@ writer: {amazon: finetuned, local: finetuned}
 # by the original quote anyway, round 9). Round 11.
 local_reasons: {singlish: local_template, sinhala: local_template}
 
-# ---- Natural chat (final2/chat-system; chat.respond(..., natural=True)) -------------------------------------------
+# ---- Natural chat (chat-system; chat.respond(..., natural=True)) -------------------------------------------
 # Every user-facing sentence of the dialogue manager. Facts ({price}, {age}, {rating}, {title}) are filled from the
 # catalogue row; nothing here is written by a model. A key missing in a language falls back to English.
 # The Singlish and Sinhala strings are short on purpose and are TO BE REVIEWED BY A NATIVE SPEAKER.

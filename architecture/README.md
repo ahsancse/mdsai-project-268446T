@@ -1,6 +1,6 @@
 # Architecture diagrams
 
-Six high-level diagrams of the project: the business problem, how the data was engineered, how the small models were
+Twelve diagrams. The first six give the high-level view of the project: the business problem, how the data was engineered, how the small models were
 trained and selected, how one WhatsApp message is answered, where the system will be hosted, and how it was evaluated.
 Each diagram is a 16:9 vector file (`.svg`) with a 3200 x 1800 image (`.png`) for slides and documents.
 
@@ -69,3 +69,14 @@ Three evaluation sets, four systems (keyword baseline, rules pipeline, small-mod
 the metrics (reading the request, ranking quality, grounded explanations, speed and cost), the judge with its human
 audit, the statistics, and the pre-registered decision rules.
 *Implemented:* all of it.
+
+## 7 to 15. The working system, the process and the vision (final report and presentation)
+
+| Diagram | What it shows |
+|---|---|
+| [`07_working_chat_system`](07_working_chat_system.png) | The working chat assistant: web page, chat service with the dialogue manager, model server, and what runs on the benchmark hardware |
+| [`08_message_workflow`](08_message_workflow.png) | How one message becomes a reply: rules decide the route, small models read and write, checks repair |
+| [`10_end_to_end_process`](10_end_to_end_process.png) | The whole process: data sources, data engineering, training data, fine-tuning, evaluation, hosting and the chat reply |
+| [`12_staged_plan`](12_staged_plan.png) | From this project to deployment: a staged plan with a criterion for each stage |
+| [`14_whatsapp_data_engineering`](14_whatsapp_data_engineering.png) | From WhatsApp chat exports to the local-context dataset, and the aspects that were modelled |
+| [`15_vision_all_channels_n8n`](15_vision_all_channels_n8n.png) | The vision: every online and in-store channel connected to one assistant through an n8n workflow hub |
