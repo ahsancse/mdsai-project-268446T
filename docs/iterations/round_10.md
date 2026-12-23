@@ -114,3 +114,40 @@ Paired differences:
 - A file of WhatsApp lead conversations provided by the founder during this round was not used for training: its own
   labels describe it as simulated, it has 138 distinct customer texts and they are mostly store questions. It was used
   to check the chat's routing rules (commit `5542baa`).
+
+## Round 10b - follow-up fragments, and a confirmation test on a fresh local set
+### What the chat showed
+The round-10 reader was put into the chat (`M10_final`) and tested through the API (`results/system_v2/M10_final_ftwriter`).
+Single requests were read better and answered faster, but scripted conversations got worse (56 of 63 turns correct
+against 61 of 63 with the 4B reader). The cause was specific: for a follow-up that is only a fragment ("under 4000"),
+the reader invented interests, and the chat replaced the topic. Its training data had two requests of four words or
+fewer.
+
+### Change
+`scripts/training_data/add_fragment_rows.py` adds 462 follow-up fragments (a budget, an age, both, a constraint, or
+"something else") in English, Singlish and Sinhala script, composed from phrase lists with seeded values; the form of a
+fragment holds only what it states. No model and no API call. Reader retrained with the same settings ->
+`models/extractor_lora_local_v5b` (`M10_v5b`; in the chat `M10b_final`).
+
+### Confirmation test, fixed before any system saw the new set
+The 90 local requests have now been used in rounds 7 to 10, and the fragment rows were designed after looking at the
+chat's scripted conversations. A fresh set gives a clean check: `eval/queries/lamaa2_requests.jsonl`, 120 requests
+written by Claude Opus 5.5 from a seeded scenario grid (`../llm-internals/eval_set/build_lamaa2_requests.py`), with a
+fourth language class (mixed script), kinds of toy, age bands and budget amounts in the shares of the founder's lead
+file (aggregate counts only), no customer message shown to the writer, near-duplicates of training and earlier
+evaluation requests rejected, two independent annotators and an adjudicator, frozen by checksum.
+
+- Primary system: `M10_v5b`; reference: `M_slm_si_final`; also run: keyword baseline, rules, `M10_v5`, the selected
+  4B reader (`M6_r`) and the cloud model.
+- Confirmed if reading score and NDCG@10 of the primary minus the reference both have paired bootstrap intervals above
+  zero.
+- Adopted as the reader of the local chat if confirmed, and NDCG@10 is not lower than the 4B reader's (the interval of
+  the difference is not entirely below zero), and violations are not higher than the 4B reader's by more than 0.02.
+  Otherwise the 4B reader stays the default of the local chat.
+- Each system is run once on this set.
+- Annotation of the new set: the two annotators agreed on age for 98.3% of the requests, budget 100%, kind of toy
+  91.7% and things to avoid 99.2%; 34 of the 120 forms differed (mostly in the interests) and were adjudicated.
+- Overlap with training data, stated before the run: no request is nearly identical to a training row (word overlap
+  of 0.8 or more was rejected when the set was written), but 26 of the 120 requests (21 Singlish, 5 mixed) share a
+  three-word phrase of everyday Singlish with some training row ("kiyala kiyanna puluwanda", "podi kalli nathi").
+  The result is therefore also reported on the 94 requests without such a phrase, as a sensitivity check.

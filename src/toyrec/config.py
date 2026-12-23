@@ -29,7 +29,8 @@ def load(name: str) -> dict:
         return yaml.safe_load(f)
 
 
-REQUEST_FILES = {"dev": "parent_requests.jsonl", "test": "test_requests.jsonl", "lamaa": "lamaa_requests.jsonl"}
+REQUEST_FILES = {"dev": "parent_requests.jsonl", "test": "test_requests.jsonl", "lamaa": "lamaa_requests.jsonl",
+                 "lamaa2": "lamaa2_requests.jsonl"}      # lamaa2: the fresh local set of round 10 (confirmation test)
 
 
 def requests_path(split: str | None = None) -> Path:

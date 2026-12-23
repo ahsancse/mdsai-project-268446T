@@ -31,3 +31,14 @@ rule:
   english_guard: "form_score5 of the new reader on the development and held-out English requests not lower than the original 0.5B reader by more than 0.01"
   go_full_round: "at least one primary criterion met, and the english_guard met if the reader criterion is the one met"
   otherwise: "report a negative result; do not train the 4B reader on this data"
+
+# Confirmation test (added and committed before any system was run on the new set; see docs/iterations/round_10.md)
+confirm:
+  split: lamaa2                                     # eval/queries/lamaa2_requests.jsonl: 120 fresh local requests, frozen by checksum
+  primary: M10_v5b                                  # 0.5B reader with the modelled local rows and the follow-up fragments, chosen on the first local set
+  reference: M_slm_si_final
+  others: [B0_bm25, M_rules_final, M10_v5, M6_r, L_llm_final]
+  rule:
+    confirmed: "form_score5 and ndcg@10 of the primary minus the reference: both paired bootstrap CIs above zero"
+    adopt_for_local_chat: "confirmed, and ndcg@10 of the primary not lower than M6_r (CI of primary minus M6_r not entirely below zero), and violation@10 not higher than M6_r by more than 0.02"
+    otherwise: "the selected system of the report (M6_r) stays the default of the local chat"

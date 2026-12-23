@@ -24,7 +24,8 @@ def test_script_check():
     assert not m.script_ok("only english here", "mixed")
 
 
-def test_accept_needs_the_specified_facts():
+def test_accept_needs_the_specified_facts(monkeypatch):
+    monkeypatch.setattr(m.leakage, "leaks", lambda text, n=3: set())       # the checks below are not about the evaluation sets
     form = PreferenceForm(child_age_years=5, budget_max_lkr=3000, interests=["cars"])
     ok = {"language": "singlish", "age": 5.0, "budget": 3000.0}
     assert m.accept("nangige babata awurudu 5 xylophone ekak 3000 ta adu", form, ok, frozenset()) == ""

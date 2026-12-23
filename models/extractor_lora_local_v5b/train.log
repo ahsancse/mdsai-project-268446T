@@ -1,0 +1,54 @@
+Loading configuration file models/extractor_lora_local_v5b/lora_config.yaml
+Loading pretrained model
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 3676.35it/s]
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           mlx-community/Qwen2.5-0.5B-Instruct-4bit                                                          │
+│    type            lora · -1 layers · rank 16                                                                        │
+│    dataset         data/training/extractor_local_v5b                                                                 │
+│    optimizer       adam · lr 2.0e-04                                                                                 │
+│    batch · iters   8 · 1,000                                                                                         │
+│    max seq         512                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 1.781% (8.798M/494.033M)
+  iter   train_loss     tok/s     tokens
+     1    val 3.506    10.53s
+    50    0.554 ▼    1,142     17.5k
+   100    val 0.213    10.45s
+   100    0.295 ▼    1,152     34.6k
+   150    0.226 ▼    1,175     51.9k
+   200    val 0.170    10.50s
+   200    0.192 ▼    1,234     69.2k
+  save  0000200_adapters.safetensors
+   250    0.129 ▼    1,288     86.9k
+   300    val 0.146    10.49s
+   300    0.139 ▲    1,230    104.3k
+   350    0.192 ▲    1,244    121.8k
+   400    val 0.142    10.86s
+   400    0.117 ▼    1,203    139.1k
+  save  0000400_adapters.safetensors
+   450    0.156 ▲    1,108    156.3k
+   500    val 0.133    11.15s
+   500    0.126 ▼    1,106    173.8k
+   550    0.149 ▲    1,092    191.2k
+   600    val 0.136    11.49s
+   600    0.143 ▼    1,002    208.4k
+  save  0000600_adapters.safetensors
+   650    0.150 ▲    1,032    225.5k
+   700    val 0.122    11.19s
+   700    0.174 ▲    1,077    242.7k
+   750    0.098 ▼    1,319    260.4k
+   800    val 0.122    11.10s
+   800    0.127 ▲    1,096    277.8k
+  save  0000800_adapters.safetensors
+   850    0.114 ▼    1,128    295.4k
+   900    val 0.120    11.24s
+   900    0.086 ▼    1,200    312.9k
+   950    0.097 ▲    1,137    330.3k
+  1000    val 0.125    11.06s
+  1000    0.107 ▲    1,062    347.6k
+  save  0001000_adapters.safetensors
+train ██████████████████████████████ 100% · 1,000/1,000

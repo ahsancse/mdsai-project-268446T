@@ -1,0 +1,118 @@
+{
+ "system": "M10b_final",
+ "health": {
+  "status": "ok",
+  "reason": null,
+  "ready_s": 7.3,
+  "system": "M10b_final",
+  "dataset": "local",
+  "reader": "Qwen2.5-0.5B-Instruct (baseline reader base) (mlx 4bit, LoRA extractor_lora_local_v5b)",
+  "writer": "mlx-community/Qwen2.5-1.5B-Instruct-4bit + LoRA writer_lora_v1",
+  "verifier": null,
+  "explanations": "fine-tuned writer behind the rule checks, template fallback",
+  "products": 598,
+  "reviews": 10410,
+  "cloud_calls": 0,
+  "writer_mode": "finetuned"
+ },
+ "server_runs": {
+  "requests": "reader_q25_0p5b_mlx_4bit_20261223_125842",
+  "conversations": "reader_q25_0p5b_mlx_4bit_20261223_125842",
+  "robustness": "reader_q25_0p5b_mlx_4bit_20261223_125842",
+  "concurrency": "reader_q25_0p5b_mlx_4bit_20261223_125842"
+ },
+ "requests_lamaa": {
+  "split": "lamaa",
+  "n": 90,
+  "http_200": 90,
+  "recommendations": 81,
+  "asked_for_age": 0,
+  "asked_other": 9,
+  "gold_form_has_no_age": 8,
+  "ndcg@10_recommended_only": [
+   0.67,
+   0.6048,
+   0.731
+  ],
+  "form_score5": [
+   0.7998,
+   0.7601,
+   0.8373
+  ],
+  "form_scored": 90,
+  "ndcg@10": [
+   0.603,
+   0.5313,
+   0.6727
+  ],
+  "unjudged@10": 0.0,
+  "latency_s": {
+   "extract_s": {
+    "p50": 0.193,
+    "p95": 0.216,
+    "max": 0.227
+   },
+   "retrieve_s": {
+    "p50": 0.013,
+    "p95": 0.014,
+    "max": 0.02
+   },
+   "explain_s": {
+    "p50": 1.922,
+    "p95": 2.131,
+    "max": 2.214
+   },
+   "total_s": {
+    "p50": 2.124,
+    "p95": 2.333,
+    "max": 2.443
+   },
+   "wall_s": {
+    "p50": 2.128,
+    "p95": 2.337,
+    "max": 2.447
+   }
+  },
+  "local_tokens_mean": 1086.3,
+  "cloud_tokens_total": 0,
+  "own_text_share": 1.0,
+  "reader_fallbacks": 0,
+  "relaxed": 1,
+  "form_score5_by_group": {
+   "english": 0.8986,
+   "singlish": 0.7948,
+   "sinhala": 0.7404
+  }
+ },
+ "conversations": {
+  "answer_turns": 13,
+  "answers_correct": 13,
+  "result_lists_checked": 40,
+  "result_lists_within_age_and_budget": 40,
+  "conversations": 26,
+  "turns": 63,
+  "turns_correct": 62,
+  "follow_up_turns": 37,
+  "follow_up_correct": 36,
+  "conversations_all_turns_correct": 25,
+  "turns_correct_by_language": {
+   "english": "40/41",
+   "singlish": "16/16",
+   "sinhala": "6/6"
+  }
+ },
+ "robustness": {
+  "stress_cases": 13,
+  "answered_http_200": 13,
+  "expectations_met": 10,
+  "malformed_handled": "4/4",
+  "healthy_after": true
+ },
+ "concurrency": {
+  "simultaneous_requests": 6,
+  "answered": 6,
+  "burst_s": 13.17,
+  "wall_s_max": 13.169,
+  "requests_per_minute": 27.3
+ }
+}

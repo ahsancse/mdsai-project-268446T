@@ -1,0 +1,41 @@
+{
+ "seed": 42,
+ "model": "claude-opus-5-5",
+ "rewrites": [
+  {
+   "id": "m002",
+   "attempt": 1,
+   "problems": [
+    "must be mainly in Sinhala script"
+   ]
+  },
+  {
+   "id": "m021",
+   "attempt": 1,
+   "problems": [
+    "nearly identical to an earlier evaluation request; use different wording"
+   ]
+  },
+  {
+   "id": "m045",
+   "attempt": 1,
+   "problems": [
+    "must mix Sinhala script and Latin letters"
+   ]
+  },
+  {
+   "id": "m095",
+   "attempt": 1,
+   "problems": [
+    "nearly identical to an earlier evaluation request; use different wording"
+   ]
+  },
+  {
+   "id": "m101",
+   "attempt": 1,
+   "problems": [
+    "must mix Sinhala script and Latin letters"
+   ]
+  }
+ ]
+}

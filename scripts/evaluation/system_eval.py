@@ -36,7 +36,7 @@ from toyrec.eval import judge, metrics
 from toyrec.eval.stats import bootstrap_ci
 from toyrec.extract.schema import PreferenceForm
 
-OFFLINE = {"lamaa": "round_local/final", "test": "round_test/final", "dev": "round_6/stage_c"}
+OFFLINE = {"lamaa": "round_local/final", "lamaa2": "round_10/confirm", "test": "round_test/final", "dev": "round_6/stage_c"}
 K = 10
 
 
@@ -253,7 +253,7 @@ def part_sustained(client, url, split: str, seconds: int, out: Path) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://127.0.0.1:8000")
-    ap.add_argument("--split", default="lamaa", choices=["lamaa", "test", "dev"])
+    ap.add_argument("--split", default="lamaa", choices=["lamaa", "lamaa2", "test", "dev"])
     ap.add_argument("--burst", type=int, default=6)
     ap.add_argument("--parts", default="requests,conversations,robustness,concurrency")
     ap.add_argument("--out", default="system", help="results/<out>/<system>/ (system_v2 for the final2 chat)")
