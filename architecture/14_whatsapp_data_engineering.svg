@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs><marker id="a-navy" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#1F3A5F"/></marker><marker id="a-teal" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#0E9F8E"/></marker><marker id="a-amber" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#F2994A"/></marker><marker id="a-muted" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#5B6778"/></marker><filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F3A5F" flood-opacity=".13"/></filter></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<rect x="40" y="30" width="8" height="62" rx="4" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
+<text x="64" y="62" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="31" fill="#1F3A5F" text-anchor="start" font-weight="700">From WhatsApp chat exports to the local-context dataset</text>
+<text x="64" y="91" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="17" fill="#5B6778" text-anchor="start">What is measured on the store's own chats, and what is modelled from those measurements</text>
+<text x="40" y="876" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12" fill="#5B6778" text-anchor="start">Small language models for cost-effective toy recommendation on small-business hardware  ·  CS5998 capstone</text>
+<rect x="1010" y="864" width="26" height="16" rx="4" fill="#E7F6F3" stroke="#0E9F8E" stroke-width="2"/>
+<text x="1044" y="877" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.5" fill="#1B2430" text-anchor="start">Implemented and evaluated in this project</text>
+<rect x="1310" y="864" width="26" height="16" rx="4" fill="#FFF6EC" stroke="#F2994A" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="1344" y="877" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.5" fill="#1B2430" text-anchor="start">Target deployment - future work</text>
+<rect x="40" y="150" width="288" height="300" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<path d="M40,186 V162 Q40,150 52,150 H316 Q328,150 328,162 V186 Z" fill="#0E9F8E"/>
+<g transform="translate(53,157) scale(0.875)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></g>
+<text x="84" y="174" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15" fill="#FFFFFF" text-anchor="start" font-weight="700">1 Ingest</text>
+<circle cx="58" cy="204.56799999999998" r="2.6" fill="#0E9F8E"/>
+<text x="68" y="208.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">WhatsApp chat exports of one month: 605</text>
+<text x="68" y="225.48399999999998" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">conversations, 7,193 messages</text>
+<circle cx="58" cy="244.33599999999998" r="2.6" fill="#0E9F8E"/>
+<text x="68" y="248.368" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Store catalogue export: names, categories,</text>
+<text x="68" y="265.252" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">prices in rupees</text>
+<circle cx="58" cy="284.10400000000004" r="2.6" fill="#0E9F8E"/>
+<text x="68" y="288.136" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Raw files stay outside the repository</text>
+<rect x="348" y="150" width="288" height="300" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<path d="M348,186 V162 Q348,150 360,150 H624 Q636,150 636,162 V186 Z" fill="#0E9F8E"/>
+<g transform="translate(361,157) scale(0.875)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></g>
+<text x="392" y="174" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15" fill="#FFFFFF" text-anchor="start" font-weight="700">2 Parse and clean</text>
+<circle cx="366" cy="204.56799999999998" r="2.6" fill="#0E9F8E"/>
+<text x="376" y="208.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Staff and customer messages separated:</text>
+<text x="376" y="225.48399999999998" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">1,918 from customers</text>
+<circle cx="366" cy="244.33599999999998" r="2.6" fill="#0E9F8E"/>
+<text x="376" y="248.368" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">550 advertising openers and 123 media</text>
+<text x="376" y="265.252" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">messages removed</text>
+<circle cx="366" cy="284.10400000000004" r="2.6" fill="#0E9F8E"/>
+<text x="376" y="288.136" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">1,209 messages with content; 982 distinct</text>
+<rect x="656" y="150" width="288" height="300" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<path d="M656,186 V162 Q656,150 668,150 H932 Q944,150 944,162 V186 Z" fill="#0E9F8E"/>
+<g transform="translate(669,157) scale(0.875)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></g>
+<text x="700" y="174" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15" fill="#FFFFFF" text-anchor="start" font-weight="700">3 Anonymise</text>
+<circle cx="674" cy="204.56799999999998" r="2.6" fill="#0E9F8E"/>
+<text x="684" y="208.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Phone numbers, dates, amounts and order</text>
+<text x="684" y="225.48399999999998" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">details replaced by tokens</text>
+<circle cx="674" cy="244.33599999999998" r="2.6" fill="#0E9F8E"/>
+<text x="684" y="248.368" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">25 order-detail messages masked entirely</text>
+<circle cx="674" cy="267.22" r="2.6" fill="#0E9F8E"/>
+<text x="684" y="271.252" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Later steps use counts only</text>
+<rect x="964" y="150" width="288" height="300" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<path d="M964,186 V162 Q964,150 976,150 H1240 Q1252,150 1252,162 V186 Z" fill="#0E9F8E"/>
+<g transform="translate(977,157) scale(0.875)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M7 17v-6M12 17V5M17 17v-9"/></g>
+<text x="1008" y="174" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15" fill="#FFFFFF" text-anchor="start" font-weight="700">4 Transform to a profile</text>
+<circle cx="982" cy="204.56799999999998" r="2.6" fill="#0E9F8E"/>
+<text x="992" y="208.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Script: 87% Latin letters, 7% Sinhala, 3%</text>
+<text x="992" y="225.48399999999998" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">mixed</text>
+<circle cx="982" cy="244.33599999999998" r="2.6" fill="#0E9F8E"/>
+<text x="992" y="248.368" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Median message: 3 words; median 2</text>
+<text x="992" y="265.252" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">customer messages per conversation</text>
+<circle cx="982" cy="284.10400000000004" r="2.6" fill="#0E9F8E"/>
+<text x="992" y="288.136" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Frequent words and word pairs</text>
+<rect x="1272" y="150" width="288" height="300" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<path d="M1272,186 V162 Q1272,150 1284,150 H1548 Q1560,150 1560,162 V186 Z" fill="#0E9F8E"/>
+<g transform="translate(1285,157) scale(0.875)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g>
+<text x="1316" y="174" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15" fill="#FFFFFF" text-anchor="start" font-weight="700">5 Clean the catalogue</text>
+<circle cx="1290" cy="204.56799999999998" r="2.6" fill="#0E9F8E"/>
+<text x="1300" y="208.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Names and prices normalised</text>
+<circle cx="1290" cy="227.45199999999997" r="2.6" fill="#0E9F8E"/>
+<text x="1300" y="231.48399999999998" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Store categories mapped to the 17</text>
+<text x="1300" y="248.368" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">subcategories of the research taxonomy</text>
+<circle cx="1290" cy="267.22" r="2.6" fill="#0E9F8E"/>
+<text x="1300" y="271.252" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">118 store products</text>
+<path d="M330,300 L346,300" fill="none" stroke="#0E9F8E" stroke-width="2.6" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<path d="M638,300 L654,300" fill="none" stroke="#0E9F8E" stroke-width="2.6" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<path d="M946,300 L962,300" fill="none" stroke="#0E9F8E" stroke-width="2.6" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<path d="M1254,300 L1270,300" fill="none" stroke="#0E9F8E" stroke-width="2.6" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="40" y="476" width="1520" height="40" rx="10" fill="#E7F6F3" stroke="none" stroke-width="1.5"/>
+<text x="60" y="502" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15" fill="#0A7D70" text-anchor="start" font-weight="700">Measured on the store's own data</text>
+<text x="360" y="502" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.4" fill="#334155" text-anchor="start">steps 1 to 5: real exports, tested parsers, aggregate outputs; no message text leaves the business</text>
+<rect x="40" y="540" width="493.3333333333333" height="190" rx="12" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2" filter="url(#sh)"/>
+<path d="M40,576 V552 Q40,540 52,540 H521.3333333333333 Q533.3333333333333,540 533.3333333333333,552 V576 Z" fill="#1F3A5F"/>
+<g transform="translate(53,547) scale(0.875)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></g>
+<text x="84" y="564" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15" fill="#FFFFFF" text-anchor="start" font-weight="700">6 Model the catalogue attributes</text>
+<circle cx="58" cy="594.568" r="2.6" fill="#0E9F8E"/>
+<text x="68" y="598.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Age range, features, description, pieces and batteries added; catalogue</text>
+<text x="68" y="615.484" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">extended to 598 products over subcategory, age and price bands</text>
+<rect x="553.3333333333333" y="540" width="493.3333333333333" height="190" rx="12" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2" filter="url(#sh)"/>
+<path d="M553.3333333333333,576 V552 Q553.3333333333333,540 565.3333333333333,540 H1034.6666666666665 Q1046.6666666666665,540 1046.6666666666665,552 V576 Z" fill="#1F3A5F"/>
+<g transform="translate(566.3333333333333,547) scale(0.875)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></g>
+<text x="597.3333333333333" y="564" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15" fill="#FFFFFF" text-anchor="start" font-weight="700">7 Model reviews and requests in the customers' language</text>
+<circle cx="571.3333333333333" cy="594.568" r="2.6" fill="#0E9F8E"/>
+<text x="581.3333333333333" y="598.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">10,410 reviews and the customer requests written to the measured profile:</text>
+<text x="581.3333333333333" y="615.484" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Singlish 54% · English 35% · Sinhala 7%</text>
+<circle cx="571.3333333333333" cy="634.336" r="2.6" fill="#0E9F8E"/>
+<text x="581.3333333333333" y="638.368" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Never a copy of a customer message</text>
+<rect x="1066.6666666666665" y="540" width="493.3333333333333" height="190" rx="12" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2" filter="url(#sh)"/>
+<path d="M1066.6666666666665,576 V552 Q1066.6666666666665,540 1078.6666666666665,540 H1547.9999999999998 Q1559.9999999999998,540 1559.9999999999998,552 V576 Z" fill="#1F3A5F"/>
+<g transform="translate(1079.6666666666665,547) scale(0.875)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z"/><path d="M8.5 12l2.500 2.500 4.500-5"/></g>
+<text x="1110.6666666666665" y="564" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="15" fill="#FFFFFF" text-anchor="start" font-weight="700">8 Validate and freeze</text>
+<circle cx="1084.6666666666665" cy="594.568" r="2.6" fill="#0E9F8E"/>
+<text x="1094.6666666666665" y="598.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Same tables and columns as the Amazon research dataset, so one pipeline runs</text>
+<text x="1094.6666666666665" y="615.484" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">on both</text>
+<circle cx="1084.6666666666665" cy="634.336" r="2.6" fill="#0E9F8E"/>
+<text x="1094.6666666666665" y="638.368" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Checks on nulls, duplicates, ranges and language shares; leak checks against</text>
+<text x="1094.6666666666665" y="655.2520000000001" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.6" fill="#334155" text-anchor="start">every test request</text>
+<path d="M535.3333333333333,635 L551.3333333333333,635" fill="none" stroke="#1F3A5F" stroke-width="2.6" stroke-linecap="round" marker-end="url(#a-navy)"/>
+<path d="M1048.6666666666665,635 L1064.6666666666665,635" fill="none" stroke="#1F3A5F" stroke-width="2.6" stroke-linecap="round" marker-end="url(#a-navy)"/>
+<path d="M800,518 L800,536" fill="none" stroke="#1F3A5F" stroke-width="2.6" stroke-linecap="round" marker-end="url(#a-navy)"/>
+<rect x="40" y="752" width="1520" height="86" rx="14" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>
+<g transform="translate(62,776) scale(1.4166666666666667)" fill="none" stroke="#1F3A5F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></g>
+<text x="114" y="786" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="16" fill="#1F3A5F" text-anchor="start" font-weight="700">Why modelled, and why that is enough for this decision</text>
+<text x="114" y="812" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.2" fill="#334155" text-anchor="start">Real chats rarely contain a full buying request, and they are personal data. A dataset modelled on their measured language tests the idea now; real requests enter in the next stage, with consent.</text>
+</svg>

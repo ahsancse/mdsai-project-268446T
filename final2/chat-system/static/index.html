@@ -119,7 +119,8 @@ function card(p) {
   const ev = (p.evidence || []).map(q => `<li>[${esc(q.id)}] "${esc(q.text)}"${q.rating ? " (" + q.rating + "★)" : ""}</li>`).join("");
   // the evidence template repeats the facts shown in the chips above: in the card only its review quote is kept
   const quote = !p.own_text && p.text ? (p.text.match(/A parent wrote: (.*)$/s) || [])[1] : null;
-  const line = p.own_text ? p.text : quote ? "A parent wrote: " + quote : "";
+  // a reason in the customer's language (listed facts and the original quote, round 11) is shown as it is
+  const line = p.own_text || p.source === "template_local" ? p.text : quote ? "A parent wrote: " + quote : "";
   const stock = p.in_stock === true ? '<span class="in">in stock</span>' : p.in_stock === false ? '<span class="out">out of stock</span>' : "";
   const why = p.text == null && !ev ? "" : `<details><summary>Why this?</summary><ul>${ev || "<li>product facts only</li>"}</ul>
     <div class="src ${p.own_text ? "own" : ""}">${p.own_text ? "Written by the assistant · checked against the evidence" : "Built from product facts and a review"}</div>

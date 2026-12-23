@@ -543,6 +543,36 @@ def fig_round10(rnd: str = "round_10/confirm"):
     plt.close(fig)
 
 
+def fig_whatsapp_corpus():
+    """The WhatsApp chat exports after parsing and cleaning (data/local/corpus_stats.json: counts only, no text):
+    messages kept at each step, and the script of the customer messages with content."""
+    import json
+
+    from toyrec.config import ROOT
+    path = ROOT / "data" / "local" / "corpus_stats.json"
+    if not path.exists():
+        return
+    c = json.loads(path.read_text())
+    steps = [("All messages in the exports", c["messages"]), ("Written by customers", c["customer_messages"]),
+             ("Customer text messages", c["customer_text_messages"]), ("With content (no ad opener, no media)", c["content_messages"]),
+             ("Distinct messages", c["distinct_content_messages"])]
+    sc = c["script_of_content_messages"]
+    total = sum(sc.values())
+    scripts = [("Latin letters (Singlish or English)", sc["latin"]), ("Sinhala script", sc["sinhala"]), ("Mixed scripts", sc["mixed"]),
+               ("No letters (numbers, symbols)", sc["none"]), ("Tamil script", sc["tamil"])]
+    fig, axes = plt.subplots(1, 2, figsize=(13.2, 3.0), dpi=200)
+    hbar(axes[0], [n for n, _ in steps], [v for _, v in steps], fmt="{:,.0f}", colors=[BLUE] * (len(steps) - 1) + [AQUA])
+    style(axes[0], f"WhatsApp exports: {c['conversations']} conversations, {c['first_day']} to {c['last_day']}")
+    hbar(axes[1], [n for n, _ in scripts], [100 * v / total for _, v in scripts], fmt="{:.1f}%", colors=[NAVY] * len(scripts))
+    style(axes[1], f"Script of the {total:,} customer messages with content")
+    for ax in axes:
+        ax.set_xticks([])
+        ax.grid(False)
+    fig.tight_layout(w_pad=3)
+    fig.savefig(OUT / "whatsapp_corpus.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", default="round_final")
@@ -562,6 +592,7 @@ def main():
     fig_reading_fields()
     fig_latency_breakdown()
     fig_round10()
+    fig_whatsapp_corpus()
     if (RESULTS / args.final / "summary.csv").exists():
         fig_final(args.final)
         fig_cost(args.final)
