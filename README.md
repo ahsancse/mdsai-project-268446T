@@ -20,7 +20,7 @@ on the WhatsApp channel as the first step towards one assistant for every sales 
 
 | Deliverable | Where |
 |---|---|
-| **Final report** (30 pages) | [`final5/268446T-final-report.pdf`](final5/268446T-final-report.pdf) (Word: `.docx`, source: `.md`) |
+| **Final report** | [`final5/268446T-final-report.pdf`](final5/268446T-final-report.pdf) (Word: `.docx`, source: `.md`) |
 | **Presentation** (17 slides, demo video embedded, speaker notes) | [`final5/268446T-final-presentation.pptx`](final5/268446T-final-presentation.pptx) |
 | **Demo video** (97 s) | [`final5/268446T-final-demo-video.mp4`](final5/268446T-final-demo-video.mp4) |
 | **Working chat system** | [`final2/chat-system/`](final2/chat-system/) - web chat served by fine-tuned small models on the benchmark hardware |

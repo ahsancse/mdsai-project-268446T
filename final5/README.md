@@ -9,7 +9,7 @@ deploys the result as a working chat.
 
 | Deliverable | File |
 |---|---|
-| Final report (30 pages with cover, references and Appendix A; 14 figures, 17 tables) | [`268446T-final-report.pdf`](268446T-final-report.pdf) |
+| Final report (PDF; 14 figures, 16 tables; cover, table of contents, list of figures, references and Appendix A) | [`268446T-final-report.pdf`](268446T-final-report.pdf) |
 | Final report, editable (Word) and source | [`268446T-final-report.docx`](268446T-final-report.docx), [`268446T-final-report.md`](268446T-final-report.md) |
 | Presentation (17 slides; the demo video is embedded on slide 4; speaker notes on every slide) | [`268446T-final-presentation.pptx`](268446T-final-presentation.pptx) |
 | Speaker notes as text | [`268446T-final-presentation-notes.md`](268446T-final-presentation-notes.md) |
