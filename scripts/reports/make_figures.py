@@ -347,6 +347,170 @@ def fig_writer_rounds():
     plt.close(fig)
 
 
+def fig_scorecard(rnd: str = "round_test/final"):
+    """Held-out requests: the approaches side by side on ranking, reading, constraint violations, cloud fee, time and,
+    for the three writers, the claims shown without support (base and adopted writer from round 8/9, same rule checks)."""
+    import json
+    if not (RESULTS / rnd / "summary.csv").exists():
+        return
+    s = pd.read_csv(RESULTS / rnd / "summary.csv").set_index("system")
+    pq = pd.read_csv(RESULTS / rnd / "per_query.csv")
+    order = [k for k in SET_SYSTEMS if k in s.index]
+    names, cols = [SET_SYSTEMS[k][0] for k in order], [SET_SYSTEMS[k][1] for k in order]
+    fig, axes = plt.subplots(2, 3, figsize=(13.6, 6.2), dpi=200)
+    hbar(axes[0, 0], names, [s.loc[k, "ndcg@10"] for k in order], [s.loc[k, "ndcg@10_lo"] for k in order],
+         [s.loc[k, "ndcg@10_hi"] for k in order], colors=cols)
+    style(axes[0, 0], "Ranking quality, NDCG@10 (higher is better)")
+    hbar(axes[0, 1], names, [s.loc[k, "form_score5"] for k in order], colors=cols)
+    style(axes[0, 1], "Reading score of the request (higher is better)")
+    hbar(axes[0, 2], names, [s.loc[k, "violation@10"] * 100 for k in order], fmt="{:.1f}%", colors=cols)
+    style(axes[0, 2], "Top-10 toys that break a constraint (lower is better)")
+    usd = [pq[pq.system == k][["llm_usd", "expl_usd"]].fillna(0).sum(axis=1).mean() * 1000 for k in order]
+    hbar(axes[1, 0], names, usd, fmt="${:.2f}", colors=cols)
+    style(axes[1, 0], "Cloud fee per 1,000 requests (lower is better)")
+    hbar(axes[1, 1], names, [s.loc[k, "latency_p50_s"] for k in order], fmt="{:.2f} s", colors=cols)
+    style(axes[1, 1], "Median time per request (lower is better)")
+    for ax in (axes[0, 1], axes[0, 2], axes[1, 1]):
+        ax.set_yticks([])
+    r8 = RESULTS / "round_8" / "test" / "summary.json"
+    ex = RESULTS / rnd / "explanations_summary.csv"
+    if r8.exists() and ex.exists():
+        r = json.loads(r8.read_text())["results"]
+        e = pd.read_csv(ex)
+        ref = e[(e.system == "L_llm_final") & (e.variant == "shown")].claim_weighted_unsupported.iloc[0]
+        hbar(axes[1, 2], ["Base small writer", "Fine-tuned writer + quote repair", "Large-model writer"],
+             [r["base"]["rules"]["shown_unsupported"] * 100, r["finetuned"]["rules_repair"]["shown_unsupported"] * 100, ref * 100],
+             fmt="{:.1f}%", colors=[GRAY, NAVY, ORANGE])
+        style(axes[1, 2], "Claims shown without support (lower is better)")
+    else:
+        axes[1, 2].axis("off")
+    fig.tight_layout(w_pad=2.5, h_pad=2.0)
+    fig.savefig(OUT / "approach_scorecard.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_data_funnel():
+    """Engineering funnel of the Amazon research dataset (data/amazon/processed/stats.json): reviews and products."""
+    import json
+
+    from toyrec.config import ROOT
+    path = ROOT / "data" / "amazon" / "processed" / "stats.json"
+    if not path.exists():
+        return
+    st = json.loads(path.read_text())["stages"]
+
+    def get(prefix, key="rows"):
+        return next(x[key] for x in st if x["stage"].startswith(prefix))
+    rev = [("Streamed 5-core reviews", get("streamed reviews")), ("De-duplicated", get("exact 5-core")),
+           ("Clean text, 2015 or later", get("review text")), ("On quality products", get("reviews on quality")),
+           ("Evidence depth: 15 to 20 per product", get("products with >=15", "capped_reviews")),
+           ("Final sample", get("stratified product sample", "reviews"))]
+    prod = [("Products in the 5-core set", get("exact 5-core", "items")), ("Title, text, 10 or more ratings", get("products: title")),
+            ("Children's scope, age known", get("products: children")), ("15 or more reviews", get("products with >=15")),
+            ("Final sample", get("stratified product sample"))]
+    fig, axes = plt.subplots(1, 2, figsize=(13.2, 3.4), dpi=200)
+    for ax, rows, title, col in ((axes[0], rev, "Reviews kept at each step", BLUE), (axes[1], prod, "Products kept at each step", NAVY)):
+        hbar(ax, [n for n, _ in rows], [v for _, v in rows], fmt="{:,.0f}", colors=[col] * (len(rows) - 1) + [AQUA])
+        style(ax, title)
+        ax.set_xticks([])
+        ax.grid(False)
+    fig.tight_layout(w_pad=3)
+    fig.savefig(OUT / "data_funnel.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_cost_volume():
+    """Monthly cloud fee against request volume: the large-model reference at its measured fee per request on the
+    held-out and local-context sets, and the small-model pipeline (no cloud fee)."""
+    fees = {}
+    for label, rnd in (("held-out requests", "round_test/final"), ("local-language requests", "round_local/final")):
+        f = RESULTS / rnd / "per_query.csv"
+        if f.exists():
+            pq = pd.read_csv(f)
+            fees[label] = pq[pq.system == "L_llm_final"][["llm_usd", "expl_usd"]].fillna(0).sum(axis=1).mean()
+    if not fees:
+        return
+    vols = [0, 3000, 10000, 25000, 50000]
+    fig, ax = plt.subplots(figsize=(8.6, 3.6), dpi=200)
+    top = max(fees.values())
+    for (label, fee), ls in zip(fees.items(), ("-", "--"), strict=False):
+        ax.plot(vols, [fee * v for v in vols], color=ORANGE, linewidth=2, linestyle=ls, marker="o", markersize=5)
+        ax.text(vols[-1] * 1.02, fee * vols[-1], f"Large-model service\n({label}): ${fee * vols[-1]:,.0f}", fontsize=8.5,
+                color=INK, va="bottom" if fee == top else "top")
+    ax.plot(vols, [0] * len(vols), color=NAVY, linewidth=2, marker="o", markersize=5)
+    ax.text(vols[-1] * 1.01, 0, "Small-model pipeline: $0", fontsize=8.5, color=INK, va="center")
+    style(ax, "Cloud fees per month against the number of requests (USD, list prices)", "Requests per month")
+    ax.grid(axis="y", color=GRID, linewidth=0.8)
+    ax.grid(axis="x", visible=False)
+    ax.set_xticks(vols[1:], [f"{v:,}" for v in vols[1:]])
+    ax.set_xlim(0, vols[-1] * 1.42)
+    ax.set_ylim(-20, None)
+    fig.tight_layout()
+    fig.savefig(OUT / "cost_volume.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_reading_fields(rnd: str = "round_test/final"):
+    """Held-out requests: accuracy per form field for the four readers (dot plot, one row per field)."""
+    if not (RESULTS / rnd / "summary.csv").exists():
+        return
+    s = pd.read_csv(RESULTS / rnd / "summary.csv").set_index("system")
+    readers = [("M_rules_final", "Rule reader", GRAY, "s"), ("M_slm_final", "Fine-tuned 0.5B reader", BLUE, "o"),
+               ("M6_r", "Fine-tuned 4B reader", NAVY, "D"), ("L_llm_final", "Large model", ORANGE, "^")]
+    fields = [("form_age", "Child's age"), ("form_budget", "Budget"), ("form_product_type", "Kind of toy"),
+              ("form_avoid", "Things to avoid"), ("form_interests_f1", "Interests (F1)")]
+    fig, ax = plt.subplots(figsize=(9.6, 3.5), dpi=200)
+    for i, (col, _) in enumerate(fields[::-1]):
+        vals = [s.loc[k, col] for k, *_ in readers if k in s.index]
+        ax.plot([min(vals), max(vals)], [i, i], color=GRID, linewidth=3, zorder=1)
+        for k, _, c, m in readers:
+            if k in s.index:
+                ax.scatter(s.loc[k, col], i, s=70, color=c, marker=m, zorder=3, edgecolor="white", linewidth=1.2)
+        ax.text(max(vals) + 0.025, i, f"{min(vals):.2f} to {max(vals):.2f}", fontsize=8.5, color=INK2, va="center")
+    ax.set_yticks(range(len(fields)), [n for _, n in fields[::-1]])
+    ax.set_xlim(0.2, 1.12)
+    style(ax, "Reading accuracy by field on the held-out requests", "Accuracy (interests: F1)")
+    ax.legend(handles=[Line2D([], [], marker=m, color="none", markerfacecolor=c, markeredgecolor="white", markersize=9, label=n)
+                       for _, n, c, m in readers], frameon=False, fontsize=8.5, loc="upper center",
+              bbox_to_anchor=(0.5, -0.24), ncol=4)
+    fig.tight_layout()
+    fig.savefig(OUT / "reading_fields_heldout.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_latency_breakdown():
+    """System test of the chat (results/system_v2): median seconds per stage of one answer, served through the API."""
+    import json
+    rows = []
+    for key, name in (("M6_r_ftwriter", "Local-language requests"), ("M6_r_amazon_ftwriter", "Held-out requests")):
+        f = RESULTS / "system_v2" / key / "summary.json"
+        if f.exists():
+            d = json.loads(f.read_text())
+            lat = d[next(k for k in d if k.startswith("requests_"))]["latency_s"]
+            rows.append((name, lat["extract_s"]["p50"], lat["retrieve_s"]["p50"], lat["explain_s"]["p50"], lat["total_s"]["p95"],
+                         lat["total_s"]["p50"]))
+    if not rows:
+        return
+    fig, ax = plt.subplots(figsize=(9.6, 2.3), dpi=200)
+    parts = (("Read the request", BLUE, 1), ("Search and filter", AQUA, 2), ("Write, repair and check three reasons", NAVY, 3))
+    for i, r in enumerate(rows[::-1]):
+        left = 0.0
+        for _, col, j in parts:
+            ax.barh(i, r[j], left=left, height=0.46, color=col, edgecolor="white", linewidth=2)
+            if r[j] > 0.2:
+                ax.text(left + r[j] / 2, i, f"{r[j]:.2f} s", ha="center", va="center", fontsize=8.5, color="white")
+            left += r[j]
+        ax.text(left + 0.05, i, f"median {r[5]:.2f} s; 95th percentile {r[4]:.2f} s", va="center", fontsize=8.5, color=INK)
+    ax.set_yticks(range(len(rows)), [r[0] for r in rows[::-1]])
+    ax.set_xlim(0, 4.6)
+    style(ax, "Where the time of one answer goes (median seconds per stage, served system)")
+    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c, label=n) for n, c, _ in parts], frameon=False, fontsize=8.5,
+              loc="upper center", bbox_to_anchor=(0.45, -0.22), ncol=3)
+    fig.tight_layout()
+    fig.savefig(OUT / "latency_breakdown.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", default="round_final")
@@ -360,6 +524,11 @@ def main():
     fig_writer_rounds()
     fig_local_languages()
     fig_cost_sets()
+    fig_scorecard()
+    fig_data_funnel()
+    fig_cost_volume()
+    fig_reading_fields()
+    fig_latency_breakdown()
     if (RESULTS / args.final / "summary.csv").exists():
         fig_final(args.final)
         fig_cost(args.final)

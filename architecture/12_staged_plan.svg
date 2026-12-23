@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs><marker id="a-navy" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#1F3A5F"/></marker><marker id="a-teal" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#0E9F8E"/></marker><marker id="a-amber" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#F2994A"/></marker><marker id="a-muted" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10.500" refY="6.500" orient="auto-start-reverse"><path d="M1.500,1.500 L11.500,6.500 L1.500,11.500 Z" fill="#5B6778"/></marker><filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F3A5F" flood-opacity=".13"/></filter></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<rect x="40" y="30" width="8" height="62" rx="4" fill="#0E9F8E" stroke="none" stroke-width="1.5"/>
+<text x="64" y="62" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="31" fill="#1F3A5F" text-anchor="start" font-weight="700">From the study to deployment: a staged plan</text>
+<text x="64" y="91" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="17" fill="#5B6778" text-anchor="start">Each stage starts only when the one before it has met its criteria</text>
+<text x="40" y="876" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12" fill="#5B6778" text-anchor="start">Small language models for cost-effective toy recommendation on small-business hardware  ·  CS5998 capstone</text>
+<rect x="1010" y="864" width="26" height="16" rx="4" fill="#E7F6F3" stroke="#0E9F8E" stroke-width="2"/>
+<text x="1044" y="877" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.5" fill="#1B2430" text-anchor="start">Implemented and evaluated in this project</text>
+<rect x="1310" y="864" width="26" height="16" rx="4" fill="#FFF6EC" stroke="#F2994A" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="1344" y="877" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="12.5" fill="#1B2430" text-anchor="start">Target deployment - future work</text>
+<rect x="40" y="150" width="362" height="300" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2" filter="url(#sh)"/>
+<path d="M40,186 V162 Q40,150 52,150 H390 Q402,150 402,162 V186 Z" fill="#0E9F8E"/>
+<g transform="translate(53,157) scale(0.875)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7"/></g>
+<text x="84" y="174" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="16" fill="#FFFFFF" text-anchor="start" font-weight="700">Stage 0 This study</text>
+<circle cx="58" cy="205.248" r="2.6" fill="#0E9F8E"/>
+<text x="68" y="209.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Modelled local-context dataset and public research</text>
+<text x="68" y="227.82399999999998" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">data</text>
+<circle cx="58" cy="249.69599999999997" r="2.6" fill="#0E9F8E"/>
+<text x="68" y="254.04799999999997" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Fine-tuned reader and writer on small-business</text>
+<text x="68" y="272.272" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">hardware</text>
+<circle cx="58" cy="294.144" r="2.6" fill="#0E9F8E"/>
+<text x="68" y="298.496" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Working chat assistant, tested through its API</text>
+<circle cx="58" cy="320.368" r="2.6" fill="#0E9F8E"/>
+<text x="68" y="324.71999999999997" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Comparison with keyword search, rules and a large</text>
+<text x="68" y="342.94399999999996" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">cloud model</text>
+<rect x="40" y="474" width="362" height="74" rx="12" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2"/>
+<text x="56" y="504" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.4" fill="#1F3A5F" text-anchor="start" font-weight="700">Result: evidence for the decision</text>
+<path d="M405,300 L423,300" fill="none" stroke="#0E9F8E" stroke-width="3" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="426" y="150" width="362" height="300" rx="12" fill="#FFF6EC" stroke="#F2994A" stroke-width="2" stroke-dasharray="8 5" filter="url(#sh)"/>
+<g transform="translate(439,159) scale(0.875)" fill="none" stroke="#A9590A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g>
+<text x="470" y="176" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="16" fill="#A9590A" text-anchor="start" font-weight="700">Stage 1 Data consolidation</text>
+<circle cx="444" cy="195.248" r="2.6" fill="#0E9F8E"/>
+<text x="454" y="199.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">List every channel and its data format</text>
+<circle cx="444" cy="221.47199999999998" r="2.6" fill="#0E9F8E"/>
+<text x="454" y="225.82399999999998" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Consent, anonymisation and retention rules</text>
+<circle cx="444" cy="247.69599999999997" r="2.6" fill="#0E9F8E"/>
+<text x="454" y="252.04799999999997" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Transcribe calls and voice messages</text>
+<circle cx="444" cy="273.92" r="2.6" fill="#0E9F8E"/>
+<text x="454" y="278.272" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">One schema for all channels, the schema of this</text>
+<text x="454" y="296.496" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">study</text>
+<circle cx="444" cy="318.368" r="2.6" fill="#0E9F8E"/>
+<text x="454" y="322.71999999999997" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Live catalogue with stock per showroom</text>
+<rect x="426" y="474" width="362" height="74" rx="12" fill="#FFFFFF" stroke="#F2994A" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="442" y="504" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.4" fill="#1F3A5F" text-anchor="start" font-weight="700">Criterion: a blind human-labelled sample of real</text>
+<text x="442" y="521.956" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.4" fill="#1F3A5F" text-anchor="start" font-weight="700">requests</text>
+<path d="M791,300 L809,300" fill="none" stroke="#F2994A" stroke-width="3" stroke-linecap="round" marker-end="url(#a-amber)" stroke-dasharray="7 5"/>
+<rect x="812" y="150" width="362" height="300" rx="12" fill="#FFF6EC" stroke="#F2994A" stroke-width="2" stroke-dasharray="8 5" filter="url(#sh)"/>
+<g transform="translate(825,159) scale(0.875)" fill="none" stroke="#A9590A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></g>
+<text x="856" y="176" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="16" fill="#A9590A" text-anchor="start" font-weight="700">Stage 2 Online pilot</text>
+<circle cx="830" cy="195.248" r="2.6" fill="#0E9F8E"/>
+<text x="840" y="199.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">One messaging channel first</text>
+<circle cx="830" cy="221.47199999999998" r="2.6" fill="#0E9F8E"/>
+<text x="840" y="225.82399999999998" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Staff approve every suggested reply</text>
+<circle cx="830" cy="247.69599999999997" r="2.6" fill="#0E9F8E"/>
+<text x="840" y="252.04799999999997" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Reader retrained on consolidated local-language</text>
+<text x="840" y="270.272" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">data; multilingual search</text>
+<circle cx="830" cy="292.144" r="2.6" fill="#0E9F8E"/>
+<text x="840" y="296.496" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Measure answer quality, time saved and conversion</text>
+<rect x="812" y="474" width="362" height="74" rx="12" fill="#FFFFFF" stroke="#F2994A" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="828" y="504" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.4" fill="#1F3A5F" text-anchor="start" font-weight="700">Criterion: quality and safety limits met on real</text>
+<text x="828" y="521.956" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.4" fill="#1F3A5F" text-anchor="start" font-weight="700">requests</text>
+<path d="M1177,300 L1195,300" fill="none" stroke="#F2994A" stroke-width="3" stroke-linecap="round" marker-end="url(#a-amber)" stroke-dasharray="7 5"/>
+<rect x="1198" y="150" width="362" height="300" rx="12" fill="#FFF6EC" stroke="#F2994A" stroke-width="2" stroke-dasharray="8 5" filter="url(#sh)"/>
+<g transform="translate(1211,159) scale(0.875)" fill="none" stroke="#A9590A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9h18"/></g>
+<text x="1242" y="176" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="16" fill="#A9590A" text-anchor="start" font-weight="700">Stage 3 Showroom assistant</text>
+<circle cx="1216" cy="195.248" r="2.6" fill="#0E9F8E"/>
+<text x="1226" y="199.6" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Large display in one showroom</text>
+<circle cx="1216" cy="221.47199999999998" r="2.6" fill="#0E9F8E"/>
+<text x="1226" y="225.82399999999998" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Recommends only what that showroom has in stock</text>
+<circle cx="1216" cy="247.69599999999997" r="2.6" fill="#0E9F8E"/>
+<text x="1226" y="252.04799999999997" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">Then the second showroom and the remaining</text>
+<text x="1226" y="270.272" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.6" fill="#334155" text-anchor="start">channels, including voice</text>
+<rect x="1198" y="474" width="362" height="74" rx="12" fill="#FFFFFF" stroke="#F2994A" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="1214" y="504" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="13.4" fill="#1F3A5F" text-anchor="start" font-weight="700">Criterion: customers and staff use it</text>
+<rect x="40" y="590" width="1520" height="130" rx="16" fill="#1F3A5F" stroke="none" stroke-width="1.5"/>
+<g transform="translate(62,618) scale(1.5)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></g>
+<text x="116" y="632" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="18" fill="#FFFFFF" text-anchor="start" font-weight="700">Why in stages</text>
+<text x="116" y="660" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14" fill="#DCE6F2" text-anchor="start">The expensive work is the data: collecting, transcribing, anonymising and unifying conversations from many channels. This study answered the cheaper question first:</text>
+<text x="116" y="682" font-family="'Helvetica Neue', Helvetica, Arial, 'Sinhala Sangam MN', 'Noto Sans Sinhala', sans-serif" font-size="14" fill="#DCE6F2" text-anchor="start">whether a small-model assistant is good enough to deserve that investment. Each later stage adds real data and real customers under staff control.</text>
+</svg>
