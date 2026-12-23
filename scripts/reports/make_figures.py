@@ -321,6 +321,32 @@ def fig_cost_sets(rnd: str = "round_test/final"):
     plt.close(fig)
 
 
+def fig_writer_rounds():
+    """Rounds 8-9, held-out requests: what the parent is shown under each writer configuration (rule checks as the gate).
+    Left: unsupported claims among all claims shown; right: share of the model's own answers with an unsupported claim.
+    The dashed lines are the limits fixed in advance."""
+    import json
+    path = RESULTS / "round_8" / "test" / "summary.json"
+    if not path.exists():
+        return
+    r = json.loads(path.read_text())["results"]
+    lim = json.loads((RESULTS / "round_8" / "decision.json").read_text())["rule"]
+    rows = [("Base writer", r["base"]["rules"], GRAY), ("Fine-tuned writer (round 8)", r["finetuned"]["rules"], BLUE),
+            ("Fine-tuned writer + quote repair (round 9)", r["finetuned"]["rules_repair"], NAVY)]
+    names, cols = [n for n, _, _ in rows], [c for _, _, c in rows]
+    fig, axes = plt.subplots(1, 2, figsize=(12.4, 2.9), dpi=200)
+    hbar(axes[0], names, [x["shown_unsupported"] * 100 for _, x, _ in rows], fmt="{:.1f}%", colors=cols)
+    axes[0].axvline(lim["shown_unsupported_max"] * 100, color=ORANGE, linestyle="--", linewidth=1.2)
+    style(axes[0], f"Claims shown without support (limit {lim['shown_unsupported_max'] * 100:.0f}%)")
+    hbar(axes[1], names, [100 * x["own_texts_with_unsupported"] / x["own_texts"] for _, x, _ in rows], fmt="{:.1f}%", colors=cols)
+    axes[1].axvline(lim["own_text_any_unsupported_max"] * 100, color=ORANGE, linestyle="--", linewidth=1.2)
+    axes[1].set_yticks([])
+    style(axes[1], f"Own answers with an unsupported claim (limit {lim['own_text_any_unsupported_max'] * 100:.0f}%)")
+    fig.tight_layout()
+    fig.savefig(OUT / "writer_rounds.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", default="round_final")
@@ -331,6 +357,7 @@ def main():
     fig_risk_coverage()
     fig_slm_iterations()
     fig_three_sets()
+    fig_writer_rounds()
     fig_local_languages()
     fig_cost_sets()
     if (RESULTS / args.final / "summary.csv").exists():
