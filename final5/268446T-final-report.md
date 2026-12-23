@@ -1,4 +1,5 @@
 ```{=typst}
+#set page(margin: (x: 2cm, top: 2.4cm, bottom: 2.1cm))
 #page(margin: 0pt, numbering: none, header: none, footer: none)[
   #set par(justify: false, leading: 0.7em)
   #set text(hyphenate: false)
@@ -29,9 +30,6 @@
 #show outline.entry: set block(spacing: 0.56em)
 #show outline.entry.where(level: 1): set block(above: 0.78em)
 #outline(title: [Table of Contents], depth: 2, indent: 1.2em)]
-#pagebreak()
-#outline(title: [List of Figures], target: figure.where(kind: image))
-#pagebreak()
 ```
 
 # Summary
